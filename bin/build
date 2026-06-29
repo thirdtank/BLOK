@@ -1,0 +1,3 @@
+#!/bin/bash
+echo "Building BLOK CSS..."
+node src/js/build.js
