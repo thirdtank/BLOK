@@ -73,7 +73,7 @@
   --gray-200: color-mix(in oklch, var(--gray-500) 25%, color-mix(in oklch, var(--gray-light) 50.666667%, var(--gray-light-neutral)));
   --gray-300: color-mix(in oklch, var(--gray-500) 47.5%, color-mix(in oklch, var(--gray-light) 66.666667%, var(--gray-light-neutral)));
   --gray-400: color-mix(in oklch, var(--gray-500) 72.5%, color-mix(in oklch, var(--gray-light) 83.636364%, var(--gray-light-neutral)));
-  --gray-500: var(--gray-500);
+  --gray-500: var(--gray-base);
   --gray-600: color-mix(in oklch, var(--gray-500) 83.333333%, color-mix(in oklch, var(--gray-dark) 73%, var(--gray-dark-neutral)));
   --gray-700: color-mix(in oklch, var(--gray-500) 66.666667%, color-mix(in oklch, var(--gray-dark) 47.5%, var(--gray-dark-neutral)));
   --gray-800: color-mix(in oklch, var(--gray-500) 48.333333%, color-mix(in oklch, var(--gray-dark) 28.387097%, var(--gray-dark-neutral)));
@@ -85,7 +85,7 @@
   --red-200: color-mix(in oklch, var(--red-500) 25%, color-mix(in oklch, var(--red-light) 50.666667%, var(--red-light-neutral)));
   --red-300: color-mix(in oklch, var(--red-500) 47.5%, color-mix(in oklch, var(--red-light) 66.666667%, var(--red-light-neutral)));
   --red-400: color-mix(in oklch, var(--red-500) 72.5%, color-mix(in oklch, var(--red-light) 83.636364%, var(--red-light-neutral)));
-  --red-500: var(--red-500);
+  --red-500: var(--red-base);
   --red-600: color-mix(in oklch, var(--red-500) 83.333333%, color-mix(in oklch, var(--red-dark) 73%, var(--red-dark-neutral)));
   --red-700: color-mix(in oklch, var(--red-500) 66.666667%, color-mix(in oklch, var(--red-dark) 47.5%, var(--red-dark-neutral)));
   --red-800: color-mix(in oklch, var(--red-500) 48.333333%, color-mix(in oklch, var(--red-dark) 28.387097%, var(--red-dark-neutral)));
@@ -97,7 +97,7 @@
   --orange-200: color-mix(in oklch, var(--orange-500) 25%, color-mix(in oklch, var(--orange-light) 50.666667%, var(--orange-light-neutral)));
   --orange-300: color-mix(in oklch, var(--orange-500) 47.5%, color-mix(in oklch, var(--orange-light) 66.666667%, var(--orange-light-neutral)));
   --orange-400: color-mix(in oklch, var(--orange-500) 72.5%, color-mix(in oklch, var(--orange-light) 83.636364%, var(--orange-light-neutral)));
-  --orange-500: var(--orange-500);
+  --orange-500: var(--orange-base);
   --orange-600: color-mix(in oklch, var(--orange-500) 83.333333%, color-mix(in oklch, var(--orange-dark) 73%, var(--orange-dark-neutral)));
   --orange-700: color-mix(in oklch, var(--orange-500) 66.666667%, color-mix(in oklch, var(--orange-dark) 47.5%, var(--orange-dark-neutral)));
   --orange-800: color-mix(in oklch, var(--orange-500) 48.333333%, color-mix(in oklch, var(--orange-dark) 28.387097%, var(--orange-dark-neutral)));
@@ -109,7 +109,7 @@
   --amber-200: color-mix(in oklch, var(--amber-500) 25%, color-mix(in oklch, var(--amber-light) 50.666667%, var(--amber-light-neutral)));
   --amber-300: color-mix(in oklch, var(--amber-500) 47.5%, color-mix(in oklch, var(--amber-light) 66.666667%, var(--amber-light-neutral)));
   --amber-400: color-mix(in oklch, var(--amber-500) 72.5%, color-mix(in oklch, var(--amber-light) 83.636364%, var(--amber-light-neutral)));
-  --amber-500: var(--amber-500);
+  --amber-500: var(--amber-base);
   --amber-600: color-mix(in oklch, var(--amber-500) 83.333333%, color-mix(in oklch, var(--amber-dark) 73%, var(--amber-dark-neutral)));
   --amber-700: color-mix(in oklch, var(--amber-500) 66.666667%, color-mix(in oklch, var(--amber-dark) 47.5%, var(--amber-dark-neutral)));
   --amber-800: color-mix(in oklch, var(--amber-500) 48.333333%, color-mix(in oklch, var(--amber-dark) 28.387097%, var(--amber-dark-neutral)));
@@ -121,7 +121,7 @@
   --yellow-200: color-mix(in oklch, var(--yellow-500) 25%, color-mix(in oklch, var(--yellow-light) 50.666667%, var(--yellow-light-neutral)));
   --yellow-300: color-mix(in oklch, var(--yellow-500) 47.5%, color-mix(in oklch, var(--yellow-light) 66.666667%, var(--yellow-light-neutral)));
   --yellow-400: color-mix(in oklch, var(--yellow-500) 72.5%, color-mix(in oklch, var(--yellow-light) 83.636364%, var(--yellow-light-neutral)));
-  --yellow-500: var(--yellow-500);
+  --yellow-500: var(--yellow-base);
   --yellow-600: color-mix(in oklch, var(--yellow-500) 83.333333%, color-mix(in oklch, var(--yellow-dark) 73%, var(--yellow-dark-neutral)));
   --yellow-700: color-mix(in oklch, var(--yellow-500) 66.666667%, color-mix(in oklch, var(--yellow-dark) 47.5%, var(--yellow-dark-neutral)));
   --yellow-800: color-mix(in oklch, var(--yellow-500) 48.333333%, color-mix(in oklch, var(--yellow-dark) 28.387097%, var(--yellow-dark-neutral)));
@@ -133,7 +133,7 @@
   --lime-200: color-mix(in oklch, var(--lime-500) 25%, color-mix(in oklch, var(--lime-light) 50.666667%, var(--lime-light-neutral)));
   --lime-300: color-mix(in oklch, var(--lime-500) 47.5%, color-mix(in oklch, var(--lime-light) 66.666667%, var(--lime-light-neutral)));
   --lime-400: color-mix(in oklch, var(--lime-500) 72.5%, color-mix(in oklch, var(--lime-light) 83.636364%, var(--lime-light-neutral)));
-  --lime-500: var(--lime-500);
+  --lime-500: var(--lime-base);
   --lime-600: color-mix(in oklch, var(--lime-500) 83.333333%, color-mix(in oklch, var(--lime-dark) 73%, var(--lime-dark-neutral)));
   --lime-700: color-mix(in oklch, var(--lime-500) 66.666667%, color-mix(in oklch, var(--lime-dark) 47.5%, var(--lime-dark-neutral)));
   --lime-800: color-mix(in oklch, var(--lime-500) 48.333333%, color-mix(in oklch, var(--lime-dark) 28.387097%, var(--lime-dark-neutral)));
@@ -145,7 +145,7 @@
   --green-200: color-mix(in oklch, var(--green-500) 25%, color-mix(in oklch, var(--green-light) 50.666667%, var(--green-light-neutral)));
   --green-300: color-mix(in oklch, var(--green-500) 47.5%, color-mix(in oklch, var(--green-light) 66.666667%, var(--green-light-neutral)));
   --green-400: color-mix(in oklch, var(--green-500) 72.5%, color-mix(in oklch, var(--green-light) 83.636364%, var(--green-light-neutral)));
-  --green-500: var(--green-500);
+  --green-500: var(--green-base);
   --green-600: color-mix(in oklch, var(--green-500) 83.333333%, color-mix(in oklch, var(--green-dark) 73%, var(--green-dark-neutral)));
   --green-700: color-mix(in oklch, var(--green-500) 66.666667%, color-mix(in oklch, var(--green-dark) 47.5%, var(--green-dark-neutral)));
   --green-800: color-mix(in oklch, var(--green-500) 48.333333%, color-mix(in oklch, var(--green-dark) 28.387097%, var(--green-dark-neutral)));
@@ -157,7 +157,7 @@
   --teal-200: color-mix(in oklch, var(--teal-500) 25%, color-mix(in oklch, var(--teal-light) 50.666667%, var(--teal-light-neutral)));
   --teal-300: color-mix(in oklch, var(--teal-500) 47.5%, color-mix(in oklch, var(--teal-light) 66.666667%, var(--teal-light-neutral)));
   --teal-400: color-mix(in oklch, var(--teal-500) 72.5%, color-mix(in oklch, var(--teal-light) 83.636364%, var(--teal-light-neutral)));
-  --teal-500: var(--teal-500);
+  --teal-500: var(--teal-base);
   --teal-600: color-mix(in oklch, var(--teal-500) 83.333333%, color-mix(in oklch, var(--teal-dark) 73%, var(--teal-dark-neutral)));
   --teal-700: color-mix(in oklch, var(--teal-500) 66.666667%, color-mix(in oklch, var(--teal-dark) 47.5%, var(--teal-dark-neutral)));
   --teal-800: color-mix(in oklch, var(--teal-500) 48.333333%, color-mix(in oklch, var(--teal-dark) 28.387097%, var(--teal-dark-neutral)));
@@ -169,7 +169,7 @@
   --cyan-200: color-mix(in oklch, var(--cyan-500) 25%, color-mix(in oklch, var(--cyan-light) 50.666667%, var(--cyan-light-neutral)));
   --cyan-300: color-mix(in oklch, var(--cyan-500) 47.5%, color-mix(in oklch, var(--cyan-light) 66.666667%, var(--cyan-light-neutral)));
   --cyan-400: color-mix(in oklch, var(--cyan-500) 72.5%, color-mix(in oklch, var(--cyan-light) 83.636364%, var(--cyan-light-neutral)));
-  --cyan-500: var(--cyan-500);
+  --cyan-500: var(--cyan-base);
   --cyan-600: color-mix(in oklch, var(--cyan-500) 83.333333%, color-mix(in oklch, var(--cyan-dark) 73%, var(--cyan-dark-neutral)));
   --cyan-700: color-mix(in oklch, var(--cyan-500) 66.666667%, color-mix(in oklch, var(--cyan-dark) 47.5%, var(--cyan-dark-neutral)));
   --cyan-800: color-mix(in oklch, var(--cyan-500) 48.333333%, color-mix(in oklch, var(--cyan-dark) 28.387097%, var(--cyan-dark-neutral)));
@@ -181,7 +181,7 @@
   --blue-200: color-mix(in oklch, var(--blue-500) 25%, color-mix(in oklch, var(--blue-light) 50.666667%, var(--blue-light-neutral)));
   --blue-300: color-mix(in oklch, var(--blue-500) 47.5%, color-mix(in oklch, var(--blue-light) 66.666667%, var(--blue-light-neutral)));
   --blue-400: color-mix(in oklch, var(--blue-500) 72.5%, color-mix(in oklch, var(--blue-light) 83.636364%, var(--blue-light-neutral)));
-  --blue-500: var(--blue-500);
+  --blue-500: var(--blue-base);
   --blue-600: color-mix(in oklch, var(--blue-500) 83.333333%, color-mix(in oklch, var(--blue-dark) 73%, var(--blue-dark-neutral)));
   --blue-700: color-mix(in oklch, var(--blue-500) 66.666667%, color-mix(in oklch, var(--blue-dark) 47.5%, var(--blue-dark-neutral)));
   --blue-800: color-mix(in oklch, var(--blue-500) 48.333333%, color-mix(in oklch, var(--blue-dark) 28.387097%, var(--blue-dark-neutral)));
@@ -193,7 +193,7 @@
   --indigo-200: color-mix(in oklch, var(--indigo-500) 25%, color-mix(in oklch, var(--indigo-light) 50.666667%, var(--indigo-light-neutral)));
   --indigo-300: color-mix(in oklch, var(--indigo-500) 47.5%, color-mix(in oklch, var(--indigo-light) 66.666667%, var(--indigo-light-neutral)));
   --indigo-400: color-mix(in oklch, var(--indigo-500) 72.5%, color-mix(in oklch, var(--indigo-light) 83.636364%, var(--indigo-light-neutral)));
-  --indigo-500: var(--indigo-500);
+  --indigo-500: var(--indigo-base);
   --indigo-600: color-mix(in oklch, var(--indigo-500) 83.333333%, color-mix(in oklch, var(--indigo-dark) 73%, var(--indigo-dark-neutral)));
   --indigo-700: color-mix(in oklch, var(--indigo-500) 66.666667%, color-mix(in oklch, var(--indigo-dark) 47.5%, var(--indigo-dark-neutral)));
   --indigo-800: color-mix(in oklch, var(--indigo-500) 48.333333%, color-mix(in oklch, var(--indigo-dark) 28.387097%, var(--indigo-dark-neutral)));
@@ -205,7 +205,7 @@
   --purple-200: color-mix(in oklch, var(--purple-500) 25%, color-mix(in oklch, var(--purple-light) 50.666667%, var(--purple-light-neutral)));
   --purple-300: color-mix(in oklch, var(--purple-500) 47.5%, color-mix(in oklch, var(--purple-light) 66.666667%, var(--purple-light-neutral)));
   --purple-400: color-mix(in oklch, var(--purple-500) 72.5%, color-mix(in oklch, var(--purple-light) 83.636364%, var(--purple-light-neutral)));
-  --purple-500: var(--purple-500);
+  --purple-500: var(--purple-base);
   --purple-600: color-mix(in oklch, var(--purple-500) 83.333333%, color-mix(in oklch, var(--purple-dark) 73%, var(--purple-dark-neutral)));
   --purple-700: color-mix(in oklch, var(--purple-500) 66.666667%, color-mix(in oklch, var(--purple-dark) 47.5%, var(--purple-dark-neutral)));
   --purple-800: color-mix(in oklch, var(--purple-500) 48.333333%, color-mix(in oklch, var(--purple-dark) 28.387097%, var(--purple-dark-neutral)));
@@ -217,7 +217,7 @@
   --pink-200: color-mix(in oklch, var(--pink-500) 25%, color-mix(in oklch, var(--pink-light) 50.666667%, var(--pink-light-neutral)));
   --pink-300: color-mix(in oklch, var(--pink-500) 47.5%, color-mix(in oklch, var(--pink-light) 66.666667%, var(--pink-light-neutral)));
   --pink-400: color-mix(in oklch, var(--pink-500) 72.5%, color-mix(in oklch, var(--pink-light) 83.636364%, var(--pink-light-neutral)));
-  --pink-500: var(--pink-500);
+  --pink-500: var(--pink-base);
   --pink-600: color-mix(in oklch, var(--pink-500) 83.333333%, color-mix(in oklch, var(--pink-dark) 73%, var(--pink-dark-neutral)));
   --pink-700: color-mix(in oklch, var(--pink-500) 66.666667%, color-mix(in oklch, var(--pink-dark) 47.5%, var(--pink-dark-neutral)));
   --pink-800: color-mix(in oklch, var(--pink-500) 48.333333%, color-mix(in oklch, var(--pink-dark) 28.387097%, var(--pink-dark-neutral)));

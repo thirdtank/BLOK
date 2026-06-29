@@ -1,7 +1,8 @@
 :root {
-  --color-text:        light-dark( var(--gray-50),  var(--gray-950) );
-  --color-link:        light-dark( var(--blue-200), var(--blue-800) );
-  --color-link-active: light-dark( var(--red-300), var(--red-700) );
+  --color-text:        light-dark( var(--gray-950), var(--gray-50) );
+  --color-background:  light-dark( var(--gray-50),  var(--gray-950) );
+  --color-link:        light-dark( var(--blue-800), var(--blue-200) );
+  --color-link-active: light-dark( var(--red-700),  var(--red-300) );
   --color-hr:          currentcolor;
   --ph-td:             var(--sp-2);
   --pv-td:             var(--sp-1);

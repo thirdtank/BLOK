@@ -3,6 +3,7 @@ import path              from "path"
 import { fileURLToPath } from "url"
 import postcss           from "postcss"
 import postcssImport     from "postcss-import"
+import generatePaletteClassesPlugin from "./postcss-plugins/generatePaletteClassesPlugin.js"
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -14,7 +15,7 @@ function build() {
   console.log(`Reading CSS from: ${inputPath}`)
   const css = fs.readFileSync(inputPath, "utf8")
 
-  return postcss([postcssImport])
+  return postcss([postcssImport, generatePaletteClassesPlugin])
     .process(css, { from: inputPath, to: outputPath })
     .then((result) => {
       // Ensure dist directory exists
