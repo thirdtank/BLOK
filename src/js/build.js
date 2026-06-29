@@ -1,30 +1,35 @@
-const fs = require("fs")
-const path = require("path")
-const postcss = require("postcss")
-const postcssImport = require("postcss-import")
+import fs                from "fs"
+import path              from "path"
+import { fileURLToPath } from "url"
+import postcss           from "postcss"
+import postcssImport     from "postcss-import"
 
-async function build() {
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
+function build() {
   const inputPath = path.join(__dirname, "../css/index.css")
   const outputPath = path.join(__dirname, "../../dist/blok.css")
 
-  try {
-    console.log(`Reading CSS from: ${inputPath}`)
-    const css = fs.readFileSync(inputPath, "utf8")
+  console.log(`Reading CSS from: ${inputPath}`)
+  const css = fs.readFileSync(inputPath, "utf8")
 
-    const result = await postcss([postcssImport]).process(css, { from: inputPath, to: outputPath })
+  return postcss([postcssImport])
+    .process(css, { from: inputPath, to: outputPath })
+    .then((result) => {
+      // Ensure dist directory exists
+      const distDir = path.dirname(outputPath)
+      if (!fs.existsSync(distDir)) {
+        fs.mkdirSync(distDir, { recursive: true })
+      }
 
-    // Ensure dist directory exists
-    const distDir = path.dirname(outputPath)
-    if (!fs.existsSync(distDir)) {
-      fs.mkdirSync(distDir, { recursive: true })
-    }
-
-    fs.writeFileSync(outputPath, result.css)
-    console.log(`Successfully built CSS to: ${outputPath}`)
-  } catch (error) {
-    console.error("Error building CSS:", error)
-    process.exit(1)
-  }
+      fs.writeFileSync(outputPath, result.css)
+      console.log(`Successfully built CSS to: ${outputPath}`)
+    })
+    .catch((error) => {
+      console.error("Error building CSS:", error)
+      process.exit(1)
+    })
 }
 
 build()
