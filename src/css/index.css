@@ -1,0 +1,5 @@
+@layer blok-base, blok-components, blok-utilties;
+
+@import "base/index.css"       layer(blok-base);
+@import "components/index.css" layer(blok-components);
+@import "utilities/index.css"  layer(blok-utilities);

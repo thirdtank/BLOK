@@ -1,0 +1,168 @@
+/* This applies some default styles that are a matter of taste/opinion, and not so much addressing
+ * bugs or inconsistent behavior between browsers
+ */
+
+/* We want to support both light and dark color schemes */
+html {
+  color-scheme: light dark;
+}
+
+/* Body should have no margin by default, and have reasonably minimal typography setup. */
+body {
+  color: var(--color-text);
+  font-family: var(--ff-sans);
+  font-size: var(--fs-1);
+  line-height: var(--lh-copy);
+	margin: 0;
+}
+
+
+/* h1 should be somewhat bold and at font-size 7 */
+h1 {
+  font-size: var(--fs-7);
+  font-weight: 700;
+}
+/* h2 should be somewhat bold and at font-size 6 */
+h2 {
+  font-size: var(--fs-6);
+  font-weight: 700;
+}
+/* h3 should be somewhat bold and at font-size 5 */
+h3 {
+  font-size: var(--fs-5);
+  font-weight: 700;
+}
+/* h4 should be somewhat bold and at font-size 4 */
+h4 {
+  font-size: var(--fs-4);
+  font-weight: 700;
+}
+/* h5 should be somewhat bold and at font-size 3 */
+h5 {
+  font-size: var(--fs-3);
+  font-weight: 700;
+}
+/* h6 should be quite bold and at font-size 2 */
+h6 {
+  font-size: var(--fs-2);
+  font-weight: 900;
+}
+
+/* Headings should have better text-wrapping than the default */
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/* small should slightly reduce font-size as opposed to doing nothing */
+small {
+  font-size: 90%;
+}
+
+/* Most browsers use a somewhat small font-size for code and friends. This attempts to fix that
+ * plus set the typography to monospaced */
+code, kbd, samp, pre {
+  font-family: var(--ff-mono);
+  font-size: 1rem;
+}
+
+/* I can't think of a time we'd want <pre> contents blowing out their container */
+pre {
+  overflow-x: auto;
+}
+
+/* Links should have a color */
+a {
+  color: var(--color-link);
+  text-decoration-color: var(--color-link);
+}
+
+/* We don't care about differentiating visited links */
+a:visited {
+  color: var(--color-link);
+}
+
+/* Activated links should have a color */
+a:active {
+  color: var(--color-link-active);
+}
+
+/* Attempt to make hr look a bit better */
+hr {
+  border: 0;
+  border-top: var(--border-width-hr) solid var(--color-hr);
+  margin-block: var(--blok-space-4);
+}
+
+/* Prevent media from blowing out its containers */
+img, svg, video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Give table cells some decent padding by default */
+th, td {
+  padding-left: var(--ph-td);
+  padding-right: var(--ph-td);
+  padding-top: var(--pv-td);
+  padding-bottom: var(--pv-td);
+}
+
+/* collapsing borders is a more sensbile default for tables */
+table {
+  border-collapse: collapse;
+}
+
+/* Style focus using design tokens */
+:focus-visible {
+  outline: var(--focus-visible-width) solid var(--focus-visible-color);
+  outline-offset: var(--focus-visible-offset);
+}
+
+/* Attempt to prevent `sub` and `sup` from affect the line-height in browsers. */
+sub,
+sup {
+	font-size: 75%;
+	line-height: 0;
+	position: relative;
+	vertical-align: baseline;
+}
+
+sub {
+	bottom: -0.25em;
+}
+
+sup {
+	top: -0.5em;
+}
+
+/* Attempt to get form elements to use the font chosen on the page and not the sytstem
+ * font.  Further, removing margins that some browser may have set, so that behavior is consistent
+ * and predictable before styling has been applied 
+ */
+button,
+input,
+optgroup,
+select,
+textarea {
+	font-family: inherit;
+  font-size: 100%;
+  line-height: inherit;
+	margin: 0;
+}
+
+/* Remove margins from paragraphs and headers, as these tend to cause more problems
+ * than they solve */
+h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, legend, blockquote, figure, figcaption, fieldset {
+  margin: 0;
+}
+
+/* Remove padding from lists */
+ul, ol, dl, dt, dd, fieldset, dialog {
+  padding: 0;
+}
+
+/* Remove borders from fieldsets and dialogs */
+fieldset, dialog {
+  border: 0;
+}

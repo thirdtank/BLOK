@@ -1,0 +1,21 @@
+# This contains ssh and RubyGems configuration needed to perform actions
+# from inside the dev environment. As such, these are real secrets and 
+# should never be checked in
+/dx/credentials
+/dx/state
+
+# Hell no
+/node_modules
+
+# Per-developer Bash customizations that could contain secrets
+/dx/bash_customizations.local
+
+# Gems are installed here for LSP convienience
+/local-gems
+
+# All I want in life is for every single instance of this file
+# to be placed in hell, and waiting for Alan Dye when he arrives.
+.DS_Store
+
+# tmp is nice to have, but not nice to check in.
+/tmp

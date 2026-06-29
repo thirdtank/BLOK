@@ -1,0 +1,28 @@
+:root {
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 1rem;
+  --sp-4: 2rem;
+  --sp-5: 4rem;
+  --sp-6: 8rem;
+  --sp-7: 12rem;
+  --sp-8: 16rem;
+  --size-1: calc(2 * var(--sp-1));
+  --size-2: calc(2 * var(--sp-2));
+  --size-3: calc(2 * var(--sp-3));
+  --size-4: calc(2 * var(--sp-4));
+  --size-5: calc(2 * var(--sp-5));
+  --size-6: calc(2 * var(--sp-6));
+  --size-7: calc(2 * var(--sp-7));
+  --size-8: calc(2 * var(--sp-8));
+  --bw-1: 0.125rem;
+  --bw-2: 0.25rem;
+  --bw-3: 0.5rem;
+  --bw-4: 1rem;
+  --bw-5: 2rem;
+  --br-1: var(--bw-1);
+  --br-2: var(--bw-2);
+  --br-3: var(--bw-3);
+  --br-4: var(--bw-4);
+  --br-5: var(--bw-5);
+}

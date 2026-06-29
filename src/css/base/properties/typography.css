@@ -1,0 +1,34 @@
+:root {
+  --fs-base: 1rem;
+  --fs-ratio: 1.25;
+
+  --fs-0: calc( var(--fs-base) / pow( var(--fs-ratio), 2 ) );
+  --fs-1: calc( var(--fs-base) / pow( var(--fs-ratio), 1 ) );
+  --fs-2:       var(--fs-base);
+  --fs-3: calc( var(--fs-base) * pow( var(--fs-ratio), 1 ) );
+  --fs-4: calc( var(--fs-base) * pow( var(--fs-ratio), 2 ) );
+  --fs-5: calc( var(--fs-base) * pow( var(--fs-ratio), 3 ) );
+  --fs-6: calc( var(--fs-base) * pow( var(--fs-ratio), 4 ) );
+  --fs-7: calc( var(--fs-base) * pow( var(--fs-ratio), 5 ) );
+  --fs-8: calc( var(--fs-base) * pow( var(--fs-ratio), 6 ) );
+  --fs-9: calc( var(--fs-base) * pow( var(--fs-ratio), 7 ) );
+
+  --ff-sans: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
+  --ff-serif: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+  --ff-mono: 'Nimbus Mono PS', 'Courier New', monospace;
+  --ff-cursive: 'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive;
+  --ff-fantasy: 'Party Let', fantasy;
+
+  --tw: 60ch;
+  --tw-wide: 75ch;
+  --tw-narrow: 50ch;
+
+  --ls-tracked: 0.1em;
+  --ls-tight: -0.05em;
+  --ls-wide: 0.25em;
+  --ls-none: normal;
+
+  --lh-solid: 1;
+  --lh-title: 1.25;
+  --lh-copy: 1.5;
+}
