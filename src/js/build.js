@@ -1,9 +1,11 @@
 import fs                from "fs"
 import path              from "path"
+import { execSync }      from "child_process"
 import { fileURLToPath } from "url"
 import postcss           from "postcss"
 import postcssImport     from "postcss-import"
 import generatePaletteClassesPlugin from "./postcss-plugins/generatePaletteClassesPlugin.js"
+
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -26,6 +28,15 @@ function build() {
 
       fs.writeFileSync(outputPath, result.css)
       console.log(`Successfully built CSS to: ${outputPath}`)
+
+      console.log(`Linting resulting CSS...`)
+      try {
+        execSync(`npx stylelint ${outputPath}`, { stdio: 'inherit' })
+        console.log(`CSS linting passed!`)
+      } catch (error) {
+        console.error(`CSS linting failed!`)
+        process.exit(1)
+      }
     })
     .catch((error) => {
       console.error("Error building CSS:", error)

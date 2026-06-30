@@ -1,7 +1,7 @@
 @layer blok-base, blok-components, blok-utilties;
 @layer blok-base{
 :root {
-  --shadow-color: rgb(135, 135, 135);
+  --shadow-color: rgb(135 135 135);
   --shadow-x: 1px;
   --shadow-y: 1px;
   --shadow-spread: 0px;
@@ -78,10 +78,10 @@
   --fs-8: calc( var(--fs-base) * pow( var(--fs-ratio), 6 ) );
   --fs-9: calc( var(--fs-base) * pow( var(--fs-ratio), 7 ) );
 
-  --ff-sans: Avenir, Montserrat, Corbel, 'URW Gothic', source-sans-pro, sans-serif;
-  --ff-serif: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, serif;
+  --ff-sans: 'Avenir', 'Montserrat', 'Corbel', 'URW Gothic', 'source-sans-pro', sans-serif;
+  --ff-serif: 'Charter', 'Bitstream Charter', 'Sitka Text', 'Cambria', serif;
   --ff-mono: 'Nimbus Mono PS', 'Courier New', monospace;
-  --ff-cursive: 'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive;
+  --ff-cursive: 'Segoe Print', 'Bradley Hand', 'Chilanka', 'TSCu_Comic', 'casual', cursive;
   --ff-fantasy: 'Party Let', fantasy;
 
   --tw: 60ch;
@@ -397,7 +397,7 @@ button,
 input[type='button'],
 input[type='reset'],
 input[type='submit'] {
-  appearance: button;
+  appearance: auto;
 	-webkit-appearance: button;
 }
 
@@ -3545,7 +3545,6 @@ fieldset, dialog {
   position: static;
   padding: 0;
   margin: 0;
-  clip: auto;
   white-space: normal;
   width: auto;
   height: auto;
