@@ -1,14 +1,64 @@
 import fs                from "fs"
 import path              from "path"
 import http             from "http"
+import { spawn }         from "child_process"
 import { fileURLToPath } from "url"
+import chokidar          from "chokidar"
 
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 const siteDir = path.join(__dirname, "../../blok.brutrb.com")
+const watchDir = path.join(__dirname, "..")
+const docsBin = path.join(__dirname, "../../bin/docs")
 const port = 8088
+
+let building = false
+let rebuildQueued = false
+let rebuildTimer = null
+
+// Run bin/docs (build + docs generation). Coalesces overlapping requests so a
+// burst of file changes results in at most one queued follow-up build.
+function build() {
+  if (building) {
+    rebuildQueued = true
+    return
+  }
+
+  building = true
+  const child = spawn(docsBin, [], { stdio: "inherit" })
+
+  child.on("exit", (code) => {
+    building = false
+    if (code !== 0) {
+      console.error(`Build failed (exit ${code}); waiting for next change...`)
+    }
+    if (rebuildQueued) {
+      rebuildQueued = false
+      build()
+    }
+  })
+}
+
+// Debounce filesystem events so a save that touches several files at once only
+// triggers a single rebuild.
+function scheduleBuild() {
+  if (rebuildTimer) {
+    clearTimeout(rebuildTimer)
+  }
+  rebuildTimer = setTimeout(build, 150)
+}
+
+function watch() {
+  chokidar
+    .watch(watchDir, { ignoreInitial: true })
+    .on("all", (event, filePath) => {
+      console.log(`Changed: ${path.relative(watchDir, filePath)}`)
+      scheduleBuild()
+    })
+  console.log(`Watching ${watchDir} for changes`)
+}
 
 const CONTENT_TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -61,4 +111,5 @@ const server = http.createServer((req, res) => {
 
 server.listen(port, () => {
   console.log(`Serving BLOK docs at http://localhost:${port}`)
+  watch()
 })
