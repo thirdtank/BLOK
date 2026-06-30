@@ -1,0 +1,9 @@
+#!/bin/bash
+set -e
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# Build the docs before serving so the site is up to date.
+"$DIR/docs"
+
+node "$DIR/../src/js/dev.js"

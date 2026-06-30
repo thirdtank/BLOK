@@ -7,6 +7,9 @@
 # Hell no
 /node_modules
 
+# Generated documentation site
+/blok.brutrb.com
+
 # Per-developer Bash customizations that could contain secrets
 /dx/bash_customizations.local
 

@@ -5,6 +5,8 @@
   "main": "index.js",
   "type": "module",
   "dependencies": {
+    "ejs": "^6.0.1",
+    "marked": "^18.0.5",
     "postcss": "^8.5.16",
     "postcss-import": "^16.1.1"
   },
