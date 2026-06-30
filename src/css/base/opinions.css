@@ -11,7 +11,7 @@ html {
 body {
   color: var(--color-text);
   background-color: var(--color-background);
-  font-family: var(--ff-sans);
+  font-family: var(--body-font);
   font-size: var(--fs-2);
   line-height: var(--lh-2);
   letter-spacing: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
@@ -64,6 +64,7 @@ h6 {
 
 /* Headings should have better text-wrapping than the default */
 h1, h2, h3, h4, h5, h6 {
+  font-family: var(--header-font);
   text-wrap: balance;
 }
 

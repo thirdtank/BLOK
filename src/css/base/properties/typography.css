@@ -1,69 +1,162 @@
-/* Typography properties, including font faces, and modular scale */
+/* Font sizes */
 :root {
-  /** Base font size from which all others are derived. */
+  /* Base font size from which all others are derived.
+   * @customization:ok
+   */
   --fs-base: 1rem;
-  /** Font ratio to compute the modular scale */
+  /* Font ratio to compute the modular scale 
+   * @customization:ok
+   */
   --fs-ratio: 1.25;
 
-  /** Very small, for text that needs to exist but maybe doesn't have to be read :) */
+  /* Very small, for text that needs to exist but maybe doesn't have to be read :)
+   * @customization:discouraged
+   */
   --fs-0: calc( var(--fs-base) / pow( var(--fs-ratio), 2 ) );
-  /** Small text below the normal body size */
+  /* Small text below the normal body size
+   * @customization:discouraged
+   */
   --fs-1: calc( var(--fs-base) / pow( var(--fs-ratio), 1 ) );
-  /** Body font, used by default for all text */
+  /* Body font, used by default for all text
+   * @customization:discouraged
+   */
   --fs-2:       var(--fs-base);
+  /* @customization:discouraged */
   --fs-3: calc( var(--fs-base) * pow( var(--fs-ratio), 1 ) );
+  /* @customization:discouraged */
   --fs-4: calc( var(--fs-base) * pow( var(--fs-ratio), 2 ) );
+  /* @customization:discouraged */
   --fs-5: calc( var(--fs-base) * pow( var(--fs-ratio), 3 ) );
+  /* @customization:discouraged */
   --fs-6: calc( var(--fs-base) * pow( var(--fs-ratio), 4 ) );
+  /* @customization:discouraged */
   --fs-7: calc( var(--fs-base) * pow( var(--fs-ratio), 5 ) );
+  /* @customization:discouraged */
   --fs-8: calc( var(--fs-base) * pow( var(--fs-ratio), 6 ) );
-  /** Largest font size */
+  /* Largest font size
+   * @customization:discouraged 
+   */
   --fs-9: calc( var(--fs-base) * pow( var(--fs-ratio), 7 ) );
+}
+
+/* Line heights/leading.  BLOK sets a differnet default leading for each font-size, and
+ * this is calculated here.
+ */
+:root {
 
   /* The rate by which the line-height changes per font-step.
    * This rate results in lower line-height for larger fonts, and larger line-height
    * for smaller fonts.
+   * @customization:ok
    */
   --lh-rate: -0.06;
 
-  /* line-height for body font. All other line-heights are based off of this */
+  /* line-height for body font. All other line-heights are based off of this.
+   * @customization:ok
+   */
   --lh-body: 1.4;
 
-  --lh-2: var(--lh-body);
+  /* line-height for --fs-0.
+   * @customization:discouraged
+   */
   --lh-0: calc( var(--lh-1) - var(--lh-rate) );
+  /* line-height for --fs-1.
+   * @customization:discouraged
+   */
   --lh-1: calc( var(--lh-2) - var(--lh-rate) );
+  /* line-height for --fs-2.
+   * @customization:discouraged
+   */
+  --lh-2: var(--lh-body);
+  /* line-height for --fs-3.
+   * @customization:discouraged
+   */
   --lh-3: calc( var(--lh-2) + var(--lh-rate) );
+  /* line-height for --fs-4.
+   * @customization:discouraged
+   */
   --lh-4: calc( var(--lh-3) + var(--lh-rate) );
+  /* line-height for --fs-5.
+   * @customization:discouraged
+   */
   --lh-5: calc( var(--lh-4) + var(--lh-rate) );
+  /* line-height for --fs-6.
+   * @customization:discouraged
+   */
   --lh-6: calc( var(--lh-5) + var(--lh-rate) );
+  /* line-height for --fs-7.
+   * @customization:discouraged
+   */
   --lh-7: calc( var(--lh-6) + var(--lh-rate) );
+  /* line-height for --fs-8.
+   * @customization:discouraged
+   */
   --lh-8: calc( var(--lh-7) + var(--lh-rate) );
+  /* line-height for --fs-9.
+   * @customization:discouraged
+   */
   --lh-9: calc( var(--lh-8) + var(--lh-rate) );
+}
+
+/* Letter spacing. BLOK sets letter-spacing different for each font size. */
+:root {
 
   /* Rate at which letter spacing changes per font-step.
    * This rate results in lower letter-spacing for larger fonts and higher
    * letter spacing for larger fonts
+   *
+   * @customization:ok
    */
   --ls-rate: -0.02;
+
   /* Letter spacing base. This is the letter spacing for the body font, upon which all other
    * letter-spacings are based
+   *
+   * @customization:ok
    */
   --ls-base: 0rem;
+}
 
+/* Font families */
+:root {
+  /* Sans-serif font.
+   * @customization:recommended
+   */
   --ff-sans: 'Helvetica Neue', 'Inter', 'Roboto', 'Helvetica Neue', 'Nimbus Sans', sans-serif; 
+  /* Serif font.
+   * @customization:recommended
+   */
   --ff-serif: 'Charter', 'Bitstream Charter', 'Sitka Text', 'Cambria', serif;
+  /* Monospaced font.
+   * @customization:recommended
+   */
   --ff-mono: 'Nimbus Mono PS', 'Courier New', monospace;
+  /* Cursive font.
+   * @customization:recommended
+   */
   --ff-cursive: 'Segoe Print', 'Bradley Hand', 'Chilanka', 'TSCu_Comic', 'casual', cursive;
+  /* Fantasy font.
+   * @customization:recommended
+   */
   --ff-fantasy: 'Party Let', fantasy;
+}
 
-  /* A normal text width for comfortable reading. */
+/* Text width scale. */
+:root {
+
+  /* A normal text width for comfortable reading. 
+   * @customization:ok
+   */
   --tw: 60ch;
 
   /* Slightly wider text width that is still comfortable but allows for
-   * more vertical conservation */
+   * more vertical conservation
+   * @customization:ok
+   */
   --tw-wide: 75ch;
 
-  /* Narrow, but still comfortable, text width */
+  /* Narrow, but still comfortable, text width
+   * @customization:ok
+   */
   --tw-narrow: 50ch;
-
 }

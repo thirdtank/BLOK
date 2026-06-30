@@ -1,20 +1,46 @@
-/* Semantic values that allow mapping from the raw values */
+/* Semantic values that allow mapping from the raw values. */
 :root {
 
-  /* The default color of text */
+  /* Font used for body text, basically anything that's not an h1-h6, code, kbd, samp, pre.
+   * @customization:recommended
+   */
+  --body-font: var(--ff-serif);
+
+  /* Font used for headers, basically h1-h6.
+   * @customization:recommended
+   */
+  --header-font: var(--ff-sans);
+
+  /* The default color of text.
+   * @customization:ok
+   */
   --color-text:        light-dark( var(--gray-900), var(--gray-100) );
-  /* The default color of the background */
+  /* The default color of the background
+   * @customization:ok
+   */
   --color-background:  light-dark( var(--gray-100), var(--gray-900) );
-  /* The default color of links */
+  /* The default color of links
+   * @customization:ok
+   */
   --color-link:        light-dark( var(--blue-700), var(--blue-300) );
-  /* The default color of active links */
+  /* The default color of active links
+   * @customization:ok
+   */
   --color-link-active: light-dark( var(--red-700),  var(--red-300)  );
-  /* The default color <hr> */
+  /* The default color <hr>
+   * @customization:ok
+   */
   --color-hr:          currentcolor;
-  /* The default border width of an <hr> */
+  /* The default border width of an <hr>
+   * @customization:ok
+   */
   --border-width-hr:   var(--size-1);
-  /* The default horizontal padding inside table cells */
+  /* The default horizontal padding inside table cells
+   * @customization:ok
+   */
   --ph-td:             var(--sp-2);
-  /* The default veritical padding inside table cells */
+  /* The default veritical padding inside table cells
+   * @customization:ok
+   */
   --pv-td:             var(--sp-1);
 }
