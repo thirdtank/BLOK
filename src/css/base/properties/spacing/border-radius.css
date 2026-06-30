@@ -1,0 +1,23 @@
+/* Border radiuses. This scale is currently based on the border-widths */
+:root {
+  /* Smallest border width.
+   * @customization:ok
+   */
+  --br-1: var(--bw-1);
+  /* Second smallest border width.
+   * @customization:ok
+   */
+  --br-2: var(--bw-2);
+  /* Middle border width.
+   * @customization:ok
+   */
+  --br-3: var(--bw-3);
+  /* Second largest border width.
+   * @customization:ok
+   */
+  --br-4: var(--bw-4);
+  /* Largest border width.
+   * @customization:ok
+   */
+  --br-5: var(--bw-5);
+}

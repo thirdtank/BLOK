@@ -1,0 +1,59 @@
+/* Line heights/leading.  BLOK sets a differnet default leading for each font-size, and
+ * this is calculated here.
+ */
+:root {
+
+  /* The rate by which the line-height changes per font-step.
+   * This rate results in lower line-height for larger fonts, and larger line-height
+   * for smaller fonts.
+   * @customization:ok
+   */
+  --lh-rate: -0.06;
+
+  /* line-height for body font. All other line-heights are based off of this.
+   * @customization:ok
+   */
+  --lh-body: 1.4;
+
+  /* line-height for --fs-0.
+   * @customization:discouraged
+   */
+  --lh-0: calc( var(--lh-1) - var(--lh-rate) );
+  /* line-height for --fs-1.
+   * @customization:discouraged
+   */
+  --lh-1: calc( var(--lh-2) - var(--lh-rate) );
+  /* line-height for --fs-2.
+   * @customization:discouraged
+   */
+  --lh-2: var(--lh-body);
+  /* line-height for --fs-3.
+   * @customization:discouraged
+   */
+  --lh-3: calc( var(--lh-2) + var(--lh-rate) );
+  /* line-height for --fs-4.
+   * @customization:discouraged
+   */
+  --lh-4: calc( var(--lh-3) + var(--lh-rate) );
+  /* line-height for --fs-5.
+   * @customization:discouraged
+   */
+  --lh-5: calc( var(--lh-4) + var(--lh-rate) );
+  /* line-height for --fs-6.
+   * @customization:discouraged
+   */
+  --lh-6: calc( var(--lh-5) + var(--lh-rate) );
+  /* line-height for --fs-7.
+   * @customization:discouraged
+   */
+  --lh-7: calc( var(--lh-6) + var(--lh-rate) );
+  /* line-height for --fs-8.
+   * @customization:discouraged
+   */
+  --lh-8: calc( var(--lh-7) + var(--lh-rate) );
+  /* line-height for --fs-9.
+   * @customization:discouraged
+   */
+  --lh-9: calc( var(--lh-8) + var(--lh-rate) );
+}
+

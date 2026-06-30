@@ -1,0 +1,87 @@
+/* The core colors available to the app.  The palette consists of a brand color, which can be anything, a
+ * neutral/gray based on that color, and then 12 colors across the spectrum.  All 14 of these colors are
+ * used to generate a full palette of 11 shades of each color.
+ */
+:root {
+  /* The main color of the app, lives outside the palette, can be anything.  This value
+   * will be the 500 value for a set of shades *and* be used to set the gray/neutral color
+   *
+   * @customization:recommended
+   */
+  --brand-base:  oklch(0.6 0.19 305);
+
+  /** The percentage (as a number from 0-1) to apply to the --brand-base's chroma value
+   * to determine the chroma of the neutral/gray.
+   *
+   * @customization:ok
+   */
+  --neutral-chroma: 0.10;
+
+  /* The gray/neutral for this palette based on the --brand-base 
+   *
+   * @customization:discouraged
+   */
+  --gray-base:   oklch(from var(--brand-base) l calc( c * var(--neutral-chroma) ) h);
+
+  /* The red base.
+   *
+   * @customization:ok
+   */
+  --red-base:    oklch(0.6 0.2 20);
+  /* The orange base.
+   *
+   * @customization:ok
+   */
+  --orange-base: oklch(0.6 0.21 50);
+  /* The amber base, intended to be between orange and yellow in tone.
+   *
+   * @customization:ok
+   */
+  --amber-base:  oklch(0.6 0.18 75);
+  /* The yellow base.
+   *
+   * @customization:ok
+   */
+  --yellow-base: oklch(0.6 0.27 100);
+  /* The lime base, intended to be a 'louder' green, closer to yellow.
+   *
+   * @customization:ok
+   */
+  --lime-base:   oklch(0.6 0.15 135);
+  /* The green base.
+   *
+   * @customization:ok
+   */
+  --green-base:  oklch(0.6 0.17 160);
+  /* The teal base, intended to sit between green and blue.
+   *
+   * @customization:ok
+   */
+  --teal-base:   oklch(0.6 0.13 190);
+  /* The cyan base, intended to be a 'louder' blue, but not as much green as teal.
+   *
+   * @customization:ok
+   */
+  --cyan-base:   oklch(0.6 0.18 215);
+  /* The blue base.
+   *
+   * @customization:ok
+   */
+  --blue-base:   oklch(0.6 0.19 255);
+  /* The indigo base, a 'darker' purple, with plenty of blue in it.
+   *
+   * @customization:ok
+   */
+  --indigo-base: oklch(0.6 0.12 280);
+  /* The purple base.
+   *
+   * @customization:ok
+   */
+  --purple-base: oklch(0.6 0.19 305);
+  /* The pink base, intended to be a 'louder' purple that's moving toward red.
+   *
+   * @customization:ok
+   */
+  --pink-base:   oklch(0.6 0.2 340);
+}
+

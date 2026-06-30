@@ -1,0 +1,37 @@
+/* Sizing scale used for widths and heights */
+:root {
+
+  /* Smallest size.
+   * @customization:discouraged
+   */
+  --size-1: calc(2 * var(--sp-1));
+  /* Second smallest size.
+   * @customization:discouraged
+   */
+  --size-2: calc(2 * var(--sp-2));
+  /* Third smallest size.
+   * @customization:discouraged
+   */
+  --size-3: calc(2 * var(--sp-3));
+  /* Fourth smallest size.
+   * @customization:discouraged
+   */
+  --size-4: calc(2 * var(--sp-4));
+  /* Fourth largest size.
+   * @customization:discouraged
+   */
+  --size-5: calc(2 * var(--sp-5));
+  /* Third largest size.
+   * @customization:discouraged
+   */
+  --size-6: calc(2 * var(--sp-6));
+  /* Second largest size.
+   * @customization:discouraged
+   */
+  --size-7: calc(2 * var(--sp-7));
+  /* Largest size.
+   * @customization:discouraged
+   */
+  --size-8: calc(2 * var(--sp-8));
+}
+

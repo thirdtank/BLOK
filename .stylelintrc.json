@@ -9,7 +9,6 @@
     "declaration-block-no-redundant-longhand-properties": null,
     "hue-degree-notation": null,
     "lightness-notation": null,
-    "no-duplicate-selectors": null,
     "number-max-precision": null,
     "property-no-vendor-prefix": null,
     "rule-empty-line-before": null,

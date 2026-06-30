@@ -1,5 +1,4 @@
-@import "typography.css";
-@import "spacing.css";
-@import "palette.css";
-@import "shadows.css";
+@import "typography/index.css";
+@import "spacing/index.css";
+@import "palette/index.css";
 @import "semantic.css";

@@ -1,0 +1,19 @@
+/* Text width scale. */
+:root {
+
+  /* A normal text width for comfortable reading. 
+   * @customization:ok
+   */
+  --tw: 60ch;
+
+  /* Slightly wider text width that is still comfortable but allows for
+   * more vertical conservation
+   * @customization:ok
+   */
+  --tw-wide: 75ch;
+
+  /* Narrow, but still comfortable, text width
+   * @customization:ok
+   */
+  --tw-narrow: 50ch;
+}

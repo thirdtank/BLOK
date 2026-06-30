@@ -1,0 +1,40 @@
+/* Font sizes */
+:root {
+  /* Base font size from which all others are derived.
+   * @customization:ok
+   */
+  --fs-base: 1rem;
+  /* Font ratio to compute the modular scale 
+   * @customization:ok
+   */
+  --fs-ratio: 1.25;
+
+  /* Very small, for text that needs to exist but maybe doesn't have to be read :)
+   * @customization:discouraged
+   */
+  --fs-0: calc( var(--fs-base) / pow( var(--fs-ratio), 2 ) );
+  /* Small text below the normal body size
+   * @customization:discouraged
+   */
+  --fs-1: calc( var(--fs-base) / pow( var(--fs-ratio), 1 ) );
+  /* Body font, used by default for all text
+   * @customization:discouraged
+   */
+  --fs-2:       var(--fs-base);
+  /* @customization:discouraged */
+  --fs-3: calc( var(--fs-base) * pow( var(--fs-ratio), 1 ) );
+  /* @customization:discouraged */
+  --fs-4: calc( var(--fs-base) * pow( var(--fs-ratio), 2 ) );
+  /* @customization:discouraged */
+  --fs-5: calc( var(--fs-base) * pow( var(--fs-ratio), 3 ) );
+  /* @customization:discouraged */
+  --fs-6: calc( var(--fs-base) * pow( var(--fs-ratio), 4 ) );
+  /* @customization:discouraged */
+  --fs-7: calc( var(--fs-base) * pow( var(--fs-ratio), 5 ) );
+  /* @customization:discouraged */
+  --fs-8: calc( var(--fs-base) * pow( var(--fs-ratio), 6 ) );
+  /* Largest font size
+   * @customization:discouraged 
+   */
+  --fs-9: calc( var(--fs-base) * pow( var(--fs-ratio), 7 ) );
+}

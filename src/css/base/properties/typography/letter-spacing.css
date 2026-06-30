@@ -1,0 +1,19 @@
+/* Letter spacing. BLOK sets letter-spacing different for each font size. */
+:root {
+
+  /* Rate at which letter spacing changes per font-step.
+   * This rate results in lower letter-spacing for larger fonts and higher
+   * letter spacing for larger fonts
+   *
+   * @customization:ok
+   */
+  --ls-rate: -0.02;
+
+  /* Letter spacing base. This is the letter spacing for the body font, upon which all other
+   * letter-spacings are based
+   *
+   * @customization:ok
+   */
+  --ls-base: 0rem;
+}
+

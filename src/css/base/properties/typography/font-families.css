@@ -1,0 +1,23 @@
+/* Font families */
+:root {
+  /* Sans-serif font.
+   * @customization:recommended
+   */
+  --ff-sans: 'Helvetica Neue', 'Inter', 'Roboto', 'Helvetica Neue', 'Nimbus Sans', sans-serif; 
+  /* Serif font.
+   * @customization:recommended
+   */
+  --ff-serif: 'Charter', 'Bitstream Charter', 'Sitka Text', 'Cambria', serif;
+  /* Monospaced font.
+   * @customization:recommended
+   */
+  --ff-mono: 'Nimbus Mono PS', 'Courier New', monospace;
+  /* Cursive font.
+   * @customization:recommended
+   */
+  --ff-cursive: 'Segoe Print', 'Bradley Hand', 'Chilanka', 'TSCu_Comic', 'casual', cursive;
+  /* Fantasy font.
+   * @customization:recommended
+   */
+  --ff-fantasy: 'Party Let', fantasy;
+}

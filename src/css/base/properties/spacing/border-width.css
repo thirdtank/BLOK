@@ -1,0 +1,26 @@
+/* Border widths. This scale is hand-crafted, so if you override
+ * any one of these, consider overriding them all.
+ */
+:root {
+
+  /* Smallest border width.
+   * @customization:ok
+   */
+  --bw-1: 0.125rem;
+  /* Second smallest border width.
+   * @customization:ok
+   */
+  --bw-2: 0.25rem;
+  /* Middle border width.
+   * @customization:ok
+   */
+  --bw-3: 0.5rem;
+  /* Second largest border width.
+   * @customization:ok
+   */
+  --bw-4: 1rem;
+  /* Largest border width.
+   * @customization:ok
+   */
+  --bw-5: 2rem;
+}

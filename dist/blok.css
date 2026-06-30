@@ -1,5 +1,30 @@
 @layer blok-base, blok-components, blok-utilties;
 @layer blok-base{
+/* Font families */
+:root {
+  /* Sans-serif font.
+   * @customization:recommended
+   */
+  --ff-sans: 'Helvetica Neue', 'Inter', 'Roboto', 'Helvetica Neue', 'Nimbus Sans', sans-serif; 
+  /* Serif font.
+   * @customization:recommended
+   */
+  --ff-serif: 'Charter', 'Bitstream Charter', 'Sitka Text', 'Cambria', serif;
+  /* Monospaced font.
+   * @customization:recommended
+   */
+  --ff-mono: 'Nimbus Mono PS', 'Courier New', monospace;
+  /* Cursive font.
+   * @customization:recommended
+   */
+  --ff-cursive: 'Segoe Print', 'Bradley Hand', 'Chilanka', 'TSCu_Comic', 'casual', cursive;
+  /* Fantasy font.
+   * @customization:recommended
+   */
+  --ff-fantasy: 'Party Let', fantasy;
+}
+}
+@layer blok-base{
 /* Font sizes */
 :root {
   /* Base font size from which all others are derived.
@@ -40,7 +65,8 @@
    */
   --fs-9: calc( var(--fs-base) * pow( var(--fs-ratio), 7 ) );
 }
-
+}
+@layer blok-base{
 /* Line heights/leading.  BLOK sets a differnet default leading for each font-size, and
  * this is calculated here.
  */
@@ -99,7 +125,8 @@
    */
   --lh-9: calc( var(--lh-8) + var(--lh-rate) );
 }
-
+}
+@layer blok-base{
 /* Letter spacing. BLOK sets letter-spacing different for each font size. */
 :root {
 
@@ -118,31 +145,8 @@
    */
   --ls-base: 0rem;
 }
-
-/* Font families */
-:root {
-  /* Sans-serif font.
-   * @customization:recommended
-   */
-  --ff-sans: 'Helvetica Neue', 'Inter', 'Roboto', 'Helvetica Neue', 'Nimbus Sans', sans-serif; 
-  /* Serif font.
-   * @customization:recommended
-   */
-  --ff-serif: 'Charter', 'Bitstream Charter', 'Sitka Text', 'Cambria', serif;
-  /* Monospaced font.
-   * @customization:recommended
-   */
-  --ff-mono: 'Nimbus Mono PS', 'Courier New', monospace;
-  /* Cursive font.
-   * @customization:recommended
-   */
-  --ff-cursive: 'Segoe Print', 'Bradley Hand', 'Chilanka', 'TSCu_Comic', 'casual', cursive;
-  /* Fantasy font.
-   * @customization:recommended
-   */
-  --ff-fantasy: 'Party Let', fantasy;
 }
-
+@layer blok-base{
 /* Text width scale. */
 :root {
 
@@ -161,6 +165,97 @@
    * @customization:ok
    */
   --tw-narrow: 50ch;
+}
+}
+@layer blok-base{
+/* Border radiuses. This scale is currently based on the border-widths */
+:root {
+  /* Smallest border width.
+   * @customization:ok
+   */
+  --br-1: var(--bw-1);
+  /* Second smallest border width.
+   * @customization:ok
+   */
+  --br-2: var(--bw-2);
+  /* Middle border width.
+   * @customization:ok
+   */
+  --br-3: var(--bw-3);
+  /* Second largest border width.
+   * @customization:ok
+   */
+  --br-4: var(--bw-4);
+  /* Largest border width.
+   * @customization:ok
+   */
+  --br-5: var(--bw-5);
+}
+}
+@layer blok-base{
+/* Border widths. This scale is hand-crafted, so if you override
+ * any one of these, consider overriding them all.
+ */
+:root {
+
+  /* Smallest border width.
+   * @customization:ok
+   */
+  --bw-1: 0.125rem;
+  /* Second smallest border width.
+   * @customization:ok
+   */
+  --bw-2: 0.25rem;
+  /* Middle border width.
+   * @customization:ok
+   */
+  --bw-3: 0.5rem;
+  /* Second largest border width.
+   * @customization:ok
+   */
+  --bw-4: 1rem;
+  /* Largest border width.
+   * @customization:ok
+   */
+  --bw-5: 2rem;
+}
+}
+@layer blok-base{
+/* Sizing scale used for widths and heights */
+:root {
+
+  /* Smallest size.
+   * @customization:discouraged
+   */
+  --size-1: calc(2 * var(--sp-1));
+  /* Second smallest size.
+   * @customization:discouraged
+   */
+  --size-2: calc(2 * var(--sp-2));
+  /* Third smallest size.
+   * @customization:discouraged
+   */
+  --size-3: calc(2 * var(--sp-3));
+  /* Fourth smallest size.
+   * @customization:discouraged
+   */
+  --size-4: calc(2 * var(--sp-4));
+  /* Fourth largest size.
+   * @customization:discouraged
+   */
+  --size-5: calc(2 * var(--sp-5));
+  /* Third largest size.
+   * @customization:discouraged
+   */
+  --size-6: calc(2 * var(--sp-6));
+  /* Second largest size.
+   * @customization:discouraged
+   */
+  --size-7: calc(2 * var(--sp-7));
+  /* Largest size.
+   * @customization:discouraged
+   */
+  --size-8: calc(2 * var(--sp-8));
 }
 }
 @layer blok-base{
@@ -200,94 +295,6 @@
    */
   --sp-8: calc(var(--sp-6) * 2);
 }
-
-/* Sizing scale used for widths and heights */
-:root {
-
-  /* Smallest size.
-   * @customization:discouraged
-   */
-  --size-1: calc(2 * var(--sp-1));
-  /* Second smallest size.
-   * @customization:discouraged
-   */
-  --size-2: calc(2 * var(--sp-2));
-  /* Third smallest size.
-   * @customization:discouraged
-   */
-  --size-3: calc(2 * var(--sp-3));
-  /* Fourth smallest size.
-   * @customization:discouraged
-   */
-  --size-4: calc(2 * var(--sp-4));
-  /* Fourth largest size.
-   * @customization:discouraged
-   */
-  --size-5: calc(2 * var(--sp-5));
-  /* Third largest size.
-   * @customization:discouraged
-   */
-  --size-6: calc(2 * var(--sp-6));
-  /* Second largest size.
-   * @customization:discouraged
-   */
-  --size-7: calc(2 * var(--sp-7));
-  /* Largest size.
-   * @customization:discouraged
-   */
-  --size-8: calc(2 * var(--sp-8));
-}
-
-/* Border widths. This scale is hand-crafted, so if you override
- * any one of these, consider overriding them all.
- */
-:root {
-
-  /* Smallest border width.
-   * @customization:ok
-   */
-  --bw-1: 0.125rem;
-  /* Second smallest border width.
-   * @customization:ok
-   */
-  --bw-2: 0.25rem;
-  /* Middle border width.
-   * @customization:ok
-   */
-  --bw-3: 0.5rem;
-  /* Second largest border width.
-   * @customization:ok
-   */
-  --bw-4: 1rem;
-  /* Largest border width.
-   * @customization:ok
-   */
-  --bw-5: 2rem;
-}
-
-/* Border radiuses. This scale is currently based on the border-widths */
-:root {
-  /* Smallest border width.
-   * @customization:ok
-   */
-  --br-1: var(--bw-1);
-  /* Second smallest border width.
-   * @customization:ok
-   */
-  --br-2: var(--bw-2);
-  /* Middle border width.
-   * @customization:ok
-   */
-  --br-3: var(--bw-3);
-  /* Second largest border width.
-   * @customization:ok
-   */
-  --br-4: var(--bw-4);
-  /* Largest border width.
-   * @customization:ok
-   */
-  --br-5: var(--bw-5);
-}
 }
 @layer blok-base{
 /* The core colors available to the app.  The palette consists of a brand color, which can be anything, a
@@ -302,11 +309,18 @@
    */
   --brand-base:  oklch(0.6 0.19 305);
 
+  /** The percentage (as a number from 0-1) to apply to the --brand-base's chroma value
+   * to determine the chroma of the neutral/gray.
+   *
+   * @customization:ok
+   */
+  --neutral-chroma: 0.10;
+
   /* The gray/neutral for this palette based on the --brand-base 
    *
    * @customization:discouraged
    */
-  --gray-base:   oklch(from var(--brand-base) l calc(c * 0.10) h);
+  --gray-base:   oklch(from var(--brand-base) l calc( c * var(--neutral-chroma) ) h);
 
   /* The red base.
    *
@@ -369,7 +383,8 @@
    */
   --pink-base:   oklch(0.6 0.2 340);
 }
-
+}
+@layer blok-base{
 /* The full color palette, derived from the base colors above.
  * @visibiltiy:private
  */
@@ -602,39 +617,17 @@
 }
 }
 @layer blok-base{
-:root {
-  --shadow-color: rgb(135 135 135);
-  --shadow-x: 1px;
-  --shadow-y: 1px;
-  --shadow-spread: 0px;
-
-  --shadow-blur-1: 4px;
-  --shadow-blur-2: 10.64px;
-  --shadow-blur-3: 15.022px;
-  --shadow-blur-4: 22.297px;
-  --shadow-blur-5: 34.373px;
-  --shadow-blur-6: 54.419px;
-
-  --inset-shadow-blur-1: 4px;
-  --inset-shadow-blur-2: 5.52px;
-  --inset-shadow-blur-3: 8.19px;
-  --inset-shadow-blur-4: 12.903px;
-  --inset-shadow-blur-5: 21.190px;
-  --inset-shadow-blur-6: 35.774px;
-
-  --inset-shadow-spread-1: -1px;
-  --inset-shadow-spread-2: -1.043px;
-  --inset-shadow-spread-3: -1.193px;
-  --inset-shadow-spread-4: -1.485px;
-  --inset-shadow-spread-5: -1.986px;
-  --inset-shadow-spread-6: -2.802px;
-}
-}
-@layer blok-base{
 /* Semantic values that allow mapping from the raw values. */
 :root {
 
+  /* Font used for body text, basically anything that's not an h1-h6, code, kbd, samp, pre.
+   * @customization:recommended
+   */
   --body-font: var(--ff-serif);
+
+  /* Font used for headers, basically h1-h6.
+   * @customization:recommended
+   */
   --header-font: var(--ff-sans);
 
   /* The default color of text.
@@ -947,60 +940,6 @@ fieldset, dialog {
   appearance: auto;
 }
 
-
-/* Box shadows.  This is a six-step scale with 1 being the "lowest" shadow and 6 being very high and very scattered.
- * In theory something with `shadow-1` will look higher than something with `shadow-none`, but lower than something with
- * `shadow-3`.
- * @scale box-shadow
- * @see class-scale:inset-shadow
- */
-.shadow-1 {
-  box-shadow: var(--shadow-color) var(--shadow-x) var(--shadow-y) var(--shadow-blur-1) var(--shadow-spread);
-}
-.shadow-2 {
-  box-shadow: var(--shadow-color) var(--shadow-x) var(--shadow-y) var(--shadow-blur-2) var(--shadow-spread);
-}
-.shadow-3 {
-  box-shadow: var(--shadow-color) var(--shadow-x) var(--shadow-y) var(--shadow-blur-3) var(--shadow-spread);
-}
-.shadow-4 {
-  box-shadow: var(--shadow-color) var(--shadow-x) var(--shadow-y) var(--shadow-blur-4) var(--shadow-spread);
-}
-.shadow-5 {
-  box-shadow: var(--shadow-color) var(--shadow-x) var(--shadow-y) var(--shadow-blur-5) var(--shadow-spread);
-}
-.shadow-6 {
-  box-shadow: var(--shadow-color) var(--shadow-x) var(--shadow-y) var(--shadow-blur-6) var(--shadow-spread);
-}
-.shadow-none {
-  box-shadow: none;
-}
-/* Inset shadows.  This is a six-step scale with 1 being the "shallowest" shadow and 6 being very deep and scattered.
- * In theory something with `inset-shadow-1` will look deeper than something with `inset-shadow-none`, but more shallow than something with `inset-shadow-3`.
- * @scale inset-shadow
- * @see class-scale:box-shadow
- */
-.inset-shadow-1 {
-  box-shadow: var(--shadow-color) var(--inset-shadow-blur-1) var(--inset-shadow-spread-1) inset;
-}
-.inset-shadow-2 {
-  box-shadow: var(--shadow-color) var(--inset-shadow-blur-2) var(--inset-shadow-spread-2) inset;
-}
-.inset-shadow-3 {
-  box-shadow: var(--shadow-color) var(--inset-shadow-blur-3) var(--inset-shadow-spread-3) inset;
-}
-.inset-shadow-4 {
-  box-shadow: var(--shadow-color) var(--inset-shadow-blur-4) var(--inset-shadow-spread-4) inset;
-}
-.inset-shadow-5 {
-  box-shadow: var(--shadow-color) var(--inset-shadow-blur-5) var(--inset-shadow-spread-5) inset;
-}
-.inset-shadow-6 {
-  box-shadow: var(--shadow-color) var(--inset-shadow-blur-6) var(--inset-shadow-spread-6) inset;
-}
-.inset-shadow-none {
-  box-shadow: none;
-}
 
 /* Cursors.
  * @group cursors
