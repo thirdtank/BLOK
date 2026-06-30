@@ -1,10 +1,20 @@
+/* Semantic values that allow mapping from the raw values */
 :root {
-  --color-text:        light-dark( var(--gray-950), var(--gray-50) );
-  --color-background:  light-dark( var(--gray-50),  var(--gray-950) );
-  --color-link:        light-dark( var(--blue-800), var(--blue-200) );
-  --color-link-active: light-dark( var(--red-700),  var(--red-300) );
+
+  /* The default color of text */
+  --color-text:        light-dark( var(--gray-900), var(--gray-100) );
+  /* The default color of the background */
+  --color-background:  light-dark( var(--gray-100), var(--gray-900) );
+  /* The default color of links */
+  --color-link:        light-dark( var(--blue-700), var(--blue-300) );
+  /* The default color of active links */
+  --color-link-active: light-dark( var(--red-700),  var(--red-300)  );
+  /* The default color <hr> */
   --color-hr:          currentcolor;
-  --ph-td:             var(--sp-2);
-  --pv-td:             var(--sp-1);
+  /* The default border width of an <hr> */
   --border-width-hr:   var(--size-1);
+  /* The default horizontal padding inside table cells */
+  --ph-td:             var(--sp-2);
+  /* The default veritical padding inside table cells */
+  --pv-td:             var(--sp-1);
 }

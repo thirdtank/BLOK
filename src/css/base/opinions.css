@@ -12,8 +12,9 @@ body {
   color: var(--color-text);
   background-color: var(--color-background);
   font-family: var(--ff-sans);
-  font-size: var(--fs-1);
-  line-height: var(--lh-copy);
+  font-size: var(--fs-2);
+  line-height: var(--lh-2);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
 	margin: 0;
 }
 
@@ -21,31 +22,43 @@ body {
 /* h1 should be somewhat bold and at font-size 7 */
 h1 {
   font-size: var(--fs-7);
+  line-height: var(--lh-7);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-7) - var(--fs-2)) * var(--ls-rate));
   font-weight: 700;
 }
 /* h2 should be somewhat bold and at font-size 6 */
 h2 {
   font-size: var(--fs-6);
+  line-height: var(--lh-6);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-6) - var(--fs-2)) * var(--ls-rate));
   font-weight: 700;
 }
 /* h3 should be somewhat bold and at font-size 5 */
 h3 {
   font-size: var(--fs-5);
+  line-height: var(--lh-5);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-5) - var(--fs-2)) * var(--ls-rate));
   font-weight: 700;
 }
 /* h4 should be somewhat bold and at font-size 4 */
 h4 {
   font-size: var(--fs-4);
+  line-height: var(--lh-4);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-4) - var(--fs-2)) * var(--ls-rate));
   font-weight: 700;
 }
 /* h5 should be somewhat bold and at font-size 3 */
 h5 {
   font-size: var(--fs-3);
+  line-height: var(--lh-3);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
   font-weight: 700;
 }
 /* h6 should be quite bold and at font-size 2 */
 h6 {
   font-size: var(--fs-2);
+  line-height: var(--lh-2);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
   font-weight: 900;
 }
 
@@ -64,6 +77,8 @@ small {
 code, kbd, samp, pre {
   font-family: var(--ff-mono);
   font-size: 1rem;
+  line-height: var(--lh-2);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
 }
 
 /* I can't think of a time we'd want <pre> contents blowing out their container */
@@ -112,12 +127,6 @@ th, td {
 /* collapsing borders is a more sensbile default for tables */
 table {
   border-collapse: collapse;
-}
-
-/* Style focus using design tokens */
-:focus-visible {
-  outline: var(--focus-visible-width) solid var(--focus-visible-color);
-  outline-offset: var(--focus-visible-offset);
 }
 
 /* Attempt to prevent `sub` and `sup` from affect the line-height in browsers. */

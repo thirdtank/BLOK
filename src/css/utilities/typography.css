@@ -65,6 +65,9 @@
  */
 .f-0 {
   font-size: var(--fs-0);
+  line-height: var(--lh-0);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-0) - var(--fs-2)) * var(--ls-rate));
+
 }
 /** The second smallest font, which you should use general when you need something smaller than the body font.
  *
@@ -73,6 +76,8 @@
  */
 .f-1 {
   font-size: var(--fs-1);
+  line-height: var(--lh-1);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-1) - var(--fs-2)) * var(--ls-rate));
 }
 /** The body font size, appropriate for all general text.  By default, this should be `1rem`, which will match the user
  * agent's configured font size
@@ -82,6 +87,8 @@
  */
 .f-2 {
   font-size: var(--fs-2);
+  line-height: var(--lh-2);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
 }
 /** Third step of the scale, one steps larger than the body font.
  * @example
@@ -89,6 +96,8 @@
  */
 .f-3 {
   font-size: var(--fs-3);
+  line-height: var(--lh-3);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
 }
 /** Fourth step of the scale, two steps larger than the body font.
  * @example
@@ -96,6 +105,8 @@
  */
 .f-4 {
   font-size: var(--fs-4);
+  line-height: var(--lh-4);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-4) - var(--fs-2)) * var(--ls-rate));
 }
 /** Fifth step of the scale, three steps larger than the body font.
  * @example
@@ -103,6 +114,8 @@
  */
 .f-5 {
   font-size: var(--fs-5);
+  line-height: var(--lh-5);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-5) - var(--fs-2)) * var(--ls-rate));
 }
 /** Sixth step of the scale, four steps larger than the body font.
  * @example
@@ -110,6 +123,8 @@
  */
 .f-6 {
   font-size: var(--fs-6);
+  line-height: var(--lh-6);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-6) - var(--fs-2)) * var(--ls-rate));
 }
 /** Seventh step of the scale, five steps larger than the body font.
  * @example
@@ -117,6 +132,8 @@
  */
 .f-7 {
   font-size: var(--fs-7);
+  line-height: var(--lh-7);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-7) - var(--fs-2)) * var(--ls-rate));
 }
 /** Eighth step of the scale, six steps larger than the body font.
  * @example
@@ -124,6 +141,8 @@
  */
 .f-8 {
   font-size: var(--fs-8);
+  line-height: var(--lh-8);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-8) - var(--fs-2)) * var(--ls-rate));
 }
 /** Largest size font 
  * @example
@@ -131,6 +150,8 @@
  */
 .f-9 {
   font-size: var(--fs-9);
+  line-height: var(--lh-9);
+  letter-spacing: calc(var(--ls-base) + (var(--fs-9) - var(--fs-2)) * var(--ls-rate));
 }
 
 /* Font Weights.  These go from 1 to 9, representing 100's, along with a normal class to undo any font weight.
@@ -254,81 +275,6 @@
  */
 .fv-normal {
   font-variant: normal;
-}
-
-
-/* Letterspacing/tracking.  This scale is semantic, since you likely don't need that many values
- * to achnieve whatever design you are looking for.
- *
- * @group tracking
- */
-
-/* Slightly increased spacing, useful for cleaning up all-caps titles.
- * @example
- *     <p class="tracked">Things should be what they are</p>
- */
-.tracked {
-  letter-spacing: var(--ls-tracked);
-}
-/* Tight spacing.
- * @example
- *     <p class="tracked-tight">Things should be what they are</p>
- */
-.tracked-tight {
-  letter-spacing: var(--ls-tight);
-}
-/* Significantly increased spacing, useful for special effects.
- * @example
- *     <p class="tracked-wide">Things should be what they are</p>
- */
-.tracked-wide {
-  letter-spacing: var(--ls-wide);
-}
-
-/* Normal letter spacing.
- * @example
- *     <p class="tracked-none">Things should be what they are</p>
- */
-.tracked-none {
-  letter-spacing: var(--ls-none);
-}
-
-
-
-
-/* Line heights/leading.  This is a semantic scale providing three useful values.
- *
- * @group leading Leading/Line Height
- */
-/* No line height, for creating solid blocks of text.
- * @example
- *     <p class="lh-solid measure">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </p>
- */
-.lh-solid {
-  line-height: var(--lh-solid);
-}
-
-/* Leading appropriate for titles, which can be somewhat tighter than normal text.
- * @example
- *     <p class="lh-title measure">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </p>
- */
-.lh-title {
-  line-height: var(--lh-title);
-}
-
-/* Leading appropriate for copy or other longform text.
- * @example
- *     <p class="lh-copy measure">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </p>
- * @see p
- */
-.lh-copy {
-  line-height: var(--lh-copy);
 }
 
 

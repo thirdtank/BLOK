@@ -1,4 +1,7 @@
 :root {
+  /* Spacing scale to provide a decent amount of options for 
+   * padding, margin, etc.
+   */
   --sp-1: 0.25rem;
   --sp-2: 0.5rem;
   --sp-3: 1rem;
@@ -7,6 +10,10 @@
   --sp-6: 8rem;
   --sp-7: 12rem;
   --sp-8: 16rem;
+
+  /* Sizing scale to provide a decent amount of options for 
+   * widths and heights.
+   */
   --size-1: calc(2 * var(--sp-1));
   --size-2: calc(2 * var(--sp-2));
   --size-3: calc(2 * var(--sp-3));
@@ -15,11 +22,14 @@
   --size-6: calc(2 * var(--sp-6));
   --size-7: calc(2 * var(--sp-7));
   --size-8: calc(2 * var(--sp-8));
+
+  /* Border width scale */
   --bw-1: 0.125rem;
   --bw-2: 0.25rem;
   --bw-3: 0.5rem;
   --bw-4: 1rem;
   --bw-5: 2rem;
+  /* Border radius scale */
   --br-1: var(--bw-1);
   --br-2: var(--bw-2);
   --br-3: var(--bw-3);

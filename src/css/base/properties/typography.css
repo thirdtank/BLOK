@@ -1,9 +1,15 @@
+/* Typography properties, including font faces, and modular scale */
 :root {
+  /** Base font size from which all others are derived. */
   --fs-base: 1rem;
+  /** Font ratio to compute the modular scale */
   --fs-ratio: 1.25;
 
+  /** Very small, for text that needs to exist but maybe doesn't have to be read :) */
   --fs-0: calc( var(--fs-base) / pow( var(--fs-ratio), 2 ) );
+  /** Small text below the normal body size */
   --fs-1: calc( var(--fs-base) / pow( var(--fs-ratio), 1 ) );
+  /** Body font, used by default for all text */
   --fs-2:       var(--fs-base);
   --fs-3: calc( var(--fs-base) * pow( var(--fs-ratio), 1 ) );
   --fs-4: calc( var(--fs-base) * pow( var(--fs-ratio), 2 ) );
@@ -11,24 +17,53 @@
   --fs-6: calc( var(--fs-base) * pow( var(--fs-ratio), 4 ) );
   --fs-7: calc( var(--fs-base) * pow( var(--fs-ratio), 5 ) );
   --fs-8: calc( var(--fs-base) * pow( var(--fs-ratio), 6 ) );
+  /** Largest font size */
   --fs-9: calc( var(--fs-base) * pow( var(--fs-ratio), 7 ) );
 
-  --ff-sans: 'Avenir', 'Montserrat', 'Corbel', 'URW Gothic', 'source-sans-pro', sans-serif;
+  /* The rate by which the line-height changes per font-step.
+   * This rate results in lower line-height for larger fonts, and larger line-height
+   * for smaller fonts.
+   */
+  --lh-rate: -0.06;
+
+  /* line-height for body font. All other line-heights are based off of this */
+  --lh-body: 1.4;
+
+  --lh-2: var(--lh-body);
+  --lh-0: calc( var(--lh-1) - var(--lh-rate) );
+  --lh-1: calc( var(--lh-2) - var(--lh-rate) );
+  --lh-3: calc( var(--lh-2) + var(--lh-rate) );
+  --lh-4: calc( var(--lh-3) + var(--lh-rate) );
+  --lh-5: calc( var(--lh-4) + var(--lh-rate) );
+  --lh-6: calc( var(--lh-5) + var(--lh-rate) );
+  --lh-7: calc( var(--lh-6) + var(--lh-rate) );
+  --lh-8: calc( var(--lh-7) + var(--lh-rate) );
+  --lh-9: calc( var(--lh-8) + var(--lh-rate) );
+
+  /* Rate at which letter spacing changes per font-step.
+   * This rate results in lower letter-spacing for larger fonts and higher
+   * letter spacing for larger fonts
+   */
+  --ls-rate: -0.02;
+  /* Letter spacing base. This is the letter spacing for the body font, upon which all other
+   * letter-spacings are based
+   */
+  --ls-base: 0rem;
+
+  --ff-sans: 'Helvetica Neue', 'Inter', 'Roboto', 'Helvetica Neue', 'Nimbus Sans', sans-serif; 
   --ff-serif: 'Charter', 'Bitstream Charter', 'Sitka Text', 'Cambria', serif;
   --ff-mono: 'Nimbus Mono PS', 'Courier New', monospace;
   --ff-cursive: 'Segoe Print', 'Bradley Hand', 'Chilanka', 'TSCu_Comic', 'casual', cursive;
   --ff-fantasy: 'Party Let', fantasy;
 
+  /* A normal text width for comfortable reading. */
   --tw: 60ch;
+
+  /* Slightly wider text width that is still comfortable but allows for
+   * more vertical conservation */
   --tw-wide: 75ch;
+
+  /* Narrow, but still comfortable, text width */
   --tw-narrow: 50ch;
 
-  --ls-tracked: 0.1em;
-  --ls-tight: -0.05em;
-  --ls-wide: 0.25em;
-  --ls-none: normal;
-
-  --lh-solid: 1;
-  --lh-title: 1.25;
-  --lh-copy: 1.5;
 }

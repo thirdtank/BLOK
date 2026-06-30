@@ -1,6 +1,9 @@
 :root {
+  /* The main color of the app, lives outside the palette, can be anything */
+  --brand-base:  oklch(0.6 0.19 305);
+
   /* The base colors - changing this will drive changes to the entire palette */
-  --gray-base:   oklch(0.6 0 255);
+  --gray-base:   oklch(from var(--brand-base) l calc(c * 0.10) h);
   --red-base:    oklch(0.6 0.2 20);
   --orange-base: oklch(0.6 0.21 50);
   --amber-base:  oklch(0.6 0.18 75);
@@ -15,6 +18,10 @@
   --pink-base:   oklch(0.6 0.2 340);
 
   /* Used as input to color-mix() to create the different shades per color */
+  --brand-light: oklch(from var(--brand-base) 1 c h);
+  --brand-light-neutral: oklch(from var(--brand-base) 1 0 h);
+  --brand-dark: oklch(from var(--brand-base) 0 c h);
+  --brand-dark-neutral: oklch(from var(--brand-base) 0 0 h);
   --gray-light: oklch(from var(--gray-base) 1 c h);
   --gray-light-neutral: oklch(from var(--gray-base) 1 0 h);
   --gray-dark: oklch(from var(--gray-base) 0 c h);
@@ -67,6 +74,18 @@
   --pink-light-neutral: oklch(from var(--pink-base) 1 0 h);
   --pink-dark: oklch(from var(--pink-base) 0 c h);
   --pink-dark-neutral: oklch(from var(--pink-base) 0 0 h);
+
+  --brand-50: color-mix(in oklch, var(--brand-500) 2.5%, color-mix(in oklch, var(--brand-light) 12.820513%, var(--brand-light-neutral)));
+  --brand-100: color-mix(in oklch, var(--brand-500) 7.5%, color-mix(in oklch, var(--brand-light) 35.135135%, var(--brand-light-neutral)));
+  --brand-200: color-mix(in oklch, var(--brand-500) 25%, color-mix(in oklch, var(--brand-light) 50.666667%, var(--brand-light-neutral)));
+  --brand-300: color-mix(in oklch, var(--brand-500) 47.5%, color-mix(in oklch, var(--brand-light) 66.666667%, var(--brand-light-neutral)));
+  --brand-400: color-mix(in oklch, var(--brand-500) 72.5%, color-mix(in oklch, var(--brand-light) 83.636364%, var(--brand-light-neutral)));
+  --brand-500: var(--brand-base);
+  --brand-600: color-mix(in oklch, var(--brand-500) 83.333333%, color-mix(in oklch, var(--brand-dark) 73%, var(--brand-dark-neutral)));
+  --brand-700: color-mix(in oklch, var(--brand-500) 66.666667%, color-mix(in oklch, var(--brand-dark) 47.5%, var(--brand-dark-neutral)));
+  --brand-800: color-mix(in oklch, var(--brand-500) 48.333333%, color-mix(in oklch, var(--brand-dark) 28.387097%, var(--brand-dark-neutral)));
+  --brand-900: color-mix(in oklch, var(--brand-500) 30%, color-mix(in oklch, var(--brand-dark) 14.285714%, var(--brand-dark-neutral)));
+  --brand-950: color-mix(in oklch, var(--brand-500) 13.333333%, color-mix(in oklch, var(--brand-dark) 1.923077%, var(--brand-dark-neutral)));
 
   --gray-50: color-mix(in oklch, var(--gray-500) 2.5%, color-mix(in oklch, var(--gray-light) 12.820513%, var(--gray-light-neutral)));
   --gray-100: color-mix(in oklch, var(--gray-500) 7.5%, color-mix(in oklch, var(--gray-light) 35.135135%, var(--gray-light-neutral)));
