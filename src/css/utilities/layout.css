@@ -1,12 +1,12 @@
 /* Classes that control the display and layout of elements.
  *
- * @category layout
+ * @category:layout
  */
 
 /* Various `display` values.
  *
- * @group display
- * @see class-category:flex
+ * @group:display
+ * @see:class-category:flex
  */
 .db {
   display: block;
@@ -23,9 +23,9 @@
 
 /* General overflow classes.
  *
- * @group overflow
- * @see class-group:overflow-x
- * @see class-group:overflow-y
+ * @group:overflow
+ * @see:class-group:overflow-x
+ * @see:class-group:overflow-y
  */
 .overflow-visible {
   overflow: visible;
@@ -45,9 +45,9 @@
 
 /* General horizontal/x-axis overflow classes.
  *
- * @group overflow-x Horizontal Overflow
- * @see class-group:overflow
- * @see class-group:overflow-y
+ * @group:overflow-x Horizontal Overflow
+ * @see:class-group:overflow
+ * @see:class-group:overflow-y
  */
 .overflow-x-visible {
   overflow-x: visible;
@@ -66,9 +66,9 @@
 }
 /* General vertical/y-axis overflow classes.
  *
- * @group overflow-y Vertical Overflow
- * @see class-group:overflow
- * @see class-group:overflow-x
+ * @group:overflow-y Vertical Overflow
+ * @see:class-group:overflow
+ * @see:class-group:overflow-x
  */
 .overflow-y-visible {
   overflow-y: visible;

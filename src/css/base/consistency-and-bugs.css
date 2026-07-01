@@ -2,6 +2,8 @@
  * or to address bugs in certain browsers.
  */
 
+/* Sets `box-sizing` to a more  reasonable and default with more predictable and desirable behavior
+ */
 *,
 ::before,
 ::after,
@@ -35,6 +37,7 @@ summary {
   appearance: textfield;
   outline-offset: -2px;
 }
+/* Remove the search input decoration for Safari */
 ::-webkit-search-decoration {
   -webkit-appearance: none;
 }

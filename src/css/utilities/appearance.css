@@ -1,13 +1,13 @@
 /* Appearance and decoration-type classes beyond what you'd have in typography, colors, or borders. 
  *
- * @category appearances Appearance and Decoration
- * @see class-category:borders
- * @see class-category:foreground-colors
- * @see class-category:typography
+ * @category:appearances:Appearance and Decoration
+ * @see:category:borders
+ * @see:category:foreground-colors
+ * @see:category:typography
  */
 
 /* The `apperance` property.
- * @group appearance
+ * @group:appearance
  */
 .appearance-none {
   appearance: none;
@@ -18,7 +18,7 @@
 
 
 /* Cursors.
- * @group cursors
+ * @group:cursors
  */
 .cursor-default {
   cursor: default;
@@ -44,7 +44,7 @@
 
 /** Opacity percentage-based scale, including `third` and `two-thirds`.
  *
- * @scale opacity-percent
+ * @scale:opacity-percent
  */
 .o-0 {
   opacity: 0%;

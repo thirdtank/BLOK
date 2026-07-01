@@ -1,22 +1,22 @@
 /* Typography classes.  These allow you to control how text is displayed and rendered.  In particular, 
  * this contains the modular scale of font sizes, but also contains many other text rendering options.
  *
- * @category typography
- * @see "Web Fonts" https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts
- * @see property-category:typography
+ * @category:typography
+ * @see:"Web Fonts" https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts
+ * @see:property-category:typography
  */
 
 /* Font families for sans, serif, monospace, cursive, and fantasy.  The idea is that your design would not have more than one
  * font of each type, so you'd set  custom properties with the fonts you like, then use e.g. `.ff-sans` anywhere you wanted
  * Sans Serif and `ff-serif` anywhere you wanted yourt Serif font.
  *
- * @group font-family
- * @see property-group:font-family
+ * @group:font-family
+ * @see:property-group:font-family
  */
 
 /** Set the contents in the chosen sans-serif font 
- * @see --ff-sans
- * @example Typical
+ * @see:--ff-sans
+ * @example:Typical
  *    <p class="ff-sans">Things should be what they are</p>
  */
 .ff-sans {
@@ -54,7 +54,7 @@
 /* The modular scale of font sizes.  This provides 10 total steps, which should give you enough font sizes for any needed.
  * 0 is the smallest and 9 is the largest.
  *
- * @scale font-size
+ * @scale:font-size
  */
 
 /* The smallest font. Note that this is likely very small and not legible in all situations. It's here in case you really
@@ -157,7 +157,7 @@
 /* Font Weights.  These go from 1 to 9, representing 100's, along with a normal class to undo any font weight.
  * Note that, depending on your font, not every weight will look distinct.
  *
- * @scale font-weights
+ * @scale:font-weights
  */
 
 /* Normal font weight.
@@ -241,7 +241,7 @@
 
 /* Font styles and variants.
  *
- * @group styles-variants
+ * @group:styles-variants
  */
 
 /* Normal styling, typically roman.
@@ -280,7 +280,7 @@
 
 /* Text alignment.
  *
- * @group text-align
+ * @group:text-align
  */
 /* Right alignment
  * @example
@@ -307,7 +307,7 @@
 
 /* Text transformations.
  *
- * @group text-transform
+ * @group:text-transform
  */
 .ttn {
   text-transform: none;
@@ -338,7 +338,7 @@
 }
 
 /* Text indents. This is a seven-step scale with -3 to positive 3.
- * @scale indent
+ * @scale:indent
  */
 .indent--3 {
   text-indent: calc( -1 * var(--sp-4));
@@ -364,7 +364,7 @@
 
 /* Text overflow
  *
- * @group text-overflow
+ * @group:text-overflow
  */
 .truncate {
   text-overflow: ellipsis;
@@ -376,7 +376,7 @@
 
 /* Whitespace  
  *
- * @group whitespace
+ * @group:whitespace
  */
 .ws-normal {
   white-space: normal;
@@ -390,7 +390,7 @@
 
 /* Maximum widths useful for text blocks.
  *
- * @group measure Measure/Text Width
+ * @group:measure Measure/Text Width
  */
 
 /* A standard text width useful for any occassion. This should provide a comfortable reading experience for any font and
@@ -427,7 +427,7 @@
 
 /* Aliases to save precious keystrokes.
  *
- * @group typography-aliases
+ * @group:typography-aliases
  */
 
 /* Set reasonable  typography for some text, namely, setting {measure} and {lh-copy} at the same time.

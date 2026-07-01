@@ -1,12 +1,11 @@
 /* Borders.
  *
- * @category borders
+ * @category:borders
  */
 
-/* Styles to add borders in various locations.  By default, these will add borders that are 1px in width, but you can use the
- * {class-scale:border-widths} styles to adjust.
+/* Styles to add borders in various locations.  By default, these will add borders that are 1px in width, but you can use the {scale:border-widths} styles to adjust.
  *
- * @group borders
+ * @group:borders
  */
 .ba {
   border-style: solid;
@@ -33,20 +32,11 @@
   border-width: 0;
 }
 
-/* Collapse borders and remove spacing. This is most useful on `<table>` tags to take back a bit
- * of control on how everything renders.
- */
-.collapse {
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-
-
 /* Border radius.  These are based on {property-scale:border-widths} and provide a six-step scale, along with a 100% class
  * and a "pill" class to create a lozenge-type border.
  *
- * @scale border-radius
- * @see property-scale:border-widths
+ * @scale:border-radius
+ * @see:property-scale:border-widths
  */
 .br-0 {
   border-radius: 0;
@@ -75,8 +65,8 @@
 
 /* Border bottom radius.
  *
- * @scale border-bottom-radius
- * @see class-scale:border-radius
+ * @scale:border-bottom-radius
+ * @see:class-scale:border-radius
  */
 .br-bottom-0 {
   border-bottom-left-radius: 0;
@@ -112,8 +102,8 @@
 }
 /* Border top radius.
  *
- * @scale border-top-radius
- * @see class-scale:border-radius
+ * @scale:border-top-radius
+ * @see:class-scale:border-radius
  */
 .br-top-0 {
   border-top-left-radius: 0;
@@ -149,8 +139,8 @@
 }
 /* Border left radius.
  *
- * @scale border-left-radius
- * @see class-scale:border-radius
+ * @scale:border-left-radius
+ * @see:class-scale:border-radius
  */
 .br-left-0 {
   border-bottom-left-radius: 0;
@@ -186,8 +176,8 @@
 }
 /* Border right radius.
  *
- * @scale border-right-radius
- * @see class-scale:border-radius
+ * @scale:border-right-radius
+ * @see:class-scale:border-radius
  */
 .br-right-0 {
   border-bottom-right-radius: 0;
@@ -223,8 +213,8 @@
 }
 /* Border top-right radius.
  *
- * @scale border-top-right-radius
- * @see class-scale:border-radius
+ * @scale:border-top-right-radius
+ * @see:class-scale:border-radius
  */
 .br-tr-0 {
   border-top-right-radius: 0;
@@ -253,8 +243,8 @@
 
 /* Border bottom-right radius.
  *
- * @scale border-bottom-right-radius
- * @see class-scale:border-radius
+ * @scale:border-bottom-right-radius
+ * @see:class-scale:border-radius
  */
 .br-br-0 {
   border-bottom-right-radius: 0;
@@ -283,8 +273,8 @@
 
 /* Border top-left radius.
  *
- * @scale border-top-left-radius
- * @see class-scale:border-radius
+ * @scale:border-top-left-radius
+ * @see:class-scale:border-radius
  */
 .br-tl-0 {
   border-top-left-radius: 0;
@@ -313,8 +303,8 @@
 
 /* Border bottom-left radius.
  *
- * @scale border-bottom-left-radius
- * @see class-scale:border-radius
+ * @scale:border-bottom-left-radius
+ * @see:class-scale:border-radius
  */
 .br-bl-0 {
   border-bottom-left-radius: 0;
@@ -403,8 +393,8 @@
 
 /* Border widths. This provides a six-step scale.
  *
- * @scale border-widths
- * @see property-scale:border-widths
+ * @scale:border-widths
+ * @see:property-scale:border-widths
  */
 .bw-0 {
   border-width: 0;
@@ -427,8 +417,8 @@
 
 /* Border left width.
  *
- * @scale border-left-width
- * @see class-scale:border-widths
+ * @scale:border-left-width
+ * @see:class-scale:border-widths
  */
 .blw-0 {
   border-left-width: 0;
@@ -451,8 +441,8 @@
 
 /* Border right width.
  *
- * @scale border-right-width
- * @see class-scale:border-widths
+ * @scale:border-right-width
+ * @see:class-scale:border-widths
  */
 .brw-0 {
   border-right-width: 0;
@@ -475,8 +465,8 @@
 
 /* Border top width.
  *
- * @scale border-top-width
- * @see class-scale:border-widths
+ * @scale:border-top-width
+ * @see:class-scale:border-widths
  */
 .btw-0 {
   border-top-width: 0;
@@ -499,8 +489,8 @@
 
 /* Border bottom width.
  *
- * @scale border-bottom-width
- * @see class-scale:border-widths
+ * @scale:border-bottom-width
+ * @see:class-scale:border-widths
  */
 .bbw-0 {
   border-bottom-width: 0;

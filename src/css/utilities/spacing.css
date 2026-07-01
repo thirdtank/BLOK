@@ -2,11 +2,11 @@
  * the {property-scale:spacing} properties.  Each has a nine-step scale with 0 being no spacing and 8
  * being the maximum.
  *
- * @category spacings
+ * @category:spacings
  */
 
 /* Padding on all sides
- * @scale padding-all
+ * @scale:padding-all
  */
 .pa-0 {
   padding: 0;
@@ -37,7 +37,7 @@
 }
 
 /* Padding on the left
- * @scale padding-left
+ * @scale:padding-left
  */
 .pl-0 {
   padding-left: 0;
@@ -68,7 +68,7 @@
 }
 
 /* Padding on the right
- * @scale padding-right
+ * @scale:padding-right
  */
 .pr-0 {
   padding-right: 0;
@@ -99,7 +99,7 @@
 }
 
 /* Padding on the top
- * @scale padding-top
+ * @scale:padding-top
  */
 .pt-0 {
   padding-top: 0;
@@ -129,7 +129,7 @@
   padding-top: var(--sp-8);
 }
 /* Padding on the bottom
- * @scale padding-bottom
+ * @scale:padding-bottom
  */
 .pb-0 {
   padding-bottom: 0;
@@ -159,7 +159,7 @@
   padding-bottom: var(--sp-8);
 }
 /* Horizontal padding
- * @scale padding-horizontal
+ * @scale:padding-horizontal
  */
 .ph-0 {
   padding-left: 0;
@@ -202,7 +202,7 @@
   padding-bottom: 0;
 }
 /* Vertical padding
- * @scale padding-vertical
+ * @scale:padding-vertical
  */
 .pv-1 {
   padding-top: var(--sp-1);
@@ -238,7 +238,7 @@
 }
 
 /* Margin on all sides
- * @scale margin-all
+ * @scale:margin-all
  */
 .ma-0 {
   margin: 0;
@@ -272,7 +272,7 @@
 }
 
 /* Margin on the left
- * @scale margin-left
+ * @scale:margin-left
  */
 .ml-0 {
   margin-left: 0;
@@ -306,7 +306,7 @@
   margin-left: auto;
 }
 /* Margin on the right
- * @scale margin-right
+ * @scale:margin-right
  */
 .mr-0 {
   margin-right: 0;
@@ -339,7 +339,7 @@
   margin-right: auto;
 }
 /* Margin on the top
- * @scale margin-top
+ * @scale:margin-top
  */
 .mt-0 {
   margin-top: 0;
@@ -372,7 +372,7 @@
   margin-top: auto;
 }
 /* Margin on the bottom
- * @scale margin-bottom
+ * @scale:margin-bottom
  */
 .mb-0 {
   margin-bottom: 0;
@@ -405,7 +405,7 @@
   margin-bottom: auto;
 }
 /* Horizontal margin
- * @scale margin-horizontal
+ * @scale:margin-horizontal
  */
 .mh-0 {
   margin-left: 0;
@@ -448,7 +448,7 @@
   margin-right: auto;
 }
 /* Vertical margin
- * @scale margin-vertical
+ * @scale:margin-vertical
  */
 .mv-0 {
   margin-top: 0;
@@ -492,7 +492,7 @@
 }
 
 /* Gaps, useful for flexbox and grid.
- * @scale gap
+ * @scale:gap
  */
 .gap-0 {
   gap: 0;
@@ -523,7 +523,7 @@
 }
 
 /* Row gaps.
- * @scale row-gap
+ * @scale:row-gap
  */
 .row-gap-0 {
   row-gap: 0;
@@ -554,7 +554,7 @@
 }
 
 /* Column gaps
- * @scale column-gap
+ * @scale:column-gap
  */
 .col-gap-0 {
   column-gap: 0;

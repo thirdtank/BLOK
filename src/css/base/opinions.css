@@ -1,5 +1,6 @@
 /* This applies some default styles that are a matter of taste/opinion, and not so much addressing
- * bugs or inconsistent behavior between browsers
+ * bugs or inconsistent behavior between browsers.  BLOK will assume these are set, and they
+ * do apply to all elements when BLOK's CSS is included.
  */
 
 /* We want to support both light and dark color schemes */
@@ -82,7 +83,7 @@ code, kbd, samp, pre {
   letter-spacing: var(--ls-2);
 }
 
-/* I can't think of a time we'd want <pre> contents blowing out their container */
+/* I can't think of a time we'd want `pre` contents blowing out their container */
 pre {
   overflow-x: auto;
 }
@@ -128,6 +129,7 @@ th, td {
 /* collapsing borders is a more sensbile default for tables */
 table {
   border-collapse: collapse;
+  border-spacing: 0;
 }
 
 /* Attempt to prevent `sub` and `sup` from affect the line-height in browsers. */

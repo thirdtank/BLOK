@@ -1,11 +1,11 @@
 /* Junk drawer of useful classes that don't fit anywhere else.
  *
- * @category junk-drawer
+ * @category:junk-drawer
  */
 
 /* Screen-reader help.
  *
- * @group screen-reader
+ * @group:screen-reader
  */
 
 /* Indicate something is for screen-readers only. This is different from markup that is hidden or for decoration. This is
@@ -35,7 +35,7 @@
 /* Debug utilities.  These can be useful to show outlines of various elements without having to navigate the browser's
  * devtools.  You can combine {debug-red}, {debug-green}, and {debug-blue} to create outlines at different levels.
  *
- * @group debug
+ * @group:debug
  */
 
 /* Draw outlines around everything inside.

@@ -1,12 +1,12 @@
 /* Flexbox utilities.  These should allow most Flex layouts without having to write CSS.
  *
- * @category flex
- * @see class-group:display
+ * @category:flex
+ * @see:class-group:display
  */
 
 /* General flex-establishing classes.
  *
- * @group flex-general
+ * @group:flex-general
  */
 .flex {
   display: flex;
@@ -38,7 +38,7 @@
 
 /* Item alignment, most useful with flexbox
  *
- * @group item-alignment
+ * @group:item-alignment
  */
 .items-start {
   align-items: flex-start;
@@ -58,7 +58,7 @@
 
 /* Self alignment, most useful with flexbox
  *
- * @group self-aligment
+ * @group:self-aligment
  */
 .self-start {
   align-self: flex-start;
@@ -78,7 +78,7 @@
 
 /* Justify content, most useful with flexbox
  *
- * @group justify-content
+ * @group:justify-content
  */
 .justify-start {
   justify-content: start;
@@ -100,7 +100,7 @@
 }
 /* Align content, most useful with flexbox
  *
- * @group align-content
+ * @group:align-content
  */
 .content-start {
   align-content: start;
@@ -122,7 +122,7 @@
 }
 /* Flex grow, using a six-step scale.
  *
- * @scale flex-grow
+ * @scale:flex-grow
  */
 .flex-grow-0 {
   flex-grow: 0;
@@ -144,7 +144,7 @@
 }
 /* Flex shrink, using a six-step scale.
  *
- * @scale flex-shrink
+ * @scale:flex-shrink
  */
 .flex-shrink-0 {
   flex-shrink: 0;
@@ -166,7 +166,7 @@
 }
 /* Flex basis.
  *
- * @group flex-basis
+ * @group:flex-basis
  */
 .flex-basis-0 {
   flex-basis: 0;
