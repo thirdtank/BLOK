@@ -53,7 +53,12 @@ function parseRule(text, ruleName) {
 
 function cleanDoc(text) {
   if (!text) return "";
-  return text.replace(/@\w+:[a-z0-9-]+\s*/gi, "").trim();
+  return text
+    .split("\n")
+    .map((line) => line.replace(/^\s*\*\s?/, "").replace(/\s*\*\s?$/, ""))
+    .join("\n")
+    .replace(/@\w+:[a-z0-9-]+\s*/gi, "")
+    .trim();
 }
 
 function parsePropertiesFile(filePath) {
