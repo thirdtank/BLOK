@@ -1,5 +1,12 @@
 @layer blok-base, blok-components, blok-utilties;
 @layer blok-base{
+/* Base styles that apply to all documents that include BLOK. These can be thought of
+ * as a reset, however they are divided into two sets: styles that address browser inconsistency
+ * and bugs, and styles that are more opnionated and set what we believe are reasonable
+ * base styles, such as the font size and leading for each `<h#>` element.
+ */
+}
+@layer blok-base{
 /* Typography properties to manage fonts, sizes, leading, tracking, text width and more.
  * The type scale is algorithmically derived and provides a wide variety of sizes for you to use.
  * There are also line heights and tracking derived from this font scale to ensure that text at any size
@@ -739,8 +746,11 @@
 
 /* This attempts to make all browsers consistent where there are known differences that matter
  * or to address bugs in certain browsers.
+ * @category:consistency-and-bugs
  */
 
+/* Sets `box-sizing` to a more  reasonable and default with more predictable and desirable behavior
+ */
 *,
 ::before,
 ::after,
@@ -774,6 +784,7 @@ summary {
   appearance: textfield;
   outline-offset: -2px;
 }
+/* Remove the search input decoration for Safari */
 ::-webkit-search-decoration {
   -webkit-appearance: none;
 }
@@ -812,7 +823,9 @@ progress {
 @layer blok-base{
 
 /* This applies some default styles that are a matter of taste/opinion, and not so much addressing
- * bugs or inconsistent behavior between browsers
+ * bugs or inconsistent behavior between browsers.  BLOK will assume these are set, and they
+ * do apply to all elements when BLOK's CSS is included.
+ * @category:opinions
  */
 
 /* We want to support both light and dark color schemes */
@@ -895,7 +908,7 @@ code, kbd, samp, pre {
   letter-spacing: var(--ls-2);
 }
 
-/* I can't think of a time we'd want <pre> contents blowing out their container */
+/* I can't think of a time we'd want `pre` contents blowing out their container */
 pre {
   overflow-x: auto;
 }
@@ -941,6 +954,7 @@ th, td {
 /* collapsing borders is a more sensbile default for tables */
 table {
   border-collapse: collapse;
+  border-spacing: 0;
 }
 
 /* Attempt to prevent `sub` and `sup` from affect the line-height in browsers. */
@@ -995,14 +1009,13 @@ fieldset, dialog {
 
 /* Appearance and decoration-type classes beyond what you'd have in typography, colors, or borders. 
  *
- * @category appearances Appearance and Decoration
- * @see class-category:borders
- * @see class-category:foreground-colors
- * @see class-category:typography
+ * @category:appearances:Appearance and Decoration
+ * @see:category:borders
+ * @see:category:typography
  */
 
 /* The `apperance` property.
- * @group appearance
+ * @group:appearance
  */
 .appearance-none {
   appearance: none;
@@ -1013,7 +1026,7 @@ fieldset, dialog {
 
 
 /* Cursors.
- * @group cursors
+ * @group:cursors
  */
 .cursor-default {
   cursor: default;
@@ -1039,7 +1052,7 @@ fieldset, dialog {
 
 /** Opacity percentage-based scale, including `third` and `two-thirds`.
  *
- * @scale opacity-percent
+ * @scale:opacity-percent
  */
 .o-0 {
   opacity: 0%;
@@ -1091,13 +1104,12 @@ fieldset, dialog {
 
 /* Borders.
  *
- * @category borders
+ * @category:borders
  */
 
-/* Styles to add borders in various locations.  By default, these will add borders that are 1px in width, but you can use the
- * {class-scale:border-widths} styles to adjust.
+/* Styles to add borders in various locations.  By default, these will add borders that are 1px in width, but you can use the {@see:scale:border-widths} styles to adjust.
  *
- * @group borders
+ * @group:borders
  */
 .ba {
   border-style: solid;
@@ -1124,20 +1136,10 @@ fieldset, dialog {
   border-width: 0;
 }
 
-/* Collapse borders and remove spacing. This is most useful on `<table>` tags to take back a bit
- * of control on how everything renders.
- */
-.collapse {
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-
-
-/* Border radius.  These are based on {property-scale:border-widths} and provide a six-step scale, along with a 100% class
+/* Border radius.  Provides a six-step scale, along with a 100% class
  * and a "pill" class to create a lozenge-type border.
  *
- * @scale border-radius
- * @see property-scale:border-widths
+ * @scale:border-radius
  */
 .br-0 {
   border-radius: 0;
@@ -1166,8 +1168,8 @@ fieldset, dialog {
 
 /* Border bottom radius.
  *
- * @scale border-bottom-radius
- * @see class-scale:border-radius
+ * @scale:border-bottom-radius
+ * @see:scale:border-radius
  */
 .br-bottom-0 {
   border-bottom-left-radius: 0;
@@ -1203,8 +1205,8 @@ fieldset, dialog {
 }
 /* Border top radius.
  *
- * @scale border-top-radius
- * @see class-scale:border-radius
+ * @scale:border-top-radius
+ * @see:scale:border-radius
  */
 .br-top-0 {
   border-top-left-radius: 0;
@@ -1240,8 +1242,8 @@ fieldset, dialog {
 }
 /* Border left radius.
  *
- * @scale border-left-radius
- * @see class-scale:border-radius
+ * @scale:border-left-radius
+ * @see:scale:border-radius
  */
 .br-left-0 {
   border-bottom-left-radius: 0;
@@ -1277,8 +1279,8 @@ fieldset, dialog {
 }
 /* Border right radius.
  *
- * @scale border-right-radius
- * @see class-scale:border-radius
+ * @scale:border-right-radius
+ * @see:scale:border-radius
  */
 .br-right-0 {
   border-bottom-right-radius: 0;
@@ -1314,8 +1316,8 @@ fieldset, dialog {
 }
 /* Border top-right radius.
  *
- * @scale border-top-right-radius
- * @see class-scale:border-radius
+ * @scale:border-top-right-radius
+ * @see:scale:border-radius
  */
 .br-tr-0 {
   border-top-right-radius: 0;
@@ -1344,8 +1346,8 @@ fieldset, dialog {
 
 /* Border bottom-right radius.
  *
- * @scale border-bottom-right-radius
- * @see class-scale:border-radius
+ * @scale:border-bottom-right-radius
+ * @see:scale:border-radius
  */
 .br-br-0 {
   border-bottom-right-radius: 0;
@@ -1374,8 +1376,8 @@ fieldset, dialog {
 
 /* Border top-left radius.
  *
- * @scale border-top-left-radius
- * @see class-scale:border-radius
+ * @scale:border-top-left-radius
+ * @see:scale:border-radius
  */
 .br-tl-0 {
   border-top-left-radius: 0;
@@ -1404,8 +1406,8 @@ fieldset, dialog {
 
 /* Border bottom-left radius.
  *
- * @scale border-bottom-left-radius
- * @see class-scale:border-radius
+ * @scale:border-bottom-left-radius
+ * @see:scale:border-radius
  */
 .br-bl-0 {
   border-bottom-left-radius: 0;
@@ -1494,8 +1496,7 @@ fieldset, dialog {
 
 /* Border widths. This provides a six-step scale.
  *
- * @scale border-widths
- * @see property-scale:border-widths
+ * @scale:border-widths
  */
 .bw-0 {
   border-width: 0;
@@ -1518,8 +1519,8 @@ fieldset, dialog {
 
 /* Border left width.
  *
- * @scale border-left-width
- * @see class-scale:border-widths
+ * @scale:border-left-width
+ * @see:scale:border-widths
  */
 .blw-0 {
   border-left-width: 0;
@@ -1542,8 +1543,8 @@ fieldset, dialog {
 
 /* Border right width.
  *
- * @scale border-right-width
- * @see class-scale:border-widths
+ * @scale:border-right-width
+ * @see:scale:border-widths
  */
 .brw-0 {
   border-right-width: 0;
@@ -1566,8 +1567,8 @@ fieldset, dialog {
 
 /* Border top width.
  *
- * @scale border-top-width
- * @see class-scale:border-widths
+ * @scale:border-top-width
+ * @see:scale:border-widths
  */
 .btw-0 {
   border-top-width: 0;
@@ -1590,8 +1591,8 @@ fieldset, dialog {
 
 /* Border bottom width.
  *
- * @scale border-bottom-width
- * @see class-scale:border-widths
+ * @scale:border-bottom-width
+ * @see:scale:border-widths
  */
 .bbw-0 {
   border-bottom-width: 0;
@@ -1622,11 +1623,11 @@ fieldset, dialog {
  * There are also percentage-based scales where the value in the class is the percentage, with the addition of `third` and
  * `two-thirds`.
  *
- * @category dimensions
+ * @category:dimensions
  */
 
 /* Numeric/fixed widths.
- * @scale widths
+ * @scale:widths
  */
 .w-1 {
   width: var(--size-1);
@@ -1654,7 +1655,7 @@ fieldset, dialog {
 }
 
 /* Percentage widths.
- * @scale width-percent
+ * @scale:width-percent
  */
 .w-10 {
   width: 10%;
@@ -1700,7 +1701,7 @@ fieldset, dialog {
 }
 
 /* View-width percentage widths
- * @scale width-view-width
+ * @scale:width-view-width
  */
 .w-10vw {
   width: 10vw;
@@ -1736,7 +1737,7 @@ fieldset, dialog {
   width: auto;
 }
 /* Numeric/fixed maximum widths.
- * @grouping max-width
+ * @group:max-width
  */
 .mw-1 {
   max-width: var(--size-1);
@@ -1763,7 +1764,7 @@ fieldset, dialog {
   max-width: var(--size-8);
 }
 /* Percentage-based maximum widths.
- * @grouping max-width-percent
+ * @group:max-width-percent
  */
 .mw-10 {
   max-width: 10%;
@@ -1808,7 +1809,7 @@ fieldset, dialog {
   max-width: calc(100% / 1.5);
 }
 /* View-width percentage maximum widths
- * @scale width-view-max-width
+ * @scale:width-view-max-width
  */
 .mw-10vw {
   max-width: 10vw;
@@ -1842,7 +1843,7 @@ fieldset, dialog {
 }
 
 /* Numeric/fixed minimum widths
- * @scale min-width
+ * @scale:min-width
  */
 .minw-0 {
   min-width: 0;
@@ -1872,7 +1873,7 @@ fieldset, dialog {
   min-width: var(--size-8);
 }
 /* Percentage-based minimum widths
- * @scale min-width-percent
+ * @scale:min-width-percent
  */
 .minw-10 {
   min-width: 10%;
@@ -1917,7 +1918,7 @@ fieldset, dialog {
   min-width: calc(100% / 1.5);
 }
 /* View-width-based minimum widths
- * @scale min-width-view-width
+ * @scale:min-width-view-width
  */
 .minw-10vw {
   min-width: 10vw;
@@ -1953,7 +1954,7 @@ fieldset, dialog {
   min-width: auto;
 }
 /* Numeric/fixed heights.
- * @scale heights
+ * @scale:heights
  */
 .h-1 {
   height: var(--size-1);
@@ -1980,7 +1981,7 @@ fieldset, dialog {
   height: var(--size-8);
 }
 /* Percentage heights.
- * @scale height-percent
+ * @scale:height-percent
  */
 .h-10 {
   height: 10%;
@@ -2025,7 +2026,7 @@ fieldset, dialog {
   height: calc(100% / 1.5);
 }
 /* View-height percentage heights
- * @scale height-view-height
+ * @scale:height-view-height
  */
 .h-10vh {
   height: 10vh;
@@ -2061,7 +2062,7 @@ fieldset, dialog {
   height: auto;
 }
 /* Numeric/fixed maximum heights.
- * @grouping max-height
+ * @group:max-height
  */
 .max-height-1 {
   max-height: var(--size-1);
@@ -2088,7 +2089,7 @@ fieldset, dialog {
   max-height: var(--size-8);
 }
 /* Percentage-based maximum heights.
- * @grouping max-height-percent
+ * @group:max-height-percent
  */
 .max-height-10 {
   max-height: 10%;
@@ -2133,7 +2134,7 @@ fieldset, dialog {
   max-height: calc(100% / 1.5);
 }
 /* View-height percentage maximum heights
- * @scale height-view-max-height
+ * @scale:height-view-max-height
  */
 .max-height-10vh {
   max-height: 10vh;
@@ -2170,13 +2171,13 @@ fieldset, dialog {
 
 /* Flexbox utilities.  These should allow most Flex layouts without having to write CSS.
  *
- * @category flex
- * @see class-group:display
+ * @category:flex
+ * @see:group:display
  */
 
 /* General flex-establishing classes.
  *
- * @group flex-general
+ * @group:flex-general
  */
 .flex {
   display: flex;
@@ -2208,7 +2209,7 @@ fieldset, dialog {
 
 /* Item alignment, most useful with flexbox
  *
- * @group item-alignment
+ * @group:item-alignment
  */
 .items-start {
   align-items: flex-start;
@@ -2228,7 +2229,7 @@ fieldset, dialog {
 
 /* Self alignment, most useful with flexbox
  *
- * @group self-aligment
+ * @group:self-alignment
  */
 .self-start {
   align-self: flex-start;
@@ -2248,7 +2249,7 @@ fieldset, dialog {
 
 /* Justify content, most useful with flexbox
  *
- * @group justify-content
+ * @group:justify-content
  */
 .justify-start {
   justify-content: start;
@@ -2270,7 +2271,7 @@ fieldset, dialog {
 }
 /* Align content, most useful with flexbox
  *
- * @group align-content
+ * @group:align-content
  */
 .content-start {
   align-content: start;
@@ -2292,7 +2293,7 @@ fieldset, dialog {
 }
 /* Flex grow, using a six-step scale.
  *
- * @scale flex-grow
+ * @scale:flex-grow
  */
 .flex-grow-0 {
   flex-grow: 0;
@@ -2314,7 +2315,7 @@ fieldset, dialog {
 }
 /* Flex shrink, using a six-step scale.
  *
- * @scale flex-shrink
+ * @scale:flex-shrink
  */
 .flex-shrink-0 {
   flex-shrink: 0;
@@ -2336,7 +2337,7 @@ fieldset, dialog {
 }
 /* Flex basis.
  *
- * @group flex-basis
+ * @group:flex-basis
  */
 .flex-basis-0 {
   flex-basis: 0;
@@ -2361,13 +2362,13 @@ fieldset, dialog {
 
 /* Classes that control the display and layout of elements.
  *
- * @category layout
+ * @category:layout
  */
 
 /* Various `display` values.
  *
- * @group display
- * @see class-category:flex
+ * @group:display
+ * @see:category:flex
  */
 .db {
   display: block;
@@ -2384,9 +2385,9 @@ fieldset, dialog {
 
 /* General overflow classes.
  *
- * @group overflow
- * @see class-group:overflow-x
- * @see class-group:overflow-y
+ * @group:overflow
+ * @see:group:overflow-x
+ * @see:group:overflow-y
  */
 .overflow-visible {
   overflow: visible;
@@ -2406,9 +2407,9 @@ fieldset, dialog {
 
 /* General horizontal/x-axis overflow classes.
  *
- * @group overflow-x Horizontal Overflow
- * @see class-group:overflow
- * @see class-group:overflow-y
+ * @group:overflow-x:Horizontal Overflow
+ * @see:group:overflow
+ * @see:group:overflow-y
  */
 .overflow-x-visible {
   overflow-x: visible;
@@ -2427,9 +2428,9 @@ fieldset, dialog {
 }
 /* General vertical/y-axis overflow classes.
  *
- * @group overflow-y Vertical Overflow
- * @see class-group:overflow
- * @see class-group:overflow-x
+ * @group:overflow-y:Vertical Overflow
+ * @see:group:overflow
+ * @see:group:overflow-x
  */
 .overflow-y-visible {
   overflow-y: visible;
@@ -2451,12 +2452,12 @@ fieldset, dialog {
 
 /* List styles
  *
- * @category lists
+ * @category:lists
  */
 
 /* List style types 
  *
- * @group list-style-type
+ * @group:list-style-type
  */
 .lst-none {
   list-style-type: none;
@@ -2467,7 +2468,7 @@ fieldset, dialog {
 
 /* List style position
  *
- * @group list-style-position
+ * @group:list-style-position
  */
 .lsp-inside {
   list-style-position: inside;
@@ -2479,14 +2480,14 @@ fieldset, dialog {
 @layer blok-utilities{
 
 /* Positioning utilities.
- * @category positioning
+ * @category:positioning
  */
 
 /* Z-index.  This is a six-step scale with 9999 and auto added.  Please note that `z-index` may  not do what you want
  * if you don't understand stacking contexts.
  *
- * @see "Stacking Context" https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context.html
- * @scale z-index
+ * @see:Stacking Context:https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Stacking_context.html
+ * @scale:z-index
  */
 .z-0 {
   z-index: 0;
@@ -2515,7 +2516,7 @@ fieldset, dialog {
 
 /* Vertical alignment. Please be aware that `vertical-align` only applies to inline, inline-block, and table-cell elements.
  * As such, confidently vertically aligning things remains a just out of reach for the human race.
- * @group vertical-align
+ * @group:vertical-align
  */
 .va-baseline {
   vertical-align: baseline;
@@ -2531,7 +2532,7 @@ fieldset, dialog {
 }
 
 /* Positions
- * @group position
+ * @group:position
  */
 .pos-static {
   position: static;
@@ -2551,7 +2552,7 @@ fieldset, dialog {
 
 /* Top/Left/Right/Bottom.  These are 17-step scales from -8 to positive 8, based on the {property-scale:spacing} scale properties. 
  *
- * @scale top-left-right-bottom Top/Left/Right/Bottom
+ * @scale:top-left-right-bottom:Top/Left/Right/Bottom
  */
 .top-0 {
   top: 0;
@@ -2764,11 +2765,11 @@ fieldset, dialog {
  * the {property-scale:spacing} properties.  Each has a nine-step scale with 0 being no spacing and 8
  * being the maximum.
  *
- * @category spacings
+ * @category:spacings
  */
 
 /* Padding on all sides
- * @scale padding-all
+ * @scale:padding-all
  */
 .pa-0 {
   padding: 0;
@@ -2799,7 +2800,7 @@ fieldset, dialog {
 }
 
 /* Padding on the left
- * @scale padding-left
+ * @scale:padding-left
  */
 .pl-0 {
   padding-left: 0;
@@ -2830,7 +2831,7 @@ fieldset, dialog {
 }
 
 /* Padding on the right
- * @scale padding-right
+ * @scale:padding-right
  */
 .pr-0 {
   padding-right: 0;
@@ -2861,7 +2862,7 @@ fieldset, dialog {
 }
 
 /* Padding on the top
- * @scale padding-top
+ * @scale:padding-top
  */
 .pt-0 {
   padding-top: 0;
@@ -2891,7 +2892,7 @@ fieldset, dialog {
   padding-top: var(--sp-8);
 }
 /* Padding on the bottom
- * @scale padding-bottom
+ * @scale:padding-bottom
  */
 .pb-0 {
   padding-bottom: 0;
@@ -2921,7 +2922,7 @@ fieldset, dialog {
   padding-bottom: var(--sp-8);
 }
 /* Horizontal padding
- * @scale padding-horizontal
+ * @scale:padding-horizontal
  */
 .ph-0 {
   padding-left: 0;
@@ -2964,7 +2965,7 @@ fieldset, dialog {
   padding-bottom: 0;
 }
 /* Vertical padding
- * @scale padding-vertical
+ * @scale:padding-vertical
  */
 .pv-1 {
   padding-top: var(--sp-1);
@@ -3000,7 +3001,7 @@ fieldset, dialog {
 }
 
 /* Margin on all sides
- * @scale margin-all
+ * @scale:margin-all
  */
 .ma-0 {
   margin: 0;
@@ -3034,7 +3035,7 @@ fieldset, dialog {
 }
 
 /* Margin on the left
- * @scale margin-left
+ * @scale:margin-left
  */
 .ml-0 {
   margin-left: 0;
@@ -3068,7 +3069,7 @@ fieldset, dialog {
   margin-left: auto;
 }
 /* Margin on the right
- * @scale margin-right
+ * @scale:margin-right
  */
 .mr-0 {
   margin-right: 0;
@@ -3101,7 +3102,7 @@ fieldset, dialog {
   margin-right: auto;
 }
 /* Margin on the top
- * @scale margin-top
+ * @scale:margin-top
  */
 .mt-0 {
   margin-top: 0;
@@ -3134,7 +3135,7 @@ fieldset, dialog {
   margin-top: auto;
 }
 /* Margin on the bottom
- * @scale margin-bottom
+ * @scale:margin-bottom
  */
 .mb-0 {
   margin-bottom: 0;
@@ -3167,7 +3168,7 @@ fieldset, dialog {
   margin-bottom: auto;
 }
 /* Horizontal margin
- * @scale margin-horizontal
+ * @scale:margin-horizontal
  */
 .mh-0 {
   margin-left: 0;
@@ -3210,7 +3211,7 @@ fieldset, dialog {
   margin-right: auto;
 }
 /* Vertical margin
- * @scale margin-vertical
+ * @scale:margin-vertical
  */
 .mv-0 {
   margin-top: 0;
@@ -3254,7 +3255,7 @@ fieldset, dialog {
 }
 
 /* Gaps, useful for flexbox and grid.
- * @scale gap
+ * @scale:gap
  */
 .gap-0 {
   gap: 0;
@@ -3285,7 +3286,7 @@ fieldset, dialog {
 }
 
 /* Row gaps.
- * @scale row-gap
+ * @scale:row-gap
  */
 .row-gap-0 {
   row-gap: 0;
@@ -3316,7 +3317,7 @@ fieldset, dialog {
 }
 
 /* Column gaps
- * @scale column-gap
+ * @scale:column-gap
  */
 .col-gap-0 {
   column-gap: 0;
@@ -3351,51 +3352,38 @@ fieldset, dialog {
 /* Typography classes.  These allow you to control how text is displayed and rendered.  In particular, 
  * this contains the modular scale of font sizes, but also contains many other text rendering options.
  *
- * @category typography
- * @see "Web Fonts" https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts
- * @see property-category:typography
+ * @category:typography
+ * @see:Web Fonts:https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts
  */
 
 /* Font families for sans, serif, monospace, cursive, and fantasy.  The idea is that your design would not have more than one
  * font of each type, so you'd set  custom properties with the fonts you like, then use e.g. `.ff-sans` anywhere you wanted
  * Sans Serif and `ff-serif` anywhere you wanted yourt Serif font.
  *
- * @group font-family
- * @see property-group:font-family
+ * @group:font-family
  */
 
 /** Set the contents in the chosen sans-serif font 
- * @see --ff-sans
- * @example Typical
- *    <p class="ff-sans">Things should be what they are</p>
  */
 .ff-sans {
   font-family: var(--ff-sans);
 }
 /** Set the contents in the chosen sans-serif font 
- * @example
- *    <p class="ff-serif">Things should be what they are</p>
  */
 .ff-serif {
   font-family: var(--ff-serif);
 }
 /** Set the contents in the chosen monospace font 
- * @example
- *    <p class="ff-mono">Things should be what they are</p>
  */
 .ff-mono {
   font-family: var(--ff-mono);
 }
 /** Set the contents in the chosen cursive/handwriting font 
- * @example
- *    <p class="ff-cursive">Things should be what they are</p>
  */
 .ff-cursive {
   font-family: var(--ff-cursive);
 }
 /** Set the contents in the chosen fantasy font 
- * @example
- *    <p class="ff-fantasy">Things should be what they are</p>
  */
 .ff-fantasy {
   font-family: var(--ff-fantasy);
@@ -3404,14 +3392,12 @@ fieldset, dialog {
 /* The modular scale of font sizes.  This provides 10 total steps, which should give you enough font sizes for any needed.
  * 0 is the smallest and 9 is the largest.
  *
- * @scale font-size
+ * @scale:font-size
  */
 
 /* The smallest font. Note that this is likely very small and not legible in all situations. It's here in case you really
  * need something quite tiny, but try to use {f-1} if you can.
  *
- * @example
- *     <p class="f-0">Things should be what they are</p>
  */
 .f-0 {
   font-size: var(--fs-0);
@@ -3421,8 +3407,6 @@ fieldset, dialog {
 }
 /** The second smallest font, which you should use general when you need something smaller than the body font.
  *
- * @example
- *    <p class="f-1">Things should be what they are</p>
  */
 .f-1 {
   font-size: var(--fs-1);
@@ -3432,8 +3416,6 @@ fieldset, dialog {
 /** The body font size, appropriate for all general text.  By default, this should be `1rem`, which will match the user
  * agent's configured font size
  *
- * @example
- *    <p class="f-2">Things should be what they are</p>
  */
 .f-2 {
   font-size: var(--fs-2);
@@ -3441,8 +3423,6 @@ fieldset, dialog {
   letter-spacing: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
 }
 /** Third step of the scale, one steps larger than the body font.
- * @example
- *     <p class="f-3">Things should be what they are</p>
  */
 .f-3 {
   font-size: var(--fs-3);
@@ -3450,8 +3430,6 @@ fieldset, dialog {
   letter-spacing: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
 }
 /** Fourth step of the scale, two steps larger than the body font.
- * @example
- *     <p class="f-4">Things should be what they are</p>
  */
 .f-4 {
   font-size: var(--fs-4);
@@ -3459,8 +3437,6 @@ fieldset, dialog {
   letter-spacing: calc(var(--ls-base) + (var(--fs-4) - var(--fs-2)) * var(--ls-rate));
 }
 /** Fifth step of the scale, three steps larger than the body font.
- * @example
- *     <p class="f-5">Things should be what they are</p>
  */
 .f-5 {
   font-size: var(--fs-5);
@@ -3468,8 +3444,6 @@ fieldset, dialog {
   letter-spacing: calc(var(--ls-base) + (var(--fs-5) - var(--fs-2)) * var(--ls-rate));
 }
 /** Sixth step of the scale, four steps larger than the body font.
- * @example
- *     <p class="f-6">Things should be what they are</p>
  */
 .f-6 {
   font-size: var(--fs-6);
@@ -3477,8 +3451,6 @@ fieldset, dialog {
   letter-spacing: calc(var(--ls-base) + (var(--fs-6) - var(--fs-2)) * var(--ls-rate));
 }
 /** Seventh step of the scale, five steps larger than the body font.
- * @example
- *     <p class="f-7">Things should be what they are</p>
  */
 .f-7 {
   font-size: var(--fs-7);
@@ -3486,8 +3458,6 @@ fieldset, dialog {
   letter-spacing: calc(var(--ls-base) + (var(--fs-7) - var(--fs-2)) * var(--ls-rate));
 }
 /** Eighth step of the scale, six steps larger than the body font.
- * @example
- *     <p class="f-8">Things should be what they are</p>
  */
 .f-8 {
   font-size: var(--fs-8);
@@ -3495,8 +3465,6 @@ fieldset, dialog {
   letter-spacing: calc(var(--ls-base) + (var(--fs-8) - var(--fs-2)) * var(--ls-rate));
 }
 /** Largest size font 
- * @example
- *     <p class="f-9">Things should be what they are</p>
  */
 .f-9 {
   font-size: var(--fs-9);
@@ -3507,83 +3475,47 @@ fieldset, dialog {
 /* Font Weights.  These go from 1 to 9, representing 100's, along with a normal class to undo any font weight.
  * Note that, depending on your font, not every weight will look distinct.
  *
- * @scale font-weights
+ * @scale:font-weights
  */
 
 /* Normal font weight.
- * @example
- *     <p class="fw-normal">Things should be what they are</p>
  */
 .fw-normal {
   font-weight: normal;
 }
 /* Bold font weight.
- * @example
- *     <p class="fw-bold">Things should be what they are</p>
  */
 .fw-bold {
   font-weight: bold;
 }
 
 /* Lightest font weight.
- * @example
- *     <p class="fw-1">Things should be what they are</p>
  */
 .fw-1 {
   font-weight: 100;
 }
-/*
- * @example
- *     <p class="fw-2">Things should be what they are</p>
- */
 .fw-2 {
   font-weight: 200;
 }
-/*
- * @example
- *     <p class="fw-3">Things should be what they are</p>
- */
 .fw-3 {
   font-weight: 300;
 }
-/*
- * @example
- *     <p class="fw-4">Things should be what they are</p>
- */
 .fw-4 {
   font-weight: 400;
 }
-/*
- * @example
- *     <p class="fw-5">Things should be what they are</p>
- */
 .fw-5 {
   font-weight: 500;
 }
-/*
- * @example
- *     <p class="fw-6">Things should be what they are</p>
- */
 .fw-6 {
   font-weight: 600;
 }
-/*
- * @example
- *     <p class="fw-7">Things should be what they are</p>
- */
 .fw-7 {
   font-weight: 700;
 }
-/*
- * @example
- *     <p class="fw-8">Things should be what they are</p>
- */
 .fw-8 {
   font-weight: 800;
 }
 /* Heaviest font weight.
- * @example
- *     <p class="fw-9">Things should be what they are</p>
  */
 .fw-9 {
   font-weight: 900;
@@ -3591,20 +3523,16 @@ fieldset, dialog {
 
 /* Font styles and variants.
  *
- * @group styles-variants
+ * @group:styles-variants
  */
 
 /* Normal styling, typically roman.
- * @example
- *     <p class="fs-normal">Things should be what they are</p>
  */
 .fs-normal {
   font-style: normal;
 }
 
 /* Italic or slanted styling, depend on the font.
- * @example
- *     <p class="fs-italic">Things should be what they are</p>
  */
 .fs-italic {
   font-style: italic;
@@ -3612,16 +3540,12 @@ fieldset, dialog {
 
 
 /* Small caps variant
- * @example
- *     <p class="fv-sc">Things should be what they are</p>
  */
 .fv-sc {
   font-variant: small-caps;
 }
 
 /* Normal variant
- * @example
- *     <p class="fv-normal">Things should be what they are</p>
  */
 .fv-normal {
   font-variant: normal;
@@ -3630,25 +3554,19 @@ fieldset, dialog {
 
 /* Text alignment.
  *
- * @group text-align
+ * @group:text-align
  */
 /* Right alignment
- * @example
- *     <p class="w-100 tr">Things should be what they are</p>
  */
 .tr {
   text-align: right;
 }
 /* Center-aligned text.
- * @example
- *     <p class="w-100 tc">Things should be what they are</p>
  */
 .tc {
   text-align: center;
 }
 /* Left-aligned text.
- * @example
- *     <p class="w-100 tl">Things should be what they are</p>
  */
 .tl {
   text-align: left;
@@ -3657,7 +3575,7 @@ fieldset, dialog {
 
 /* Text transformations.
  *
- * @group text-transform
+ * @group:text-transform
  */
 .ttn {
   text-transform: none;
@@ -3688,7 +3606,7 @@ fieldset, dialog {
 }
 
 /* Text indents. This is a seven-step scale with -3 to positive 3.
- * @scale indent
+ * @scale:indent
  */
 .indent--3 {
   text-indent: calc( -1 * var(--sp-4));
@@ -3714,7 +3632,7 @@ fieldset, dialog {
 
 /* Text overflow
  *
- * @group text-overflow
+ * @group:text-overflow
  */
 .truncate {
   text-overflow: ellipsis;
@@ -3726,7 +3644,7 @@ fieldset, dialog {
 
 /* Whitespace  
  *
- * @group whitespace
+ * @group:whitespace
  */
 .ws-normal {
   white-space: normal;
@@ -3740,36 +3658,23 @@ fieldset, dialog {
 
 /* Maximum widths useful for text blocks.
  *
- * @group measure Measure/Text Width
+ * @group:measure:Measure/Text Width
  */
 
 /* A standard text width useful for any occassion. This should provide a comfortable reading experience for any font and
  * size.
- *
- * @example
- *     <p class="measure">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </p>
  */
 .measure {
   max-width: var(--tw);
 }
 
 /* A slighter wider, but still readable width.
- * @example
- *     <p class="measure-wide">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </p>
  */
 .measure-wide {
   max-width: var(--tw-wide);
 }
 
 /* A slighter narrower, but still readable width.
- * @example
- *     <p class="measure-narrow">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </p>
  */
 .measure-narrow {
   max-width: var(--tw-narrow);
@@ -3777,15 +3682,10 @@ fieldset, dialog {
 
 /* Aliases to save precious keystrokes.
  *
- * @group typography-aliases
+ * @group:typography-aliases
  */
 
 /* Set reasonable  typography for some text, namely, setting {measure} and {lh-copy} at the same time.
- *
- * @example
- *     <div class="p">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </div>
  */
 .p {
   max-width: var(--tw);
@@ -3793,22 +3693,16 @@ fieldset, dialog {
 }
 
 /* Shorthand for a bold font.
- * @example
- *     <p class="b">Things should be what they are</p>
  */
 .b {
   font-weight: bold;
 }
 /* Shorthand for small-caps
- * @example
- *     <p class="sc">Things should be what they are</p>
  */
 .sc {
   font-variant: small-caps;
 }
 /* Shorthand for italic
- * @example
- *     <p class="i">Things should be what they are</p>
  */
 .i {
   font-style: italic;
@@ -3818,12 +3712,12 @@ fieldset, dialog {
 
 /* Junk drawer of useful classes that don't fit anywhere else.
  *
- * @category junk-drawer
+ * @category:junk-drawer
  */
 
 /* Screen-reader help.
  *
- * @group screen-reader
+ * @group:screen-reader
  */
 
 /* Indicate something is for screen-readers only. This is different from markup that is hidden or for decoration. This is
@@ -3853,68 +3747,28 @@ fieldset, dialog {
 /* Debug utilities.  These can be useful to show outlines of various elements without having to navigate the browser's
  * devtools.  You can combine {debug-red}, {debug-green}, and {debug-blue} to create outlines at different levels.
  *
- * @group debug
+ * @group:debug
  */
 
 /* Draw outlines around everything inside.
- *
- * @example
- *     <div class="debug">
- *       <p>
- *       ere is the wrong way to do a big huge drop cap.
- *       <span class="f-l f-4">H</span>
- *       And some good-ole <span  class="h-5">inline bugs</span>, to boot!
- *       </p>
- *     </div>
- *
  */
 .debug * {
   outline: 1px solid gold;
 }
 
 /* Draw outlines in red around everything inside.
- *
- * @example
- *     <div class="debug-red">
- *       <p>
- *       ere is the wrong way to do a big huge drop cap.
- *       <span class="f-l f-4">H</span>
- *       And some good-ole <span  class="h-5">inline bugs</span>, to boot!
- *       </p>
- *     </div>
- *
  */
 .debug-red * {
   outline: 1px solid red;
 }
 
 /* Draw outlines in green around everything inside.
- *
- * @example
- *     <div class="debug-green">
- *       <p>
- *       ere is the wrong way to do a big huge drop cap.
- *       <span class="f-l f-4">H</span>
- *       And some good-ole <span  class="h-5">inline bugs</span>, to boot!
- *       </p>
- *     </div>
- *
  */
 .debug-green * {
   outline: 1px solid green;
 }
 
 /* Draw outlines in blue around everything inside.
- *
- * @example
- *     <div class="debug-blue">
- *       <p>
- *       ere is the wrong way to do a big huge drop cap.
- *       <span class="f-l f-4">H</span>
- *       And some good-ole <span  class="h-5">inline bugs</span>, to boot!
- *       </p>
- *     </div>
- *
  */
 .debug-blue * {
   outline: 1px solid blue;

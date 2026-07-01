@@ -2,8 +2,7 @@
  * this contains the modular scale of font sizes, but also contains many other text rendering options.
  *
  * @category:typography
- * @see:"Web Fonts" https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts
- * @see:property-category:typography
+ * @see:Web Fonts:https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts
  */
 
 /* Font families for sans, serif, monospace, cursive, and fantasy.  The idea is that your design would not have more than one
@@ -11,41 +10,29 @@
  * Sans Serif and `ff-serif` anywhere you wanted yourt Serif font.
  *
  * @group:font-family
- * @see:property-group:font-family
  */
 
 /** Set the contents in the chosen sans-serif font 
- * @see:--ff-sans
- * @example:Typical
- *    <p class="ff-sans">Things should be what they are</p>
  */
 .ff-sans {
   font-family: var(--ff-sans);
 }
 /** Set the contents in the chosen sans-serif font 
- * @example
- *    <p class="ff-serif">Things should be what they are</p>
  */
 .ff-serif {
   font-family: var(--ff-serif);
 }
 /** Set the contents in the chosen monospace font 
- * @example
- *    <p class="ff-mono">Things should be what they are</p>
  */
 .ff-mono {
   font-family: var(--ff-mono);
 }
 /** Set the contents in the chosen cursive/handwriting font 
- * @example
- *    <p class="ff-cursive">Things should be what they are</p>
  */
 .ff-cursive {
   font-family: var(--ff-cursive);
 }
 /** Set the contents in the chosen fantasy font 
- * @example
- *    <p class="ff-fantasy">Things should be what they are</p>
  */
 .ff-fantasy {
   font-family: var(--ff-fantasy);
@@ -60,8 +47,6 @@
 /* The smallest font. Note that this is likely very small and not legible in all situations. It's here in case you really
  * need something quite tiny, but try to use {f-1} if you can.
  *
- * @example
- *     <p class="f-0">Things should be what they are</p>
  */
 .f-0 {
   font-size: var(--fs-0);
@@ -71,8 +56,6 @@
 }
 /** The second smallest font, which you should use general when you need something smaller than the body font.
  *
- * @example
- *    <p class="f-1">Things should be what they are</p>
  */
 .f-1 {
   font-size: var(--fs-1);
@@ -82,8 +65,6 @@
 /** The body font size, appropriate for all general text.  By default, this should be `1rem`, which will match the user
  * agent's configured font size
  *
- * @example
- *    <p class="f-2">Things should be what they are</p>
  */
 .f-2 {
   font-size: var(--fs-2);
@@ -91,8 +72,6 @@
   letter-spacing: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
 }
 /** Third step of the scale, one steps larger than the body font.
- * @example
- *     <p class="f-3">Things should be what they are</p>
  */
 .f-3 {
   font-size: var(--fs-3);
@@ -100,8 +79,6 @@
   letter-spacing: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
 }
 /** Fourth step of the scale, two steps larger than the body font.
- * @example
- *     <p class="f-4">Things should be what they are</p>
  */
 .f-4 {
   font-size: var(--fs-4);
@@ -109,8 +86,6 @@
   letter-spacing: calc(var(--ls-base) + (var(--fs-4) - var(--fs-2)) * var(--ls-rate));
 }
 /** Fifth step of the scale, three steps larger than the body font.
- * @example
- *     <p class="f-5">Things should be what they are</p>
  */
 .f-5 {
   font-size: var(--fs-5);
@@ -118,8 +93,6 @@
   letter-spacing: calc(var(--ls-base) + (var(--fs-5) - var(--fs-2)) * var(--ls-rate));
 }
 /** Sixth step of the scale, four steps larger than the body font.
- * @example
- *     <p class="f-6">Things should be what they are</p>
  */
 .f-6 {
   font-size: var(--fs-6);
@@ -127,8 +100,6 @@
   letter-spacing: calc(var(--ls-base) + (var(--fs-6) - var(--fs-2)) * var(--ls-rate));
 }
 /** Seventh step of the scale, five steps larger than the body font.
- * @example
- *     <p class="f-7">Things should be what they are</p>
  */
 .f-7 {
   font-size: var(--fs-7);
@@ -136,8 +107,6 @@
   letter-spacing: calc(var(--ls-base) + (var(--fs-7) - var(--fs-2)) * var(--ls-rate));
 }
 /** Eighth step of the scale, six steps larger than the body font.
- * @example
- *     <p class="f-8">Things should be what they are</p>
  */
 .f-8 {
   font-size: var(--fs-8);
@@ -145,8 +114,6 @@
   letter-spacing: calc(var(--ls-base) + (var(--fs-8) - var(--fs-2)) * var(--ls-rate));
 }
 /** Largest size font 
- * @example
- *     <p class="f-9">Things should be what they are</p>
  */
 .f-9 {
   font-size: var(--fs-9);
@@ -161,79 +128,43 @@
  */
 
 /* Normal font weight.
- * @example
- *     <p class="fw-normal">Things should be what they are</p>
  */
 .fw-normal {
   font-weight: normal;
 }
 /* Bold font weight.
- * @example
- *     <p class="fw-bold">Things should be what they are</p>
  */
 .fw-bold {
   font-weight: bold;
 }
 
 /* Lightest font weight.
- * @example
- *     <p class="fw-1">Things should be what they are</p>
  */
 .fw-1 {
   font-weight: 100;
 }
-/*
- * @example
- *     <p class="fw-2">Things should be what they are</p>
- */
 .fw-2 {
   font-weight: 200;
 }
-/*
- * @example
- *     <p class="fw-3">Things should be what they are</p>
- */
 .fw-3 {
   font-weight: 300;
 }
-/*
- * @example
- *     <p class="fw-4">Things should be what they are</p>
- */
 .fw-4 {
   font-weight: 400;
 }
-/*
- * @example
- *     <p class="fw-5">Things should be what they are</p>
- */
 .fw-5 {
   font-weight: 500;
 }
-/*
- * @example
- *     <p class="fw-6">Things should be what they are</p>
- */
 .fw-6 {
   font-weight: 600;
 }
-/*
- * @example
- *     <p class="fw-7">Things should be what they are</p>
- */
 .fw-7 {
   font-weight: 700;
 }
-/*
- * @example
- *     <p class="fw-8">Things should be what they are</p>
- */
 .fw-8 {
   font-weight: 800;
 }
 /* Heaviest font weight.
- * @example
- *     <p class="fw-9">Things should be what they are</p>
  */
 .fw-9 {
   font-weight: 900;
@@ -245,16 +176,12 @@
  */
 
 /* Normal styling, typically roman.
- * @example
- *     <p class="fs-normal">Things should be what they are</p>
  */
 .fs-normal {
   font-style: normal;
 }
 
 /* Italic or slanted styling, depend on the font.
- * @example
- *     <p class="fs-italic">Things should be what they are</p>
  */
 .fs-italic {
   font-style: italic;
@@ -262,16 +189,12 @@
 
 
 /* Small caps variant
- * @example
- *     <p class="fv-sc">Things should be what they are</p>
  */
 .fv-sc {
   font-variant: small-caps;
 }
 
 /* Normal variant
- * @example
- *     <p class="fv-normal">Things should be what they are</p>
  */
 .fv-normal {
   font-variant: normal;
@@ -283,22 +206,16 @@
  * @group:text-align
  */
 /* Right alignment
- * @example
- *     <p class="w-100 tr">Things should be what they are</p>
  */
 .tr {
   text-align: right;
 }
 /* Center-aligned text.
- * @example
- *     <p class="w-100 tc">Things should be what they are</p>
  */
 .tc {
   text-align: center;
 }
 /* Left-aligned text.
- * @example
- *     <p class="w-100 tl">Things should be what they are</p>
  */
 .tl {
   text-align: left;
@@ -390,36 +307,23 @@
 
 /* Maximum widths useful for text blocks.
  *
- * @group:measure Measure/Text Width
+ * @group:measure:Measure/Text Width
  */
 
 /* A standard text width useful for any occassion. This should provide a comfortable reading experience for any font and
  * size.
- *
- * @example
- *     <p class="measure">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </p>
  */
 .measure {
   max-width: var(--tw);
 }
 
 /* A slighter wider, but still readable width.
- * @example
- *     <p class="measure-wide">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </p>
  */
 .measure-wide {
   max-width: var(--tw-wide);
 }
 
 /* A slighter narrower, but still readable width.
- * @example
- *     <p class="measure-narrow">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </p>
  */
 .measure-narrow {
   max-width: var(--tw-narrow);
@@ -431,11 +335,6 @@
  */
 
 /* Set reasonable  typography for some text, namely, setting {measure} and {lh-copy} at the same time.
- *
- * @example
- *     <div class="p">
- *       A core tenet of design is that same should be same, while different be then different. Meaning: if two elements are intended to be the same sort of thing, or reference the same sort of information, they should have clear consonance and harmony.  Conversely, if two elements are unrelated, they should be quite clearly different.
- *     </div>
  */
 .p {
   max-width: var(--tw);
@@ -443,22 +342,16 @@
 }
 
 /* Shorthand for a bold font.
- * @example
- *     <p class="b">Things should be what they are</p>
  */
 .b {
   font-weight: bold;
 }
 /* Shorthand for small-caps
- * @example
- *     <p class="sc">Things should be what they are</p>
  */
 .sc {
   font-variant: small-caps;
 }
 /* Shorthand for italic
- * @example
- *     <p class="i">Things should be what they are</p>
  */
 .i {
   font-style: italic;

@@ -1,5 +1,6 @@
 /* This attempts to make all browsers consistent where there are known differences that matter
  * or to address bugs in certain browsers.
+ * @category:consistency-and-bugs
  */
 
 /* Sets `box-sizing` to a more  reasonable and default with more predictable and desirable behavior

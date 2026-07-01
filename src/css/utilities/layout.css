@@ -6,7 +6,7 @@
 /* Various `display` values.
  *
  * @group:display
- * @see:class-category:flex
+ * @see:category:flex
  */
 .db {
   display: block;
@@ -24,8 +24,8 @@
 /* General overflow classes.
  *
  * @group:overflow
- * @see:class-group:overflow-x
- * @see:class-group:overflow-y
+ * @see:group:overflow-x
+ * @see:group:overflow-y
  */
 .overflow-visible {
   overflow: visible;
@@ -45,9 +45,9 @@
 
 /* General horizontal/x-axis overflow classes.
  *
- * @group:overflow-x Horizontal Overflow
- * @see:class-group:overflow
- * @see:class-group:overflow-y
+ * @group:overflow-x:Horizontal Overflow
+ * @see:group:overflow
+ * @see:group:overflow-y
  */
 .overflow-x-visible {
   overflow-x: visible;
@@ -66,9 +66,9 @@
 }
 /* General vertical/y-axis overflow classes.
  *
- * @group:overflow-y Vertical Overflow
- * @see:class-group:overflow
- * @see:class-group:overflow-x
+ * @group:overflow-y:Vertical Overflow
+ * @see:group:overflow
+ * @see:group:overflow-x
  */
 .overflow-y-visible {
   overflow-y: visible;

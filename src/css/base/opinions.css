@@ -1,6 +1,7 @@
 /* This applies some default styles that are a matter of taste/opinion, and not so much addressing
  * bugs or inconsistent behavior between browsers.  BLOK will assume these are set, and they
  * do apply to all elements when BLOK's CSS is included.
+ * @category:opinions
  */
 
 /* We want to support both light and dark color schemes */

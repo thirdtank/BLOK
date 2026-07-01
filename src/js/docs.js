@@ -12,7 +12,8 @@ const __dirname = path.dirname(__filename)
 const siteDir     = path.join(__dirname, "../site")
 const ejsDir      = path.join(__dirname, "../ejs")
 const cssPath     = path.join(__dirname, "../../dist/blok.css")
-const propsDir    = path.join(__dirname, "../css/base/properties") // Fixed this
+const propsDir    = path.join(__dirname, "../css/base/properties")
+const cssDir      = path.join(__dirname, "../css")
 const outputDir   = path.join(__dirname, "../../blok.brutrb.com")
 const layoutPath  = path.join(ejsDir, "layout.ejs")
 const docsTplPath = path.join(ejsDir, "docs.ejs")
@@ -271,6 +272,346 @@ function propertiesToMarkdown(pageData) {
   return markdown
 }
 
+function humanize(value) {
+  return value
+    .split("-")
+    .map((word) => capitalize(word))
+    .join(" ")
+}
+
+function parseReferenceRule(line, node, filePath) {
+  const rule = line.trim()
+  const keyMatch = rule.match(/^@([a-z0-9-]+):/)
+
+  if (!keyMatch) {
+    docsError(`has invalid documentation rule "${rule}"`, node, filePath)
+  }
+
+  const key = keyMatch[1]
+  if (!["category", "group", "scale", "see"].includes(key)) {
+    docsError(`uses unsupported documentation rule @${key}`, node, filePath)
+  }
+
+  const rest = rule.slice(key.length + 2)
+
+  if (["category", "group", "scale"].includes(key)) {
+    const match = rest.match(/^([a-z0-9-]+)(?::(.*))?$/)
+    if (!match) {
+      docsError(`has invalid @${key} rule "${rule}"`, node, filePath)
+    }
+
+    const [, name, title] = match
+    return {
+      key: key,
+      name: name,
+      title: title?.trim() || humanize(name),
+    }
+  }
+
+  const seeMatch = rest.match(/^([^:]+):(.+)$/)
+  if (!seeMatch) {
+    docsError(`has invalid @see rule "${rule}"`, node, filePath)
+  }
+
+  const [, ref, subref] = seeMatch
+  if (["category", "group", "scale"].includes(ref) && !subref.match(/^[a-z0-9-]+$/)) {
+    docsError(`has invalid @see:${ref} subref "${subref}"`, node, filePath)
+  }
+
+  return {
+    key: "see",
+    ref: ref,
+    subref: subref,
+  }
+}
+
+function parseReferenceComment(node, filePath) {
+  const normalized = normalizeComment(node?.text ?? "")
+  const docLines = []
+  const rules = []
+
+  normalized.split("\n").forEach((line) => {
+    const trimmed = line.trim()
+
+    if (trimmed.startsWith("@")) {
+      rules.push(parseReferenceRule(trimmed, node, filePath))
+    }
+    else {
+      docLines.push(line)
+    }
+  })
+
+  return {
+    doc: docLines.join("\n").trim(),
+    rules: rules,
+  }
+}
+
+function inlineSeeMarkdown(ref, subref, references, node, filePath) {
+  if (["category", "group", "scale"].includes(ref)) {
+    const reference = references?.[ref]?.get(subref)
+    if (!reference) {
+      docsError(`references unknown @see:${ref}:${subref}`, node, filePath)
+    }
+    return `[${reference.title}](${reference.href})`
+  }
+
+  return `[${ref}](${subref})`
+}
+
+function referenceDocToMarkdown(comment, references, node, filePath) {
+  if (!comment) return ""
+
+  let doc = comment.doc.replace(/\{@see:([^:}]+):([^}]+)\}/g, (_match, ref, subref) => {
+    return inlineSeeMarkdown(ref, subref, references, node, filePath)
+  })
+
+  if (doc.match(/\{@see:[^}]+\}/)) {
+    docsError("has invalid inline @see reference", node, filePath)
+  }
+
+  const seeRules = comment.rules.filter((rule) => rule.key === "see")
+  if (seeRules.length > 0) {
+    const links = seeRules.map((rule) => inlineSeeMarkdown(rule.ref, rule.subref, references, node, filePath))
+    doc = `${doc}\n\nSee also: ${links.join(", ")}`.trim()
+  }
+
+  return doc
+}
+
+function ruleClassNames(rule) {
+  const names = []
+  const seen = new Set()
+  const matches = rule.selector?.matchAll(/\.(-?[_a-zA-Z]+[_a-zA-Z0-9-]*)/g) ?? []
+
+  for (const match of matches) {
+    if (!seen.has(match[1])) {
+      names.push(match[1])
+      seen.add(match[1])
+    }
+  }
+
+  return names
+}
+
+function parseReferenceFile(filePath, directory) {
+  const content = fs.readFileSync(filePath, "utf8")
+  const ast = postcss.parse(content, { from: filePath })
+  const nodes = ast.nodes ?? []
+  const firstNode = nodes.find((node) => node.type !== "comment" || normalizeComment(node.text) !== "")
+
+  if (firstNode?.type !== "comment") {
+    docsError("must start with a documentation comment", firstNode, filePath)
+  }
+
+  const pageComment = parseReferenceComment(firstNode, filePath)
+  const categoryRules = pageComment.rules.filter((rule) => rule.key === "category")
+  if (categoryRules.length !== 1) {
+    docsError("must define exactly one @category rule in its top-level comment", firstNode, filePath)
+  }
+
+  const sections = []
+  const ungroupedRules = []
+  const page = {
+    directory: directory,
+    sourcePath: filePath,
+    fileName: path.basename(filePath),
+    basename: path.basename(filePath, ".css"),
+    category: categoryRules[0],
+    pageComment: pageComment,
+    sections: sections,
+    ungroupedRules: ungroupedRules,
+  }
+  let currentSection = null
+  let pendingRuleComment = null
+
+  nodes.forEach((node) => {
+    if (node === firstNode) return
+
+    if (node.type === "comment") {
+      const comment = parseReferenceComment(node, filePath)
+      const groupRules = comment.rules.filter((rule) => rule.key === "group" || rule.key === "scale")
+      const categoryRules = comment.rules.filter((rule) => rule.key === "category")
+
+      if (categoryRules.length > 0) {
+        docsError("uses @category outside the top-level comment", node, filePath)
+      }
+
+      if (groupRules.length > 1) {
+        docsError("defines more than one @group/@scale rule", node, filePath)
+      }
+
+      if (groupRules.length === 1) {
+        currentSection = {
+          kind: groupRules[0].key,
+          name: groupRules[0].name,
+          title: groupRules[0].title,
+          comment: comment,
+          sourceNode: node,
+          rules: [],
+        }
+        sections.push(currentSection)
+        pendingRuleComment = null
+      }
+      else {
+        pendingRuleComment = comment
+      }
+
+      return
+    }
+
+    if (node.type !== "rule" && node.type !== "atrule") {
+      pendingRuleComment = null
+      return
+    }
+
+    if (directory !== "base" && !currentSection) {
+      docsError("must appear after a @group or @scale comment", node, filePath)
+    }
+
+    const entry = {
+      selector: node.selector ?? node.name,
+      classNames: node.type === "rule" ? ruleClassNames(node) : [],
+      css: node.toString().trim(),
+      comment: pendingRuleComment,
+      sourceNode: node,
+    }
+
+    if (currentSection) {
+      currentSection.rules.push(entry)
+    }
+    else {
+      ungroupedRules.push(entry)
+    }
+
+    pendingRuleComment = null
+  })
+
+  return page
+}
+
+function referenceDirectoryTitle(name) {
+  return humanize(name)
+}
+
+function getReferenceData(rootDir) {
+  const order = ["base", "components", "utilities"]
+  const directories = order.map((name) => ({
+    name: name,
+    title: referenceDirectoryTitle(name),
+    pages: [],
+  }))
+
+  directories.forEach((directory) => {
+    const directoryPath = path.join(rootDir, directory.name)
+    if (!fs.existsSync(directoryPath)) return
+
+    fs.readdirSync(directoryPath, { withFileTypes: true }).forEach((entry) => {
+      if (!entry.isFile() || !entry.name.endsWith(".css") || entry.name === "index.css") return
+
+      directory.pages.push(parseReferenceFile(path.join(directoryPath, entry.name), directory.name))
+    })
+
+    directory.pages.sort((a, b) => a.category.title.localeCompare(b.category.title))
+  })
+
+  return directories
+}
+
+function referenceHref(page) {
+  return `/docs/reference/${page.directory}/${page.basename}.html`
+}
+
+function referenceIndexHref(directory) {
+  return `/docs/reference/${directory.name}/index.html`
+}
+
+function buildReferenceIndex(directories) {
+  const references = {
+    category: new Map(),
+    group: new Map(),
+    scale: new Map(),
+  }
+
+  directories.forEach((directory) => {
+    directory.pages.forEach((page) => {
+      if (references.category.has(page.category.name)) {
+        docsError(`defines duplicate @category:${page.category.name}`, null, page.sourcePath)
+      }
+
+      references.category.set(page.category.name, {
+        title: page.category.title,
+        href: referenceHref(page),
+      })
+
+      page.sections.forEach((section) => {
+        if (references[section.kind].has(section.name)) {
+          docsError(`defines duplicate @${section.kind}:${section.name}`, section.sourceNode, page.sourcePath)
+        }
+
+        references[section.kind].set(section.name, {
+          title: section.title,
+          href: `${referenceHref(page)}#${slugify(section.title)}`,
+        })
+      })
+    })
+  })
+
+  return references
+}
+
+function classHeading(entry) {
+  if (entry.classNames.length > 0) {
+    return entry.classNames.map((name) => `\`.${name}\``).join(", ")
+  }
+
+  return `\`${entry.selector}\``
+}
+
+function referenceRuleToMarkdown(entry, references, filePath) {
+  let markdown = `### ${classHeading(entry)}\n\n`
+  const doc = referenceDocToMarkdown(entry.comment, references, entry.sourceNode, filePath)
+
+  if (doc) {
+    markdown += `${doc}\n\n`
+  }
+
+  markdown += `\`\`\`css\n${entry.css}\n\`\`\`\n\n`
+  return markdown
+}
+
+function referencePageToMarkdown(page, references) {
+  let markdown = `# ${page.category.title}\n\n`
+  const pageDoc = referenceDocToMarkdown(page.pageComment, references, null, page.sourcePath)
+
+  if (pageDoc) {
+    markdown += `${pageDoc}\n\n`
+  }
+
+  page.ungroupedRules.forEach((entry) => {
+    markdown += referenceRuleToMarkdown(entry, references, page.sourcePath)
+  })
+
+  page.sections.forEach((section) => {
+    markdown += `## ${section.title}\n\n`
+    const sectionDoc = referenceDocToMarkdown(section.comment, references, section.sourceNode, page.sourcePath)
+
+    if (sectionDoc) {
+      markdown += `${sectionDoc}\n\n`
+    }
+
+    section.rules.forEach((entry) => {
+      markdown += referenceRuleToMarkdown(entry, references, page.sourcePath)
+    })
+  })
+
+  return markdown
+}
+
+function emptyReferenceMarkdown(directory) {
+  return `# ${directory.title}\n\n`
+}
+
 // Derive a title from the markdown source: first H1, else the file name.
 function deriveTitle(markdown, sourcePath) {
   const match = markdown.match(/^#\s+(.+)$/m)
@@ -361,17 +702,30 @@ function generate() {
   const docsTpl = fs.readFileSync(docsTplPath, "utf8")
   let nav = loadNav()
 
-  // Generate Custom Properties pages and update nav
+  // Generate Custom Properties and CSS reference nav sections.
   const propPages = getPropertiesData(propsDir)
   const propLinks = propPages.map((page) => ({
     text: page.title,
     href: `/docs/properties/${page.id}.html`,
   }))
+  const referenceDirectories = getReferenceData(cssDir)
+  const references = buildReferenceIndex(referenceDirectories)
+  const referenceSections = referenceDirectories.map((directory) => ({
+    heading: directory.title,
+    links: directory.pages.length > 0 ? directory.pages.map((page) => ({
+      text: page.category.title,
+      href: referenceHref(page),
+    })) : [{
+      text: "Overview",
+      href: referenceIndexHref(directory),
+    }],
+  }))
 
+  nav.sections = nav.sections.filter((section) => section.heading !== "Reference")
   nav.sections.splice(1, 0, {
     heading: "Custom Properties",
     links: propLinks,
-  })
+  }, ...referenceSections)
 
   // Process properties pages as if they were markdown files in siteDir
   propPages.forEach((page) => {
@@ -397,6 +751,53 @@ function generate() {
 
     fs.writeFileSync(outputPath, html)
     console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
+  })
+
+  referenceDirectories.forEach((directory) => {
+    if (directory.pages.length === 0) {
+      const relative = `docs/reference/${directory.name}/index.md`
+      const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
+      ensureDir(path.dirname(outputPath))
+
+      const markdown = emptyReferenceMarkdown(directory)
+      const rendered = renderMarkdown(markdown)
+      const currentPath = urlForOutput(outputPath)
+      const html = ejs.render(docsTpl, {
+        title: directory.title,
+        blokCss: blokCssHref,
+        stylesCss: stylesCssHref,
+        body: rendered.html,
+        toc: rendered.toc,
+        nav: nav,
+        currentPath: currentPath,
+      })
+
+      fs.writeFileSync(outputPath, html)
+      console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
+      return
+    }
+
+    directory.pages.forEach((page) => {
+      const relative = `docs/reference/${directory.name}/${page.basename}.md`
+      const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
+      ensureDir(path.dirname(outputPath))
+
+      const markdown = referencePageToMarkdown(page, references)
+      const rendered = renderMarkdown(markdown)
+      const currentPath = urlForOutput(outputPath)
+      const html = ejs.render(docsTpl, {
+        title: page.category.title,
+        blokCss: blokCssHref,
+        stylesCss: stylesCssHref,
+        body: rendered.html,
+        toc: rendered.toc,
+        nav: nav,
+        currentPath: currentPath,
+      })
+
+      fs.writeFileSync(outputPath, html)
+      console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
+    })
   })
 
   collectFiles(siteDir).forEach((sourcePath) => {

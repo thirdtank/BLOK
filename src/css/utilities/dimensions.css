@@ -120,7 +120,7 @@
   width: auto;
 }
 /* Numeric/fixed maximum widths.
- * @grouping:max-width
+ * @group:max-width
  */
 .mw-1 {
   max-width: var(--size-1);
@@ -147,7 +147,7 @@
   max-width: var(--size-8);
 }
 /* Percentage-based maximum widths.
- * @grouping:max-width-percent
+ * @group:max-width-percent
  */
 .mw-10 {
   max-width: 10%;
@@ -445,7 +445,7 @@
   height: auto;
 }
 /* Numeric/fixed maximum heights.
- * @grouping:max-height
+ * @group:max-height
  */
 .max-height-1 {
   max-height: var(--size-1);
@@ -472,7 +472,7 @@
   max-height: var(--size-8);
 }
 /* Percentage-based maximum heights.
- * @grouping:max-height-percent
+ * @group:max-height-percent
  */
 .max-height-10 {
   max-height: 10%;
