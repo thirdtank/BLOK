@@ -127,6 +127,16 @@ function formatDeclaration(node) {
   return definition.endsWith(";") ? definition : `${definition};`
 }
 
+function parsePageDocFile(filePath) {
+  if (!fs.existsSync(filePath)) return ""
+
+  const content = fs.readFileSync(filePath, "utf8")
+  const ast = postcss.parse(content, { from: filePath })
+  const firstNode = ast.nodes.find((node) => node.type !== "comment" || cleanDoc(node.text) !== "")
+
+  return firstNode?.type === "comment" ? cleanDoc(firstNode.text) : ""
+}
+
 function parsePropertiesFile(filePath) {
   const content = fs.readFileSync(filePath, "utf8")
   const ast = postcss.parse(content, { from: filePath })
@@ -200,6 +210,7 @@ function getPropertiesData(propertiesDir) {
       pages.push({
         id: entry.name,
         title: entry.name.charAt(0).toUpperCase() + entry.name.slice(1),
+        pageDoc: parsePageDocFile(path.join(fullPath, "index.css")),
         subsections: subsections,
       })
     } else if (entry.name.endsWith(".css")) {
@@ -209,6 +220,7 @@ function getPropertiesData(propertiesDir) {
         pages.push({
           id: id,
           title: id.charAt(0).toUpperCase() + id.slice(1),
+          pageDoc: "",
           subsections: [{ fileName: entry.name, data }],
         })
       }
@@ -224,6 +236,10 @@ function capitalize(word) {
 
 function propertiesToMarkdown(pageData) {
   let markdown = `# ${pageData.title}\n\n`
+
+  if (pageData.pageDoc) {
+    markdown += `${pageData.pageDoc}\n\n`
+  }
 
   pageData.subsections.forEach((sub, _index, array) => {
     const { data } = sub
