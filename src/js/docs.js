@@ -4,6 +4,7 @@ import { fileURLToPath } from "url"
 import { Marked }        from "marked"
 import postcss           from "postcss"
 import ejs               from "ejs"
+import { highlight }    from "./highlight.js"
 
 
 const __filename = fileURLToPath(import.meta.url)
@@ -654,6 +655,11 @@ function renderMarkdown(markdown) {
         const text = this.parser.parseInline(token.tokens)
         return `<h${token.depth} id="${token.headingId}">${text}</h${token.depth}>\n`
       },
+      code(token) {
+        const lang = (token.lang || "").trim()
+        const langClass = lang ? ` class="language-${lang}"` : ""
+        return `<pre><code${langClass}>${highlight(token.text, lang)}</code></pre>\n`
+      },
     },
   })
 
@@ -669,6 +675,19 @@ function ensureDir(dir) {
 // Output path (absolute URL) for a generated page, eg "/docs/index.html".
 function urlForOutput(outputPath) {
   return "/" + path.relative(outputDir, outputPath).split(path.sep).join("/")
+}
+
+// The eyebrow above a page's title is the nav section that links to it.
+function findEyebrow(nav, currentPath) {
+  const base = currentPath.split("#")[0]
+
+  for (const section of nav.sections) {
+    if (section.links.some((link) => link.href.split("#")[0] === base)) {
+      return section.heading
+    }
+  }
+
+  return ""
 }
 
 // Files under docs/ use the three-column documentation template.
@@ -748,6 +767,7 @@ function generate() {
       toc: rendered.toc,
       nav: nav,
       currentPath: currentPath,
+      eyebrow: findEyebrow(nav, currentPath),
     }
 
     const template = isDocsPage(relative) ? docsTpl : layout
@@ -774,6 +794,7 @@ function generate() {
         toc: rendered.toc,
         nav: nav,
         currentPath: currentPath,
+        eyebrow: findEyebrow(nav, currentPath),
       })
 
       fs.writeFileSync(outputPath, html)
@@ -797,6 +818,7 @@ function generate() {
         toc: rendered.toc,
         nav: nav,
         currentPath: currentPath,
+        eyebrow: findEyebrow(nav, currentPath),
       })
 
       fs.writeFileSync(outputPath, html)
@@ -823,6 +845,7 @@ function generate() {
         toc: rendered.toc,
         nav: nav,
         currentPath: currentPath,
+        eyebrow: findEyebrow(nav, currentPath),
       }
 
       const template = isDocsPage(relative) ? docsTpl : layout

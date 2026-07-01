@@ -36,6 +36,9 @@
       </nav>
 
       <article>
+        <% if (typeof eyebrow !== "undefined" && eyebrow) { %>
+        <p class="eyebrow"><%= eyebrow %></p>
+        <% } %>
         <%- body %>
       </article>
 
