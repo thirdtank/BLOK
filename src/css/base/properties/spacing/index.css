@@ -1,3 +1,7 @@
+/* Provides a small set of spacings to be used for padding, margin, widths, heights, etc.  These
+ * should all generally work well together and maintain a visual rhythm.  Some are algorithmically
+ * derived, others are hand-crafted.  You can override as needed.
+ */
 @import "border-radius.css";
 @import "border-width.css";
 @import "sizes.css";

@@ -2,6 +2,7 @@ import fs                from "fs"
 import path              from "path"
 import { fileURLToPath } from "url"
 import { Marked }        from "marked"
+import postcss           from "postcss"
 import ejs               from "ejs"
 
 
@@ -45,57 +46,136 @@ function slugify(text) {
     .replace(/^-+|-+$/g, "")
 }
 
-function parseRule(text, ruleName) {
-  const regex = new RegExp(`@${ruleName}:([a-z0-9-]+)`, "i")
-  const match = text.match(regex)
-  return match ? match[1] : null
+const atRuleConfig = {
+  file: {
+    visibility: ["private"],
+  },
+  property: {
+    customization: ["recommended", "ok", "discouraged", "disclosure"],
+  },
 }
 
-function cleanDoc(text) {
+function nodeLocation(node, filePath) {
+  if (!node?.source?.start) return filePath
+
+  return `${filePath}:${node.source.start.line}:${node.source.start.column}`
+}
+
+function docsError(message, node, filePath) {
+  throw new Error(`${nodeLocation(node, filePath)} ${message}`)
+}
+
+function normalizeComment(text) {
   if (!text) return ""
+
   return text
     .split("\n")
     .map((line) => line.replace(/^\s*\*\s?/, "").replace(/\s*\*\s?$/, ""))
     .join("\n")
-    .replace(/@\w+:[a-z0-9-]+\s*/gi, "")
     .trim()
+}
+
+function parseDocRules(text, kind, node, filePath) {
+  const normalized = normalizeComment(text)
+  const allowed = atRuleConfig[kind]
+  const rules = {}
+  const ruleMatches = normalized.matchAll(/@\S+/g)
+
+  for (const match of ruleMatches) {
+    const token = match[0]
+    const rule = token.match(/^@([a-z0-9-]+):([a-z0-9-]+)$/)
+
+    if (!rule) {
+      docsError(`has invalid documentation rule "${token}"`, node, filePath)
+    }
+
+    const [, key, value] = rule
+    if (!allowed[key]) {
+      docsError(`uses @${key}, which is not allowed on ${kind} comments`, node, filePath)
+    }
+
+    if (!allowed[key].includes(value)) {
+      docsError(`uses unsupported @${key}:${value}`, node, filePath)
+    }
+
+    if (rules[key] != null) {
+      docsError(`defines @${key} more than once`, node, filePath)
+    }
+
+    rules[key] = value
+  }
+
+  return rules
+}
+
+function cleanDoc(text) {
+  return normalizeComment(text)
+    .replace(/@([a-z0-9-]+):([a-z0-9-]+)\s*/g, "")
+    .trim()
+}
+
+function previousComment(nodes, targetNode) {
+  const index = nodes.indexOf(targetNode)
+  if (index < 1) return null
+
+  const previous = nodes[index - 1]
+  return previous?.type === "comment" ? previous : null
+}
+
+function formatDeclaration(node) {
+  const definition = node.toString().trim()
+  return definition.endsWith(";") ? definition : `${definition};`
 }
 
 function parsePropertiesFile(filePath) {
   const content = fs.readFileSync(filePath, "utf8")
-  const rootMatch = content.match(/([\s\S]*?)\s*:root\s*\{/)
-  if (!rootMatch) return null
+  const ast = postcss.parse(content, { from: filePath })
+  const rootRules = []
 
-  let fileDoc = ""
-  const commentMatch = rootMatch[1].match(/\/\*([\s\S]*?)\*\//)
-  if (commentMatch) {
-    fileDoc = commentMatch[1].trim()
-  }
-
-  const visibility = parseRule(fileDoc, "visibility")
-  const properties = []
-  const rootBodyMatch = content.match(/:root\s*\{([\s\S]*?)\}/)
-  if (rootBodyMatch) {
-    const body = rootBodyMatch[1]
-    const propRegex = /\/\*([\s\S]*?)\*\/\s*(--[\w-]+:\s*[^]+)/g
-    let match
-    while ((match = propRegex.exec(body)) !== null) {
-      const doc = match[1].trim()
-      const definition = match[2].trim()
-      const customization = parseRule(doc, "customization")
-
-      properties.push({
-        name: definition.split(":")[0],
-        doc: cleanDoc(doc),
-        definition: definition,
-        customization: customization,
-      })
+  ast.walkRules((rule) => {
+    if (rule.selector.trim() === ":root") {
+      rootRules.push(rule)
     }
+  })
+
+  if (rootRules.length === 0) return null
+
+  if (rootRules.length > 1) {
+    docsError("must contain exactly one :root rule", rootRules[1], filePath)
   }
+
+  const rootRule = rootRules[0]
+  const fileComment = previousComment(rootRule.parent.nodes, rootRule)
+  const fileRules = parseDocRules(fileComment?.text ?? "", "file", fileComment, filePath)
+  const properties = []
+  let propertyComment = null
+
+  rootRule.nodes.forEach((node) => {
+    if (node.type === "comment") {
+      propertyComment = node
+      return
+    }
+
+    if (node.type !== "decl" || !node.prop.startsWith("--")) {
+      propertyComment = null
+      return
+    }
+
+    const propertyRules = parseDocRules(propertyComment?.text ?? "", "property", propertyComment, filePath)
+
+    properties.push({
+      name: node.prop,
+      doc: cleanDoc(propertyComment?.text ?? ""),
+      definition: formatDeclaration(node),
+      customization: propertyRules.customization ?? null,
+    })
+
+    propertyComment = null
+  })
 
   return {
-    fileDoc: cleanDoc(fileDoc),
-    visibility: visibility,
+    fileDoc: cleanDoc(fileComment?.text ?? ""),
+    visibility: fileRules.visibility ?? null,
     properties: properties,
   }
 }

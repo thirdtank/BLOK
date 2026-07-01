@@ -15,5 +15,46 @@
    * @customization:ok
    */
   --ls-base: 0rem;
+
+  /* Letter spacing for `--fs-0`.
+   * @customization:discouraged
+   */
+  --ls-0: calc(var(--ls-base) + (var(--fs-0) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-1`.
+   * @customization:discouraged
+   */
+  --ls-1: calc(var(--ls-base) + (var(--fs-1) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-2`.
+   * @customization:discouraged
+   */
+  --ls-2: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-3`.
+   * @customization:discouraged
+   */
+  --ls-3: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-4`.
+   * @customization:discouraged
+   */
+  --ls-4: calc(var(--ls-base) + (var(--fs-4) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-5`.
+   * @customization:discouraged
+   */
+  --ls-5: calc(var(--ls-base) + (var(--fs-5) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-6`.
+   * @customization:discouraged
+   */
+  --ls-6: calc(var(--ls-base) + (var(--fs-6) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-7`.
+   * @customization:discouraged
+   */
+  --ls-7: calc(var(--ls-base) + (var(--fs-7) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-8`.
+   * @customization:discouraged
+   */
+  --ls-8: calc(var(--ls-base) + (var(--fs-8) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-9`.
+   * @customization:discouraged
+   */
+  --ls-9: calc(var(--ls-base) + (var(--fs-9) - var(--fs-2)) * var(--ls-rate));
 }
 

@@ -1,3 +1,8 @@
+/* Typography properties to manage fonts, sizes, leading, tracking, text width and more.
+ * The type scale is algorithmically derived and provides a wide variety of sizes for you to use.
+ * There are also line heights and tracking derived from this font scale to ensure that text at any size
+ * is readable.
+ */
 @import "font-families.css";
 @import "font-size.css";
 @import "leading.css";

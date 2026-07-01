@@ -1,2 +1,15 @@
+/* Color palette of 14 colors: a brand/main color, a neutral, and then 12 standard colors.
+ * The palette is not hand-crafted, but heavily algorithmic.
+ *
+ * Each of the 12 standards
+ * colors has a curated base color. The brand color has a default, but is intended to be overridden.  THe
+ * neutral/gray is derived from the brand color.
+ *
+ * Each of the 14 base colors has derived light/dark shades that are then used to create a set of 11
+ * shades for each color.  The darkest is intended to be near black, the lightest near-white.
+ *
+ * The simplest way to customize the palette is to modify the base colors and allow the derived custom
+ * properties to work.
+ */
 @import "base-colors.css";
 @import "palette.css";

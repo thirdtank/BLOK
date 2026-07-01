@@ -1,5 +1,12 @@
 @layer blok-base, blok-components, blok-utilties;
 @layer blok-base{
+/* Typography properties to manage fonts, sizes, leading, tracking, text width and more.
+ * The type scale is algorithmically derived and provides a wide variety of sizes for you to use.
+ * There are also line heights and tracking derived from this font scale to ensure that text at any size
+ * is readable.
+ */
+}
+@layer blok-base{
 /* Font families */
 :root {
   /* Sans-serif font.
@@ -144,6 +151,47 @@
    * @customization:ok
    */
   --ls-base: 0rem;
+
+  /* Letter spacing for `--fs-0`.
+   * @customization:discouraged
+   */
+  --ls-0: calc(var(--ls-base) + (var(--fs-0) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-1`.
+   * @customization:discouraged
+   */
+  --ls-1: calc(var(--ls-base) + (var(--fs-1) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-2`.
+   * @customization:discouraged
+   */
+  --ls-2: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-3`.
+   * @customization:discouraged
+   */
+  --ls-3: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-4`.
+   * @customization:discouraged
+   */
+  --ls-4: calc(var(--ls-base) + (var(--fs-4) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-5`.
+   * @customization:discouraged
+   */
+  --ls-5: calc(var(--ls-base) + (var(--fs-5) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-6`.
+   * @customization:discouraged
+   */
+  --ls-6: calc(var(--ls-base) + (var(--fs-6) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-7`.
+   * @customization:discouraged
+   */
+  --ls-7: calc(var(--ls-base) + (var(--fs-7) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-8`.
+   * @customization:discouraged
+   */
+  --ls-8: calc(var(--ls-base) + (var(--fs-8) - var(--fs-2)) * var(--ls-rate));
+  /* Letter spacing for `--fs-9`.
+   * @customization:discouraged
+   */
+  --ls-9: calc(var(--ls-base) + (var(--fs-9) - var(--fs-2)) * var(--ls-rate));
 }
 }
 @layer blok-base{
@@ -166,6 +214,12 @@
    */
   --tw-narrow: 50ch;
 }
+}
+@layer blok-base{
+/* Provides a small set of spacings to be used for padding, margin, widths, heights, etc.  These
+ * should all generally work well together and maintain a visual rhythm.  Some are algorithmically
+ * derived, others are hand-crafted.  You can override as needed.
+ */
 }
 @layer blok-base{
 /* Border radiuses. This scale is currently based on the border-widths */
@@ -295,6 +349,21 @@
    */
   --sp-8: calc(var(--sp-6) * 2);
 }
+}
+@layer blok-base{
+/* Color palette of 14 colors: a brand/main color, a neutral, and then 12 standard colors.
+ * The palette is not hand-crafted, but heavily algorithmic.
+ *
+ * Each of the 12 standards
+ * colors has a curated base color. The brand color has a default, but is intended to be overridden.  THe
+ * neutral/gray is derived from the brand color.
+ *
+ * Each of the 14 base colors has derived light/dark shades that are then used to create a set of 11
+ * shades for each color.  The darkest is intended to be near black, the lightest near-white.
+ *
+ * The simplest way to customize the palette is to modify the base colors and allow the derived custom
+ * properties to work.
+ */
 }
 @layer blok-base{
 /* The core colors available to the app.  The palette consists of a brand color, which can be anything, a
@@ -758,7 +827,7 @@ body {
   font-family: var(--body-font);
   font-size: var(--fs-2);
   line-height: var(--lh-2);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-2);
 	margin: 0;
 }
 
@@ -767,42 +836,42 @@ body {
 h1 {
   font-size: var(--fs-7);
   line-height: var(--lh-7);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-7) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-7);
   font-weight: 700;
 }
 /* h2 should be somewhat bold and at font-size 6 */
 h2 {
   font-size: var(--fs-6);
   line-height: var(--lh-6);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-6) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-6);
   font-weight: 700;
 }
 /* h3 should be somewhat bold and at font-size 5 */
 h3 {
   font-size: var(--fs-5);
   line-height: var(--lh-5);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-5) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-5);
   font-weight: 700;
 }
 /* h4 should be somewhat bold and at font-size 4 */
 h4 {
   font-size: var(--fs-4);
   line-height: var(--lh-4);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-4) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-4);
   font-weight: 700;
 }
 /* h5 should be somewhat bold and at font-size 3 */
 h5 {
   font-size: var(--fs-3);
   line-height: var(--lh-3);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-3);
   font-weight: 700;
 }
 /* h6 should be quite bold and at font-size 2 */
 h6 {
   font-size: var(--fs-2);
   line-height: var(--lh-2);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-2);
   font-weight: 900;
 }
 
@@ -823,7 +892,7 @@ code, kbd, samp, pre {
   font-family: var(--ff-mono);
   font-size: 1rem;
   line-height: var(--lh-2);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-2);
 }
 
 /* I can't think of a time we'd want <pre> contents blowing out their container */
