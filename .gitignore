@@ -22,3 +22,6 @@
 
 # tmp is nice to have, but not nice to check in.
 /tmp
+
+# Never to be checked in
+/dist
