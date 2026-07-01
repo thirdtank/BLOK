@@ -1,13 +1,34 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap");
+@font-face {
+  font-family: "GeneralSans";
+  src: url("fonts/GeneralSans-Variable.woff2") format("woff2"),
+       url("fonts/GeneralSans-Variable.woff") format("woff"),
+       url("fonts/GeneralSans-Variable.ttf") format("truetype");
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "GeneralSans-Italic";
+  src: url("fonts/GeneralSans-VariableItalic.woff2") format("woff2"),
+       url("fonts/GeneralSans-VariableItalic.woff") format("woff"),
+       url("fonts/GeneralSans-VariableItalic.ttf") format("truetype");
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: "MartianMono";
+  src: url("fonts/MartianMono-VariableFont.ttf") format("truetype");
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: italic;
+}
 
-/* ==========================================================================
-   Docs theme
-   Design tokens layered on top of BLOK's palette. The accent is derived from
-   the purple ramp so it stays in sync with the design system.
-   ========================================================================== */
-body.docs {
-  --font-ui: "Geist", var(--ff-sans);
-  --font-code: "Geist Mono", var(--ff-mono);
+:root {
+  --ff-sans: "GeneralSans", sans-serif;
+  --font-code: "MartianMono", var(--ff-mono);
+  --fs-base: 1.1rem;
+  --lh-body: 1.5;
 
   --accent: var(--purple-500);
   --accent-strong: var(--purple-600);
@@ -27,12 +48,14 @@ body.docs {
   --code-acc: var(--purple-200);
 
   --header-h: 3.5rem;
+}
+body.docs {
 
   display: flex;
   flex-direction: column;
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font-ui);
+  font-family: var(--ff-sans);
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -68,7 +91,6 @@ body.docs header {
   background: color-mix(in oklch, var(--bg) 82%, transparent);
   backdrop-filter: saturate(180%) blur(10px);
 
-  /* BLOK wordmark + swatch */
   a[rel="home"] {
     display: inline-flex;
     align-items: center;
@@ -78,15 +100,6 @@ body.docs header {
     letter-spacing: var(--ls-1);
     color: var(--ink);
     text-decoration: none;
-
-    &::before {
-      content: "";
-      width: 1.25rem;
-      height: 1.25rem;
-      border-radius: var(--br-2);
-      background: var(--accent);
-      box-shadow: 0 2px 5px color-mix(in oklch, var(--accent) 40%, transparent);
-    }
   }
 
   nav {
@@ -131,11 +144,15 @@ body.docs nav.sections {
   li > p {
     margin: var(--sp-4) var(--sp-2) var(--sp-1);
     font-family: var(--font-code);
-    font-size: var(--fs-0);
+    font-size: var(--fs-1);
     font-weight: 600;
     letter-spacing: var(--ls-6);
+    line-height: var(--lh-1);
     text-transform: uppercase;
     color: var(--faint);
+  }
+  li:has([aria-current]) > p {
+    color: var(--accent-strong);
   }
 
   > ul > li:first-child > p {
@@ -144,9 +161,10 @@ body.docs nav.sections {
 
   a {
     display: block;
-    padding: 0.3rem var(--sp-2);
+    padding: 0 var(--sp-2);
     border-radius: var(--br-2);
     font-size: var(--fs-1);
+    line-height: var(--lh-0);
     color: var(--muted);
     text-decoration: none;
 
@@ -166,8 +184,8 @@ body.docs nav.sections {
 
     &::before {
       content: "";
-      width: 0.25rem;
-      height: 0.875rem;
+      width: calc(var(--size-1) / 2);
+      height: var(--size-2);
       border-radius: var(--br-1);
       background: var(--accent);
     }
@@ -185,9 +203,10 @@ body.docs article {
     max-width: none;
     margin: 0 0 var(--sp-2);
     font-family: var(--font-code);
-    font-size: var(--fs-0);
+    font-size: var(--fs-1);
     font-weight: 600;
     letter-spacing: var(--ls-6);
+    line-height: var(--lh-1);
     text-transform: uppercase;
     color: var(--accent);
   }
@@ -201,7 +220,7 @@ body.docs article {
   }
 
   h2 {
-    margin: var(--sp-6) 0 var(--sp-2);
+    margin: var(--sp-4) 0 var(--sp-2);
     padding-bottom: var(--sp-2);
     border-bottom: 1px solid var(--border);
     font-size: var(--fs-4);
@@ -310,7 +329,7 @@ body.docs nav.toc {
   p:first-of-type {
     margin: 0 0 var(--sp-2);
     font-family: var(--font-code);
-    font-size: var(--fs-0);
+    font-size: var(--fs-1);
     font-weight: 600;
     letter-spacing: var(--ls-6);
     text-transform: uppercase;
