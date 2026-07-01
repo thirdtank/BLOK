@@ -20,11 +20,11 @@
   /* Fourth largest spacing.
    * @customization:discouraged
    */
-  --sp-5: calc(var(--sp-5) * 2);
+  --sp-5: calc(var(--sp-4) * 2);
   /* Third largest spacing.
    * @customization:discouraged
    */
-  --sp-6: calc(var(--sp-6) * 2);
+  --sp-6: calc(var(--sp-5) * 2);
   /* Second largest spacing.
    * @customization:discouraged
    */
