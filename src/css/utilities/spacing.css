@@ -1,5 +1,5 @@
 /* Spacing classes, used to add spaces around elements in various ways.  These are all based on
- * the {property-scale:spacing} properties.  Each has a nine-step scale with 0 being no spacing and 8
+ * the {@see:property-scale:spacing} properties.  Each has a nine-step scale with 0 being no spacing and 8
  * being the maximum.
  *
  * @category:spacings

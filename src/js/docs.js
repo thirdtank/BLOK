@@ -560,12 +560,16 @@ function buildReferenceIndex(directories) {
   return references
 }
 
+function headingCode(text) {
+  return `\`${text.replace(/\s+/g, " ").trim()}\``
+}
+
 function classHeading(entry) {
   if (entry.classNames.length > 0) {
-    return entry.classNames.map((name) => `\`.${name}\``).join(", ")
+    return entry.classNames.map((name) => headingCode(`.${name}`)).join(", ")
   }
 
-  return `\`${entry.selector}\``
+  return headingCode(entry.selector)
 }
 
 function referenceRuleToMarkdown(entry, references, filePath) {

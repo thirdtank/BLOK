@@ -755,17 +755,17 @@
 ::before,
 ::after,
 ::backdrop {
-	box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* When orientation changes on iOS, font sizing can get messed up. Allegedly. */
 html {
-	-webkit-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 /* Safari and Chrome do not use the ideal font weight for `b` or `strong` elements. */
 b, strong {
-	font-weight: bolder;
+  font-weight: bolder;
 }
 
 /* Chrome and Safari don't inherit border-color on tables; this makes them. */
@@ -806,18 +806,18 @@ input[type='button'],
 input[type='reset'],
 input[type='submit'] {
   appearance: auto;
-	-webkit-appearance: button;
+  -webkit-appearance: button;
 }
 
 /* Chrome and Firefox can use the wrong alignment at times. This attempts to fix that. */
 progress {
-	vertical-align: baseline;
+  vertical-align: baseline;
 }
 
 /* Correct the cursor style of increment and decrement buttons in Safari. */
 ::-webkit-inner-spin-button,
 ::-webkit-outer-spin-button {
-	height: auto;
+  height: auto;
 }
 }
 @layer blok-base{
@@ -841,7 +841,7 @@ body {
   font-size: var(--fs-2);
   line-height: var(--lh-2);
   letter-spacing: var(--ls-2);
-	margin: 0;
+  margin: 0;
 }
 
 
@@ -960,18 +960,18 @@ table {
 /* Attempt to prevent `sub` and `sup` from affect the line-height in browsers. */
 sub,
 sup {
-	font-size: 75%;
-	line-height: 0;
-	position: relative;
-	vertical-align: baseline;
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
 }
 
 sub {
-	bottom: -0.25em;
+  bottom: -0.25em;
 }
 
 sup {
-	top: -0.5em;
+  top: -0.5em;
 }
 
 /* Attempt to get form elements to use the font chosen on the page and not the sytstem
@@ -983,10 +983,10 @@ input,
 optgroup,
 select,
 textarea {
-	font-family: inherit;
+  font-family: inherit;
   font-size: 100%;
   line-height: inherit;
-	margin: 0;
+  margin: 0;
 }
 
 /* Remove margins from paragraphs and headers, as these tend to cause more problems
@@ -1616,8 +1616,8 @@ fieldset, dialog {
 @layer blok-utilities{
 
 /* Dimensions, namely width and height. These are all using an 8-step scale with 1 being
- * the smallest width and 8 the largest.  These scales use the {property-scale:widths-heights} scale, which, by default, is
- * double the respective value from {property-scale:spacing}.  This should result in harmonious designs that align on a
+ * the smallest width and 8 the largest.  These scales use the {@see:property-scale:widths-heights} scale, which, by default, is
+ * double the respective value from {@see:property-scale:spacing}.  This should result in harmonious designs that align on a
  * grid.
  *
  * There are also percentage-based scales where the value in the class is the percentage, with the addition of `third` and
@@ -2550,7 +2550,7 @@ fieldset, dialog {
   position: sticky;
 }
 
-/* Top/Left/Right/Bottom.  These are 17-step scales from -8 to positive 8, based on the {property-scale:spacing} scale properties. 
+/* Top/Left/Right/Bottom.  These are 17-step scales from -8 to positive 8, based on the {@see:property-scale:spacing} scale properties. 
  *
  * @scale:top-left-right-bottom:Top/Left/Right/Bottom
  */
@@ -2762,7 +2762,7 @@ fieldset, dialog {
 @layer blok-utilities{
 
 /* Spacing classes, used to add spaces around elements in various ways.  These are all based on
- * the {property-scale:spacing} properties.  Each has a nine-step scale with 0 being no spacing and 8
+ * the {@see:property-scale:spacing} properties.  Each has a nine-step scale with 0 being no spacing and 8
  * being the maximum.
  *
  * @category:spacings
@@ -3396,13 +3396,13 @@ fieldset, dialog {
  */
 
 /* The smallest font. Note that this is likely very small and not legible in all situations. It's here in case you really
- * need something quite tiny, but try to use {f-1} if you can.
+ * need something quite tiny, but try to use `.f-1` if you can.
  *
  */
 .f-0 {
   font-size: var(--fs-0);
   line-height: var(--lh-0);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-0) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-0);
 
 }
 /** The second smallest font, which you should use general when you need something smaller than the body font.
@@ -3411,7 +3411,7 @@ fieldset, dialog {
 .f-1 {
   font-size: var(--fs-1);
   line-height: var(--lh-1);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-1) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-1);
 }
 /** The body font size, appropriate for all general text.  By default, this should be `1rem`, which will match the user
  * agent's configured font size
@@ -3420,56 +3420,56 @@ fieldset, dialog {
 .f-2 {
   font-size: var(--fs-2);
   line-height: var(--lh-2);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-2);
 }
 /** Third step of the scale, one steps larger than the body font.
  */
 .f-3 {
   font-size: var(--fs-3);
   line-height: var(--lh-3);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-3);
 }
 /** Fourth step of the scale, two steps larger than the body font.
  */
 .f-4 {
   font-size: var(--fs-4);
   line-height: var(--lh-4);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-4) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-4);
 }
 /** Fifth step of the scale, three steps larger than the body font.
  */
 .f-5 {
   font-size: var(--fs-5);
   line-height: var(--lh-5);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-5) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-5);
 }
 /** Sixth step of the scale, four steps larger than the body font.
  */
 .f-6 {
   font-size: var(--fs-6);
   line-height: var(--lh-6);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-6) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-6);
 }
 /** Seventh step of the scale, five steps larger than the body font.
  */
 .f-7 {
   font-size: var(--fs-7);
   line-height: var(--lh-7);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-7) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-7);
 }
 /** Eighth step of the scale, six steps larger than the body font.
  */
 .f-8 {
   font-size: var(--fs-8);
   line-height: var(--lh-8);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-8) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-8);
 }
 /** Largest size font 
  */
 .f-9 {
   font-size: var(--fs-9);
   line-height: var(--lh-9);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-9) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-9);
 }
 
 /* Font Weights.  These go from 1 to 9, representing 100's, along with a normal class to undo any font weight.
@@ -3685,11 +3685,13 @@ fieldset, dialog {
  * @group:typography-aliases
  */
 
-/* Set reasonable  typography for some text, namely, setting {measure} and {lh-copy} at the same time.
+/* Set reasonable typography for body text.
  */
 .p {
   max-width: var(--tw);
-  line-height: var(--lh-copy);
+  line-height: var(--lh-2);
+  font-size: var(--fs-2);
+  letter-spacing: var(--ls-2);
 }
 
 /* Shorthand for a bold font.
@@ -3733,7 +3735,7 @@ fieldset, dialog {
   overflow: hidden;
 }
 
-/* Undo something that may have been removed by {sr-only}. */
+/* Undo something that may have been removed by `sr-only`. */
 .undo-sr-only {
   position: static;
   padding: 0;
@@ -3745,7 +3747,7 @@ fieldset, dialog {
 }
 
 /* Debug utilities.  These can be useful to show outlines of various elements without having to navigate the browser's
- * devtools.  You can combine {debug-red}, {debug-green}, and {debug-blue} to create outlines at different levels.
+ * devtools.  You can combine `debug-red`, `debug-green`, and `debug-blue` to create outlines at different levels.
  *
  * @group:debug
  */

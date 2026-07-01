@@ -45,13 +45,13 @@
  */
 
 /* The smallest font. Note that this is likely very small and not legible in all situations. It's here in case you really
- * need something quite tiny, but try to use {f-1} if you can.
+ * need something quite tiny, but try to use `.f-1` if you can.
  *
  */
 .f-0 {
   font-size: var(--fs-0);
   line-height: var(--lh-0);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-0) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-0);
 
 }
 /** The second smallest font, which you should use general when you need something smaller than the body font.
@@ -60,7 +60,7 @@
 .f-1 {
   font-size: var(--fs-1);
   line-height: var(--lh-1);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-1) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-1);
 }
 /** The body font size, appropriate for all general text.  By default, this should be `1rem`, which will match the user
  * agent's configured font size
@@ -69,56 +69,56 @@
 .f-2 {
   font-size: var(--fs-2);
   line-height: var(--lh-2);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-2) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-2);
 }
 /** Third step of the scale, one steps larger than the body font.
  */
 .f-3 {
   font-size: var(--fs-3);
   line-height: var(--lh-3);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-3) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-3);
 }
 /** Fourth step of the scale, two steps larger than the body font.
  */
 .f-4 {
   font-size: var(--fs-4);
   line-height: var(--lh-4);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-4) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-4);
 }
 /** Fifth step of the scale, three steps larger than the body font.
  */
 .f-5 {
   font-size: var(--fs-5);
   line-height: var(--lh-5);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-5) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-5);
 }
 /** Sixth step of the scale, four steps larger than the body font.
  */
 .f-6 {
   font-size: var(--fs-6);
   line-height: var(--lh-6);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-6) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-6);
 }
 /** Seventh step of the scale, five steps larger than the body font.
  */
 .f-7 {
   font-size: var(--fs-7);
   line-height: var(--lh-7);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-7) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-7);
 }
 /** Eighth step of the scale, six steps larger than the body font.
  */
 .f-8 {
   font-size: var(--fs-8);
   line-height: var(--lh-8);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-8) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-8);
 }
 /** Largest size font 
  */
 .f-9 {
   font-size: var(--fs-9);
   line-height: var(--lh-9);
-  letter-spacing: calc(var(--ls-base) + (var(--fs-9) - var(--fs-2)) * var(--ls-rate));
+  letter-spacing: var(--ls-9);
 }
 
 /* Font Weights.  These go from 1 to 9, representing 100's, along with a normal class to undo any font weight.
@@ -334,11 +334,13 @@
  * @group:typography-aliases
  */
 
-/* Set reasonable  typography for some text, namely, setting {measure} and {lh-copy} at the same time.
+/* Set reasonable typography for body text.
  */
 .p {
   max-width: var(--tw);
-  line-height: var(--lh-copy);
+  line-height: var(--lh-2);
+  font-size: var(--fs-2);
+  letter-spacing: var(--ls-2);
 }
 
 /* Shorthand for a bold font.

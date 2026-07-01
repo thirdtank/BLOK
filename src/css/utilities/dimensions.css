@@ -1,6 +1,6 @@
 /* Dimensions, namely width and height. These are all using an 8-step scale with 1 being
- * the smallest width and 8 the largest.  These scales use the {property-scale:widths-heights} scale, which, by default, is
- * double the respective value from {property-scale:spacing}.  This should result in harmonious designs that align on a
+ * the smallest width and 8 the largest.  These scales use the {@see:property-scale:widths-heights} scale, which, by default, is
+ * double the respective value from {@see:property-scale:spacing}.  This should result in harmonious designs that align on a
  * grid.
  *
  * There are also percentage-based scales where the value in the class is the percentage, with the addition of `third` and

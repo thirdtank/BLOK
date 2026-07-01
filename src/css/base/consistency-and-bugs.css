@@ -9,17 +9,17 @@
 ::before,
 ::after,
 ::backdrop {
-	box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* When orientation changes on iOS, font sizing can get messed up. Allegedly. */
 html {
-	-webkit-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 /* Safari and Chrome do not use the ideal font weight for `b` or `strong` elements. */
 b, strong {
-	font-weight: bolder;
+  font-weight: bolder;
 }
 
 /* Chrome and Safari don't inherit border-color on tables; this makes them. */
@@ -60,16 +60,16 @@ input[type='button'],
 input[type='reset'],
 input[type='submit'] {
   appearance: auto;
-	-webkit-appearance: button;
+  -webkit-appearance: button;
 }
 
 /* Chrome and Firefox can use the wrong alignment at times. This attempts to fix that. */
 progress {
-	vertical-align: baseline;
+  vertical-align: baseline;
 }
 
 /* Correct the cursor style of increment and decrement buttons in Safari. */
 ::-webkit-inner-spin-button,
 ::-webkit-outer-spin-button {
-	height: auto;
+  height: auto;
 }

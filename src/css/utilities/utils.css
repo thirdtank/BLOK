@@ -21,7 +21,7 @@
   overflow: hidden;
 }
 
-/* Undo something that may have been removed by {sr-only}. */
+/* Undo something that may have been removed by `sr-only`. */
 .undo-sr-only {
   position: static;
   padding: 0;
@@ -33,7 +33,7 @@
 }
 
 /* Debug utilities.  These can be useful to show outlines of various elements without having to navigate the browser's
- * devtools.  You can combine {debug-red}, {debug-green}, and {debug-blue} to create outlines at different levels.
+ * devtools.  You can combine `debug-red`, `debug-green`, and `debug-blue` to create outlines at different levels.
  *
  * @group:debug
  */

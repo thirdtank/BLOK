@@ -69,7 +69,7 @@
   position: sticky;
 }
 
-/* Top/Left/Right/Bottom.  These are 17-step scales from -8 to positive 8, based on the {property-scale:spacing} scale properties. 
+/* Top/Left/Right/Bottom.  These are 17-step scales from -8 to positive 8, based on the {@see:property-scale:spacing} scale properties. 
  *
  * @scale:top-left-right-bottom:Top/Left/Right/Bottom
  */
