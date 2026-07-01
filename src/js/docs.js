@@ -11,6 +11,7 @@ const __dirname = path.dirname(__filename)
 const siteDir     = path.join(__dirname, "../site")
 const ejsDir      = path.join(__dirname, "../ejs")
 const cssPath     = path.join(__dirname, "../../dist/blok.css")
+const propsDir    = path.join(__dirname, "../css/base/properties") // Fixed this
 const outputDir   = path.join(__dirname, "../../blok.brutrb.com")
 const layoutPath  = path.join(ejsDir, "layout.ejs")
 const docsTplPath = path.join(ejsDir, "docs.ejs")
@@ -18,6 +19,7 @@ const docsTplPath = path.join(ejsDir, "docs.ejs")
 // Absolute hrefs for the two stylesheets every page references.
 const blokCssHref   = "/blok.css"
 const stylesCssHref = "/styles.css"
+
 
 // Recursively collect every file under a directory, returning absolute paths.
 function collectFiles(dir) {
@@ -41,6 +43,125 @@ function slugify(text) {
     .trim()
     .replace(/[^\w]+/g, "-")
     .replace(/^-+|-+$/g, "")
+}
+
+function parseRule(text, ruleName) {
+  const regex = new RegExp(`@${ruleName}:([a-z0-9-]+)`, "i");
+  const match = text.match(regex);
+  return match ? match[1] : null;
+}
+
+function cleanDoc(text) {
+  if (!text) return "";
+  return text.replace(/@\w+:[a-z0-9-]+\s*/gi, "").trim();
+}
+
+function parsePropertiesFile(filePath) {
+  const content = fs.readFileSync(filePath, "utf8");
+  const rootMatch = content.match(/([\s\S]*?)\s*:root\s*\{/);
+  if (!rootMatch) return null;
+
+  let fileDoc = "";
+  const commentMatch = rootMatch[1].match(/\/\*([\s\S]*?)\*\//);
+  if (commentMatch) {
+    fileDoc = commentMatch[1].trim();
+  }
+
+  const visibility = parseRule(fileDoc, "visibility");
+  const properties = [];
+  const rootBodyMatch = content.match(/:root\s*\{([\s\S]*?)\}/);
+  if (rootBodyMatch) {
+    const body = rootBodyMatch[1];
+    const propRegex = /\/\*([\s\S]*?)\*\/\s*(--[\w-]+:\s*[^;]+;)/g;
+    let match;
+    while ((match = propRegex.exec(body)) !== null) {
+      const doc = match[1].trim();
+      const definition = match[2].trim();
+      const customization = parseRule(doc, "customization");
+
+      properties.push({
+        name: definition.split(":")[0],
+        doc: cleanDoc(doc),
+        definition: definition,
+        customization: customization,
+      });
+    }
+  }
+
+  return {
+    fileDoc: cleanDoc(fileDoc),
+    visibility: visibility,
+    properties: properties,
+  };
+}
+
+function getPropertiesData(propertiesDir) {
+  const entries = fs.readdirSync(propertiesDir, { withFileTypes: true });
+  const pages = [];
+
+  entries.forEach((entry) => {
+    if (entry.name === "index.css") return;
+
+    const fullPath = path.join(propertiesDir, entry.name);
+    if (entry.isDirectory()) {
+      const dirFiles = fs.readdirSync(fullPath).filter((f) => f !== "index.css" && f.endsWith(".css"));
+      const subsections = dirFiles
+        .map((f) => ({
+          fileName: f,
+          data: parsePropertiesFile(path.join(fullPath, f)),
+        }))
+        .filter((s) => s.data !== null);
+
+      pages.push({
+        id: entry.name,
+        title: entry.name.charAt(0).toUpperCase() + entry.name.slice(1),
+        subsections: subsections,
+      });
+    } else if (entry.name.endsWith(".css")) {
+      const data = parsePropertiesFile(fullPath);
+      if (data) {
+        const id = path.basename(entry.name, ".css");
+        pages.push({
+          id: id,
+          title: id.charAt(0).toUpperCase() + id.slice(1),
+          subsections: [{ fileName: entry.name, data }],
+        });
+      }
+    }
+  });
+
+  return pages;
+}
+
+function propertiesToMarkdown(pageData) {
+  let markdown = `# ${pageData.title}\n\n`;
+
+  pageData.subsections.forEach((sub) => {
+    const { data } = sub;
+    if (!data) return;
+
+    const sectionTitle = sub.fileName
+      .replace(".css", "")
+      .replace(/-([a-z])/g, (g) => g[1].toUpperCase());
+    markdown += `## ${sectionTitle}\n\n`;
+
+    if (data.visibility === "private") {
+      markdown += `<details>\n<summary>Private Properties</summary>\n\n${data.fileDoc}\n\n`;
+    } else {
+      markdown += `${data.fileDoc}\n\n`;
+    }
+
+    data.properties.forEach((prop) => {
+      const badge = prop.customization ? ` <span class="badge">${prop.customization}</span>` : "";
+      markdown += `### \`${prop.name}\`${badge}\n\n${prop.doc}\n\n\`\`\`css\n${prop.definition}\n\`\`\`\n\n`;
+    });
+
+    if (data.visibility === "private") {
+      markdown += `</details>\n\n`;
+    }
+  });
+
+  return markdown;
 }
 
 // Derive a title from the markdown source: first H1, else the file name.
@@ -131,7 +252,45 @@ function generate() {
 
   const layout = fs.readFileSync(layoutPath, "utf8")
   const docsTpl = fs.readFileSync(docsTplPath, "utf8")
-  const nav = loadNav()
+  let nav = loadNav()
+
+  // Generate Custom Properties pages and update nav
+  const propPages = getPropertiesData(propsDir)
+  const propLinks = propPages.map((page) => ({
+    text: page.title,
+    href: `/docs/properties/${page.id}.html`,
+  }))
+
+  nav.sections.splice(1, 0, {
+    heading: "Custom Properties",
+    links: propLinks,
+  })
+
+  // Process properties pages as if they were markdown files in siteDir
+  propPages.forEach((page) => {
+    const relative = `docs/properties/${page.id}.md`
+    const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
+    ensureDir(path.dirname(outputPath))
+
+    const markdown = propertiesToMarkdown(page)
+    const rendered = renderMarkdown(markdown)
+    const currentPath = urlForOutput(outputPath)
+    const data = {
+      title: page.title,
+      blokCss: blokCssHref,
+      stylesCss: stylesCssHref,
+      body: rendered.html,
+      toc: rendered.toc,
+      nav: nav,
+      currentPath: currentPath,
+    }
+
+    const template = isDocsPage(relative) ? docsTpl : layout
+    const html = ejs.render(template, data)
+
+    fs.writeFileSync(outputPath, html)
+    console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
+  })
 
   collectFiles(siteDir).forEach((sourcePath) => {
     const relative = path.relative(siteDir, sourcePath)

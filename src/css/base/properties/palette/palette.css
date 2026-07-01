@@ -1,6 +1,7 @@
 /* The full color palette, derived from the base colors above.
- * @visibiltiy:private
+ * @visibility:private
  */
+
 :root {
 
   --brand-light: oklch(from var(--brand-base) 1 c h);
