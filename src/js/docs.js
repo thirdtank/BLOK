@@ -46,50 +46,50 @@ function slugify(text) {
 }
 
 function parseRule(text, ruleName) {
-  const regex = new RegExp(`@${ruleName}:([a-z0-9-]+)`, "i");
-  const match = text.match(regex);
-  return match ? match[1] : null;
+  const regex = new RegExp(`@${ruleName}:([a-z0-9-]+)`, "i")
+  const match = text.match(regex)
+  return match ? match[1] : null
 }
 
 function cleanDoc(text) {
-  if (!text) return "";
+  if (!text) return ""
   return text
     .split("\n")
     .map((line) => line.replace(/^\s*\*\s?/, "").replace(/\s*\*\s?$/, ""))
     .join("\n")
     .replace(/@\w+:[a-z0-9-]+\s*/gi, "")
-    .trim();
+    .trim()
 }
 
 function parsePropertiesFile(filePath) {
-  const content = fs.readFileSync(filePath, "utf8");
-  const rootMatch = content.match(/([\s\S]*?)\s*:root\s*\{/);
-  if (!rootMatch) return null;
+  const content = fs.readFileSync(filePath, "utf8")
+  const rootMatch = content.match(/([\s\S]*?)\s*:root\s*\{/)
+  if (!rootMatch) return null
 
-  let fileDoc = "";
-  const commentMatch = rootMatch[1].match(/\/\*([\s\S]*?)\*\//);
+  let fileDoc = ""
+  const commentMatch = rootMatch[1].match(/\/\*([\s\S]*?)\*\//)
   if (commentMatch) {
-    fileDoc = commentMatch[1].trim();
+    fileDoc = commentMatch[1].trim()
   }
 
-  const visibility = parseRule(fileDoc, "visibility");
-  const properties = [];
-  const rootBodyMatch = content.match(/:root\s*\{([\s\S]*?)\}/);
+  const visibility = parseRule(fileDoc, "visibility")
+  const properties = []
+  const rootBodyMatch = content.match(/:root\s*\{([\s\S]*?)\}/)
   if (rootBodyMatch) {
-    const body = rootBodyMatch[1];
-    const propRegex = /\/\*([\s\S]*?)\*\/\s*(--[\w-]+:\s*[^;]+;)/g;
-    let match;
+    const body = rootBodyMatch[1]
+    const propRegex = /\/\*([\s\S]*?)\*\/\s*(--[\w-]+:\s*[^]+)/g
+    let match
     while ((match = propRegex.exec(body)) !== null) {
-      const doc = match[1].trim();
-      const definition = match[2].trim();
-      const customization = parseRule(doc, "customization");
+      const doc = match[1].trim()
+      const definition = match[2].trim()
+      const customization = parseRule(doc, "customization")
 
       properties.push({
         name: definition.split(":")[0],
         doc: cleanDoc(doc),
         definition: definition,
         customization: customization,
-      });
+      })
     }
   }
 
@@ -97,76 +97,82 @@ function parsePropertiesFile(filePath) {
     fileDoc: cleanDoc(fileDoc),
     visibility: visibility,
     properties: properties,
-  };
+  }
 }
 
 function getPropertiesData(propertiesDir) {
-  const entries = fs.readdirSync(propertiesDir, { withFileTypes: true });
-  const pages = [];
+  const entries = fs.readdirSync(propertiesDir, { withFileTypes: true })
+  const pages = []
 
   entries.forEach((entry) => {
-    if (entry.name === "index.css") return;
+    if (entry.name === "index.css") return
 
-    const fullPath = path.join(propertiesDir, entry.name);
+    const fullPath = path.join(propertiesDir, entry.name)
     if (entry.isDirectory()) {
-      const dirFiles = fs.readdirSync(fullPath).filter((f) => f !== "index.css" && f.endsWith(".css"));
+      const dirFiles = fs.readdirSync(fullPath).filter((f) => f !== "index.css" && f.endsWith(".css"))
       const subsections = dirFiles
         .map((f) => ({
           fileName: f,
           data: parsePropertiesFile(path.join(fullPath, f)),
         }))
-        .filter((s) => s.data !== null);
+        .filter((s) => s.data !== null)
 
       pages.push({
         id: entry.name,
         title: entry.name.charAt(0).toUpperCase() + entry.name.slice(1),
         subsections: subsections,
-      });
+      })
     } else if (entry.name.endsWith(".css")) {
-      const data = parsePropertiesFile(fullPath);
+      const data = parsePropertiesFile(fullPath)
       if (data) {
-        const id = path.basename(entry.name, ".css");
+        const id = path.basename(entry.name, ".css")
         pages.push({
           id: id,
           title: id.charAt(0).toUpperCase() + id.slice(1),
           subsections: [{ fileName: entry.name, data }],
-        });
+        })
       }
     }
-  });
+  })
 
-  return pages;
+  return pages
+}
+
+function capitalize(word) {
+  return word.slice(0,1).toUpperCase() + word.slice(1)
 }
 
 function propertiesToMarkdown(pageData) {
-  let markdown = `# ${pageData.title}\n\n`;
+  let markdown = `# ${pageData.title}\n\n`
 
-  pageData.subsections.forEach((sub) => {
-    const { data } = sub;
-    if (!data) return;
+  pageData.subsections.forEach((sub, _index, array) => {
+    const { data } = sub
+    if (!data) return
 
-    const sectionTitle = sub.fileName
-      .replace(".css", "")
-      .replace(/-([a-z])/g, (g) => g[1].toUpperCase());
-    markdown += `## ${sectionTitle}\n\n`;
+    const sectionTitle = sub.fileName.
+      replace(".css", "").
+      split(/-/).map( (word) => capitalize(word) ).
+      join(" ")
 
-    if (data.visibility === "private") {
-      markdown += `<details>\n<summary>Private Properties</summary>\n\n${data.fileDoc}\n\n`;
-    } else {
-      markdown += `${data.fileDoc}\n\n`;
+    if (array.length > 1) {
+      markdown += `## ${sectionTitle}\n\n`
     }
 
+    let propertiesDoc = ""
     data.properties.forEach((prop) => {
-      const badge = prop.customization ? ` <span class="badge">${prop.customization}</span>` : "";
-      markdown += `### \`${prop.name}\`${badge}\n\n${prop.doc}\n\n\`\`\`css\n${prop.definition}\n\`\`\`\n\n`;
-    });
+      const badge = prop.customization ? ` <span class="badge">${prop.customization}</span>` : ""
+      propertiesDoc += `### \`${prop.name}\`${badge}\n\n${prop.doc}\n\n\`\`\`css\n${prop.definition}\n\`\`\`\n\n`
+    })
 
     if (data.visibility === "private") {
-      markdown += `</details>\n\n`;
+      markdown += `<details><summary>\n${data.fileDoc}\n</summary>\n\n${propertiesDoc}\n\n</details>`
     }
-  });
+    else {
+      markdown += `${data.fileDoc}\n\n${propertiesDoc}`
+    }
+  })
 
-  return markdown;
+  return markdown
 }
 
 // Derive a title from the markdown source: first H1, else the file name.
