@@ -30,39 +30,32 @@
   --fs-base: 1.1rem;
   --lh-body: 1.5;
 
-  --accent: var(--purple-500);
-  --accent-strong: var(--purple-600);
-  --accent-soft: var(--purple-50);
-  --accent-border: var(--purple-200);
+  --accent-strong: light-dark(var(--brand-600), var(--brand-300));
 
-  --ink: var(--gray-900);
-  --muted: var(--gray-600);
-  --faint: var(--gray-500);
-  --border: var(--gray-200);
-  --bg: var(--gray-50);
-  --panel: var(--gray-100);
+  --ink: light-dark(var(--gray-900), var(--gray-100));
+  --muted: light-dark(var(--gray-600), var(--gray-400));
+  --faint: light-dark(var(--gray-500), var(--gray-500));
+  --border: light-dark(var(--gray-200), var(--gray-800));
+  --bg: light-dark(var(--gray-50), var(--gray-950));
+  --panel: light-dark(var(--gray-100), var(--gray-900));
 
-  --code-bg: var(--gray-900);
-  --code-tx: var(--gray-200);
-  --code-mut: var(--gray-500);
-  --code-acc: var(--purple-200);
-
-  --header-h: 3.5rem;
+  --header-h: var(--size-4);
 }
 body.docs {
 
+  --body-font: var(--ff-sans);
+  --color-text: var(--ink);
+  --color-background: var(--bg);
+  --color-link: var(--accent-strong);
+
   display: flex;
   flex-direction: column;
-  margin: 0;
   min-height: 100vh;
-  font-family: var(--ff-sans);
-  color: var(--ink);
-  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 
   main {
     display: grid;
-    grid-template-columns: 16.5rem minmax(0, 1fr) 15rem;
+    grid-template-columns: var(--size-6) minmax(0, 1fr) var(--size-6);
     align-items: start;
     width: 100%;
     max-width: 92.5rem;
@@ -87,7 +80,7 @@ body.docs header {
   gap: var(--sp-5);
   height: var(--header-h);
   padding: 0 var(--sp-4);
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--bw-1) solid var(--border);
   background: color-mix(in oklch, var(--bg) 82%, transparent);
   backdrop-filter: saturate(180%) blur(10px);
 
@@ -134,7 +127,7 @@ body.docs nav.sections {
   height: calc(100vh - var(--header-h));
   overflow-y: auto;
   padding: var(--sp-4) var(--sp-2) var(--sp-6);
-  border-right: 1px solid var(--border);
+  border-right: var(--bw-1) solid var(--border);
 
   > ul > li {
     margin-bottom: var(--sp-3);
@@ -180,14 +173,14 @@ body.docs nav.sections {
     gap: var(--sp-1);
     font-weight: 600;
     color: var(--accent-strong);
-    background: var(--accent-soft);
+    background: var(--brand-50);
 
     &::before {
       content: "";
-      width: calc(var(--size-1) / 2);
+      width: var(--sp-1);
       height: var(--size-2);
       border-radius: var(--br-1);
-      background: var(--accent);
+      background: var(--brand-500);
     }
   }
 }
@@ -208,44 +201,32 @@ body.docs article {
     letter-spacing: var(--ls-6);
     line-height: var(--lh-1);
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--brand-500);
   }
 
   h1 {
     margin: 0 0 var(--sp-3);
-    font-size: var(--fs-6);
-    font-weight: 700;
-    line-height: var(--lh-8);
-    letter-spacing: var(--ls-2);
   }
 
   h2 {
     margin: var(--sp-4) 0 var(--sp-2);
     padding-bottom: var(--sp-2);
-    border-bottom: 1px solid var(--border);
-    font-size: var(--fs-4);
-    font-weight: 600;
-    letter-spacing: var(--ls-1);
+    border-bottom: var(--bw-1) solid var(--border);
     scroll-margin-top: calc(var(--header-h) + var(--sp-3));
   }
 
   h3 {
     margin: var(--sp-4) 0 var(--sp-2);
-    font-size: var(--fs-3);
-    font-weight: 600;
     scroll-margin-top: calc(var(--header-h) + var(--sp-3));
   }
 
   p {
     max-width: var(--tw-wide);
     margin: var(--sp-3) 0;
-    font-size: var(--fs-2);
-    line-height: var(--lh-2);
     color: var(--muted);
   }
 
   a {
-    color: var(--accent-strong);
     text-decoration: none;
 
     &:hover {
@@ -258,9 +239,9 @@ body.docs article {
     padding: 0.05em 0.4em;
     border-radius: var(--br-1);
     font-family: var(--font-code);
-    font-size: 0.86em;
+    font-size: var(--fs-1);
     color: var(--accent-strong);
-    background: var(--accent-soft);
+    background: var(--brand-50);
   }
 
   /* Code blocks */
@@ -268,10 +249,9 @@ body.docs article {
     max-width: var(--tw-wide);
     margin: var(--sp-3) 0;
     padding: var(--sp-2) var(--sp-3);
-    overflow-x: auto;
     border-radius: var(--br-3);
-    color: var(--code-tx);
-    background: var(--code-bg);
+    color: var(--gray-200);
+    background: var(--gray-900);
 
     code {
       font-family: var(--font-code);
@@ -281,7 +261,7 @@ body.docs article {
 
     /* Build-time syntax highlighting tokens */
     .tok-comment {
-      color: var(--code-mut);
+      color: var(--gray-500);
       font-style: italic;
     }
 
@@ -289,7 +269,7 @@ body.docs article {
     .tok-atrule,
     .tok-function,
     .tok-tag {
-      color: var(--code-acc);
+      color: var(--purple-200);
     }
 
     .tok-property {
@@ -311,7 +291,7 @@ body.docs article {
 
     .tok-punct,
     .tok-value {
-      color: var(--code-tx);
+      color: var(--gray-200);
     }
   }
 }
@@ -342,8 +322,8 @@ body.docs nav.toc {
 
   a {
     display: block;
-    padding: 0.3rem 0 0.3rem var(--sp-2);
-    border-left: 2px solid transparent;
+    padding: var(--sp-1) 0 var(--sp-1) var(--sp-2);
+    border-left: var(--bw-1) solid transparent;
     color: var(--muted);
     text-decoration: none;
 
