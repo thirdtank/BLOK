@@ -139,6 +139,18 @@ function parsePageDocFile(filePath) {
   return firstNode?.type === "comment" ? cleanDoc(firstNode.text) : ""
 }
 
+// Read the leading comment from a file verbatim (only stripping comment
+// framing), preserving inline {@see:...} references for later resolution.
+function parseRawLeadingComment(filePath) {
+  if (!fs.existsSync(filePath)) return ""
+
+  const content = fs.readFileSync(filePath, "utf8")
+  const ast = postcss.parse(content, { from: filePath })
+  const firstNode = ast.nodes.find((node) => node.type !== "comment" || normalizeComment(node.text) !== "")
+
+  return firstNode?.type === "comment" ? normalizeComment(firstNode.text) : ""
+}
+
 function parsePropertiesFile(filePath) {
   const content = fs.readFileSync(filePath, "utf8")
   const ast = postcss.parse(content, { from: filePath })
@@ -500,12 +512,15 @@ function getReferenceData(rootDir) {
   const directories = order.map((name) => ({
     name: name,
     title: referenceDirectoryTitle(name),
+    overviewDoc: "",
     pages: [],
   }))
 
   directories.forEach((directory) => {
     const directoryPath = path.join(rootDir, directory.name)
     if (!fs.existsSync(directoryPath)) return
+
+    directory.overviewDoc = parseRawLeadingComment(path.join(directoryPath, "index.css"))
 
     fs.readdirSync(directoryPath, { withFileTypes: true }).forEach((entry) => {
       if (!entry.isFile() || !entry.name.endsWith(".css") || entry.name === "index.css") return
@@ -613,8 +628,23 @@ function referencePageToMarkdown(page, references) {
   return markdown
 }
 
-function emptyReferenceMarkdown(directory) {
-  return `# ${directory.title}\n\n`
+function referenceOverviewMarkdown(directory, references, sourcePath) {
+  let markdown = `# ${directory.title}\n\n`
+
+  if (directory.overviewDoc) {
+    const doc = referenceDocToMarkdown(
+      { doc: directory.overviewDoc, rules: [] },
+      references,
+      null,
+      sourcePath,
+    )
+
+    if (doc) {
+      markdown += `${doc}\n\n`
+    }
+  }
+
+  return markdown
 }
 
 // Derive a title from the markdown source: first H1, else the file name.
@@ -735,13 +765,13 @@ function generate() {
   const references = buildReferenceIndex(referenceDirectories)
   const referenceSections = referenceDirectories.map((directory) => ({
     heading: directory.title,
-    links: directory.pages.length > 0 ? directory.pages.map((page) => ({
-      text: page.category.title,
-      href: referenceHref(page),
-    })) : [{
-      text: "Overview",
-      href: referenceIndexHref(directory),
-    }],
+    links: [
+      { text: "Overview", href: referenceIndexHref(directory) },
+      ...directory.pages.map((page) => ({
+        text: page.category.title,
+        href: referenceHref(page),
+      })),
+    ],
   }))
 
   nav.sections = nav.sections.filter((section) => section.heading !== "Reference")
@@ -778,12 +808,15 @@ function generate() {
   })
 
   referenceDirectories.forEach((directory) => {
-    if (directory.pages.length === 0) {
+    // Every reference directory gets a top-level overview page, sourced from
+    // the leading comment in its index.css.
+    {
       const relative = `docs/reference/${directory.name}/index.md`
       const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
       ensureDir(path.dirname(outputPath))
 
-      const markdown = emptyReferenceMarkdown(directory)
+      const sourcePath = path.join(cssDir, directory.name, "index.css")
+      const markdown = referenceOverviewMarkdown(directory, references, sourcePath)
       const rendered = renderMarkdown(markdown)
       const currentPath = urlForOutput(outputPath)
       const html = ejs.render(docsTpl, {
@@ -799,7 +832,6 @@ function generate() {
 
       fs.writeFileSync(outputPath, html)
       console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
-      return
     }
 
     directory.pages.forEach((page) => {
