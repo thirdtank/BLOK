@@ -644,6 +644,14 @@ function referenceOverviewMarkdown(directory, references, sourcePath) {
     }
   }
 
+  if (directory.pages.length > 0) {
+    markdown += `## Pages\n\n`
+    directory.pages.forEach((page) => {
+      markdown += `- [${page.category.title}](${referenceHref(page)})\n`
+    })
+    markdown += `\n`
+  }
+
   return markdown
 }
 
