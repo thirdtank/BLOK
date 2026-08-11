@@ -1,0 +1,7 @@
+<h1 id="<%= id %>"><%= title %></h1>
+<%- docHtml %>
+<% ungrouped.forEach((rule) => { %><%- include("_rule", rule) %><% }) %>
+<% sections.forEach((section) => { %><h2 id="<%= section.id %>"><%= section.title %></h2>
+<%- section.docHtml %>
+<% section.rules.forEach((rule) => { %><%- include("_rule", rule) %><% }) %>
+<% }) %>

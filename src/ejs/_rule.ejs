@@ -1,0 +1,8 @@
+<h3 id="<%= id %>"><%- headingHtml %></h3>
+<%- docHtml %>
+<%- cssHtml %>
+<% examples.forEach((example) => { %><figure class="example">
+<%- example.previewHtml %>
+<%- example.codeHtml %>
+</figure>
+<% }) %>

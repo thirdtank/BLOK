@@ -5,7 +5,7 @@ import { Marked }        from "marked"
 import postcss           from "postcss"
 import ejs               from "ejs"
 import { highlight }    from "./highlight.js"
-import { extractExamples, renderExamples } from "./examples.js"
+import { extractExamples, buildExamples } from "./examples.js"
 
 
 const __filename = fileURLToPath(import.meta.url)
@@ -19,6 +19,7 @@ const cssDir      = path.join(__dirname, "../css")
 const outputDir   = path.join(__dirname, "../../blok.brutrb.com")
 const layoutPath  = path.join(ejsDir, "layout.ejs")
 const docsTplPath = path.join(ejsDir, "docs.ejs")
+const referenceTplPath = path.join(ejsDir, "reference.ejs")
 
 // Absolute hrefs for the two stylesheets every page references.
 const blokCssHref   = "/blok.css"
@@ -592,62 +593,85 @@ function buildReferenceIndex(directories) {
   return references
 }
 
-function headingCode(text) {
-  return `\`${text.replace(/\s+/g, " ").trim()}\``
+function escapeHtml(text) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
 }
 
-function classHeading(entry) {
+// The heading tokens for a rule: [".ba"] or [".x", ".y"], or the raw selector
+// for rules without classes (e.g. base element rules like `code, kbd, samp`).
+function ruleHeadingTokens(entry) {
   if (entry.classNames.length > 0) {
-    return entry.classNames.map((name) => headingCode(`.${name}`)).join(", ")
+    return entry.classNames.map((name) => `.${name}`)
   }
 
-  return headingCode(entry.selector)
+  return [entry.selector.replace(/\s+/g, " ").trim()]
 }
 
-function referenceRuleToMarkdown(entry, references, filePath) {
-  let markdown = `### ${classHeading(entry)}\n\n`
-  const doc = referenceDocToMarkdown(entry.comment, references, entry.sourceNode, filePath)
-
-  if (doc) {
-    markdown += `${doc}\n\n`
-  }
-
-  markdown += `\`\`\`css\n${entry.css}\n\`\`\`\n\n`
-
-  if (entry.examples.length) {
-    const className = entry.classNames[0] ?? entry.selector
-    markdown += `${renderExamples(entry.examples, className, filePath)}\n\n`
-  }
-
-  return markdown
+function ruleHeadingHtml(entry) {
+  return ruleHeadingTokens(entry).map((token) => `<code>${escapeHtml(token)}</code>`).join(", ")
 }
 
-function referencePageToMarkdown(page, references) {
-  let markdown = `# ${page.category.title}\n\n`
-  const pageDoc = referenceDocToMarkdown(page.pageComment, references, null, page.sourcePath)
+// Assign a stable, unique id per page (mirrors renderMarkdown's dedupe) now that
+// rule headings are emitted directly rather than through Markdown.
+function uniqueHeadingId(text, seen) {
+  let id = slugify(text)
 
-  if (pageDoc) {
-    markdown += `${pageDoc}\n\n`
+  if (seen[id] == null) {
+    seen[id] = 0
+  }
+  else {
+    seen[id] += 1
+    id = `${id}-${seen[id]}`
   }
 
-  page.ungroupedRules.forEach((entry) => {
-    markdown += referenceRuleToMarkdown(entry, references, page.sourcePath)
-  })
+  return id
+}
 
-  page.sections.forEach((section) => {
-    markdown += `## ${section.title}\n\n`
-    const sectionDoc = referenceDocToMarkdown(section.comment, references, section.sourceNode, page.sourcePath)
+// Render a Markdown fragment (doc-comment prose) to an HTML string.
+function renderMarkdownFragment(markdown) {
+  return markdown ? renderMarkdown(markdown).html : ""
+}
 
-    if (sectionDoc) {
-      markdown += `${sectionDoc}\n\n`
-    }
+// Build the view model for one reference rule (one CSS class), passed to _rule.ejs.
+function buildRuleModel(entry, references, filePath, headingSeen) {
+  const className = entry.classNames[0] ?? entry.selector
 
-    section.rules.forEach((entry) => {
-      markdown += referenceRuleToMarkdown(entry, references, page.sourcePath)
-    })
-  })
+  return {
+    id: uniqueHeadingId(ruleHeadingTokens(entry).join(", "), headingSeen),
+    headingHtml: ruleHeadingHtml(entry),
+    docHtml: renderMarkdownFragment(referenceDocToMarkdown(entry.comment, references, entry.sourceNode, filePath)),
+    cssHtml: `<pre><code class="language-css">${highlight(entry.css, "css")}</code></pre>`,
+    examples: entry.examples.length ? buildExamples(entry.examples, className, filePath) : [],
+  }
+}
 
-  return markdown
+// Build a reference page as HTML via reference.ejs (+ _rule.ejs), plus its TOC.
+// Doc-comment prose stays Markdown; headings, CSS and examples are structural.
+function renderReferencePage(page, references) {
+  const headingSeen = {}
+
+  // A single seen map deduped in document order (h1, then ungrouped h3s, then
+  // each section's h2 and its h3s) reproduces Markdown's page-wide id dedupe.
+  const model = {
+    id: uniqueHeadingId(page.category.title, headingSeen),
+    title: page.category.title,
+    docHtml: renderMarkdownFragment(referenceDocToMarkdown(page.pageComment, references, null, page.sourcePath)),
+    ungrouped: page.ungroupedRules.map((entry) => buildRuleModel(entry, references, page.sourcePath, headingSeen)),
+    sections: page.sections.map((section) => ({
+      id: uniqueHeadingId(section.title, headingSeen),
+      title: section.title,
+      docHtml: renderMarkdownFragment(referenceDocToMarkdown(section.comment, references, section.sourceNode, page.sourcePath)),
+      rules: section.rules.map((entry) => buildRuleModel(entry, references, page.sourcePath, headingSeen)),
+    })),
+  }
+
+  const html = ejs.render(fs.readFileSync(referenceTplPath, "utf8"), model, { filename: referenceTplPath })
+  const toc = model.sections.map((section) => ({ text: section.title, id: section.id }))
+
+  return { html: html, toc: toc }
 }
 
 function referenceOverviewMarkdown(directory, references, sourcePath) {
@@ -875,8 +899,7 @@ function generate() {
       const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
       ensureDir(path.dirname(outputPath))
 
-      const markdown = referencePageToMarkdown(page, references)
-      const rendered = renderMarkdown(markdown)
+      const rendered = renderReferencePage(page, references)
       const currentPath = urlForOutput(outputPath)
       const html = ejs.render(docsTpl, {
         title: page.category.title,

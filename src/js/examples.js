@@ -109,25 +109,22 @@ function loadLayout(name, location) {
   return template
 }
 
-function renderExample(example, className, location) {
+// Build one example, expanding `{class}` with the rule's class. Returns the
+// rendered preview and the highlighted source as separate HTML strings so the
+// template can arrange them.
+function buildExample(example, className, location) {
   const lesson = example.body.split("{class}").join(className).trim()
   const layout = loadLayout(example.layout, location).split("{{slot}}").join(lesson)
   const heightAttr = example.height ? ` data-example-height="${example.height}"` : ""
   const code = highlight(lesson, example.lang)
 
-  // No blank lines: this whole block must stay a single passthrough HTML block
-  // when embedded in Markdown.
-  return [
-    `<figure class="example">`,
-    `<div class="preview"${heightAttr}>`,
-    layout,
-    `</div>`,
-    `<pre><code class="language-${example.lang}">${code}</code></pre>`,
-    `</figure>`,
-  ].join("\n")
+  return {
+    previewHtml: `<div class="preview"${heightAttr}>\n${layout}\n</div>`,
+    codeHtml: `<pre><code class="language-${example.lang}">${code}</code></pre>`,
+  }
 }
 
-// Render every example for one rule, expanding `{class}` with the rule's class.
-export function renderExamples(examples, className, location = "") {
-  return examples.map((example) => renderExample(example, className, location)).join("\n")
+// Build every example for one rule, expanding `{class}` with the rule's class.
+export function buildExamples(examples, className, location = "") {
+  return examples.map((example) => buildExample(example, className, location))
 }
