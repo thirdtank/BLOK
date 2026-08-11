@@ -238,9 +238,9 @@
 /* Numeric/fixed minimum widths
  * @scale:min-width
  *
- * @example:layout=width
+ * @example:layout=width-inline-block
  * ```html
- * <div class="{class}"></div>
+ * <div class="{class}">X</div>
  * ```
  */
 .minw-0 {

@@ -653,15 +653,10 @@ function buildRuleModel(entry, references, filePath, headingSeen) {
 function renderReferencePage(page, references) {
   const headingSeen = {}
 
-  // A single seen map deduped in document order (h1, then ungrouped h3s, then
-  // each section's h2 and its h3s) reproduces Markdown's page-wide id dedupe.
-  const unit = { utilities: ["utility", "utilities"], components: ["component", "components"] }[page.directory] ?? ["rule", "rules"]
 
   const model = {
     id: uniqueHeadingId(page.category.title, headingSeen),
     title: page.category.title,
-    unitSingular: unit[0],
-    unitPlural: unit[1],
     docHtml: renderMarkdownFragment(referenceDocToMarkdown(page.pageComment, references, null, page.sourcePath)),
     ungrouped: page.ungroupedRules.map((entry) => buildRuleModel(entry, references, page.sourcePath, headingSeen)),
     sections: page.sections.map((section) => ({

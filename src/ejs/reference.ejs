@@ -4,7 +4,6 @@
 <% sections.forEach((section) => { %><header class="section-head">
 <h2 id="<%= section.id %>"><%= section.title %></h2>
 <div class="section-desc"><%- section.docHtml %></div>
-<span class="section-count"><%= section.rules.length %> <%= section.rules.length === 1 ? unitSingular : unitPlural %></span>
 </header>
 <% section.rules.forEach((rule) => { %><%- include("_rule", rule) %><% }) %>
 <% }) %>

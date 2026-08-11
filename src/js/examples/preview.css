@@ -6,7 +6,7 @@
 :root {
   --highlighted-bg: light-dark(var(--brand-700), var(--brand-300));
   --ink-on-highlighted-bg: light-dark(white,black);
-  --more-pronounced-background: light-dark(var(--gray-300), var(--gray-700));
+  --more-pronounced-background: light-dark(var(--gray-100), var(--gray-900));
 }
 /* The preview frame: caps height so large values scroll instead of blowing out
  * the page, and a faint graph-paper grid reads as the "canvas" the example is
@@ -16,10 +16,6 @@
   overflow: auto;
   padding: var(--sp-4);
   background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--border) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border) 1px, transparent 1px);
-  background-size: var(--sp-3) var(--sp-3);
 }
 
 .preview[data-example-height="sm"] { max-block-size: var(--size-5); }
@@ -48,6 +44,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
   }
 
   /* Add a visible border so radius / width / style effects are legible. */
@@ -65,12 +64,18 @@
    * padding, so small fixed widths stay exact under border-box. */
   .demo-size {
     background: var(--more-pronounced-background);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: var(--sp-2) var(--sp-2);
   }
   .demo-size > * {
     min-block-size: var(--size-4);
     min-inline-size: 0;
     color: var(--ink-on-highlighted-bg);
     background: var(--highlighted-bg);
+  }
+  .demo-size-inline-block > * {
+    display: inline-block;
   }
 
   /* Height demos: a block track with a definite height so percentage heights
@@ -81,6 +86,9 @@
     padding: var(--sp-3);
     border: var(--bw-1) solid var(--border);
     background: var(--more-pronounced-background);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: var(--sp-2) var(--sp-2);
   }
 
   .demo-vtrack > * {
