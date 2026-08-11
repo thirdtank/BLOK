@@ -1,32 +1,57 @@
 /* Borders.
  *
  * @category:borders
+ * @example:layout=bordered-box
+ * ```html
+ * <div class="{class}">
+ *   {class}
+ * </div>
+ * ```
  */
 
-/* Styles to add borders in various locations.  By default, these will add borders that are 1px in width, but you can use the {@see:scale:border-widths} styles to adjust.
+/* Styles to add borders in various locations.  By default, these will add borders that are 1px in width, but you can use the {@see:scale:border-widths} styles to adjust.  Note that `bl`, `bb`, `bt`, and `br` can be combined to control which borders you want.
  *
  * @group:borders
+ *
+ * @example:layout=box
+ * ```html
+ * <div class="{class}">
+ *   {class}
+ * </div>
+ * ```
  */
+
+/* Set borders on all four sides. */
 .ba {
   border-style: solid;
   border-width: 1px;
 }
+
+/* Set borders on left side. Can be combined with others to
+ * selectively set specific borders. */
 .bl {
   border-left-style: solid;
   border-left-width: 1px;
 }
+/* Set borders on right side. Can be combined with others to
+ * selectively set specific borders. */
 .br {
   border-right-style: solid;
   border-right-width: 1px;
 }
+/* Set borders on top. Can be combined with others to
+ * selectively set specific borders. */
 .bt {
   border-top-style: solid;
   border-top-width: 1px;
 }
+/* Set borders on bottom. Can be combined with others to
+ * selectively set specific borders. */
 .bb {
   border-bottom-style: solid;
   border-bottom-width: 1px;
 }
+/* Remove borders. */
 .bn {
   border-style: none;
   border-width: 0;
@@ -329,6 +354,10 @@
 .br-bl-pill {
   border-bottom-left-radius: 999px;
 }
+
+/* Border styles.
+ * @group:border-styles
+ */
 .bs-dotted {
   border-style: dotted;
 }
@@ -341,6 +370,10 @@
 .bs-none {
   border-style: none;
 }
+
+/* Left border styles. These can be combined with other sides' border styles.
+ * @group:left-border-styles
+ */
 .bls-dotted {
   border-left-style: dotted;
 }
@@ -353,6 +386,10 @@
 .bls-none {
   border-left-style: none;
 }
+
+/* Right border styles. These can be combined with other sides' border styles.
+ * @group:right-border-styles
+ */
 .brs-dotted {
   border-right-style: dotted;
 }
@@ -365,6 +402,10 @@
 .brs-none {
   border-right-style: none;
 }
+
+/* Top border styles. These can be combined with other sides' border styles.
+ * @group:top-border-styles
+ */
 .bts-dotted {
   border-top-style: dotted;
 }
@@ -377,6 +418,9 @@
 .bts-none {
   border-top-style: none;
 }
+/* Bottom border styles. These can be combined with other sides' border styles.
+ * @group:bottom-border-styles
+ */
 .bbs-dotted {
   border-bottom-style: dotted;
 }
