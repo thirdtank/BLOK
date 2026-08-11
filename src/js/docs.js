@@ -5,6 +5,7 @@ import { Marked }        from "marked"
 import postcss           from "postcss"
 import ejs               from "ejs"
 import { highlight }    from "./highlight.js"
+import { extractExamples, renderExamples } from "./examples.js"
 
 
 const __filename = fileURLToPath(import.meta.url)
@@ -339,11 +340,11 @@ function parseReferenceRule(line, node, filePath) {
 }
 
 function parseReferenceComment(node, filePath) {
-  const normalized = normalizeComment(node?.text ?? "")
+  const { examples, text } = extractExamples(node?.text ?? "", nodeLocation(node, filePath))
   const docLines = []
   const rules = []
 
-  normalized.split("\n").forEach((line) => {
+  text.split("\n").forEach((line) => {
     const trimmed = line.trim()
 
     if (trimmed.startsWith("@")) {
@@ -357,7 +358,21 @@ function parseReferenceComment(node, filePath) {
   return {
     doc: docLines.join("\n").trim(),
     rules: rules,
+    examples: examples,
   }
+}
+
+// An example may be declared on the rule, its section (@group/@scale), or the
+// page (@category); the most specific one wins. Params never merge across
+// levels — the winning @example is used as-is.
+function resolveExamples(ruleComment, section, pageComment) {
+  const candidates = [ruleComment, section?.comment, pageComment]
+
+  for (const candidate of candidates) {
+    if (candidate?.examples?.length) return candidate.examples
+  }
+
+  return []
 }
 
 function inlineSeeMarkdown(ref, subref, references, node, filePath) {
@@ -487,6 +502,7 @@ function parseReferenceFile(filePath, directory) {
       classNames: node.type === "rule" ? ruleClassNames(node) : [],
       css: node.toString().trim(),
       comment: pendingRuleComment,
+      examples: resolveExamples(pendingRuleComment, currentSection, pageComment),
       sourceNode: node,
     }
 
@@ -597,6 +613,12 @@ function referenceRuleToMarkdown(entry, references, filePath) {
   }
 
   markdown += `\`\`\`css\n${entry.css}\n\`\`\`\n\n`
+
+  if (entry.examples.length) {
+    const className = entry.classNames[0] ?? entry.selector
+    markdown += `${renderExamples(entry.examples, className, filePath)}\n\n`
+  }
+
   return markdown
 }
 
@@ -758,6 +780,12 @@ function generate() {
   // Always ship the freshly built stylesheet alongside the docs.
   fs.copyFileSync(cssPath, path.join(outputDir, "blok.css"))
   console.log("Copied blok.css")
+
+  // Ship the inline-example preview styles (used only by docs pages).
+  const previewCssOut = path.join(outputDir, "examples/preview.css")
+  ensureDir(path.dirname(previewCssOut))
+  fs.copyFileSync(path.join(__dirname, "examples/preview.css"), previewCssOut)
+  console.log("Copied examples/preview.css")
 
   const layout = fs.readFileSync(layoutPath, "utf8")
   const docsTpl = fs.readFileSync(docsTplPath, "utf8")

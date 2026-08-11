@@ -4,7 +4,7 @@
  * @example:layout=bordered-box
  * ```html
  * <div class="{class}">
- *   {class}
+ *   .{class}
  * </div>
  * ```
  */
@@ -16,7 +16,7 @@
  * @example:layout=box
  * ```html
  * <div class="{class}">
- *   {class}
+ *   .{class}
  * </div>
  * ```
  */

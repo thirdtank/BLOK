@@ -1,0 +1,55 @@
+/* Styles for inline documentation examples. Loaded only by the docs pages.
+ *
+ * Kept separate from styles.css so the example tooling stays self-contained.
+ * Uses BLOK tokens and the docs-site custom properties defined in styles.css. */
+
+.example {
+  margin: var(--sp-4) 0;
+}
+
+/* The preview frame: caps height so large values scroll instead of blowing out
+ * the page, and `contain` traps positioned children inside the frame. */
+.preview {
+  max-block-size: var(--size-7);
+  overflow: auto;
+  contain: layout paint;
+  padding: var(--sp-3);
+  border: var(--bw-1) solid var(--border);
+  background: var(--bg);
+}
+
+.preview[data-example-height="sm"] { max-block-size: var(--size-5); }
+.preview[data-example-height="md"] { max-block-size: var(--size-7); }
+.preview[data-example-height="lg"] { max-block-size: var(--size-8); }
+
+.example > pre {
+  margin: 0;
+}
+
+/* Demo scaffolding lives in a low-priority cascade layer so that real BLOK
+ * utility classes on the example element always win over these fallbacks (e.g.
+ * a `bw-3` border width beats the demo border width). */
+@layer blok-example {
+  .demo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    align-items: flex-start;
+    font-family: var(--ff-mono);
+  }
+
+  /* Give otherwise-empty/zero-size elements something to show a border around. */
+  .demo-box > * {
+    min-block-size: var(--size-4);
+    min-inline-size: var(--size-5);
+    padding: var(--sp-3);
+    background: var(--panel);
+  }
+
+  /* Add a visible border so radius / width / style effects are legible. */
+  .demo-bordered > * {
+    border-color: currentcolor;
+    border-style: solid;
+    border-width: var(--bw-1);
+  }
+}
