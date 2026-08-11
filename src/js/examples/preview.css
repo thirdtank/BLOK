@@ -3,6 +3,11 @@
  * Kept separate from styles.css so the example tooling stays self-contained.
  * Uses BLOK tokens and the docs-site custom properties defined in styles.css. */
 
+:root {
+  --highlighted-bg: light-dark(var(--brand-700), var(--brand-300));
+  --ink-on-highlighted-bg: light-dark(white,black);
+  --more-pronounced-background: light-dark(var(--gray-300), var(--gray-700));
+}
 .example {
   margin: var(--sp-4) 0;
 }
@@ -36,6 +41,7 @@
     gap: var(--sp-3);
     align-items: flex-start;
     font-family: var(--ff-mono);
+    font-weight: 700;
   }
 
   /* Give otherwise-empty/zero-size elements something to show a border around. */
@@ -44,12 +50,51 @@
     min-inline-size: var(--size-5);
     padding: var(--sp-3);
     background: var(--panel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   /* Add a visible border so radius / width / style effects are legible. */
   .demo-bordered > * {
     border-color: currentcolor;
-    border-style: solid;
     border-width: var(--bw-1);
+    color: var(--ink-on-highlighted-bg);
+    background: var(--highlighted-bg);
+  }
+
+  /* Width demos: a flex track so fixed, percentage, min and max widths all
+   * read; the utility owns the inline-size. `min-inline-size: 0` lets a small
+   * max-width actually shrink the box (overriding flex's min-width:auto), while
+   * real minw-* utilities still win because they are unlayered. No inline
+   * padding, so small fixed widths stay exact under border-box. */
+  .demo-size {
+    background: var(--more-pronounced-background);
+  }
+  .demo-size > * {
+    min-block-size: var(--size-4);
+    min-inline-size: 0;
+    color: var(--ink-on-highlighted-bg);
+    background: var(--highlighted-bg);
+  }
+
+  /* Height demos: a block track with a definite height so percentage heights
+   * resolve; the utility owns the block-size. Only inline padding, so small
+   * fixed heights stay exact. `overflow` lets max-height content scroll. */
+  .demo-vtrack {
+    block-size: var(--size-6);
+    padding: var(--sp-3);
+    border: var(--bw-1) solid var(--border);
+    background: var(--more-pronounced-background);
+  }
+
+  .demo-vtrack > * {
+    inline-size: var(--size-5);
+    padding-inline: var(--sp-3);
+    overflow: auto;
+    font-family: var(--ff-mono);
+    color: var(--ink-on-highlighted-bg);
+    background: var(--highlighted-bg);
+    font-weight: 700;
   }
 }
