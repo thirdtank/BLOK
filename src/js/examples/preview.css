@@ -49,7 +49,6 @@
     background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
   }
 
-  /* Add a visible border so radius / width / style effects are legible. */
   .demo-bordered > * {
     border-color: currentcolor;
     border-width: var(--bw-1);
@@ -57,30 +56,33 @@
     background: var(--highlighted-bg);
   }
 
-  /* Width demos: a flex track so fixed, percentage, min and max widths all
-   * read; the utility owns the inline-size. `min-inline-size: 0` lets a small
-   * max-width actually shrink the box (overriding flex's min-width:auto), while
-   * real minw-* utilities still win because they are unlayered. No inline
-   * padding, so small fixed widths stay exact under border-box. */
   .demo-size {
     background: var(--more-pronounced-background);
     background-image: linear-gradient(var(--border) 1px, transparent 1px),
                       linear-gradient(90deg, var(--border) 1px, transparent 1px);
     background-size: var(--sp-2) var(--sp-2);
   }
+
   .demo-size > * {
-    min-block-size: var(--size-4);
-    min-inline-size: 0;
+    min-height: var(--size-4);
+    min-width: 0;
     color: var(--ink-on-highlighted-bg);
     background: var(--highlighted-bg);
   }
+  .demo-size-inline-block {
+    background: var(--more-pronounced-background);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: var(--sp-2) var(--sp-2);
+    display: block;
+  }
   .demo-size-inline-block > * {
     display: inline-block;
+    min-height: var(--size-4);
+    color: var(--ink-on-highlighted-bg);
+    background: var(--highlighted-bg);
   }
 
-  /* Height demos: a block track with a definite height so percentage heights
-   * resolve; the utility owns the block-size. Only inline padding, so small
-   * fixed heights stay exact. `overflow` lets max-height content scroll. */
   .demo-vtrack {
     block-size: var(--size-6);
     padding: var(--sp-3);
