@@ -611,7 +611,7 @@ function ruleHeadingTokens(entry) {
 }
 
 function ruleHeadingHtml(entry) {
-  return ruleHeadingTokens(entry).map((token) => `<code>${escapeHtml(token)}</code>`).join(", ")
+  return ruleHeadingTokens(entry).map((token) => escapeHtml(token)).join(", ")
 }
 
 // Assign a stable, unique id per page (mirrors renderMarkdown's dedupe) now that
@@ -655,9 +655,13 @@ function renderReferencePage(page, references) {
 
   // A single seen map deduped in document order (h1, then ungrouped h3s, then
   // each section's h2 and its h3s) reproduces Markdown's page-wide id dedupe.
+  const unit = { utilities: ["utility", "utilities"], components: ["component", "components"] }[page.directory] ?? ["rule", "rules"]
+
   const model = {
     id: uniqueHeadingId(page.category.title, headingSeen),
     title: page.category.title,
+    unitSingular: unit[0],
+    unitPlural: unit[1],
     docHtml: renderMarkdownFragment(referenceDocToMarkdown(page.pageComment, references, null, page.sourcePath)),
     ungrouped: page.ungroupedRules.map((entry) => buildRuleModel(entry, references, page.sourcePath, headingSeen)),
     sections: page.sections.map((section) => ({

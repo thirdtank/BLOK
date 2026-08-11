@@ -8,28 +8,23 @@
   --ink-on-highlighted-bg: light-dark(white,black);
   --more-pronounced-background: light-dark(var(--gray-300), var(--gray-700));
 }
-.example {
-  margin: var(--sp-4) 0;
-}
-
 /* The preview frame: caps height so large values scroll instead of blowing out
- * the page, and `contain` traps positioned children inside the frame. */
+ * the page, and a faint graph-paper grid reads as the "canvas" the example is
+ * drawn on. */
 .preview {
   max-block-size: var(--size-7);
   overflow: auto;
-  contain: layout paint;
-  padding: var(--sp-3);
-  border: var(--bw-1) solid var(--border);
-  background: var(--bg);
+  padding: var(--sp-4);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: var(--sp-3) var(--sp-3);
 }
 
 .preview[data-example-height="sm"] { max-block-size: var(--size-5); }
 .preview[data-example-height="md"] { max-block-size: var(--size-7); }
 .preview[data-example-height="lg"] { max-block-size: var(--size-8); }
-
-.example > pre {
-  margin: 0;
-}
 
 /* Demo scaffolding lives in a low-priority cascade layer so that real BLOK
  * utility classes on the example element always win over these fallbacks (e.g.

@@ -220,6 +220,120 @@ body.docs article {
     scroll-margin-top: calc(var(--header-h) + var(--sp-3));
   }
 
+  /* Section header: title + inline description + a utility count, over a rule. */
+  .section-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--sp-3);
+    margin: var(--sp-6) 0 var(--sp-3);
+    padding-bottom: var(--sp-2);
+    border-bottom: var(--bw-2) solid var(--ink);
+  }
+
+  .section-head h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .section-desc {
+    color: var(--muted);
+  }
+
+  .section-desc p {
+    display: inline;
+    margin: 0;
+  }
+
+  .section-count {
+    font-family: var(--font-code);
+    font-size: var(--fs-1);
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  /* One card per class: header, a CSS disclosure, then the example (source above
+     preview). Single column on purpose — no grid/overflow trickery. */
+  .rule {
+    margin: var(--sp-3) 0;
+    border: var(--bw-1) solid var(--border);
+    border-radius: var(--br-3);
+    overflow: hidden;
+    scroll-margin-top: calc(var(--header-h) + var(--sp-4));
+  }
+
+  .rule-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-1) var(--sp-3);
+    padding: var(--sp-3);
+    background: var(--panel);
+    border-bottom: var(--bw-1) solid var(--border);
+  }
+
+  .rule-name {
+    margin: 0;
+    font-family: var(--font-code);
+    font-size: var(--fs-2);
+    font-weight: 700;
+    line-height: var(--lh-2);
+    color: var(--ink);
+  }
+
+  .rule-desc {
+    color: var(--muted);
+  }
+
+  .rule-desc p {
+    display: inline;
+    margin: 0;
+  }
+
+  /* CSS disclosure: a summary row; the plain (un-themed) CSS reveals below it. */
+  .rule-impl {
+    margin: 0;
+    border-bottom: var(--bw-1) solid var(--border);
+  }
+
+  .rule-impl summary {
+    list-style: none;
+    cursor: pointer;
+    padding: var(--sp-2) var(--sp-3);
+    font-family: var(--font-code);
+    font-size: var(--fs-1);
+    color: var(--muted);
+  }
+
+  .rule-impl summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rule-impl pre {
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    border-top: var(--bw-1) solid var(--border);
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  .rule-impl [class^="tok-"] {
+    color: inherit;
+    font-style: normal;
+  }
+
+  .rule-source {
+    padding: var(--sp-3);
+    border-bottom: var(--bw-1) solid var(--border);
+  }
+
+  .rule-source pre {
+    max-width: none;
+    margin: 0;
+  }
+
   p {
     max-width: var(--tw-wide);
     margin: var(--sp-3) 0;
