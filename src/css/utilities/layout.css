@@ -11,7 +11,7 @@
  * ```
  * <p>
  * <span>Some text</span>
- * <span class="{class}">more text using the <code>.{class}</code> CSS class</span>
+ * <span class="{class}">more text using the {class-mono} CSS class</span>
  * <span>final text</span>
  * </p>
  * ```

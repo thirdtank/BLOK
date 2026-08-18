@@ -3,10 +3,10 @@
  * being the maximum.
  *
  * @category:spacings
- * @example:layout=sizing
+ * @example:layout=sizing:setup=spacing
  * ```
  * <div class="{class}">
- * .{class}
+ *   {class-mono}
  * </div>
  * ```
  */

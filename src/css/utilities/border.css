@@ -4,7 +4,7 @@
  * @example:layout=box:setup=outlined
  * ```html
  * <div class="{class}">
- *   .{class}
+ *   {class-mono}
  * </div>
  * ```
  */
@@ -16,7 +16,7 @@
  * @example:layout=box
  * ```html
  * <div class="{class}">
- *   .{class}
+ *   {class-mono}
  * </div>
  * ```
  */

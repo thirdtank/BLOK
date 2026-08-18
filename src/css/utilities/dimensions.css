@@ -12,7 +12,7 @@
 /* Numeric/fixed widths.
  * @scale:widths
  *
- * @example:layout=sizing
+ * @example:layout=sizing:setup=dimension
  * ```html
  * <div class="{class}"></div>
  * ```

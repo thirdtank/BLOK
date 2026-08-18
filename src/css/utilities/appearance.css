@@ -64,7 +64,7 @@
  * @example:layout=box:setup=outlined
  * ```html
  * <div class="{class}">
- *   .{class}
+ *   {class-mono}
  * </div>
  * ```
  */

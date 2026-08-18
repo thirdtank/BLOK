@@ -125,7 +125,12 @@ function setupClass(setup, location) {
 // rendered preview and the highlighted source as separate HTML strings so the
 // template can arrange them.
 function buildExample(example, className, location) {
-  const lesson = example.body.split("{class}").join(className).trim()
+  const lesson = example.body.
+                         split("{class}").
+                         join(className).
+                         split("{class-mono}").
+                         join(`<code>${className}</code>`).
+                         trim()
   const template = loadLayout(example.layout, location)
   if (example.setup && !template.includes("{{setupClass}}")) {
     throw new Error(`${location} uses setup on example layout "${example.layout}", but that layout does not accept setup`)

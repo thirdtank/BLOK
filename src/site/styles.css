@@ -8,13 +8,20 @@
   font-style: normal;
 }
 @font-face {
-  font-family: "GeneralSans-Italic";
+  font-family: "GeneralSans";
   src: url("fonts/GeneralSans-VariableItalic.woff2") format("woff2"),
        url("fonts/GeneralSans-VariableItalic.woff") format("woff"),
        url("fonts/GeneralSans-VariableItalic.ttf") format("truetype");
   font-weight: 200 700;
   font-display: swap;
   font-style: italic;
+}
+@font-face {
+  font-family: "MartianMono";
+  src: url("fonts/MartianMono-VariableFont.ttf") format("truetype");
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
 }
 @font-face {
   font-family: "MartianMono";
