@@ -85,6 +85,7 @@ export function extractExamples(rawText, location = "") {
 
     examples.push({
       layout: params.layout,
+      setup: params.setup ?? null,
       height: params.height ?? null,
       lang: fence[1] || "html",
       body: body.join("\n").replace(/^\n+|\n+$/g, ""),
@@ -109,12 +110,29 @@ function loadLayout(name, location) {
   return template
 }
 
+function setupClass(setup, location) {
+  if (!setup) return ""
+
+  return setup.split(",").map((name) => name.trim()).filter(Boolean).map((name) => {
+    if (!/^[a-z0-9-]+$/.test(name)) {
+      throw new Error(`${location} has malformed @example setup "${name}"`)
+    }
+    return ` example--${name}`
+  }).join("")
+}
+
 // Build one example, expanding `{class}` with the rule's class. Returns the
 // rendered preview and the highlighted source as separate HTML strings so the
 // template can arrange them.
 function buildExample(example, className, location) {
   const lesson = example.body.split("{class}").join(className).trim()
-  const layout = loadLayout(example.layout, location).split("{{slot}}").join(lesson)
+  const template = loadLayout(example.layout, location)
+  if (example.setup && !template.includes("{{setupClass}}")) {
+    throw new Error(`${location} uses setup on example layout "${example.layout}", but that layout does not accept setup`)
+  }
+  const layout = template
+    .split("{{slot}}").join(lesson)
+    .split("{{setupClass}}").join(setupClass(example.setup, location))
   const heightAttr = example.height ? ` data-example-height="${example.height}"` : ""
   const code = highlight(lesson, example.lang)
 

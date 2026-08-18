@@ -1,17 +1,25 @@
 /* Styles for inline documentation examples. Loaded only by the docs pages.
  *
- * Kept separate from styles.css so the example tooling stays self-contained.
- * Uses BLOK tokens and the docs-site custom properties defined in styles.css. */
+ * The example system has three layers:
+ * - .preview is the frame: overflow/containment so examples cannot blow out docs.
+ * - .example-* layouts are scaffold: they create only the environment needed to
+ *   make a utility visible.
+ * - the slotted markup is the lesson: the code shown to readers.
+ *
+ * Keep scaffold selectors shallow and named by purpose. If a utility needs a
+ * variant of a shared rig, prefer @example setup modifiers (`example--*`). If it
+ * needs a genuinely different environment, add one small layout class and reuse
+ * the shared surface/object styles below. */
 
 :root {
   --highlighted-bg: light-dark(var(--brand-700), var(--brand-300));
-  --ink-on-highlighted-bg: light-dark(white,black);
+  --ink-on-highlighted-bg: light-dark(white, black);
   --more-pronounced-background: light-dark(var(--gray-100), var(--gray-900));
 }
-/* The preview frame: caps height so large values scroll instead of blowing out
- * the page, and a faint graph-paper grid reads as the "canvas" the example is
- * drawn on. */
+
+/* Frame */
 .preview {
+  contain: layout paint;
   max-block-size: var(--size-7);
   overflow: auto;
   padding: var(--sp-4);
@@ -22,228 +30,241 @@
 .preview[data-example-height="md"] { max-block-size: var(--size-7); }
 .preview[data-example-height="lg"] { max-block-size: var(--size-8); }
 
-/* Demo scaffolding lives in a low-priority cascade layer so that real BLOK
- * utility classes on the example element always win over these fallbacks (e.g.
- * a `bw-3` border width beats the demo border width). */
+/* Scaffold lives in a low-priority layer so actual BLOK utilities in the lesson
+ * win over fallback sizing/borders/backgrounds. */
 @layer blok-example {
-  .demo {
+  .example {
+    --example-grid-size: calc(1.5 * var(--sp-2));
+    --example-object-block-size: var(--size-3);
+    --example-object-inline-size: var(--size-4);
+    --example-surface-block-size: var(--size-5);
+
+    font-family: var(--ff-mono);
+    font-weight: 700;
+  }
+
+  .example--prose,
+  .example :where(input, select, button, textarea) {
+    font-family: revert;
+    font-weight: normal;
+  }
+
+  .example-box,
+  .example-container,
+  .example-flex-items,
+  .example-sizing,
+  .example-block-size,
+  .example-inline-flow,
+  .example-measure {
+    background-color: var(--more-pronounced-background);
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: var(--example-grid-size) var(--example-grid-size);
+  }
+
+  .example-object,
+  .example-box > *,
+  .example-container > *,
+  .example-flex-items > * > *,
+  .example-sizing > *,
+  .example-block-size > *,
+  .example-overflow > *,
+  .example-ellipsis > * {
+    color: var(--ink-on-highlighted-bg);
+    background-color: var(--highlighted-bg);
+    font-family: var(--ff-sans);
+    font-weight: normal;
+  }
+
+  .example-box {
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-3);
     align-items: flex-start;
-    font-family: var(--ff-mono);
-    font-weight: 700;
-    &.no-mono {
-      font-family: revert;
-      font-weight: normal;
-    }
   }
 
-  .demo-text-overflow {
+  .example-box > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--size-4);
+    min-inline-size: var(--size-5);
+    padding: var(--sp-3);
+    background-color: var(--panel);
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: var(--example-grid-size) var(--example-grid-size);
+  }
+
+  .example--prose > * {
+    display: block;
     font-family: revert;
     font-weight: normal;
-    white-space: nowrap;
-    & > * {
-      width: 30ch;
-    }
   }
 
-  /* Give otherwise-empty/zero-size elements something to show a border around. */
-  .demo-box > * {
-    min-block-size: var(--size-4);
-    min-inline-size: var(--size-5);
-    padding: var(--sp-3);
-    background: var(--panel);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
-  }
-  .demo-overflow > * {
-    width: var(--sp-5);
-    height: var(--sp-5);
-    border: solid thin var(--gray-300);
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
-  }
-  .demo-overflow-x > * {
-    white-space: nowrap;
-    width: 30ch;
-    height: calc(1rem * var(--lh-1));
-    border: solid thin var(--gray-300);
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
-  }
-  .demo-overflow-y > * {
-    width: 30ch;
-    height: calc(1rem * var(--lh-1));
-    border: solid thin var(--gray-300);
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
-  }
-
-  .demo-flex-border {
-    display: block;
-    flex-wrap: revert;
-  }
-  .demo-flex-border > * {
-    width: 100%;
-    block-size: var(--size-5);
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
-  }
-
-  .demo-flex-border-tall > * {
-    block-size: var(--size-6);
-  }
-
-  .demo-flex-border > * > * {
-    border-color: currentcolor;
+  /* For examples where a border/radius/color/opacity needs a guaranteed visible
+   * fallback outline. Border utilities in the lesson still win because this is
+   * inside the blok-example layer. */
+  .example--outlined > * {
+    border-style: solid;
     border-width: var(--bw-1);
+    border-color: currentcolor;
     color: var(--ink-on-highlighted-bg);
-    background: var(--highlighted-bg);
-    width: var(--size-4);
-    min-height: var(--size-3);
-    margin: var(--size-2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--ff-sans);
-    font-weight: normal;
+    background-color: var(--highlighted-bg);
   }
 
-  .demo-flex > * {
+  /* A root-level surface. Useful when the lesson's root element is the thing
+   * being demonstrated (text-align, indentation, display wrappers, etc.). */
+  .example-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    align-items: flex-start;
+  }
+
+  .example-container > * {
     display: block;
     min-block-size: var(--size-4);
     min-inline-size: var(--size-5);
     padding: var(--sp-3);
-    background: var(--panel);
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
-    font-family: var(--ff-sans);
-    font-weight: normal;
-  }
-  .demo-flex-narrow > * {
-    width: var(--size-6);
+    background-color: var(--panel);
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: var(--example-grid-size) var(--example-grid-size);
   }
 
-  .demo-gap {
-    display: block;
-    flex-wrap: revert;
-  }
-  .demo-gap > * {
-    width: var(--size-7);
-    block-size: var(--size-5);
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
-  }
-  .demo-gap > * > * {
-    border-color: currentcolor;
-    border-width: var(--bw-1);
-    color: var(--ink-on-highlighted-bg);
-    background: var(--highlighted-bg);
-    width: var(--size-4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--ff-sans);
-    font-weight: normal;
-  }
-
-
-  .demo-bordered > * {
-    border-color: currentcolor;
-    border-width: var(--bw-1);
-    color: var(--ink-on-highlighted-bg);
-    background: var(--highlighted-bg);
-  }
-
-  .demo-no-layout {
+  .example-container.example--narrow > * {
     inline-size: var(--size-6);
-    background: var(--more-pronounced-background);
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: var(--sp-2) var(--sp-2);
   }
 
-  .demo-no-layout > * {
-    min-height: var(--size-4);
-    min-width: 0;
-    font-family: var(--ff-sans);
-    font-weight: normal;
-  }
-  .demo-no-layout > * > *{
-    border: solid thin var(--gray-300);
-  }
-
-  .demo-size {
-    background: var(--more-pronounced-background);
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: var(--sp-2) var(--sp-2);
-  }
-
-  .demo-size > * {
-    min-height: var(--size-4);
-    min-width: 0;
-    color: var(--ink-on-highlighted-bg);
-    background: var(--highlighted-bg);
-  }
-  .demo-size-inline-block {
-    background: var(--more-pronounced-background);
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: var(--sp-2) var(--sp-2);
+  /* A flex/gap/alignment rig: the lesson root is the flex container; its direct
+   * children are styled as demo objects. */
+  .example-flex-items {
     display: block;
   }
-  .demo-size-inline-block > * {
+
+  .example-flex-items > * {
+    inline-size: 100%;
+    min-block-size: var(--example-surface-block-size);
+  }
+
+  .example-flex-items.example--tall {
+    --example-surface-block-size: var(--size-6);
+  }
+
+  .example-flex-items > * > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--example-object-inline-size);
+    min-block-size: var(--example-object-block-size);
+    margin: var(--size-2);
+    border-style: solid;
+    border-width: var(--bw-1);
+    border-color: currentcolor;
+  }
+
+  .example-flex-items.example--gap {
+    --example-surface-block-size: var(--size-5);
+  }
+
+  .example-flex-items.example--gap > * {
+    inline-size: var(--size-7);
+  }
+
+  .example-flex-items.example--gap > * > * {
+    margin: 0;
+  }
+
+  /* Inline/block size rigs. These deliberately avoid min-inline/min-block
+   * fallbacks that would mask width/height utility values. */
+  .example-sizing {
+    display: block;
+  }
+
+  .example-sizing > * {
+    min-block-size: var(--size-4);
+    min-inline-size: 0;
+  }
+
+  .example-sizing.example--inline > * {
     display: inline-block;
-    min-height: var(--size-4);
-    color: var(--ink-on-highlighted-bg);
-    background: var(--highlighted-bg);
   }
 
-  /* Measure demo: the child must be a plain block inside a container that is
-     comfortably wider than the widest measure (75ch), so that the element's
-     own max-width is what clamps it. In the flex `.demo` scaffold the element
-     would just shrink to the (narrower) available width and every measure
-     class would look identical. The preview's `overflow:auto` lets the wide
-     canvas scroll. */
-  .demo-measure {
-    display: block;
-    inline-size: 90ch;
-    background: var(--more-pronounced-background);
-  }
-  .demo-measure > * {
-    background: var(--panel);
-    outline: var(--bw-1) dashed var(--border);
-  }
-
-  .demo-vtrack {
+  .example-block-size {
     block-size: var(--size-6);
     padding: var(--sp-3);
     border: var(--bw-1) solid var(--border);
-    background: var(--more-pronounced-background);
-    background-image: linear-gradient(var(--border) 1px, transparent 1px),
-                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: var(--sp-2) var(--sp-2);
   }
 
-  .demo-vtrack > * {
+  .example-block-size > * {
     inline-size: var(--size-5);
     padding-inline: var(--sp-3);
     overflow: auto;
-    font-family: var(--ff-mono);
-    color: var(--ink-on-highlighted-bg);
-    background: var(--highlighted-bg);
-    font-weight: 700;
+  }
+
+  /* Display examples need surrounding inline content plus a fixed canvas width so
+   * block/inline/inline-block/none differences are readable. */
+  .example-inline-flow {
+    inline-size: var(--size-6);
+  }
+
+  .example-inline-flow > * {
+    min-block-size: var(--size-4);
+    min-inline-size: 0;
+    font-family: var(--ff-sans);
+    font-weight: normal;
+  }
+
+  .example-inline-flow > * > * {
+    border: var(--bw-1) solid var(--gray-300);
+  }
+
+  .example-overflow > *,
+  .example-ellipsis > * {
+    border: var(--bw-1) solid var(--gray-300);
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: var(--example-grid-size) var(--example-grid-size);
+  }
+
+  .example-overflow > * {
+    inline-size: var(--sp-5);
+    block-size: var(--sp-5);
+  }
+
+  .example-overflow.example--inline > * {
+    inline-size: 30ch;
+    block-size: calc(1rem * var(--lh-1));
+    white-space: nowrap;
+  }
+
+  .example-overflow.example--block > * {
+    inline-size: 30ch;
+    block-size: calc(1rem * var(--lh-1));
+  }
+
+  .example-ellipsis {
+    font-family: revert;
+    font-weight: normal;
+  }
+
+  .example-ellipsis > * {
+    inline-size: 30ch;
+    white-space: nowrap;
+  }
+
+  .example-measure {
+    display: block;
+    inline-size: 90ch;
+  }
+
+  .example-measure > * {
+    background: var(--panel);
+    outline: var(--bw-1) dashed var(--border);
   }
 }

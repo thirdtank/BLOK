@@ -1,7 +1,7 @@
 /* Borders.
  *
  * @category:borders
- * @example:layout=bordered-box
+ * @example:layout=box:setup=outlined
  * ```html
  * <div class="{class}">
  *   .{class}

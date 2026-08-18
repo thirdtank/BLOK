@@ -7,7 +7,7 @@
 
 /* The `apperance` property.
  * @group:appearance
- * @example:layout=box-no-mono
+ * @example:layout=box:setup=prose
  * ```html
  * <div>
  *   <label>
@@ -31,7 +31,7 @@
 
 /* Cursors.
  * @group:cursors
- * @example:layout=box-no-mono
+ * @example:layout=box:setup=prose
  * ```html
  * <a href="#" class="{class}">Hover Over Here</a>
  * ```
@@ -61,7 +61,7 @@
 /** Opacity percentage-based scale, including `third` and `two-thirds`.
  *
  * @scale:opacity-percent
- * @example:layout=bordered-box
+ * @example:layout=box:setup=outlined
  * ```html
  * <div class="{class}">
  *   .{class}

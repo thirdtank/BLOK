@@ -3,7 +3,7 @@
  * being the maximum.
  *
  * @category:spacings
- * @example:layout=spacing
+ * @example:layout=sizing
  * ```
  * <div class="{class}">
  * .{class}
@@ -499,7 +499,7 @@
 
 /* Gaps, useful for flexbox and grid.
  * @scale:gap
- * @example:layout=gap
+ * @example:layout=flex-items:setup=gap
  * ```
  * <div class="flex flex-wrap {class}">
  *   <div>one</div>
@@ -541,7 +541,7 @@
 
 /* Row gaps.
  * @scale:row-gap
- * @example:layout=gap
+ * @example:layout=flex-items:setup=gap
  * ```
  * <div class="flex flex-column {class}">
  *   <div>one</div>
@@ -583,7 +583,7 @@
 
 /* Column gaps
  * @scale:column-gap
- * @example:layout=gap
+ * @example:layout=flex-items:setup=gap
  * ```
  * <div class="flex flex-wrap {class}">
  *   <div>one</div>

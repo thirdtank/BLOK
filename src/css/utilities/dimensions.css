@@ -12,7 +12,7 @@
 /* Numeric/fixed widths.
  * @scale:widths
  *
- * @example:layout=width
+ * @example:layout=sizing
  * ```html
  * <div class="{class}"></div>
  * ```
@@ -127,7 +127,7 @@
 /* Numeric/fixed maximum widths.
  * @group:max-width
  *
- * @example:layout=width
+ * @example:layout=sizing
  * ```html
  * <div class="{class}">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</div>
  * ```
@@ -238,7 +238,7 @@
 /* Numeric/fixed minimum widths
  * @scale:min-width
  *
- * @example:layout=width-inline-block
+ * @example:layout=sizing:setup=inline
  * ```html
  * <div class="{class}">X</div>
  * ```
@@ -354,7 +354,7 @@
 /* Numeric/fixed heights.
  * @scale:heights
  *
- * @example:layout=height
+ * @example:layout=block-size
  * ```html
  * <div class="{class}"></div>
  * ```
@@ -467,7 +467,7 @@
 /* Numeric/fixed maximum heights.
  * @group:max-height
  *
- * @example:layout=height
+ * @example:layout=block-size
  * ```html
  * <div class="{class}">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</div>
  * ```

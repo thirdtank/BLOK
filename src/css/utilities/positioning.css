@@ -36,7 +36,7 @@
 /* Vertical alignment. Please be aware that `vertical-align` only applies to inline, inline-block, and table-cell elements.
  * As such, confidently vertically aligning things remains a just out of reach for the human race.
  * @group:vertical-align
- * @example:layout=box-no-mono
+ * @example:layout=box:setup=prose
  * ```
  * <div>
  *   <p class="f-4">This is <small class="f-2 {class}">small</small> text</p>

@@ -7,7 +7,7 @@
 /* General flex-establishing classes.
  *
  * @group:flex-general
- * @example:layout=flex
+ * @example:layout=container
  * ```
  * <div>
  *   Before {class}
@@ -27,7 +27,7 @@
   display: inline-flex;
 }
 /*
- * @example:layout=flex
+ * @example:layout=container
  * ```
  * <div>
  *   Before {class}
@@ -44,7 +44,7 @@
   flex: none;
 }
 /*
- * @example:layout=flex
+ * @example:layout=container
  * ```
  * <div>
  *   Before {class}
@@ -64,7 +64,7 @@
   flex-direction: row;
 }
 /*
- * @example:layout=flex
+ * @example:layout=container
  * ```
  * <div>
  *   Before {class}
@@ -81,7 +81,7 @@
   flex-direction: column-reverse;
 }
 /*
- * @example:layout=flex
+ * @example:layout=container
  * ```
  * <div>
  *   Before {class}
@@ -98,7 +98,7 @@
   flex-direction: row-reverse;
 }
 /*
- * @example:layout=flex-narrow
+ * @example:layout=container:setup=narrow
  * ```
  * <div>
  *   Before {class}
@@ -118,7 +118,7 @@
   flex-wrap: wrap;
 }
 /*
- * @example:layout=flex-narrow
+ * @example:layout=container:setup=narrow
  * ```
  * <div>
  *   Before {class}
@@ -141,7 +141,7 @@
 /* Item alignment, most useful with flexbox
  *
  * @group:item-alignment
- * @example:layout=flex-border
+ * @example:layout=flex-items
  * ```
  * <div class="flex {class}">
  *   <div>one</div>
@@ -169,7 +169,7 @@
 /* Self alignment, most useful with flexbox
  *
  * @group:self-alignment
- * @example:layout=flex-border
+ * @example:layout=flex-items
  * ```
  * <div class="flex">
  *   <div>one</div>
@@ -191,7 +191,7 @@
   align-self: baseline;
 }
 /*
- * @example:layout=flex-border
+ * @example:layout=flex-items
  * ```
  * <div class="flex items-start">
  *   <div>one</div>
@@ -207,7 +207,7 @@
 /* Justify content, most useful with flexbox
  *
  * @group:justify-content
- * @example:layout=flex-border
+ * @example:layout=flex-items
  * ```
  * <div class="flex {class}">
  *   <div>one</div>
@@ -237,7 +237,7 @@
 /* Align content, most useful with flexbox
  *
  * @group:align-content
- * @example:layout=flex-border-tall
+ * @example:layout=flex-items:setup=tall
  * ```
  * <div class="flex flex-wrap {class}">
  *   <div>one</div>
@@ -317,7 +317,7 @@
 /* Flex basis.
  *
  * @group:flex-basis
- * @example:layout=flex-border
+ * @example:layout=flex-items
  * ```
  * <div class="flex">
  *   <div class="flex-grow-1 flex-shrink-1 {class}">A demonstration of the <code>{class}</code> class.</div>

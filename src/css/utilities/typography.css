@@ -3,7 +3,7 @@
  *
  * @category:typography
  * @see:Web Fonts:https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts
- * @example:layout=box-no-mono
+ * @example:layout=box:setup=prose
  * ```
  * <p class="{class}">Hello from BLOK!</p>
  * ```
@@ -208,7 +208,7 @@
 /* Text alignment.
  *
  * @group:text-align
- * @example:layout=flex
+ * @example:layout=container
  * ```html
  * <p class="{class}">Hello!</p>
  * ```
@@ -278,7 +278,7 @@
 
 /* Text indents. This is a seven-step scale with -3 to positive 3.
  * @scale:indent
- * @example:layout=flex
+ * @example:layout=container
  * ```html
  * <p class="{class}">Hello! This is a long paragraph that should wrap and show off the sweet indentation
  * fucntion.</p>
@@ -309,7 +309,7 @@
 /* Text overflow
  *
  * @group:text-overflow
- * @example:layout=text-overflow
+ * @example:layout=ellipsis
  * ```html
  * <p class="overflow-hidden {class}">Hello! This is a long paragraph that should wrap and show off the sweet indentation
  * fucntion.</p>
@@ -326,7 +326,7 @@
 /* Whitespace  
  *
  * @group:whitespace
- * @example:layout=box-no-mono
+ * @example:layout=box:setup=prose
  * ```html
  * <p class="{class} overflow-scroll">
  *   Hello! 

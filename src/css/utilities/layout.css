@@ -7,7 +7,7 @@
  *
  * @group:display
  * @see:category:flex
- * @example:layout=no-layout
+ * @example:layout=inline-flow
  * ```
  * <p>
  * <span>Some text</span>
@@ -62,7 +62,7 @@
  * @group:overflow-x:Horizontal Overflow
  * @see:group:overflow
  * @see:group:overflow-y
- * @example:layout=overflow-x
+ * @example:layout=overflow:setup=inline
  * ```
  * <div class="{class}">
  *    Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.
@@ -89,7 +89,7 @@
  * @group:overflow-y:Vertical Overflow
  * @see:group:overflow
  * @see:group:overflow-x
- * @example:layout=overflow-y
+ * @example:layout=overflow:setup=block
  * ```
  * <div class="{class}">
  *    Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.

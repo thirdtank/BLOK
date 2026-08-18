@@ -1,7 +1,7 @@
 /* List styles
  *
  * @category:lists
- * @example:layout=box-no-mono
+ * @example:layout=box:setup=prose
  * ```
  * <div>
  * <ul class="{class}">
