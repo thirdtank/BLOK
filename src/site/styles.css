@@ -63,11 +63,6 @@ body.docs {
   }
 }
 
-ul,
-ol {
-  list-style-type: none;
-}
-
 /* --------------------------------------------------------------------------
    Header
    -------------------------------------------------------------------------- */
@@ -293,7 +288,7 @@ body.docs article {
   }
 
   .rule-impl summary {
-    list-style: none;
+    xlist-style: none;
     cursor: pointer;
     padding: var(--sp-2) var(--sp-3);
     font-family: var(--font-code);
@@ -409,6 +404,11 @@ body.docs article {
    On-this-page (table of contents)
    -------------------------------------------------------------------------- */
 body.docs nav.toc {
+
+  ul, ol {
+    list-style-type: none;
+  }
+
   position: sticky;
   top: var(--header-h);
   height: calc(100vh - var(--header-h));

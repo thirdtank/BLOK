@@ -7,6 +7,18 @@
 /* General flex-establishing classes.
  *
  * @group:flex-general
+ * @example:layout=flex
+ * ```
+ * <div>
+ *   Before {class}
+ *   <div class="{class}">
+ *     <div>"one"</div>
+ *     <div>"two"</div>
+ *     <div>"three"</div>
+ *   </div>
+ *   After {class}
+ * </div>
+ * ```
  */
 .flex {
   display: flex;
@@ -14,24 +26,114 @@
 .inline-flex {
   display: inline-flex;
 }
+/*
+ * @example:layout=flex
+ * ```
+ * <div>
+ *   Before {class}
+ *   <div class="{class}">
+ *     <span>"one"</span>
+ *     <span>"two"</span>
+ *     <span>"three"</span>
+ *   </div>
+ *   After {class}
+ * </div>
+ * ```
+ */
 .flex-none {
   flex: none;
 }
+/*
+ * @example:layout=flex
+ * ```
+ * <div>
+ *   Before {class}
+ *   <div class="{class}">
+ *     <span>"one"</span>
+ *     <span>"two"</span>
+ *     <span>"three"</span>
+ *   </div>
+ *   After {class}
+ * </div>
+ * ```
+ */
 .flex-column {
   flex-direction: column;
 }
 .flex-row {
   flex-direction: row;
 }
+/*
+ * @example:layout=flex
+ * ```
+ * <div>
+ *   Before {class}
+ *   <div class="flex {class}">
+ *     <span>"one"</span>
+ *     <span>"two"</span>
+ *     <span>"three"</span>
+ *   </div>
+ *   After {class}
+ * </div>
+ * ```
+ */
 .flex-column-reverse {
   flex-direction: column-reverse;
 }
+/*
+ * @example:layout=flex
+ * ```
+ * <div>
+ *   Before {class}
+ *   <div class="flex {class}">
+ *     <span>"one"</span>
+ *     <span>"two"</span>
+ *     <span>"three"</span>
+ *   </div>
+ *   After {class}
+ * </div>
+ * ```
+ */
 .flex-row-reverse {
   flex-direction: row-reverse;
 }
+/*
+ * @example:layout=flex-narrow
+ * ```
+ * <div>
+ *   Before {class}
+ *   <div class="flex {class}">
+ *     <span>"one"</span>
+ *     <span>"two"</span>
+ *     <span>"three"</span>
+ *     <span>"four"</span>
+ *     <span>"five"</span>
+ *     <span>"six"</span>
+ *   </div>
+ *   After {class}
+ * </div>
+ * ```
+ */
 .flex-wrap {
   flex-wrap: wrap;
 }
+/*
+ * @example:layout=flex-narrow
+ * ```
+ * <div>
+ *   Before {class}
+ *   <div class="flex {class}">
+ *     <span>"one"</span>
+ *     <span>"two"</span>
+ *     <span>"three"</span>
+ *     <span>"four"</span>
+ *     <span>"five"</span>
+ *     <span>"six"</span>
+ *   </div>
+ *   After {class}
+ * </div>
+ * ```
+ */
 .flex-nowrap {
   flex-wrap: nowrap;
 }
@@ -39,6 +141,14 @@
 /* Item alignment, most useful with flexbox
  *
  * @group:item-alignment
+ * @example:layout=flex-border
+ * ```
+ * <div class="flex {class}">
+ *   <div>one</div>
+ *   <div>two</div>
+ *   <div>three</div>
+ * </div>
+ * ```
  */
 .items-start {
   align-items: flex-start;
@@ -59,6 +169,14 @@
 /* Self alignment, most useful with flexbox
  *
  * @group:self-alignment
+ * @example:layout=flex-border
+ * ```
+ * <div class="flex">
+ *   <div>one</div>
+ *   <div class="{class}">two</div>
+ *   <div>three</div>
+ * </div>
+ * ```
  */
 .self-start {
   align-self: flex-start;
@@ -72,6 +190,16 @@
 .self-baseline {
   align-self: baseline;
 }
+/*
+ * @example:layout=flex-border
+ * ```
+ * <div class="flex items-start">
+ *   <div>one</div>
+ *   <div class="{class}">two</div>
+ *   <div>three</div>
+ * </div>
+ * ```
+ */
 .self-stretch {
   align-self: stretch;
 }
@@ -79,6 +207,14 @@
 /* Justify content, most useful with flexbox
  *
  * @group:justify-content
+ * @example:layout=flex-border
+ * ```
+ * <div class="flex {class}">
+ *   <div>one</div>
+ *   <div>two</div>
+ *   <div>three</div>
+ * </div>
+ * ```
  */
 .justify-start {
   justify-content: start;
@@ -101,6 +237,20 @@
 /* Align content, most useful with flexbox
  *
  * @group:align-content
+ * @example:layout=flex-border-tall
+ * ```
+ * <div class="flex flex-wrap {class}">
+ *   <div>one</div>
+ *   <div>two</div>
+ *   <div>three</div>
+ *   <div>four</div>
+ *   <div>five</div>
+ *   <div>six</div>
+ *   <div>seven</div>
+ *   <div>eight</div>
+ *   <div>nine</div>
+ * </div>
+ * ```
  */
 .content-start {
   align-content: start;
@@ -167,6 +317,14 @@
 /* Flex basis.
  *
  * @group:flex-basis
+ * @example:layout=flex-border
+ * ```
+ * <div class="flex">
+ *   <div class="flex-grow-1 flex-shrink-1 {class}">A demonstration of the <code>{class}</code> class.</div>
+ *   <div class="flex-grow-1 flex-shrink-1">two</div>
+ *   <div class="flex-grow-1 flex-shrink-1">three</div>
+ * </div>
+ * ```
  */
 .flex-basis-0 {
   flex-basis: 0;

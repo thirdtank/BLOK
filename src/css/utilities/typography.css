@@ -3,6 +3,10 @@
  *
  * @category:typography
  * @see:Web Fonts:https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts
+ * @example:layout=box-no-mono
+ * ```
+ * <p class="{class}">Hello from BLOK!</p>
+ * ```
  */
 
 /* Font families for sans, serif, monospace, cursive, and fantasy.  The idea is that your design would not have more than one
@@ -204,6 +208,10 @@
 /* Text alignment.
  *
  * @group:text-align
+ * @example:layout=flex
+ * ```html
+ * <p class="{class}">Hello!</p>
+ * ```
  */
 /* Right alignment
  */
@@ -226,36 +234,55 @@
  *
  * @group:text-transform
  */
+/* No text tranform */
 .ttn {
   text-transform: none;
 }
+/* Upper case */
 .ttu {
   text-transform: uppercase;
 }
+/* Lower case */
 .ttl {
   text-transform: lowercase;
 }
+/* Capitalize */
 .ttc {
   text-transform: capitalize;
 }
+
+/* Text decoration.
+ *
+ * @group:text-decoration
+ */
+/* None */
 .tdn {
   text-decoration: none;
 }
+/* Underline */
 .tdu {
   text-decoration: underline;
 }
+/* Underline (alias) */
 .u {
   text-decoration: underline;
 }
+/* Strikethrough */
 .tds {
   text-decoration: line-through;
 }
+/* Overline */
 .tdo {
   text-decoration: overline;
 }
 
 /* Text indents. This is a seven-step scale with -3 to positive 3.
  * @scale:indent
+ * @example:layout=flex
+ * ```html
+ * <p class="{class}">Hello! This is a long paragraph that should wrap and show off the sweet indentation
+ * fucntion.</p>
+ * ```
  */
 .indent--3 {
   text-indent: calc( -1 * var(--sp-4));
@@ -270,18 +297,23 @@
   text-indent: 0;
 }
 .indent-1 {
-  text-indent: var(--sp-4);
+  text-indent: var(--sp-2);
 }
 .indent-2 {
   text-indent: var(--sp-3);
 }
 .indent-3 {
-  text-indent: var(--sp-2);
+  text-indent: var(--sp-4);
 }
 
 /* Text overflow
  *
  * @group:text-overflow
+ * @example:layout=text-overflow
+ * ```html
+ * <p class="overflow-hidden {class}">Hello! This is a long paragraph that should wrap and show off the sweet indentation
+ * fucntion.</p>
+ * ```
  */
 .truncate {
   text-overflow: ellipsis;
@@ -294,6 +326,15 @@
 /* Whitespace  
  *
  * @group:whitespace
+ * @example:layout=box-no-mono
+ * ```html
+ * <p class="{class} overflow-scroll">
+ *   Hello! 
+ *   This is a long paragraph that
+ *       should wrap and show off the sweet indentation
+ * function.
+ * </p>
+ * ```
  */
 .ws-normal {
   white-space: normal;
@@ -308,6 +349,15 @@
 /* Maximum widths useful for text blocks.
  *
  * @group:measure:Measure/Text Width
+ * @example:layout=box-no-mono
+ * ```html
+ * <div class="{class}">
+ *   Hello! 
+ *   This is a long paragraph that
+ *       should wrap and show off the sweet indentation
+ * function.
+ * </div>
+ * ```
  */
 
 /* A standard text width useful for any occassion. This should provide a comfortable reading experience for any font and

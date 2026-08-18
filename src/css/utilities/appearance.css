@@ -7,7 +7,20 @@
 
 /* The `apperance` property.
  * @group:appearance
+ * @example:layout=box-no-mono
+ * ```html
+ * <div>
+ *   <label>
+ *     Select:
+ *     <select class="{class}">
+ *       <option>{class} set</option>
+ *       <option>{class} not set</option>
+ *     </select>
+ *   </label>
+ * </div>
+ * ```
  */
+
 .appearance-none {
   appearance: none;
 }
@@ -18,6 +31,10 @@
 
 /* Cursors.
  * @group:cursors
+ * @example:layout=box-no-mono
+ * ```html
+ * <a href="#" class="{class}">Hover Over Here</a>
+ * ```
  */
 .cursor-default {
   cursor: default;
@@ -44,6 +61,12 @@
 /** Opacity percentage-based scale, including `third` and `two-thirds`.
  *
  * @scale:opacity-percent
+ * @example:layout=bordered-box
+ * ```html
+ * <div class="{class}">
+ *   .{class}
+ * </div>
+ * ```
  */
 .o-0 {
   opacity: 0%;

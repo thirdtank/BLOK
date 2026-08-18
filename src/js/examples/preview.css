@@ -33,6 +33,19 @@
     align-items: flex-start;
     font-family: var(--ff-mono);
     font-weight: 700;
+    &.no-mono {
+      font-family: revert;
+      font-weight: normal;
+    }
+  }
+
+  .demo-text-overflow {
+    font-family: revert;
+    font-weight: normal;
+    white-space: nowrap;
+    & > * {
+      width: 30ch;
+    }
   }
 
   /* Give otherwise-empty/zero-size elements something to show a border around. */
@@ -48,12 +61,127 @@
                       linear-gradient(90deg, var(--border) 1px, transparent 1px);
     background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
   }
+  .demo-overflow > * {
+    width: var(--sp-5);
+    height: var(--sp-5);
+    border: solid thin var(--gray-300);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
+  }
+  .demo-overflow-x > * {
+    white-space: nowrap;
+    width: 30ch;
+    height: calc(1rem * var(--lh-1));
+    border: solid thin var(--gray-300);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
+  }
+  .demo-overflow-y > * {
+    width: 30ch;
+    height: calc(1rem * var(--lh-1));
+    border: solid thin var(--gray-300);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
+  }
+
+  .demo-flex-border {
+    display: block;
+    flex-wrap: revert;
+  }
+  .demo-flex-border > * {
+    width: 100%;
+    block-size: var(--size-5);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
+  }
+
+  .demo-flex-border-tall > * {
+    block-size: var(--size-6);
+  }
+
+  .demo-flex-border > * > * {
+    border-color: currentcolor;
+    border-width: var(--bw-1);
+    color: var(--ink-on-highlighted-bg);
+    background: var(--highlighted-bg);
+    width: var(--size-4);
+    min-height: var(--size-3);
+    margin: var(--size-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ff-sans);
+    font-weight: normal;
+  }
+
+  .demo-flex > * {
+    display: block;
+    min-block-size: var(--size-4);
+    min-inline-size: var(--size-5);
+    padding: var(--sp-3);
+    background: var(--panel);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
+    font-family: var(--ff-sans);
+    font-weight: normal;
+  }
+  .demo-flex-narrow > * {
+    width: var(--size-6);
+  }
+
+  .demo-gap {
+    display: block;
+    flex-wrap: revert;
+  }
+  .demo-gap > * {
+    width: var(--size-7);
+    block-size: var(--size-5);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: calc(1.5 * var(--sp-2)) calc(1.5 * var(--sp-2));
+  }
+  .demo-gap > * > * {
+    border-color: currentcolor;
+    border-width: var(--bw-1);
+    color: var(--ink-on-highlighted-bg);
+    background: var(--highlighted-bg);
+    width: var(--size-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--ff-sans);
+    font-weight: normal;
+  }
+
 
   .demo-bordered > * {
     border-color: currentcolor;
     border-width: var(--bw-1);
     color: var(--ink-on-highlighted-bg);
     background: var(--highlighted-bg);
+  }
+
+  .demo-no-layout {
+    inline-size: var(--size-6);
+    background: var(--more-pronounced-background);
+    background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: var(--sp-2) var(--sp-2);
+  }
+
+  .demo-no-layout > * {
+    min-height: var(--size-4);
+    min-width: 0;
+    font-family: var(--ff-sans);
+    font-weight: normal;
+  }
+  .demo-no-layout > * > *{
+    border: solid thin var(--gray-300);
   }
 
   .demo-size {

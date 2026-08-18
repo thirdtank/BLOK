@@ -3,6 +3,12 @@
  * being the maximum.
  *
  * @category:spacings
+ * @example:layout=spacing
+ * ```
+ * <div class="{class}">
+ * .{class}
+ * </div>
+ * ```
  */
 
 /* Padding on all sides
@@ -493,6 +499,17 @@
 
 /* Gaps, useful for flexbox and grid.
  * @scale:gap
+ * @example:layout=gap
+ * ```
+ * <div class="flex flex-wrap {class}">
+ *   <div>one</div>
+ *   <div>two</div>
+ *   <div>three</div>
+ *   <div>four</div>
+ *   <div>five</div>
+ *   <div>six</div>
+ * </div>
+ * ```
  */
 .gap-0 {
   gap: 0;
@@ -524,6 +541,17 @@
 
 /* Row gaps.
  * @scale:row-gap
+ * @example:layout=gap
+ * ```
+ * <div class="flex flex-column {class}">
+ *   <div>one</div>
+ *   <div>two</div>
+ *   <div>three</div>
+ *   <div>four</div>
+ *   <div>five</div>
+ *   <div>six</div>
+ * </div>
+ * ```
  */
 .row-gap-0 {
   row-gap: 0;
@@ -555,6 +583,17 @@
 
 /* Column gaps
  * @scale:column-gap
+ * @example:layout=gap
+ * ```
+ * <div class="flex flex-wrap {class}">
+ *   <div>one</div>
+ *   <div>two</div>
+ *   <div>three</div>
+ *   <div>four</div>
+ *   <div>five</div>
+ *   <div>six</div>
+ * </div>
+ * ```
  */
 .col-gap-0 {
   column-gap: 0;

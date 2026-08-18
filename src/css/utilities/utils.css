@@ -11,6 +11,13 @@
 /* Indicate something is for screen-readers only. This is different from markup that is hidden or for decoration. This is
  * markup that is needed for screen-reader-based visitors to understand something on the page, but that visitors
  * using a more conventional browser don't need to see or can figure out from visual context.
+ * @example:layout=box
+ * ```
+ * <div>
+ *   <div class="ba br-3 bg-blue-200 pa-2">Fancy Checkbox</div>
+ *   <input type="checkbox" class="{class}">
+ * </div>
+ * ```
  */
 .sr-only {
   position: absolute;
@@ -21,7 +28,15 @@
   overflow: hidden;
 }
 
-/* Undo something that may have been removed by `sr-only`. */
+/* Undo something that may have been removed by `sr-only`.
+ * @example:layout=box
+ * ```
+ * <div>
+ *   <div class="ba br-3 bg-blue-200 pa-2">Fancy Checkbox</div>
+ *   <input type="checkbox" class="sr-only {class}">
+ * </div>
+ * ```
+ */
 .undo-sr-only {
   position: static;
   padding: 0;
@@ -36,6 +51,17 @@
  * devtools.  You can combine `debug-red`, `debug-green`, and `debug-blue` to create outlines at different levels.
  *
  * @group:debug
+ * @example:layout=box
+ * ```
+ * <div class="{class}">
+ *   <div>one</div>
+ *   <div>two</div>
+ *   <div>
+ *     <div>three-A</div>
+ *     <div>three-b</div>
+ *   </div>
+ * </div>
+ * ```
  */
 
 /* Draw outlines around everything inside.
