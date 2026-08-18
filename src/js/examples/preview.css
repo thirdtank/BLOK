@@ -211,6 +211,22 @@
     background: var(--highlighted-bg);
   }
 
+  /* Measure demo: the child must be a plain block inside a container that is
+     comfortably wider than the widest measure (75ch), so that the element's
+     own max-width is what clamps it. In the flex `.demo` scaffold the element
+     would just shrink to the (narrower) available width and every measure
+     class would look identical. The preview's `overflow:auto` lets the wide
+     canvas scroll. */
+  .demo-measure {
+    display: block;
+    inline-size: 90ch;
+    background: var(--more-pronounced-background);
+  }
+  .demo-measure > * {
+    background: var(--panel);
+    outline: var(--bw-1) dashed var(--border);
+  }
+
   .demo-vtrack {
     block-size: var(--size-6);
     padding: var(--sp-3);

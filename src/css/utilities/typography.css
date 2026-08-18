@@ -349,13 +349,11 @@
 /* Maximum widths useful for text blocks.
  *
  * @group:measure:Measure/Text Width
- * @example:layout=box-no-mono
+ * @example:layout=measure
  * ```html
  * <div class="{class}">
- *   Hello! 
- *   This is a long paragraph that
- *       should wrap and show off the sweet indentation
- * function.
+ *   Hello! This is a long paragraph that should wrap once it reaches the
+ *   configured measure, so you can see how wide each measure class is.
  * </div>
  * ```
  */
