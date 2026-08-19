@@ -350,7 +350,7 @@ body.docs article {
     margin: 0;
   }
 
-  p {
+  p:not(:where(blok-docs-rule-preview *)) {
     max-width: var(--tw-wide);
     margin: var(--sp-3) 0;
     color: var(--muted);
