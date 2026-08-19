@@ -119,7 +119,7 @@ function themeToggle(theme, location) {
     throw new Error(`${location} has unsupported @overview theme "${theme}" (only "toggle" is supported)`)
   }
 
-  return `<label class="theme-toggle"><input type="checkbox">Dark</label>\n`
+  return `<label class="theme-toggle"><input type="checkbox"> Dark</label>\n`
 }
 
 // Build the space-separated `setup` attribute (targetable with `[setup~="x"]`).
@@ -142,13 +142,10 @@ function setupAttr(setup, location) {
 //   {class-base}  the class name with its last `-segment` removed, e.g. `bg-brand`
 //                 (handy as a row label in @overview grids)
 function expandPlaceholders(body, className) {
-  return body.
-           split("{class-mono}").
-           join(`<code>.${className}</code>`).
-           split("{class-base}").
-           join(className.replace(/-[^-]+$/, "")).
-           split("{class}").
-           join(className)
+  return body
+    .split("{class-mono}").join(`<code>.${className}</code>`)
+    .split("{class-base}").join(className.replace(/-[^-]+$/, ""))
+    .split("{class}").join(className)
 }
 
 // Build one example, expanding `{class}` with the rule's class. Returns the
@@ -180,8 +177,11 @@ function groupByBase(classNames) {
   classNames.forEach((className) => {
     const base = className.replace(/-[^-]+$/, "")
     const last = groups[groups.length - 1]
-    if (last && last.base === base) last.items.push(className)
-    else groups.push({ base: base, items: [className] })
+    if (last && last.base === base) {
+      last.items.push(className)
+    } else {
+      groups.push({ base: base, items: [className] })
+    }
   })
 
   return groups
@@ -221,8 +221,7 @@ function buildOverview(overview, classNames, location) {
       `</div>`
     ).join("\n")
     rows = `${head}\n${body}`
-  }
-  else {
+  } else {
     rows = classNames.map(expand).join("\n")
   }
   const control = themeToggle(overview.theme, location)

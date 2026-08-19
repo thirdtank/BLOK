@@ -1,10 +1,10 @@
-import fs                from "fs"
-import path              from "path"
+import fs from "fs"
+import path from "path"
 import { fileURLToPath } from "url"
-import { Marked }        from "marked"
-import postcss           from "postcss"
-import ejs               from "ejs"
-import { highlight }    from "./highlight.js"
+import { Marked } from "marked"
+import postcss from "postcss"
+import ejs from "ejs"
+import { highlight, esc } from "./highlight.js"
 import { extractExamples, buildExamples, buildOverviews } from "./examples.js"
 
 
@@ -27,6 +27,12 @@ const referenceOverviewTplPath = path.join(ejsDir, "reference-overview.ejs")
 const blokCssHref   = "/blok.css"
 const stylesCssHref = "/styles.css"
 
+// Color-family token prefixes used to recognize color custom properties.
+const COLOR_FAMILIES = [
+  "brand", "gray", "red", "orange", "amber", "yellow", "lime",
+  "green", "teal", "cyan", "blue", "indigo", "purple", "pink",
+]
+
 
 // Recursively collect every file under a directory, returning absolute paths.
 function collectFiles(dir) {
@@ -46,13 +52,16 @@ function collectFiles(dir) {
 // Turn heading text into a URL-friendly id.
 function slugify(text) {
   return text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim()
-    .replace(/[^\w]+/g, "-")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "")
 }
 
-const atRuleConfig = {
+// Which @-rules each comment kind may use, and their allowed values.
+const allowedDocRules = {
   file: {
     visibility: ["private"],
   },
@@ -83,7 +92,7 @@ function normalizeComment(text) {
 
 function parseDocRules(text, kind, node, filePath) {
   const normalized = normalizeComment(text)
-  const allowed = atRuleConfig[kind]
+  const allowed = allowedDocRules[kind]
   const rules = {}
   const ruleMatches = normalized.matchAll(/@\S+/g)
 
@@ -136,11 +145,6 @@ function formatDeclaration(node) {
 // Heuristic: does this custom-property value represent a color? We only need to
 // know whether to render a swatch; the browser resolves the actual value at
 // runtime (including relative-color oklch(from ...) definitions).
-const COLOR_FAMILIES = [
-  "brand", "gray", "red", "orange", "amber", "yellow", "lime",
-  "green", "teal", "cyan", "blue", "indigo", "purple", "pink",
-]
-
 function isColorValue(value) {
   if (!value) return false
   const v = value.trim().toLowerCase()
@@ -156,26 +160,18 @@ function isColorValue(value) {
   )
 }
 
-function parsePageDocFile(filePath) {
+// Read a file's first "real" comment (one whose text is non-empty after the
+// given transform), applying `transform` to that comment's text. Returns "" when
+// the file has no such comment. `cleanDoc` strips @-rule directives, while
+// `normalizeComment` keeps everything (including inline {@see:...} references).
+function readLeadingComment(filePath, transform) {
   if (!fs.existsSync(filePath)) return ""
 
   const content = fs.readFileSync(filePath, "utf8")
   const ast = postcss.parse(content, { from: filePath })
-  const firstNode = ast.nodes.find((node) => node.type !== "comment" || cleanDoc(node.text) !== "")
+  const firstNode = ast.nodes.find((node) => node.type !== "comment" || transform(node.text) !== "")
 
-  return firstNode?.type === "comment" ? cleanDoc(firstNode.text) : ""
-}
-
-// Read the leading comment from a file verbatim (only stripping comment
-// framing), preserving inline {@see:...} references for later resolution.
-function parseRawLeadingComment(filePath) {
-  if (!fs.existsSync(filePath)) return ""
-
-  const content = fs.readFileSync(filePath, "utf8")
-  const ast = postcss.parse(content, { from: filePath })
-  const firstNode = ast.nodes.find((node) => node.type !== "comment" || normalizeComment(node.text) !== "")
-
-  return firstNode?.type === "comment" ? normalizeComment(firstNode.text) : ""
+  return firstNode?.type === "comment" ? transform(firstNode.text) : ""
 }
 
 function parsePropertiesFile(filePath) {
@@ -252,7 +248,7 @@ function getPropertiesData(propertiesDir) {
       pages.push({
         id: entry.name,
         title: entry.name.charAt(0).toUpperCase() + entry.name.slice(1),
-        pageDoc: parsePageDocFile(path.join(fullPath, "index.css")),
+        pageDoc: readLeadingComment(path.join(fullPath, "index.css"), cleanDoc),
         subsections: subsections,
       })
     } else if (entry.name.endsWith(".css")) {
@@ -294,11 +290,7 @@ function renderPropertiesPage(pageData) {
     const { data } = sub
     if (!data) return
 
-    const sectionTitle = sub.fileName
-      .replace(".css", "")
-      .split(/-/)
-      .map((word) => capitalize(word))
-      .join(" ")
+    const sectionTitle = humanize(sub.fileName.replace(".css", ""))
 
     model.subsections.push({
       showTitle: multiple,
@@ -579,15 +571,11 @@ function parseReferenceFile(filePath, directory) {
   return page
 }
 
-function referenceDirectoryTitle(name) {
-  return humanize(name)
-}
-
 function getReferenceData(rootDir) {
   const order = ["base", "components", "utilities"]
   const directories = order.map((name) => ({
     name: name,
-    title: referenceDirectoryTitle(name),
+    title: humanize(name),
     overviewDoc: "",
     pages: [],
   }))
@@ -596,7 +584,7 @@ function getReferenceData(rootDir) {
     const directoryPath = path.join(rootDir, directory.name)
     if (!fs.existsSync(directoryPath)) return
 
-    directory.overviewDoc = parseRawLeadingComment(path.join(directoryPath, "index.css"))
+    directory.overviewDoc = readLeadingComment(path.join(directoryPath, "index.css"), normalizeComment)
 
     fs.readdirSync(directoryPath, { withFileTypes: true }).forEach((entry) => {
       if (!entry.isFile() || !entry.name.endsWith(".css") || entry.name === "index.css") return
@@ -652,13 +640,6 @@ function buildReferenceIndex(directories) {
   return references
 }
 
-function escapeHtml(text) {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-}
-
 // The heading tokens for a rule: [".ba"] or [".x", ".y"], or the raw selector
 // for rules without classes (e.g. base element rules like `code, kbd, samp`).
 function ruleHeadingTokens(entry) {
@@ -670,18 +651,17 @@ function ruleHeadingTokens(entry) {
 }
 
 function ruleHeadingHtml(entry) {
-  return ruleHeadingTokens(entry).map((token) => escapeHtml(token)).join(", ")
+  return ruleHeadingTokens(entry).map((token) => esc(token)).join(", ")
 }
 
-// Assign a stable, unique id per page (mirrors renderMarkdown's dedupe) now that
-// rule headings are emitted directly rather than through Markdown.
+// Assign a stable, unique id for a heading, deduping identical slugs within a
+// page by appending -1, -2, and so on.
 function uniqueHeadingId(text, seen) {
   let id = slugify(text)
 
   if (seen[id] == null) {
     seen[id] = 0
-  }
-  else {
+  } else {
     seen[id] += 1
     id = `${id}-${seen[id]}`
   }
@@ -785,13 +765,7 @@ function renderMarkdown(markdown) {
         return
       }
 
-      let id = slugify(token.text)
-      if (seen[id] == null) {
-        seen[id] = 0
-      } else {
-        seen[id] += 1
-        id = `${id}-${seen[id]}`
-      }
+      const id = uniqueHeadingId(token.text, seen)
       token.headingId = id
 
       if (token.depth === 2) {
@@ -852,6 +826,81 @@ function loadNav() {
   return JSON.parse(fs.readFileSync(navPath, "utf8"))
 }
 
+// Copy a source file into outputDir under `relative`, creating parent dirs.
+function copyAsset(sourcePath, relative) {
+  const outputPath = path.join(outputDir, relative)
+  ensureDir(path.dirname(outputPath))
+  fs.copyFileSync(sourcePath, outputPath)
+  console.log(`Copied ${relative}`)
+}
+
+// Render one docs page through a template, write it into outputDir, and log it.
+function writeDocPage({ relative, outputPath, title, body, toc, nav, template }) {
+  ensureDir(path.dirname(outputPath))
+
+  const currentPath = urlForOutput(outputPath)
+  const html = ejs.render(template, {
+    title: title,
+    blokCss: blokCssHref,
+    stylesCss: stylesCssHref,
+    body: body,
+    toc: toc,
+    nav: nav,
+    currentPath: currentPath,
+    eyebrow: findEyebrow(nav, currentPath),
+  })
+
+  fs.writeFileSync(outputPath, html)
+  console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
+}
+
+// Assemble the nav section list: authored sections (minus any stale generated
+// "Reference" placeholder) with "Custom Properties" and the CSS reference
+// sections inserted after the first section.
+function buildNavSections(nav, propLinks, referenceSections) {
+  const authored = nav.sections.filter((section) => section.heading !== "Reference")
+  return [
+    ...authored.slice(0, 1),
+    {
+      heading: "Custom Properties",
+      links: [
+        { text: "Overview", href: "/docs/properties/index.html" },
+        ...propLinks,
+      ],
+    },
+    ...referenceSections,
+    ...authored.slice(1),
+  ]
+}
+
+// Render the "Custom Properties" overview page, sourced from the leading
+// comment in properties/index.css.
+function renderPropertiesOverview(propOverviewDoc, propLinks, nav, docsTpl) {
+  const relative = `docs/properties/index.md`
+  const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
+
+  const headingSeen = {}
+  const overviewModel = {
+    id: uniqueHeadingId("Custom Properties", headingSeen),
+    title: "Custom Properties",
+    overviewDocHtml: renderMarkdownFragment(propOverviewDoc),
+    pagesId: propLinks.length > 0 ? uniqueHeadingId("Pages", headingSeen) : null,
+    pages: propLinks.map((link) => ({ title: link.text, href: link.href })),
+  }
+  const overviewHtml = ejs.render(fs.readFileSync(referenceOverviewTplPath, "utf8"), overviewModel, { filename: referenceOverviewTplPath })
+  const overviewToc = overviewModel.pages.length > 0 ? [{ text: "Pages", id: overviewModel.pagesId }] : []
+
+  writeDocPage({
+    relative: relative,
+    outputPath: outputPath,
+    title: overviewModel.title,
+    body: overviewHtml,
+    toc: overviewToc,
+    nav: nav,
+    template: docsTpl,
+  })
+}
+
 function generate() {
   if (!fs.existsSync(cssPath)) {
     console.error(`Expected built CSS at ${cssPath}. Run bin/build first.`)
@@ -866,22 +915,18 @@ function generate() {
   ensureDir(outputDir)
 
   // Always ship the freshly built stylesheet alongside the docs.
-  fs.copyFileSync(cssPath, path.join(outputDir, "blok.css"))
-  console.log("Copied blok.css")
+  copyAsset(cssPath, "blok.css")
 
   // Ship the inline-example preview styles (used only by docs pages).
-  const previewCssOut = path.join(outputDir, "examples/preview.css")
-  ensureDir(path.dirname(previewCssOut))
-  fs.copyFileSync(path.join(__dirname, "examples/preview.css"), previewCssOut)
-  console.log("Copied examples/preview.css")
+  copyAsset(path.join(__dirname, "examples/preview.css"), "examples/preview.css")
 
   const layout = fs.readFileSync(layoutPath, "utf8")
   const docsTpl = fs.readFileSync(docsTplPath, "utf8")
-  let nav = loadNav()
+  const nav = loadNav()
 
   // Generate Custom Properties and CSS reference nav sections.
   const propPages = getPropertiesData(propsDir)
-  const propOverviewDoc = parsePageDocFile(path.join(propsDir, "index.css"))
+  const propOverviewDoc = readLeadingComment(path.join(propsDir, "index.css"), cleanDoc)
   const propLinks = propPages.map((page) => ({
     text: page.title,
     href: `/docs/properties/${page.id}.html`,
@@ -899,120 +944,59 @@ function generate() {
     ],
   }))
 
-  nav.sections = nav.sections.filter((section) => section.heading !== "Reference")
-  nav.sections.splice(1, 0, {
-    heading: "Custom Properties",
-    links: [
-      { text: "Overview", href: "/docs/properties/index.html" },
-      ...propLinks,
-    ],
-  }, ...referenceSections)
+  nav.sections = buildNavSections(nav, propLinks, referenceSections)
 
-  // The Custom Properties section gets a top-level overview page, sourced from
-  // the leading comment in properties/index.css.
-  {
-    const relative = `docs/properties/index.md`
-    const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
-    ensureDir(path.dirname(outputPath))
+  // The Custom Properties section gets a top-level overview page.
+  renderPropertiesOverview(propOverviewDoc, propLinks, nav, docsTpl)
 
-    const headingSeen = {}
-    const overviewModel = {
-      id: uniqueHeadingId("Custom Properties", headingSeen),
-      title: "Custom Properties",
-      overviewDocHtml: renderMarkdownFragment(propOverviewDoc),
-      pagesId: propLinks.length > 0 ? uniqueHeadingId("Pages", headingSeen) : null,
-      pages: propLinks.map((link) => ({ title: link.text, href: link.href })),
-    }
-    const overviewHtml = ejs.render(fs.readFileSync(referenceOverviewTplPath, "utf8"), overviewModel, { filename: referenceOverviewTplPath })
-    const overviewToc = overviewModel.pages.length > 0 ? [{ text: "Pages", id: overviewModel.pagesId }] : []
-    const currentPath = urlForOutput(outputPath)
-    const html = ejs.render(docsTpl, {
-      title: overviewModel.title,
-      blokCss: blokCssHref,
-      stylesCss: stylesCssHref,
-      body: overviewHtml,
-      toc: overviewToc,
-      nav: nav,
-      currentPath: currentPath,
-      eyebrow: findEyebrow(nav, currentPath),
-    })
-
-    fs.writeFileSync(outputPath, html)
-    console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
-  }
-
-  // Process properties pages as if they were markdown files in siteDir
+  // Process properties pages as if they were markdown files in siteDir.
   propPages.forEach((page) => {
     const relative = `docs/properties/${page.id}.md`
-    const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
-    ensureDir(path.dirname(outputPath))
-
     const rendered = renderPropertiesPage(page)
-    const currentPath = urlForOutput(outputPath)
-    const data = {
+    const template = isDocsPage(relative) ? docsTpl : layout
+
+    writeDocPage({
+      relative: relative,
+      outputPath: path.join(outputDir, relative.replace(/\.md$/i, ".html")),
       title: page.title,
-      blokCss: blokCssHref,
-      stylesCss: stylesCssHref,
       body: rendered.html,
       toc: rendered.toc,
       nav: nav,
-      currentPath: currentPath,
-      eyebrow: findEyebrow(nav, currentPath),
-    }
-
-    const template = isDocsPage(relative) ? docsTpl : layout
-    const html = ejs.render(template, data)
-
-    fs.writeFileSync(outputPath, html)
-    console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
+      template: template,
+    })
   })
 
   referenceDirectories.forEach((directory) => {
     // Every reference directory gets a top-level overview page, sourced from
     // the leading comment in its index.css.
-    {
-      const relative = `docs/reference/${directory.name}/index.md`
-      const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
-      ensureDir(path.dirname(outputPath))
+    const overviewRelative = `docs/reference/${directory.name}/index.md`
+    const overviewOutputPath = path.join(outputDir, overviewRelative.replace(/\.md$/i, ".html"))
+    const overviewSourcePath = path.join(cssDir, directory.name, "index.css")
+    const overviewRendered = renderReferenceOverview(directory, references, overviewSourcePath)
 
-      const sourcePath = path.join(cssDir, directory.name, "index.css")
-      const rendered = renderReferenceOverview(directory, references, sourcePath)
-      const currentPath = urlForOutput(outputPath)
-      const html = ejs.render(docsTpl, {
-        title: directory.title,
-        blokCss: blokCssHref,
-        stylesCss: stylesCssHref,
-        body: rendered.html,
-        toc: rendered.toc,
-        nav: nav,
-        currentPath: currentPath,
-        eyebrow: findEyebrow(nav, currentPath),
-      })
-
-      fs.writeFileSync(outputPath, html)
-      console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
-    }
+    writeDocPage({
+      relative: overviewRelative,
+      outputPath: overviewOutputPath,
+      title: directory.title,
+      body: overviewRendered.html,
+      toc: overviewRendered.toc,
+      nav: nav,
+      template: docsTpl,
+    })
 
     directory.pages.forEach((page) => {
       const relative = `docs/reference/${directory.name}/${page.basename}.md`
-      const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
-      ensureDir(path.dirname(outputPath))
-
       const rendered = renderReferencePage(page, references)
-      const currentPath = urlForOutput(outputPath)
-      const html = ejs.render(docsTpl, {
+
+      writeDocPage({
+        relative: relative,
+        outputPath: path.join(outputDir, relative.replace(/\.md$/i, ".html")),
         title: page.category.title,
-        blokCss: blokCssHref,
-        stylesCss: stylesCssHref,
         body: rendered.html,
         toc: rendered.toc,
         nav: nav,
-        currentPath: currentPath,
-        eyebrow: findEyebrow(nav, currentPath),
+        template: docsTpl,
       })
-
-      fs.writeFileSync(outputPath, html)
-      console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
     })
   })
 
@@ -1020,35 +1004,24 @@ function generate() {
     const relative = path.relative(siteDir, sourcePath)
     const isMarkdown = path.extname(sourcePath).toLowerCase() === ".md"
 
-    if (isMarkdown) {
-      const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
-      ensureDir(path.dirname(outputPath))
-
-      const markdown = fs.readFileSync(sourcePath, "utf8")
-      const rendered = renderMarkdown(markdown)
-      const currentPath = urlForOutput(outputPath)
-      const data = {
-        title: deriveTitle(markdown, sourcePath),
-        blokCss: blokCssHref,
-        stylesCss: stylesCssHref,
-        body: rendered.html,
-        toc: rendered.toc,
-        nav: nav,
-        currentPath: currentPath,
-        eyebrow: findEyebrow(nav, currentPath),
-      }
-
-      const template = isDocsPage(relative) ? docsTpl : layout
-      const html = ejs.render(template, data)
-
-      fs.writeFileSync(outputPath, html)
-      console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
-    } else {
-      const outputPath = path.join(outputDir, relative)
-      ensureDir(path.dirname(outputPath))
-      fs.copyFileSync(sourcePath, outputPath)
-      console.log(`Copied ${relative}`)
+    if (!isMarkdown) {
+      copyAsset(sourcePath, relative)
+      return
     }
+
+    const markdown = fs.readFileSync(sourcePath, "utf8")
+    const rendered = renderMarkdown(markdown)
+    const template = isDocsPage(relative) ? docsTpl : layout
+
+    writeDocPage({
+      relative: relative,
+      outputPath: path.join(outputDir, relative.replace(/\.md$/i, ".html")),
+      title: deriveTitle(markdown, sourcePath),
+      body: rendered.html,
+      toc: rendered.toc,
+      nav: nav,
+      template: template,
+    })
   })
 
   console.log(`Successfully built docs to: ${outputDir}`)

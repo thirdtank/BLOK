@@ -1,9 +1,9 @@
-import fs                from "fs"
-import path              from "path"
-import { execSync }      from "child_process"
+import fs from "fs"
+import path from "path"
+import { execSync } from "child_process"
 import { fileURLToPath } from "url"
-import postcss           from "postcss"
-import postcssImport     from "postcss-import"
+import postcss from "postcss"
+import postcssImport from "postcss-import"
 import generatePaletteClassesPlugin from "./postcss-plugins/generatePaletteClassesPlugin.js"
 
 
@@ -31,11 +31,11 @@ function build() {
 
       console.log(`Linting resulting CSS...`)
       try {
-        execSync(`npx stylelint ${outputPath}`, { stdio: 'inherit' })
+        execSync(`npx stylelint ${outputPath}`, { stdio: "inherit" })
         console.log(`CSS linting passed!`)
       } catch (error) {
         console.error(`CSS linting failed!`)
-        process.exit(1)
+        throw error
       }
     })
     .catch((error) => {

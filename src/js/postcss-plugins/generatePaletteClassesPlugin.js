@@ -20,15 +20,15 @@ const generatePaletteClassesPlugin = () => {
   return {
     postcssPlugin: "generate-palette-classes",
     OnceExit(root) {
-      const names = []
+      const names = new Set()
 
       root.walkDecls((decl) => {
-        if (SHADE_PROPERTY.test(decl.prop) && !names.includes(decl.prop)) {
-          names.push(decl.prop)
+        if (SHADE_PROPERTY.test(decl.prop)) {
+          names.add(decl.prop)
         }
       })
 
-      if (names.length === 0) {
+      if (names.size === 0) {
         return
       }
 

@@ -5,7 +5,7 @@
 // styles.css. Because highlighting happens at build time there is zero runtime
 // cost and no client-side JavaScript.
 
-function esc(text) {
+export function esc(text) {
   return text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -70,6 +70,7 @@ function highlightCss(src) {
     // At-rules (@media, @import, …)
     if (c === "@") {
       const m = /^@[A-Za-z-]+/.exec(src.slice(i))
+      if (!m) { emit("punct", c); i++; continue }
       emit("atrule", m[0])
       i += m[0].length
       continue

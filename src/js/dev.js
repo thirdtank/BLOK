@@ -1,9 +1,9 @@
-import fs                from "fs"
-import path              from "path"
-import http             from "http"
-import { spawn }         from "child_process"
+import fs from "fs"
+import path from "path"
+import http from "http"
+import { spawn } from "child_process"
 import { fileURLToPath } from "url"
-import chokidar          from "chokidar"
+import chokidar from "chokidar"
 
 
 const __filename = fileURLToPath(import.meta.url)
@@ -17,6 +17,21 @@ const port = 8088
 let building = false
 let rebuildQueued = false
 let rebuildTimer = null
+
+const CONTENT_TYPES = {
+  ".html": "text/html; charset=utf-8",
+  ".css":  "text/css; charset=utf-8",
+  ".js":   "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg":  "image/svg+xml",
+  ".png":  "image/png",
+  ".jpg":  "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".gif":  "image/gif",
+  ".webp": "image/webp",
+  ".ico":  "image/x-icon",
+  ".txt":  "text/plain; charset=utf-8",
+}
 
 // Run bin/docs (build + docs generation). Coalesces overlapping requests so a
 // burst of file changes results in at most one queued follow-up build.
@@ -58,21 +73,6 @@ function watch() {
       scheduleBuild()
     })
   console.log(`Watching ${watchDir} for changes`)
-}
-
-const CONTENT_TYPES = {
-  ".html": "text/html; charset=utf-8",
-  ".css":  "text/css; charset=utf-8",
-  ".js":   "text/javascript; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".svg":  "image/svg+xml",
-  ".png":  "image/png",
-  ".jpg":  "image/jpeg",
-  ".jpeg": "image/jpeg",
-  ".gif":  "image/gif",
-  ".webp": "image/webp",
-  ".ico":  "image/x-icon",
-  ".txt":  "text/plain; charset=utf-8",
 }
 
 function contentType(filePath) {
