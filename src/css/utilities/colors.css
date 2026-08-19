@@ -17,7 +17,7 @@
  * ```
  *
  * @group:text-color:Text Color
- * @overview:layout=swatches:setup=text:group=base
+ * @overview:layout=swatches:setup=text:group=base:theme=toggle
  * ```
  * <span class="{class}" title="{class}">Aa</span>
  * ```
@@ -646,7 +646,7 @@
  * ```
  *
  * @group:background-color:Background Color
- * @overview:layout=swatches:setup=fill:group=base
+ * @overview:layout=swatches:setup=fill:group=base:theme=toggle
  * ```
  * <span class="{class}" title="{class}"></span>
  * ```
@@ -1280,7 +1280,7 @@
  *
  * @see:group:borders
  *
- * @overview:layout=swatches:setup=outline:group=base
+ * @overview:layout=swatches:setup=outline:group=base:theme=toggle
  * ```
  * <span class="{class}" title="{class}"></span>
  * ```

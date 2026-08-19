@@ -85,6 +85,7 @@ export function extractExamples(rawText, location = "") {
       setup: params.setup ?? null,
       height: params.height ?? null,
       group: params.group ?? null,
+      theme: params.theme ?? null,
       lang: fence[1] || "html",
       body: body.join("\n").replace(/^\n+|\n+$/g, ""),
     }
@@ -106,6 +107,19 @@ function renderLayout(layout, setup, slot, location) {
   }
 
   return `<blok-docs-rule-preview layout="${layout}"${setupAttr(setup, location)}>${slot}</blok-docs-rule-preview>`
+}
+
+// An optional, JS-free light/dark toggle for an overview. The checkbox flips the
+// preview's `color-scheme` via `:has()` (see preview.css), so `light-dark()`
+// tokens re-resolve within the overview only.
+function themeToggle(theme, location) {
+  if (!theme) return ""
+
+  if (theme !== "toggle") {
+    throw new Error(`${location} has unsupported @overview theme "${theme}" (only "toggle" is supported)`)
+  }
+
+  return `<label class="theme-toggle"><input type="checkbox">Dark</label>\n`
 }
 
 // Build the space-separated `setup` attribute (targetable with `[setup~="x"]`).
@@ -211,7 +225,8 @@ function buildOverview(overview, classNames, location) {
   else {
     rows = classNames.map(expand).join("\n")
   }
-  const layout = renderLayout(overview.layout, overview.setup, rows, location)
+  const control = themeToggle(overview.theme, location)
+  const layout = renderLayout(overview.layout, overview.setup, control + rows, location)
   const code = highlight(overview.body, overview.lang)
 
   return {

@@ -41,10 +41,27 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
 		overflow: visible;
 	}
 
-	/* Color overviews (swatches) read better on a plain surface than graph paper. */
 	blok-docs-rule-preview-container:has(> blok-docs-rule-preview[layout="swatches"]) {
 		background-color: var(--bg);
 		background-image: none;
+		color-scheme: light;
+	}
+
+	blok-docs-rule-preview-container:has(> blok-docs-rule-preview[layout="swatches"] .theme-toggle input:checked) {
+		color-scheme: dark;
+	}
+
+	blok-docs-rule-preview[layout="swatches"] > .theme-toggle {
+		align-self: flex-end;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--sp-1);
+		margin-block-end: var(--sp-1);
+		font-family: var(--ff-mono);
+		font-size: var(--fs-0);
+		color: var(--color-text);
+		cursor: pointer;
+		user-select: none;
 	}
 
   blok-docs-rule-preview {
