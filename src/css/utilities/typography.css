@@ -46,6 +46,10 @@
  * 0 is the smallest and 9 is the largest.
  *
  * @scale:font-size
+ * @overview:layout=stack
+ * ```
+ * <div class="{class}">{class-mono} The quick brown fox</div>
+ * ```
  */
 
 /* The smallest font. Note that this is likely very small and not legible in all situations. It's here in case you really

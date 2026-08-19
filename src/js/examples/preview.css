@@ -28,6 +28,14 @@
 	.preview[data-example-height="md"] { max-block-size: var(--size-7); }
 	.preview[data-example-height="lg"] { max-block-size: var(--size-8); }
 
+	/* Overviews list a whole scale, so they must grow to their content instead of
+	 * being trapped in a fixed-height scroll box. */
+	.preview-overview {
+		contain: none;
+		max-block-size: none;
+		overflow: visible;
+	}
+
   .example {
     --example-grid-size: calc(1.5 * var(--sp-2));
     --example-object-block-size: var(--size-3);
@@ -188,6 +196,38 @@
     inline-size: var(--size-5);
     padding-inline: var(--sp-3);
     overflow: auto;
+  }
+
+  /* stack: a compact overview for a scale — one row per member class, each row
+   * inheriting the demonstrated utility (e.g. every font-size stacked). ----- */
+  .example-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  .example-stack > * > code {
+    margin-inline-end: var(--sp-2);
+  }
+
+  /* ramp: stacked, labelled bars sized by a width/height utility. The bar is the
+   * first child; the class name follows it so even tiny bars stay legible. --- */
+  .example-ramp {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .example-ramp > * {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  .example-ramp > * > :first-child {
+    flex: none;
+    min-block-size: var(--size-3);
+    background-color: var(--highlighted-bg);
   }
 
   /* inline-flow: an inline demo object inside a paragraph. ---------------- */

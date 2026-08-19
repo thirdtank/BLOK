@@ -41,35 +41,41 @@ function parseParams(rest, location) {
   return params
 }
 
-// Pull every `@example` block out of a raw comment. Returns the parsed examples
-// plus the comment text with those blocks removed (so the normal doc/@-rule
-// parser never sees them).
+// Pull every `@example` and `@overview` block out of a raw comment. Returns the
+// parsed blocks (split by kind) plus the comment text with those blocks removed
+// (so the normal doc/@-rule parser never sees them).
+//
+// `@example` renders once per rule (with `{class}` expanded to that class).
+// `@overview` is declared on a @group/@scale comment and renders once for the
+// whole section, repeating its body for every member class.
 export function extractExamples(rawText, location = "") {
   const lines = (rawText ?? "").split("\n").map(stripCommentFraming)
   const examples = []
+  const overviews = []
   const kept = []
   let i = 0
 
   while (i < lines.length) {
-    const match = lines[i].trim().match(/^@example\b(.*)$/)
+    const match = lines[i].trim().match(/^@(example|overview)\b(.*)$/)
     if (!match) {
       kept.push(lines[i])
       i += 1
       continue
     }
 
-    const params = parseParams(match[1], location)
+    const tag = match[1]
+    const params = parseParams(match[2], location)
     if (!params.layout) {
-      throw new Error(`${location} @example requires a layout, e.g. @example:layout=box`)
+      throw new Error(`${location} @${tag} requires a layout, e.g. @${tag}:layout=box`)
     }
 
-    // Find the opening fence, skipping any blank lines after @example.
+    // Find the opening fence, skipping any blank lines after the tag.
     let open = i + 1
     while (open < lines.length && lines[open].trim() === "") open += 1
 
     const fence = lines[open]?.trim().match(/^```(\S*)$/)
     if (!fence) {
-      throw new Error(`${location} @example must be followed by a fenced code block`)
+      throw new Error(`${location} @${tag} must be followed by a fenced code block`)
     }
 
     const body = []
@@ -80,21 +86,23 @@ export function extractExamples(rawText, location = "") {
     }
 
     if (close >= lines.length) {
-      throw new Error(`${location} @example code block is not closed`)
+      throw new Error(`${location} @${tag} code block is not closed`)
     }
 
-    examples.push({
+    const block = {
       layout: params.layout,
       setup: params.setup ?? null,
       height: params.height ?? null,
       lang: fence[1] || "html",
       body: body.join("\n").replace(/^\n+|\n+$/g, ""),
-    })
+    }
+
+    ;(tag === "overview" ? overviews : examples).push(block)
 
     i = close + 1
   }
 
-  return { examples: examples, text: kept.join("\n").trim() }
+  return { examples: examples, overviews: overviews, text: kept.join("\n").trim() }
 }
 
 function loadLayout(name, location) {
@@ -121,16 +129,20 @@ function setupClass(setup, location) {
   }).join("")
 }
 
+// Expand the per-class placeholders in a fenced body.
+function expandPlaceholders(body, className) {
+  return body.
+           split("{class}").
+           join(className).
+           split("{class-mono}").
+           join(`<code>${className}</code>`)
+}
+
 // Build one example, expanding `{class}` with the rule's class. Returns the
 // rendered preview and the highlighted source as separate HTML strings so the
 // template can arrange them.
 function buildExample(example, className, location) {
-  const lesson = example.body.
-                         split("{class}").
-                         join(className).
-                         split("{class-mono}").
-                         join(`<code>${className}</code>`).
-                         trim()
+  const lesson = expandPlaceholders(example.body, className).trim()
   const template = loadLayout(example.layout, location)
   if (example.setup && !template.includes("{{setupClass}}")) {
     throw new Error(`${location} uses setup on example layout "${example.layout}", but that layout does not accept setup`)
@@ -150,4 +162,32 @@ function buildExample(example, className, location) {
 // Build every example for one rule, expanding `{class}` with the rule's class.
 export function buildExamples(examples, className, location = "") {
   return examples.map((example) => buildExample(example, className, location))
+}
+
+// Build one compact overview for a whole @group/@scale: the body is a row
+// template that is repeated once per member class, then wrapped in the layout.
+// Only the (single) template is shown as source, since repeating every row would
+// be noise.
+function buildOverview(overview, classNames, location) {
+  const rows = classNames.
+                 map((className) => expandPlaceholders(overview.body, className).trim()).
+                 join("\n")
+  const template = loadLayout(overview.layout, location)
+  if (overview.setup && !template.includes("{{setupClass}}")) {
+    throw new Error(`${location} uses setup on overview layout "${overview.layout}", but that layout does not accept setup`)
+  }
+  const layout = template.
+                   split("{{slot}}").join(rows).
+                   split("{{setupClass}}").join(setupClass(overview.setup, location))
+  const code = highlight(overview.body, overview.lang)
+
+  return {
+    previewHtml: `<div class="preview preview-overview">\n${layout}\n</div>`,
+    codeHtml: `<pre><code class="language-${overview.lang}">${code}</code></pre>`,
+  }
+}
+
+// Build every overview for one @group/@scale, repeating each across `classNames`.
+export function buildOverviews(overviews, classNames, location = "") {
+  return overviews.map((overview) => buildOverview(overview, classNames, location))
 }

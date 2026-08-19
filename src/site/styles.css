@@ -238,6 +238,14 @@ body.docs article {
     color: var(--muted);
   }
 
+  .section-overview {
+    margin: var(--sp-4) 0 var(--sp-5);
+  }
+
+  .section-overview .rule-impl {
+    margin-top: var(--sp-2);
+  }
+
   .section-desc p {
     display: inline;
     margin: 0;

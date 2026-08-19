@@ -5,7 +5,7 @@ import { Marked }        from "marked"
 import postcss           from "postcss"
 import ejs               from "ejs"
 import { highlight }    from "./highlight.js"
-import { extractExamples, buildExamples } from "./examples.js"
+import { extractExamples, buildExamples, buildOverviews } from "./examples.js"
 
 
 const __filename = fileURLToPath(import.meta.url)
@@ -341,7 +341,7 @@ function parseReferenceRule(line, node, filePath) {
 }
 
 function parseReferenceComment(node, filePath) {
-  const { examples, text } = extractExamples(node?.text ?? "", nodeLocation(node, filePath))
+  const { examples, overviews, text } = extractExamples(node?.text ?? "", nodeLocation(node, filePath))
   const docLines = []
   const rules = []
 
@@ -360,6 +360,7 @@ function parseReferenceComment(node, filePath) {
     doc: docLines.join("\n").trim(),
     rules: rules,
     examples: examples,
+    overviews: overviews,
   }
 }
 
@@ -438,6 +439,9 @@ function parseReferenceFile(filePath, directory) {
   if (categoryRules.length !== 1) {
     docsError("must define exactly one @category rule in its top-level comment", firstNode, filePath)
   }
+  if (pageComment.overviews.length > 0) {
+    docsError("uses @overview outside of a @group/@scale comment", firstNode, filePath)
+  }
 
   const sections = []
   const ungroupedRules = []
@@ -468,6 +472,10 @@ function parseReferenceFile(filePath, directory) {
 
       if (groupRules.length > 1) {
         docsError("defines more than one @group/@scale rule", node, filePath)
+      }
+
+      if (comment.overviews.length > 0 && groupRules.length === 0) {
+        docsError("uses @overview outside of a @group/@scale comment", node, filePath)
       }
 
       if (groupRules.length === 1) {
@@ -663,6 +671,13 @@ function renderReferencePage(page, references) {
       id: uniqueHeadingId(section.title, headingSeen),
       title: section.title,
       docHtml: renderMarkdownFragment(referenceDocToMarkdown(section.comment, references, section.sourceNode, page.sourcePath)),
+      overviews: section.comment.overviews.length
+        ? buildOverviews(
+            section.comment.overviews,
+            section.rules.flatMap((entry) => entry.classNames),
+            page.sourcePath,
+          )
+        : [],
       rules: section.rules.map((entry) => buildRuleModel(entry, references, page.sourcePath, headingSeen)),
     })),
   }

@@ -12,6 +12,11 @@
 /* Numeric/fixed widths.
  * @scale:widths
  *
+ * @overview:layout=ramp
+ * ```
+ * <div><span class="{class}"></span>{class-mono}</div>
+ * ```
+ *
  * @example:layout=sizing:setup=dimension
  * ```html
  * <div class="{class}"></div>
