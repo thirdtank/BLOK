@@ -20,6 +20,8 @@ const outputDir   = path.join(__dirname, "../../blok.brutrb.com")
 const layoutPath  = path.join(ejsDir, "layout.ejs")
 const docsTplPath = path.join(ejsDir, "docs.ejs")
 const referenceTplPath = path.join(ejsDir, "reference.ejs")
+const propertiesTplPath = path.join(ejsDir, "properties.ejs")
+const referenceOverviewTplPath = path.join(ejsDir, "reference-overview.ejs")
 
 // Absolute hrefs for the two stylesheets every page references.
 const blokCssHref   = "/blok.css"
@@ -250,41 +252,52 @@ function capitalize(word) {
   return word.slice(0,1).toUpperCase() + word.slice(1)
 }
 
-function propertiesToMarkdown(pageData) {
-  let markdown = `# ${pageData.title}\n\n`
+// Build a properties page as HTML via properties.ejs, plus its TOC. Doc-comment
+// prose stays Markdown; headings and CSS definitions are structural HTML.
+function renderPropertiesPage(pageData) {
+  const headingSeen = {}
 
-  if (pageData.pageDoc) {
-    markdown += `${pageData.pageDoc}\n\n`
+  const model = {
+    id: uniqueHeadingId(pageData.title, headingSeen),
+    title: pageData.title,
+    pageDocHtml: renderMarkdownFragment(pageData.pageDoc),
+    subsections: [],
   }
 
-  pageData.subsections.forEach((sub, _index, array) => {
+  const multiple = pageData.subsections.length > 1
+
+  pageData.subsections.forEach((sub) => {
     const { data } = sub
     if (!data) return
 
-    const sectionTitle = sub.fileName.
-      replace(".css", "").
-      split(/-/).map( (word) => capitalize(word) ).
-      join(" ")
+    const sectionTitle = sub.fileName
+      .replace(".css", "")
+      .split(/-/)
+      .map((word) => capitalize(word))
+      .join(" ")
 
-    if (array.length > 1) {
-      markdown += `## ${sectionTitle}\n\n`
-    }
-
-    let propertiesDoc = ""
-    data.properties.forEach((prop) => {
-      const badge = prop.customization ? ` <span class="badge">${prop.customization}</span>` : ""
-      propertiesDoc += `### \`${prop.name}\`${badge}\n\n${prop.doc}\n\n\`\`\`css\n${prop.definition}\n\`\`\`\n\n`
+    model.subsections.push({
+      showTitle: multiple,
+      titleId: multiple ? uniqueHeadingId(sectionTitle, headingSeen) : null,
+      title: sectionTitle,
+      private: data.visibility === "private",
+      fileDocHtml: renderMarkdownFragment(data.fileDoc),
+      properties: data.properties.map((prop) => ({
+        id: uniqueHeadingId(prop.name, headingSeen),
+        name: prop.name,
+        badge: prop.customization,
+        docHtml: renderMarkdownFragment(prop.doc),
+        cssHtml: `<pre><code class="language-css">${highlight(prop.definition, "css")}</code></pre>`,
+      })),
     })
-
-    if (data.visibility === "private") {
-      markdown += `<details><summary>\n${data.fileDoc}\n</summary>\n\n${propertiesDoc}\n\n</details>`
-    }
-    else {
-      markdown += `${data.fileDoc}\n\n${propertiesDoc}`
-    }
   })
 
-  return markdown
+  const html = ejs.render(fs.readFileSync(propertiesTplPath, "utf8"), model, { filename: propertiesTplPath })
+  const toc = model.subsections
+    .filter((sub) => sub.showTitle)
+    .map((sub) => ({ text: sub.title, id: sub.titleId }))
+
+  return { html: html, toc: toc }
 }
 
 function humanize(value) {
@@ -701,31 +714,30 @@ function renderReferencePage(page, references) {
   return { html: html, toc: toc }
 }
 
-function referenceOverviewMarkdown(directory, references, sourcePath) {
-  let markdown = `# ${directory.title}\n\n`
+// Build a reference directory's overview page as HTML via reference-overview.ejs,
+// plus its TOC. The leading comment prose stays Markdown; the rest is structural.
+function renderReferenceOverview(directory, references, sourcePath) {
+  const headingSeen = {}
 
-  if (directory.overviewDoc) {
-    const doc = referenceDocToMarkdown(
-      { doc: directory.overviewDoc, rules: [] },
-      references,
-      null,
-      sourcePath,
-    )
+  const overviewDoc = directory.overviewDoc
+    ? referenceDocToMarkdown({ doc: directory.overviewDoc, rules: [] }, references, null, sourcePath)
+    : ""
 
-    if (doc) {
-      markdown += `${doc}\n\n`
-    }
+  const model = {
+    id: uniqueHeadingId(directory.title, headingSeen),
+    title: directory.title,
+    overviewDocHtml: renderMarkdownFragment(overviewDoc),
+    pagesId: directory.pages.length > 0 ? uniqueHeadingId("Pages", headingSeen) : null,
+    pages: directory.pages.map((page) => ({
+      title: page.category.title,
+      href: referenceHref(page),
+    })),
   }
 
-  if (directory.pages.length > 0) {
-    markdown += `## Pages\n\n`
-    directory.pages.forEach((page) => {
-      markdown += `- [${page.category.title}](${referenceHref(page)})\n`
-    })
-    markdown += `\n`
-  }
+  const html = ejs.render(fs.readFileSync(referenceOverviewTplPath, "utf8"), model, { filename: referenceOverviewTplPath })
+  const toc = model.pages.length > 0 ? [{ text: "Pages", id: model.pagesId }] : []
 
-  return markdown
+  return { html: html, toc: toc }
 }
 
 // Derive a title from the markdown source: first H1, else the file name.
@@ -873,8 +885,7 @@ function generate() {
     const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
     ensureDir(path.dirname(outputPath))
 
-    const markdown = propertiesToMarkdown(page)
-    const rendered = renderMarkdown(markdown)
+    const rendered = renderPropertiesPage(page)
     const currentPath = urlForOutput(outputPath)
     const data = {
       title: page.title,
@@ -903,8 +914,7 @@ function generate() {
       ensureDir(path.dirname(outputPath))
 
       const sourcePath = path.join(cssDir, directory.name, "index.css")
-      const markdown = referenceOverviewMarkdown(directory, references, sourcePath)
-      const rendered = renderMarkdown(markdown)
+      const rendered = renderReferenceOverview(directory, references, sourcePath)
       const currentPath = urlForOutput(outputPath)
       const html = ejs.render(docsTpl, {
         title: directory.title,

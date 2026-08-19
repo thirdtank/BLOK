@@ -222,9 +222,8 @@ body.docs article {
     scroll-margin-top: calc(var(--header-h) + var(--sp-3));
   }
 
-  /* Section header: title + inline description + a utility count, over a rule. */
   .section-head {
-    margin: var(--sp-6) 0 var(--sp-3);
+    margin-top: var(--sp-3);
     padding-bottom: var(--sp-2);
   }
 

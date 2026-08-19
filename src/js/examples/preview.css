@@ -4,7 +4,6 @@
   --more-pronounced-background: light-dark(var(--gray-100), var(--gray-900));
 }
 
-/* just show it normally - this breaks precedence against the other one */
 .rule-preview .preview :not(pre) > code {
 	padding: revert;
 	border-radius: 0;
@@ -21,14 +20,13 @@
 		max-block-size: var(--size-7);
 		overflow: auto;
 		background-color: var(--bg);
+    padding: var(--sp-2);
 	}
 
 	.preview[data-example-height="sm"] { max-block-size: var(--size-5); }
 	.preview[data-example-height="md"] { max-block-size: var(--size-7); }
 	.preview[data-example-height="lg"] { max-block-size: var(--size-8); }
 
-	/* Overviews list a whole scale, so they must grow to their content instead of
-	 * being trapped in a fixed-height scroll box. */
 	.preview-overview {
 		contain: none;
 		max-block-size: none;
@@ -42,7 +40,6 @@
     --example-surface-block-size: var(--size-5);
   }
 
-  /* Grid background shared by every rig ---------------------------------- */
   .example-box,
   .example-container,
   .example-flex-items,
@@ -57,8 +54,6 @@
     background-size: var(--example-grid-size) var(--example-grid-size);
   }
 
-  /* The element that represents the "thing" being demonstrated gets the brand
-   * highlight so it stands out against the grid. */
   .example-flex-items > * > *,
   .example-sizing > *,
   .example-block-size > * {
@@ -66,7 +61,6 @@
     background-color: var(--highlighted-bg);
   }
 
-  /* box: a wrapping row of labelled boxes. General-purpose rig. ----------- */
   .example-box {
     display: flex;
     flex-wrap: wrap;
@@ -88,8 +82,6 @@
     display: block;
   }
 
-  /* outlined: a filled highlight box, for opacity/appearance demos where the
-   * fill fading toward the background is the point. */
   .example-box.example--outlined > * {
     border-style: solid;
     border-width: var(--bw-1);
@@ -98,9 +90,6 @@
     background-color: var(--highlighted-bg);
   }
 
-  /* bordered: a neutral panel box with a thick, high-contrast border so border
-   * width/style/color/radius utilities are clearly legible. The lesson's own
-   * border utilities still win (they're in a higher layer). */
   .example-box.example--bordered > * {
     border-style: solid;
     border-width: var(--bw-2);
@@ -108,14 +97,10 @@
     background-color: var(--panel);
   }
 
-  /* container: a plain full-width block, for text/block-level demos
-   * (text-align, indentation) where the lesson root should fill the width. -- */
   .example-container > * {
     display: block;
   }
 
-  /* flex-items: THE flex rig. The lesson root is the flex container; its direct
-   * children are rendered as boxes so flow/alignment is visible. ----------- */
   .example-flex-items > * {
     inline-size: 100%;
     min-block-size: var(--example-surface-block-size);
@@ -137,15 +122,10 @@
     --example-surface-block-size: var(--size-6);
   }
 
-  /* Constrain the flex container so wrap / nowrap is demonstrable. */
   .example-flex-items.example--narrow > * {
     inline-size: var(--size-6);
   }
 
-  /* flow: for display-type demos (flex vs inline-flex). The container sizes to
-   * its content and sits in the surrounding text flow, so a block-level flex
-   * (fills its line) reads differently from an inline-flex (shrinks, stays
-   * inline). */
   .example-flex-items.example--flow > * {
     inline-size: auto;
     min-block-size: 0;
@@ -156,7 +136,6 @@
     margin: var(--size-1);
   }
 
-  /* Gap demos: drop item margins so the gap utility is what creates space. */
   .example-flex-items.example--gap {
     --example-surface-block-size: var(--size-5);
   }
@@ -165,8 +144,6 @@
     margin: 0;
   }
 
-  /* sizing: a single box that resizes with width/height/min/max utilities.
-   * Intentionally sets no min-size fallbacks that would mask the utility. --- */
   .example-sizing.example--dimension > * {
     min-block-size: var(--size-4);
   }
@@ -184,7 +161,6 @@
     display: inline-block;
   }
 
-  /* block-size: a fixed-height frame for height / max-height clipping. ----- */
   .example-block-size {
     block-size: var(--size-6);
     padding: var(--sp-3);
@@ -197,8 +173,6 @@
     overflow: auto;
   }
 
-  /* stack: a compact overview for a scale — one row per member class, each row
-   * inheriting the demonstrated utility (e.g. every font-size stacked). ----- */
   .example-stack {
     display: flex;
     flex-direction: column;
@@ -209,8 +183,6 @@
     margin-inline-end: var(--sp-2);
   }
 
-  /* swatches: a compact overview of the palette. With @overview group=base each
-   * colour family is one labelled row (label text + an 11-step grid). --------- */
   .example-swatches {
     display: flex;
     flex-direction: column;
@@ -250,7 +222,6 @@
     font-weight: 700;
   }
 
-  /* Header row: the step numbers labelling each column (plain text, not swatches). */
   .example-swatches .overview-head .overview-row-items > * {
     min-block-size: 0;
     border: 0;
@@ -260,20 +231,16 @@
     color: var(--muted);
   }
 
-  /* text: colour utilities tint the glyph; keep a neutral cell behind it. */
   .example-swatches.example--text .overview-row:not(.overview-head) .overview-row-items > * {
     background-color: var(--panel);
   }
 
-  /* outline: border-colour utilities draw a thick ring on a neutral cell. */
   .example-swatches.example--outline .overview-row:not(.overview-head) .overview-row-items > * {
     border-style: solid;
     border-width: var(--bw-3);
     background-color: var(--panel);
   }
 
-  /* ramp: stacked, labelled bars sized by a width/height utility. The bar is the
-   * first child; the class name follows it so even tiny bars stay legible. --- */
   .example-ramp {
     display: flex;
     flex-direction: column;
@@ -292,7 +259,6 @@
     background-color: var(--highlighted-bg);
   }
 
-  /* inline-flow: an inline demo object inside a paragraph. ---------------- */
   .example-inline-flow {
     inline-size: var(--size-6);
   }
@@ -301,9 +267,6 @@
     border: var(--bw-1) solid var(--gray-300);
   }
 
-  /* overflow / ellipsis / measure: typography helpers. These show text, so the
-   * demo object keeps the normal ink colour on a neutral surface (no brand
-   * highlight fill, which would make the text unreadable). */
   .example-overflow > *,
   .example-ellipsis > * {
     color: var(--color-text);

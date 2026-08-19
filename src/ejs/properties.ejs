@@ -1,0 +1,10 @@
+<h1 id="<%= id %>"><%= title %></h1>
+<% if (pageDocHtml) { %><%- pageDocHtml %>
+<% } %><% subsections.forEach((sub) => { %><% if (sub.showTitle) { %><h2 id="<%= sub.titleId %>"><%= sub.title %></h2>
+<% } %><% if (sub.private) { %><details><summary><%- sub.fileDocHtml %></summary>
+<% } else if (sub.fileDocHtml) { %><%- sub.fileDocHtml %>
+<% } %><% sub.properties.forEach((prop) => { %><h3 id="<%= prop.id %>"><code><%= prop.name %></code><% if (prop.badge) { %> <span class="badge"><%= prop.badge %></span><% } %></h3>
+<% if (prop.docHtml) { %><%- prop.docHtml %>
+<% } %><%- prop.cssHtml %>
+<% }) %><% if (sub.private) { %></details>
+<% } %><% }) %>
