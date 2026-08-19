@@ -209,6 +209,69 @@
     margin-inline-end: var(--sp-2);
   }
 
+  /* swatches: a compact overview of the palette. With @overview group=base each
+   * colour family is one labelled row (label text + an 11-step grid). --------- */
+  .example-swatches {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  .example-swatches .overview-row {
+    display: grid;
+    grid-template-columns: var(--size-4) 1fr;
+    gap: var(--sp-2);
+  }
+
+  .example-swatches .overview-row-label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-0);
+    white-space: nowrap;
+    color: var(--color-text);
+  }
+
+  .example-swatches .overview-row-items {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: var(--sp-1);
+  }
+
+  .example-swatches .overview-row-items > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--size-4);
+    border-radius: var(--br-1);
+    font-size: var(--fs-0);
+    font-weight: 700;
+  }
+
+  /* Header row: the step numbers labelling each column (plain text, not swatches). */
+  .example-swatches .overview-head .overview-row-items > * {
+    min-block-size: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* text: colour utilities tint the glyph; keep a neutral cell behind it. */
+  .example-swatches.example--text .overview-row:not(.overview-head) .overview-row-items > * {
+    background-color: var(--panel);
+  }
+
+  /* outline: border-colour utilities draw a thick ring on a neutral cell. */
+  .example-swatches.example--outline .overview-row:not(.overview-head) .overview-row-items > * {
+    border-style: solid;
+    border-width: var(--bw-3);
+    background-color: var(--panel);
+  }
+
   /* ramp: stacked, labelled bars sized by a width/height utility. The bar is the
    * first child; the class name follows it so even tiny bars stay legible. --- */
   .example-ramp {

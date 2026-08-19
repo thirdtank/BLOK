@@ -1,0 +1,1885 @@
+/* Color utilities, generated from the palette.  Every palette color — `brand`, `gray`, and the
+ * named hues — is available across an 11-step scale from `50` (lightest) to `950` (darkest), for
+ * setting text, background, and border colors.
+ *
+ * The individual classes are omitted from the reference (there are hundreds); use the compact
+ * overview at the top of each group to browse the palette.
+ *
+ * @category:colors
+ */
+
+/* Text color.  Set the foreground (text) color to any palette color, e.g. `.blue-500`.
+ *
+ * @group:text-color:Text Color
+ * @overview:layout=swatches:setup=text:group=base
+ * ```
+ * <span class="{class}" title="{class}">Aa</span>
+ * ```
+ */
+/* @omit */
+.brand-50 {
+  color: var(--brand-50);
+}
+/* @omit */
+.brand-100 {
+  color: var(--brand-100);
+}
+/* @omit */
+.brand-200 {
+  color: var(--brand-200);
+}
+/* @omit */
+.brand-300 {
+  color: var(--brand-300);
+}
+/* @omit */
+.brand-400 {
+  color: var(--brand-400);
+}
+/* @omit */
+.brand-500 {
+  color: var(--brand-500);
+}
+/* @omit */
+.brand-600 {
+  color: var(--brand-600);
+}
+/* @omit */
+.brand-700 {
+  color: var(--brand-700);
+}
+/* @omit */
+.brand-800 {
+  color: var(--brand-800);
+}
+/* @omit */
+.brand-900 {
+  color: var(--brand-900);
+}
+/* @omit */
+.brand-950 {
+  color: var(--brand-950);
+}
+/* @omit */
+.gray-50 {
+  color: var(--gray-50);
+}
+/* @omit */
+.gray-100 {
+  color: var(--gray-100);
+}
+/* @omit */
+.gray-200 {
+  color: var(--gray-200);
+}
+/* @omit */
+.gray-300 {
+  color: var(--gray-300);
+}
+/* @omit */
+.gray-400 {
+  color: var(--gray-400);
+}
+/* @omit */
+.gray-500 {
+  color: var(--gray-500);
+}
+/* @omit */
+.gray-600 {
+  color: var(--gray-600);
+}
+/* @omit */
+.gray-700 {
+  color: var(--gray-700);
+}
+/* @omit */
+.gray-800 {
+  color: var(--gray-800);
+}
+/* @omit */
+.gray-900 {
+  color: var(--gray-900);
+}
+/* @omit */
+.gray-950 {
+  color: var(--gray-950);
+}
+/* @omit */
+.red-50 {
+  color: var(--red-50);
+}
+/* @omit */
+.red-100 {
+  color: var(--red-100);
+}
+/* @omit */
+.red-200 {
+  color: var(--red-200);
+}
+/* @omit */
+.red-300 {
+  color: var(--red-300);
+}
+/* @omit */
+.red-400 {
+  color: var(--red-400);
+}
+/* @omit */
+.red-500 {
+  color: var(--red-500);
+}
+/* @omit */
+.red-600 {
+  color: var(--red-600);
+}
+/* @omit */
+.red-700 {
+  color: var(--red-700);
+}
+/* @omit */
+.red-800 {
+  color: var(--red-800);
+}
+/* @omit */
+.red-900 {
+  color: var(--red-900);
+}
+/* @omit */
+.red-950 {
+  color: var(--red-950);
+}
+/* @omit */
+.orange-50 {
+  color: var(--orange-50);
+}
+/* @omit */
+.orange-100 {
+  color: var(--orange-100);
+}
+/* @omit */
+.orange-200 {
+  color: var(--orange-200);
+}
+/* @omit */
+.orange-300 {
+  color: var(--orange-300);
+}
+/* @omit */
+.orange-400 {
+  color: var(--orange-400);
+}
+/* @omit */
+.orange-500 {
+  color: var(--orange-500);
+}
+/* @omit */
+.orange-600 {
+  color: var(--orange-600);
+}
+/* @omit */
+.orange-700 {
+  color: var(--orange-700);
+}
+/* @omit */
+.orange-800 {
+  color: var(--orange-800);
+}
+/* @omit */
+.orange-900 {
+  color: var(--orange-900);
+}
+/* @omit */
+.orange-950 {
+  color: var(--orange-950);
+}
+/* @omit */
+.amber-50 {
+  color: var(--amber-50);
+}
+/* @omit */
+.amber-100 {
+  color: var(--amber-100);
+}
+/* @omit */
+.amber-200 {
+  color: var(--amber-200);
+}
+/* @omit */
+.amber-300 {
+  color: var(--amber-300);
+}
+/* @omit */
+.amber-400 {
+  color: var(--amber-400);
+}
+/* @omit */
+.amber-500 {
+  color: var(--amber-500);
+}
+/* @omit */
+.amber-600 {
+  color: var(--amber-600);
+}
+/* @omit */
+.amber-700 {
+  color: var(--amber-700);
+}
+/* @omit */
+.amber-800 {
+  color: var(--amber-800);
+}
+/* @omit */
+.amber-900 {
+  color: var(--amber-900);
+}
+/* @omit */
+.amber-950 {
+  color: var(--amber-950);
+}
+/* @omit */
+.yellow-50 {
+  color: var(--yellow-50);
+}
+/* @omit */
+.yellow-100 {
+  color: var(--yellow-100);
+}
+/* @omit */
+.yellow-200 {
+  color: var(--yellow-200);
+}
+/* @omit */
+.yellow-300 {
+  color: var(--yellow-300);
+}
+/* @omit */
+.yellow-400 {
+  color: var(--yellow-400);
+}
+/* @omit */
+.yellow-500 {
+  color: var(--yellow-500);
+}
+/* @omit */
+.yellow-600 {
+  color: var(--yellow-600);
+}
+/* @omit */
+.yellow-700 {
+  color: var(--yellow-700);
+}
+/* @omit */
+.yellow-800 {
+  color: var(--yellow-800);
+}
+/* @omit */
+.yellow-900 {
+  color: var(--yellow-900);
+}
+/* @omit */
+.yellow-950 {
+  color: var(--yellow-950);
+}
+/* @omit */
+.lime-50 {
+  color: var(--lime-50);
+}
+/* @omit */
+.lime-100 {
+  color: var(--lime-100);
+}
+/* @omit */
+.lime-200 {
+  color: var(--lime-200);
+}
+/* @omit */
+.lime-300 {
+  color: var(--lime-300);
+}
+/* @omit */
+.lime-400 {
+  color: var(--lime-400);
+}
+/* @omit */
+.lime-500 {
+  color: var(--lime-500);
+}
+/* @omit */
+.lime-600 {
+  color: var(--lime-600);
+}
+/* @omit */
+.lime-700 {
+  color: var(--lime-700);
+}
+/* @omit */
+.lime-800 {
+  color: var(--lime-800);
+}
+/* @omit */
+.lime-900 {
+  color: var(--lime-900);
+}
+/* @omit */
+.lime-950 {
+  color: var(--lime-950);
+}
+/* @omit */
+.green-50 {
+  color: var(--green-50);
+}
+/* @omit */
+.green-100 {
+  color: var(--green-100);
+}
+/* @omit */
+.green-200 {
+  color: var(--green-200);
+}
+/* @omit */
+.green-300 {
+  color: var(--green-300);
+}
+/* @omit */
+.green-400 {
+  color: var(--green-400);
+}
+/* @omit */
+.green-500 {
+  color: var(--green-500);
+}
+/* @omit */
+.green-600 {
+  color: var(--green-600);
+}
+/* @omit */
+.green-700 {
+  color: var(--green-700);
+}
+/* @omit */
+.green-800 {
+  color: var(--green-800);
+}
+/* @omit */
+.green-900 {
+  color: var(--green-900);
+}
+/* @omit */
+.green-950 {
+  color: var(--green-950);
+}
+/* @omit */
+.teal-50 {
+  color: var(--teal-50);
+}
+/* @omit */
+.teal-100 {
+  color: var(--teal-100);
+}
+/* @omit */
+.teal-200 {
+  color: var(--teal-200);
+}
+/* @omit */
+.teal-300 {
+  color: var(--teal-300);
+}
+/* @omit */
+.teal-400 {
+  color: var(--teal-400);
+}
+/* @omit */
+.teal-500 {
+  color: var(--teal-500);
+}
+/* @omit */
+.teal-600 {
+  color: var(--teal-600);
+}
+/* @omit */
+.teal-700 {
+  color: var(--teal-700);
+}
+/* @omit */
+.teal-800 {
+  color: var(--teal-800);
+}
+/* @omit */
+.teal-900 {
+  color: var(--teal-900);
+}
+/* @omit */
+.teal-950 {
+  color: var(--teal-950);
+}
+/* @omit */
+.cyan-50 {
+  color: var(--cyan-50);
+}
+/* @omit */
+.cyan-100 {
+  color: var(--cyan-100);
+}
+/* @omit */
+.cyan-200 {
+  color: var(--cyan-200);
+}
+/* @omit */
+.cyan-300 {
+  color: var(--cyan-300);
+}
+/* @omit */
+.cyan-400 {
+  color: var(--cyan-400);
+}
+/* @omit */
+.cyan-500 {
+  color: var(--cyan-500);
+}
+/* @omit */
+.cyan-600 {
+  color: var(--cyan-600);
+}
+/* @omit */
+.cyan-700 {
+  color: var(--cyan-700);
+}
+/* @omit */
+.cyan-800 {
+  color: var(--cyan-800);
+}
+/* @omit */
+.cyan-900 {
+  color: var(--cyan-900);
+}
+/* @omit */
+.cyan-950 {
+  color: var(--cyan-950);
+}
+/* @omit */
+.blue-50 {
+  color: var(--blue-50);
+}
+/* @omit */
+.blue-100 {
+  color: var(--blue-100);
+}
+/* @omit */
+.blue-200 {
+  color: var(--blue-200);
+}
+/* @omit */
+.blue-300 {
+  color: var(--blue-300);
+}
+/* @omit */
+.blue-400 {
+  color: var(--blue-400);
+}
+/* @omit */
+.blue-500 {
+  color: var(--blue-500);
+}
+/* @omit */
+.blue-600 {
+  color: var(--blue-600);
+}
+/* @omit */
+.blue-700 {
+  color: var(--blue-700);
+}
+/* @omit */
+.blue-800 {
+  color: var(--blue-800);
+}
+/* @omit */
+.blue-900 {
+  color: var(--blue-900);
+}
+/* @omit */
+.blue-950 {
+  color: var(--blue-950);
+}
+/* @omit */
+.indigo-50 {
+  color: var(--indigo-50);
+}
+/* @omit */
+.indigo-100 {
+  color: var(--indigo-100);
+}
+/* @omit */
+.indigo-200 {
+  color: var(--indigo-200);
+}
+/* @omit */
+.indigo-300 {
+  color: var(--indigo-300);
+}
+/* @omit */
+.indigo-400 {
+  color: var(--indigo-400);
+}
+/* @omit */
+.indigo-500 {
+  color: var(--indigo-500);
+}
+/* @omit */
+.indigo-600 {
+  color: var(--indigo-600);
+}
+/* @omit */
+.indigo-700 {
+  color: var(--indigo-700);
+}
+/* @omit */
+.indigo-800 {
+  color: var(--indigo-800);
+}
+/* @omit */
+.indigo-900 {
+  color: var(--indigo-900);
+}
+/* @omit */
+.indigo-950 {
+  color: var(--indigo-950);
+}
+/* @omit */
+.purple-50 {
+  color: var(--purple-50);
+}
+/* @omit */
+.purple-100 {
+  color: var(--purple-100);
+}
+/* @omit */
+.purple-200 {
+  color: var(--purple-200);
+}
+/* @omit */
+.purple-300 {
+  color: var(--purple-300);
+}
+/* @omit */
+.purple-400 {
+  color: var(--purple-400);
+}
+/* @omit */
+.purple-500 {
+  color: var(--purple-500);
+}
+/* @omit */
+.purple-600 {
+  color: var(--purple-600);
+}
+/* @omit */
+.purple-700 {
+  color: var(--purple-700);
+}
+/* @omit */
+.purple-800 {
+  color: var(--purple-800);
+}
+/* @omit */
+.purple-900 {
+  color: var(--purple-900);
+}
+/* @omit */
+.purple-950 {
+  color: var(--purple-950);
+}
+/* @omit */
+.pink-50 {
+  color: var(--pink-50);
+}
+/* @omit */
+.pink-100 {
+  color: var(--pink-100);
+}
+/* @omit */
+.pink-200 {
+  color: var(--pink-200);
+}
+/* @omit */
+.pink-300 {
+  color: var(--pink-300);
+}
+/* @omit */
+.pink-400 {
+  color: var(--pink-400);
+}
+/* @omit */
+.pink-500 {
+  color: var(--pink-500);
+}
+/* @omit */
+.pink-600 {
+  color: var(--pink-600);
+}
+/* @omit */
+.pink-700 {
+  color: var(--pink-700);
+}
+/* @omit */
+.pink-800 {
+  color: var(--pink-800);
+}
+/* @omit */
+.pink-900 {
+  color: var(--pink-900);
+}
+/* @omit */
+.pink-950 {
+  color: var(--pink-950);
+}
+
+/* Background color.  Set the background to any palette color, e.g. `.bg-blue-500`.
+ *
+ * @group:background-color:Background Color
+ * @overview:layout=swatches:setup=fill:group=base
+ * ```
+ * <span class="{class}" title="{class}"></span>
+ * ```
+ */
+/* @omit */
+.bg-brand-50 {
+  background-color: var(--brand-50);
+}
+/* @omit */
+.bg-brand-100 {
+  background-color: var(--brand-100);
+}
+/* @omit */
+.bg-brand-200 {
+  background-color: var(--brand-200);
+}
+/* @omit */
+.bg-brand-300 {
+  background-color: var(--brand-300);
+}
+/* @omit */
+.bg-brand-400 {
+  background-color: var(--brand-400);
+}
+/* @omit */
+.bg-brand-500 {
+  background-color: var(--brand-500);
+}
+/* @omit */
+.bg-brand-600 {
+  background-color: var(--brand-600);
+}
+/* @omit */
+.bg-brand-700 {
+  background-color: var(--brand-700);
+}
+/* @omit */
+.bg-brand-800 {
+  background-color: var(--brand-800);
+}
+/* @omit */
+.bg-brand-900 {
+  background-color: var(--brand-900);
+}
+/* @omit */
+.bg-brand-950 {
+  background-color: var(--brand-950);
+}
+/* @omit */
+.bg-gray-50 {
+  background-color: var(--gray-50);
+}
+/* @omit */
+.bg-gray-100 {
+  background-color: var(--gray-100);
+}
+/* @omit */
+.bg-gray-200 {
+  background-color: var(--gray-200);
+}
+/* @omit */
+.bg-gray-300 {
+  background-color: var(--gray-300);
+}
+/* @omit */
+.bg-gray-400 {
+  background-color: var(--gray-400);
+}
+/* @omit */
+.bg-gray-500 {
+  background-color: var(--gray-500);
+}
+/* @omit */
+.bg-gray-600 {
+  background-color: var(--gray-600);
+}
+/* @omit */
+.bg-gray-700 {
+  background-color: var(--gray-700);
+}
+/* @omit */
+.bg-gray-800 {
+  background-color: var(--gray-800);
+}
+/* @omit */
+.bg-gray-900 {
+  background-color: var(--gray-900);
+}
+/* @omit */
+.bg-gray-950 {
+  background-color: var(--gray-950);
+}
+/* @omit */
+.bg-red-50 {
+  background-color: var(--red-50);
+}
+/* @omit */
+.bg-red-100 {
+  background-color: var(--red-100);
+}
+/* @omit */
+.bg-red-200 {
+  background-color: var(--red-200);
+}
+/* @omit */
+.bg-red-300 {
+  background-color: var(--red-300);
+}
+/* @omit */
+.bg-red-400 {
+  background-color: var(--red-400);
+}
+/* @omit */
+.bg-red-500 {
+  background-color: var(--red-500);
+}
+/* @omit */
+.bg-red-600 {
+  background-color: var(--red-600);
+}
+/* @omit */
+.bg-red-700 {
+  background-color: var(--red-700);
+}
+/* @omit */
+.bg-red-800 {
+  background-color: var(--red-800);
+}
+/* @omit */
+.bg-red-900 {
+  background-color: var(--red-900);
+}
+/* @omit */
+.bg-red-950 {
+  background-color: var(--red-950);
+}
+/* @omit */
+.bg-orange-50 {
+  background-color: var(--orange-50);
+}
+/* @omit */
+.bg-orange-100 {
+  background-color: var(--orange-100);
+}
+/* @omit */
+.bg-orange-200 {
+  background-color: var(--orange-200);
+}
+/* @omit */
+.bg-orange-300 {
+  background-color: var(--orange-300);
+}
+/* @omit */
+.bg-orange-400 {
+  background-color: var(--orange-400);
+}
+/* @omit */
+.bg-orange-500 {
+  background-color: var(--orange-500);
+}
+/* @omit */
+.bg-orange-600 {
+  background-color: var(--orange-600);
+}
+/* @omit */
+.bg-orange-700 {
+  background-color: var(--orange-700);
+}
+/* @omit */
+.bg-orange-800 {
+  background-color: var(--orange-800);
+}
+/* @omit */
+.bg-orange-900 {
+  background-color: var(--orange-900);
+}
+/* @omit */
+.bg-orange-950 {
+  background-color: var(--orange-950);
+}
+/* @omit */
+.bg-amber-50 {
+  background-color: var(--amber-50);
+}
+/* @omit */
+.bg-amber-100 {
+  background-color: var(--amber-100);
+}
+/* @omit */
+.bg-amber-200 {
+  background-color: var(--amber-200);
+}
+/* @omit */
+.bg-amber-300 {
+  background-color: var(--amber-300);
+}
+/* @omit */
+.bg-amber-400 {
+  background-color: var(--amber-400);
+}
+/* @omit */
+.bg-amber-500 {
+  background-color: var(--amber-500);
+}
+/* @omit */
+.bg-amber-600 {
+  background-color: var(--amber-600);
+}
+/* @omit */
+.bg-amber-700 {
+  background-color: var(--amber-700);
+}
+/* @omit */
+.bg-amber-800 {
+  background-color: var(--amber-800);
+}
+/* @omit */
+.bg-amber-900 {
+  background-color: var(--amber-900);
+}
+/* @omit */
+.bg-amber-950 {
+  background-color: var(--amber-950);
+}
+/* @omit */
+.bg-yellow-50 {
+  background-color: var(--yellow-50);
+}
+/* @omit */
+.bg-yellow-100 {
+  background-color: var(--yellow-100);
+}
+/* @omit */
+.bg-yellow-200 {
+  background-color: var(--yellow-200);
+}
+/* @omit */
+.bg-yellow-300 {
+  background-color: var(--yellow-300);
+}
+/* @omit */
+.bg-yellow-400 {
+  background-color: var(--yellow-400);
+}
+/* @omit */
+.bg-yellow-500 {
+  background-color: var(--yellow-500);
+}
+/* @omit */
+.bg-yellow-600 {
+  background-color: var(--yellow-600);
+}
+/* @omit */
+.bg-yellow-700 {
+  background-color: var(--yellow-700);
+}
+/* @omit */
+.bg-yellow-800 {
+  background-color: var(--yellow-800);
+}
+/* @omit */
+.bg-yellow-900 {
+  background-color: var(--yellow-900);
+}
+/* @omit */
+.bg-yellow-950 {
+  background-color: var(--yellow-950);
+}
+/* @omit */
+.bg-lime-50 {
+  background-color: var(--lime-50);
+}
+/* @omit */
+.bg-lime-100 {
+  background-color: var(--lime-100);
+}
+/* @omit */
+.bg-lime-200 {
+  background-color: var(--lime-200);
+}
+/* @omit */
+.bg-lime-300 {
+  background-color: var(--lime-300);
+}
+/* @omit */
+.bg-lime-400 {
+  background-color: var(--lime-400);
+}
+/* @omit */
+.bg-lime-500 {
+  background-color: var(--lime-500);
+}
+/* @omit */
+.bg-lime-600 {
+  background-color: var(--lime-600);
+}
+/* @omit */
+.bg-lime-700 {
+  background-color: var(--lime-700);
+}
+/* @omit */
+.bg-lime-800 {
+  background-color: var(--lime-800);
+}
+/* @omit */
+.bg-lime-900 {
+  background-color: var(--lime-900);
+}
+/* @omit */
+.bg-lime-950 {
+  background-color: var(--lime-950);
+}
+/* @omit */
+.bg-green-50 {
+  background-color: var(--green-50);
+}
+/* @omit */
+.bg-green-100 {
+  background-color: var(--green-100);
+}
+/* @omit */
+.bg-green-200 {
+  background-color: var(--green-200);
+}
+/* @omit */
+.bg-green-300 {
+  background-color: var(--green-300);
+}
+/* @omit */
+.bg-green-400 {
+  background-color: var(--green-400);
+}
+/* @omit */
+.bg-green-500 {
+  background-color: var(--green-500);
+}
+/* @omit */
+.bg-green-600 {
+  background-color: var(--green-600);
+}
+/* @omit */
+.bg-green-700 {
+  background-color: var(--green-700);
+}
+/* @omit */
+.bg-green-800 {
+  background-color: var(--green-800);
+}
+/* @omit */
+.bg-green-900 {
+  background-color: var(--green-900);
+}
+/* @omit */
+.bg-green-950 {
+  background-color: var(--green-950);
+}
+/* @omit */
+.bg-teal-50 {
+  background-color: var(--teal-50);
+}
+/* @omit */
+.bg-teal-100 {
+  background-color: var(--teal-100);
+}
+/* @omit */
+.bg-teal-200 {
+  background-color: var(--teal-200);
+}
+/* @omit */
+.bg-teal-300 {
+  background-color: var(--teal-300);
+}
+/* @omit */
+.bg-teal-400 {
+  background-color: var(--teal-400);
+}
+/* @omit */
+.bg-teal-500 {
+  background-color: var(--teal-500);
+}
+/* @omit */
+.bg-teal-600 {
+  background-color: var(--teal-600);
+}
+/* @omit */
+.bg-teal-700 {
+  background-color: var(--teal-700);
+}
+/* @omit */
+.bg-teal-800 {
+  background-color: var(--teal-800);
+}
+/* @omit */
+.bg-teal-900 {
+  background-color: var(--teal-900);
+}
+/* @omit */
+.bg-teal-950 {
+  background-color: var(--teal-950);
+}
+/* @omit */
+.bg-cyan-50 {
+  background-color: var(--cyan-50);
+}
+/* @omit */
+.bg-cyan-100 {
+  background-color: var(--cyan-100);
+}
+/* @omit */
+.bg-cyan-200 {
+  background-color: var(--cyan-200);
+}
+/* @omit */
+.bg-cyan-300 {
+  background-color: var(--cyan-300);
+}
+/* @omit */
+.bg-cyan-400 {
+  background-color: var(--cyan-400);
+}
+/* @omit */
+.bg-cyan-500 {
+  background-color: var(--cyan-500);
+}
+/* @omit */
+.bg-cyan-600 {
+  background-color: var(--cyan-600);
+}
+/* @omit */
+.bg-cyan-700 {
+  background-color: var(--cyan-700);
+}
+/* @omit */
+.bg-cyan-800 {
+  background-color: var(--cyan-800);
+}
+/* @omit */
+.bg-cyan-900 {
+  background-color: var(--cyan-900);
+}
+/* @omit */
+.bg-cyan-950 {
+  background-color: var(--cyan-950);
+}
+/* @omit */
+.bg-blue-50 {
+  background-color: var(--blue-50);
+}
+/* @omit */
+.bg-blue-100 {
+  background-color: var(--blue-100);
+}
+/* @omit */
+.bg-blue-200 {
+  background-color: var(--blue-200);
+}
+/* @omit */
+.bg-blue-300 {
+  background-color: var(--blue-300);
+}
+/* @omit */
+.bg-blue-400 {
+  background-color: var(--blue-400);
+}
+/* @omit */
+.bg-blue-500 {
+  background-color: var(--blue-500);
+}
+/* @omit */
+.bg-blue-600 {
+  background-color: var(--blue-600);
+}
+/* @omit */
+.bg-blue-700 {
+  background-color: var(--blue-700);
+}
+/* @omit */
+.bg-blue-800 {
+  background-color: var(--blue-800);
+}
+/* @omit */
+.bg-blue-900 {
+  background-color: var(--blue-900);
+}
+/* @omit */
+.bg-blue-950 {
+  background-color: var(--blue-950);
+}
+/* @omit */
+.bg-indigo-50 {
+  background-color: var(--indigo-50);
+}
+/* @omit */
+.bg-indigo-100 {
+  background-color: var(--indigo-100);
+}
+/* @omit */
+.bg-indigo-200 {
+  background-color: var(--indigo-200);
+}
+/* @omit */
+.bg-indigo-300 {
+  background-color: var(--indigo-300);
+}
+/* @omit */
+.bg-indigo-400 {
+  background-color: var(--indigo-400);
+}
+/* @omit */
+.bg-indigo-500 {
+  background-color: var(--indigo-500);
+}
+/* @omit */
+.bg-indigo-600 {
+  background-color: var(--indigo-600);
+}
+/* @omit */
+.bg-indigo-700 {
+  background-color: var(--indigo-700);
+}
+/* @omit */
+.bg-indigo-800 {
+  background-color: var(--indigo-800);
+}
+/* @omit */
+.bg-indigo-900 {
+  background-color: var(--indigo-900);
+}
+/* @omit */
+.bg-indigo-950 {
+  background-color: var(--indigo-950);
+}
+/* @omit */
+.bg-purple-50 {
+  background-color: var(--purple-50);
+}
+/* @omit */
+.bg-purple-100 {
+  background-color: var(--purple-100);
+}
+/* @omit */
+.bg-purple-200 {
+  background-color: var(--purple-200);
+}
+/* @omit */
+.bg-purple-300 {
+  background-color: var(--purple-300);
+}
+/* @omit */
+.bg-purple-400 {
+  background-color: var(--purple-400);
+}
+/* @omit */
+.bg-purple-500 {
+  background-color: var(--purple-500);
+}
+/* @omit */
+.bg-purple-600 {
+  background-color: var(--purple-600);
+}
+/* @omit */
+.bg-purple-700 {
+  background-color: var(--purple-700);
+}
+/* @omit */
+.bg-purple-800 {
+  background-color: var(--purple-800);
+}
+/* @omit */
+.bg-purple-900 {
+  background-color: var(--purple-900);
+}
+/* @omit */
+.bg-purple-950 {
+  background-color: var(--purple-950);
+}
+/* @omit */
+.bg-pink-50 {
+  background-color: var(--pink-50);
+}
+/* @omit */
+.bg-pink-100 {
+  background-color: var(--pink-100);
+}
+/* @omit */
+.bg-pink-200 {
+  background-color: var(--pink-200);
+}
+/* @omit */
+.bg-pink-300 {
+  background-color: var(--pink-300);
+}
+/* @omit */
+.bg-pink-400 {
+  background-color: var(--pink-400);
+}
+/* @omit */
+.bg-pink-500 {
+  background-color: var(--pink-500);
+}
+/* @omit */
+.bg-pink-600 {
+  background-color: var(--pink-600);
+}
+/* @omit */
+.bg-pink-700 {
+  background-color: var(--pink-700);
+}
+/* @omit */
+.bg-pink-800 {
+  background-color: var(--pink-800);
+}
+/* @omit */
+.bg-pink-900 {
+  background-color: var(--pink-900);
+}
+/* @omit */
+.bg-pink-950 {
+  background-color: var(--pink-950);
+}
+
+/* Border color.  Set the border color to any palette color, e.g. `.bc-blue-500`.  Combine with a
+ * border utility (see {@see:category:borders}) so the border is visible.
+ *
+ * @group:border-color:Border Color
+ * @overview:layout=swatches:setup=outline:group=base
+ * ```
+ * <span class="{class}" title="{class}"></span>
+ * ```
+ */
+/* @omit */
+.bc-brand-50 {
+  border-color: var(--brand-50);
+}
+/* @omit */
+.bc-brand-100 {
+  border-color: var(--brand-100);
+}
+/* @omit */
+.bc-brand-200 {
+  border-color: var(--brand-200);
+}
+/* @omit */
+.bc-brand-300 {
+  border-color: var(--brand-300);
+}
+/* @omit */
+.bc-brand-400 {
+  border-color: var(--brand-400);
+}
+/* @omit */
+.bc-brand-500 {
+  border-color: var(--brand-500);
+}
+/* @omit */
+.bc-brand-600 {
+  border-color: var(--brand-600);
+}
+/* @omit */
+.bc-brand-700 {
+  border-color: var(--brand-700);
+}
+/* @omit */
+.bc-brand-800 {
+  border-color: var(--brand-800);
+}
+/* @omit */
+.bc-brand-900 {
+  border-color: var(--brand-900);
+}
+/* @omit */
+.bc-brand-950 {
+  border-color: var(--brand-950);
+}
+/* @omit */
+.bc-gray-50 {
+  border-color: var(--gray-50);
+}
+/* @omit */
+.bc-gray-100 {
+  border-color: var(--gray-100);
+}
+/* @omit */
+.bc-gray-200 {
+  border-color: var(--gray-200);
+}
+/* @omit */
+.bc-gray-300 {
+  border-color: var(--gray-300);
+}
+/* @omit */
+.bc-gray-400 {
+  border-color: var(--gray-400);
+}
+/* @omit */
+.bc-gray-500 {
+  border-color: var(--gray-500);
+}
+/* @omit */
+.bc-gray-600 {
+  border-color: var(--gray-600);
+}
+/* @omit */
+.bc-gray-700 {
+  border-color: var(--gray-700);
+}
+/* @omit */
+.bc-gray-800 {
+  border-color: var(--gray-800);
+}
+/* @omit */
+.bc-gray-900 {
+  border-color: var(--gray-900);
+}
+/* @omit */
+.bc-gray-950 {
+  border-color: var(--gray-950);
+}
+/* @omit */
+.bc-red-50 {
+  border-color: var(--red-50);
+}
+/* @omit */
+.bc-red-100 {
+  border-color: var(--red-100);
+}
+/* @omit */
+.bc-red-200 {
+  border-color: var(--red-200);
+}
+/* @omit */
+.bc-red-300 {
+  border-color: var(--red-300);
+}
+/* @omit */
+.bc-red-400 {
+  border-color: var(--red-400);
+}
+/* @omit */
+.bc-red-500 {
+  border-color: var(--red-500);
+}
+/* @omit */
+.bc-red-600 {
+  border-color: var(--red-600);
+}
+/* @omit */
+.bc-red-700 {
+  border-color: var(--red-700);
+}
+/* @omit */
+.bc-red-800 {
+  border-color: var(--red-800);
+}
+/* @omit */
+.bc-red-900 {
+  border-color: var(--red-900);
+}
+/* @omit */
+.bc-red-950 {
+  border-color: var(--red-950);
+}
+/* @omit */
+.bc-orange-50 {
+  border-color: var(--orange-50);
+}
+/* @omit */
+.bc-orange-100 {
+  border-color: var(--orange-100);
+}
+/* @omit */
+.bc-orange-200 {
+  border-color: var(--orange-200);
+}
+/* @omit */
+.bc-orange-300 {
+  border-color: var(--orange-300);
+}
+/* @omit */
+.bc-orange-400 {
+  border-color: var(--orange-400);
+}
+/* @omit */
+.bc-orange-500 {
+  border-color: var(--orange-500);
+}
+/* @omit */
+.bc-orange-600 {
+  border-color: var(--orange-600);
+}
+/* @omit */
+.bc-orange-700 {
+  border-color: var(--orange-700);
+}
+/* @omit */
+.bc-orange-800 {
+  border-color: var(--orange-800);
+}
+/* @omit */
+.bc-orange-900 {
+  border-color: var(--orange-900);
+}
+/* @omit */
+.bc-orange-950 {
+  border-color: var(--orange-950);
+}
+/* @omit */
+.bc-amber-50 {
+  border-color: var(--amber-50);
+}
+/* @omit */
+.bc-amber-100 {
+  border-color: var(--amber-100);
+}
+/* @omit */
+.bc-amber-200 {
+  border-color: var(--amber-200);
+}
+/* @omit */
+.bc-amber-300 {
+  border-color: var(--amber-300);
+}
+/* @omit */
+.bc-amber-400 {
+  border-color: var(--amber-400);
+}
+/* @omit */
+.bc-amber-500 {
+  border-color: var(--amber-500);
+}
+/* @omit */
+.bc-amber-600 {
+  border-color: var(--amber-600);
+}
+/* @omit */
+.bc-amber-700 {
+  border-color: var(--amber-700);
+}
+/* @omit */
+.bc-amber-800 {
+  border-color: var(--amber-800);
+}
+/* @omit */
+.bc-amber-900 {
+  border-color: var(--amber-900);
+}
+/* @omit */
+.bc-amber-950 {
+  border-color: var(--amber-950);
+}
+/* @omit */
+.bc-yellow-50 {
+  border-color: var(--yellow-50);
+}
+/* @omit */
+.bc-yellow-100 {
+  border-color: var(--yellow-100);
+}
+/* @omit */
+.bc-yellow-200 {
+  border-color: var(--yellow-200);
+}
+/* @omit */
+.bc-yellow-300 {
+  border-color: var(--yellow-300);
+}
+/* @omit */
+.bc-yellow-400 {
+  border-color: var(--yellow-400);
+}
+/* @omit */
+.bc-yellow-500 {
+  border-color: var(--yellow-500);
+}
+/* @omit */
+.bc-yellow-600 {
+  border-color: var(--yellow-600);
+}
+/* @omit */
+.bc-yellow-700 {
+  border-color: var(--yellow-700);
+}
+/* @omit */
+.bc-yellow-800 {
+  border-color: var(--yellow-800);
+}
+/* @omit */
+.bc-yellow-900 {
+  border-color: var(--yellow-900);
+}
+/* @omit */
+.bc-yellow-950 {
+  border-color: var(--yellow-950);
+}
+/* @omit */
+.bc-lime-50 {
+  border-color: var(--lime-50);
+}
+/* @omit */
+.bc-lime-100 {
+  border-color: var(--lime-100);
+}
+/* @omit */
+.bc-lime-200 {
+  border-color: var(--lime-200);
+}
+/* @omit */
+.bc-lime-300 {
+  border-color: var(--lime-300);
+}
+/* @omit */
+.bc-lime-400 {
+  border-color: var(--lime-400);
+}
+/* @omit */
+.bc-lime-500 {
+  border-color: var(--lime-500);
+}
+/* @omit */
+.bc-lime-600 {
+  border-color: var(--lime-600);
+}
+/* @omit */
+.bc-lime-700 {
+  border-color: var(--lime-700);
+}
+/* @omit */
+.bc-lime-800 {
+  border-color: var(--lime-800);
+}
+/* @omit */
+.bc-lime-900 {
+  border-color: var(--lime-900);
+}
+/* @omit */
+.bc-lime-950 {
+  border-color: var(--lime-950);
+}
+/* @omit */
+.bc-green-50 {
+  border-color: var(--green-50);
+}
+/* @omit */
+.bc-green-100 {
+  border-color: var(--green-100);
+}
+/* @omit */
+.bc-green-200 {
+  border-color: var(--green-200);
+}
+/* @omit */
+.bc-green-300 {
+  border-color: var(--green-300);
+}
+/* @omit */
+.bc-green-400 {
+  border-color: var(--green-400);
+}
+/* @omit */
+.bc-green-500 {
+  border-color: var(--green-500);
+}
+/* @omit */
+.bc-green-600 {
+  border-color: var(--green-600);
+}
+/* @omit */
+.bc-green-700 {
+  border-color: var(--green-700);
+}
+/* @omit */
+.bc-green-800 {
+  border-color: var(--green-800);
+}
+/* @omit */
+.bc-green-900 {
+  border-color: var(--green-900);
+}
+/* @omit */
+.bc-green-950 {
+  border-color: var(--green-950);
+}
+/* @omit */
+.bc-teal-50 {
+  border-color: var(--teal-50);
+}
+/* @omit */
+.bc-teal-100 {
+  border-color: var(--teal-100);
+}
+/* @omit */
+.bc-teal-200 {
+  border-color: var(--teal-200);
+}
+/* @omit */
+.bc-teal-300 {
+  border-color: var(--teal-300);
+}
+/* @omit */
+.bc-teal-400 {
+  border-color: var(--teal-400);
+}
+/* @omit */
+.bc-teal-500 {
+  border-color: var(--teal-500);
+}
+/* @omit */
+.bc-teal-600 {
+  border-color: var(--teal-600);
+}
+/* @omit */
+.bc-teal-700 {
+  border-color: var(--teal-700);
+}
+/* @omit */
+.bc-teal-800 {
+  border-color: var(--teal-800);
+}
+/* @omit */
+.bc-teal-900 {
+  border-color: var(--teal-900);
+}
+/* @omit */
+.bc-teal-950 {
+  border-color: var(--teal-950);
+}
+/* @omit */
+.bc-cyan-50 {
+  border-color: var(--cyan-50);
+}
+/* @omit */
+.bc-cyan-100 {
+  border-color: var(--cyan-100);
+}
+/* @omit */
+.bc-cyan-200 {
+  border-color: var(--cyan-200);
+}
+/* @omit */
+.bc-cyan-300 {
+  border-color: var(--cyan-300);
+}
+/* @omit */
+.bc-cyan-400 {
+  border-color: var(--cyan-400);
+}
+/* @omit */
+.bc-cyan-500 {
+  border-color: var(--cyan-500);
+}
+/* @omit */
+.bc-cyan-600 {
+  border-color: var(--cyan-600);
+}
+/* @omit */
+.bc-cyan-700 {
+  border-color: var(--cyan-700);
+}
+/* @omit */
+.bc-cyan-800 {
+  border-color: var(--cyan-800);
+}
+/* @omit */
+.bc-cyan-900 {
+  border-color: var(--cyan-900);
+}
+/* @omit */
+.bc-cyan-950 {
+  border-color: var(--cyan-950);
+}
+/* @omit */
+.bc-blue-50 {
+  border-color: var(--blue-50);
+}
+/* @omit */
+.bc-blue-100 {
+  border-color: var(--blue-100);
+}
+/* @omit */
+.bc-blue-200 {
+  border-color: var(--blue-200);
+}
+/* @omit */
+.bc-blue-300 {
+  border-color: var(--blue-300);
+}
+/* @omit */
+.bc-blue-400 {
+  border-color: var(--blue-400);
+}
+/* @omit */
+.bc-blue-500 {
+  border-color: var(--blue-500);
+}
+/* @omit */
+.bc-blue-600 {
+  border-color: var(--blue-600);
+}
+/* @omit */
+.bc-blue-700 {
+  border-color: var(--blue-700);
+}
+/* @omit */
+.bc-blue-800 {
+  border-color: var(--blue-800);
+}
+/* @omit */
+.bc-blue-900 {
+  border-color: var(--blue-900);
+}
+/* @omit */
+.bc-blue-950 {
+  border-color: var(--blue-950);
+}
+/* @omit */
+.bc-indigo-50 {
+  border-color: var(--indigo-50);
+}
+/* @omit */
+.bc-indigo-100 {
+  border-color: var(--indigo-100);
+}
+/* @omit */
+.bc-indigo-200 {
+  border-color: var(--indigo-200);
+}
+/* @omit */
+.bc-indigo-300 {
+  border-color: var(--indigo-300);
+}
+/* @omit */
+.bc-indigo-400 {
+  border-color: var(--indigo-400);
+}
+/* @omit */
+.bc-indigo-500 {
+  border-color: var(--indigo-500);
+}
+/* @omit */
+.bc-indigo-600 {
+  border-color: var(--indigo-600);
+}
+/* @omit */
+.bc-indigo-700 {
+  border-color: var(--indigo-700);
+}
+/* @omit */
+.bc-indigo-800 {
+  border-color: var(--indigo-800);
+}
+/* @omit */
+.bc-indigo-900 {
+  border-color: var(--indigo-900);
+}
+/* @omit */
+.bc-indigo-950 {
+  border-color: var(--indigo-950);
+}
+/* @omit */
+.bc-purple-50 {
+  border-color: var(--purple-50);
+}
+/* @omit */
+.bc-purple-100 {
+  border-color: var(--purple-100);
+}
+/* @omit */
+.bc-purple-200 {
+  border-color: var(--purple-200);
+}
+/* @omit */
+.bc-purple-300 {
+  border-color: var(--purple-300);
+}
+/* @omit */
+.bc-purple-400 {
+  border-color: var(--purple-400);
+}
+/* @omit */
+.bc-purple-500 {
+  border-color: var(--purple-500);
+}
+/* @omit */
+.bc-purple-600 {
+  border-color: var(--purple-600);
+}
+/* @omit */
+.bc-purple-700 {
+  border-color: var(--purple-700);
+}
+/* @omit */
+.bc-purple-800 {
+  border-color: var(--purple-800);
+}
+/* @omit */
+.bc-purple-900 {
+  border-color: var(--purple-900);
+}
+/* @omit */
+.bc-purple-950 {
+  border-color: var(--purple-950);
+}
+/* @omit */
+.bc-pink-50 {
+  border-color: var(--pink-50);
+}
+/* @omit */
+.bc-pink-100 {
+  border-color: var(--pink-100);
+}
+/* @omit */
+.bc-pink-200 {
+  border-color: var(--pink-200);
+}
+/* @omit */
+.bc-pink-300 {
+  border-color: var(--pink-300);
+}
+/* @omit */
+.bc-pink-400 {
+  border-color: var(--pink-400);
+}
+/* @omit */
+.bc-pink-500 {
+  border-color: var(--pink-500);
+}
+/* @omit */
+.bc-pink-600 {
+  border-color: var(--pink-600);
+}
+/* @omit */
+.bc-pink-700 {
+  border-color: var(--pink-700);
+}
+/* @omit */
+.bc-pink-800 {
+  border-color: var(--pink-800);
+}
+/* @omit */
+.bc-pink-900 {
+  border-color: var(--pink-900);
+}
+/* @omit */
+.bc-pink-950 {
+  border-color: var(--pink-950);
+}

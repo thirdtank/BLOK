@@ -93,6 +93,7 @@ export function extractExamples(rawText, location = "") {
       layout: params.layout,
       setup: params.setup ?? null,
       height: params.height ?? null,
+      group: params.group ?? null,
       lang: fence[1] || "html",
       body: body.join("\n").replace(/^\n+|\n+$/g, ""),
     }
@@ -129,13 +130,19 @@ function setupClass(setup, location) {
   }).join("")
 }
 
-// Expand the per-class placeholders in a fenced body.
+// Expand the per-class placeholders in a fenced body:
+//   {class}       the full class name, e.g. `bg-brand-50`
+//   {class-mono}  the class name wrapped in <code>
+//   {class-base}  the class name with its last `-segment` removed, e.g. `bg-brand`
+//                 (handy as a row label in @overview grids)
 function expandPlaceholders(body, className) {
   return body.
-           split("{class}").
-           join(className).
            split("{class-mono}").
-           join(`<code>${className}</code>`)
+           join(`<code>${className}</code>`).
+           split("{class-base}").
+           join(className.replace(/-[^-]+$/, "")).
+           split("{class}").
+           join(className)
 }
 
 // Build one example, expanding `{class}` with the rule's class. Returns the
@@ -164,14 +171,60 @@ export function buildExamples(examples, className, location = "") {
   return examples.map((example) => buildExample(example, className, location))
 }
 
+// Group class names into runs that share the same base (everything before the
+// last `-segment`), preserving order. `brand-50 … brand-950, gray-50 …` becomes
+// one run per colour family.
+function groupByBase(classNames) {
+  const groups = []
+
+  classNames.forEach((className) => {
+    const base = className.replace(/-[^-]+$/, "")
+    const last = groups[groups.length - 1]
+    if (last && last.base === base) last.items.push(className)
+    else groups.push({ base: base, items: [className] })
+  })
+
+  return groups
+}
+
 // Build one compact overview for a whole @group/@scale: the body is a row
 // template that is repeated once per member class, then wrapped in the layout.
+// With `group=base`, members that share a base are wrapped in a labelled row so
+// the base name appears as real text once per row (not once per member).
 // Only the (single) template is shown as source, since repeating every row would
 // be noise.
 function buildOverview(overview, classNames, location) {
-  const rows = classNames.
-                 map((className) => expandPlaceholders(overview.body, className).trim()).
-                 join("\n")
+  if (overview.group && overview.group !== "base") {
+    throw new Error(`${location} has unsupported @overview group "${overview.group}" (only "base" is supported)`)
+  }
+
+  const expand = (className) => expandPlaceholders(overview.body, className).trim()
+
+  // The "step" is the last `-segment` of a class name (e.g. blue-300 -> 300).
+  const stepOf = (className) => className.slice(className.lastIndexOf("-") + 1)
+
+  let rows
+  if (overview.group === "base") {
+    const groups = groupByBase(classNames)
+    // A single header row labels the columns with their step, so a reader can
+    // cross the row label (base) with a column (step) to form the full class.
+    const head = groups.length
+      ? `<div class="overview-row overview-head">` +
+        `<span class="overview-row-label"></span>` +
+        `<div class="overview-row-items">${groups[0].items.map((className) => `<span>${stepOf(className)}</span>`).join("")}</div>` +
+        `</div>`
+      : ""
+    const body = groups.map((group) =>
+      `<div class="overview-row">` +
+      `<span class="overview-row-label">${group.base}</span>` +
+      `<div class="overview-row-items">${group.items.map(expand).join("\n")}</div>` +
+      `</div>`
+    ).join("\n")
+    rows = `${head}\n${body}`
+  }
+  else {
+    rows = classNames.map(expand).join("\n")
+  }
   const template = loadLayout(overview.layout, location)
   if (overview.setup && !template.includes("{{setupClass}}")) {
     throw new Error(`${location} uses setup on overview layout "${overview.layout}", but that layout does not accept setup`)

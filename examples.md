@@ -38,10 +38,11 @@ under the rule.
 
 ### Placeholders
 
-| Placeholder     | Expands to                                  |
-| --------------- | ------------------------------------------- |
-| `{class}`       | the rule's class name, e.g. `tc`            |
-| `{class-mono}`  | the class name wrapped in `<code>…</code>`  |
+| Placeholder     | Expands to                                                  |
+| --------------- | ----------------------------------------------------------- |
+| `{class}`       | the rule's class name, e.g. `tc`                            |
+| `{class-mono}`  | the class name wrapped in `<code>…</code>`                  |
+| `{class-base}`  | the class name with its last `-segment` removed, e.g. `bg-brand-50` → `bg-brand` (useful as a row label in an `@overview` grid) |
 
 ### Where an example is resolved from
 
@@ -83,6 +84,28 @@ repeating every expanded row would be noise.
 `@overview` and `@example` compose: a scale can show a compact overview at the
 top **and** keep per-class examples below.
 
+### Grouping into labelled rows
+
+By default an overview is a flat list of its members. Add `group=base` to instead
+group consecutive members that share a **base** (everything before the last
+`-segment`) into rows, each wrapped as:
+
+```html
+<div class="overview-row">
+  <span class="overview-row-label">bg-brand</span>
+  <div class="overview-row-items"> … the expanded item template … </div>
+</div>
+```
+
+The base name is emitted as real text **once per row** (not once per member), so
+layouts can render a per-row label without any per-cell markup. A single header
+row (`overview-row overview-head`) is also emitted, labelling each column with
+its **step** (the last `-segment`, e.g. `300`). A reader crosses the row label
+(base) with a column (step) to form the full class name.
+
+The colour palette overviews use this: `bg-brand-50 … bg-brand-950` becomes one
+`bg-brand` row of eleven swatches, under a header row of `50 … 950`.
+
 Overview previews grow to their full content height (they opt out of the
 fixed-height, scrollable preview box that per-class examples use).
 
@@ -122,6 +145,7 @@ Params are colon-separated `key=value` pairs after the annotation, e.g.
 | --------- | ------------------- | ------------------------------------------------------------- |
 | `layout`  | both (required)     | Which layout template wraps the markup (see below).           |
 | `setup`   | both (optional)     | One or more layout modifiers, comma-separated.                |
+| `group`   | `@overview` only    | `group=base` wraps members sharing a base into labelled rows.  |
 | `height`  | `@example` only     | Preview box height: `sm`, `md`, or `lg`.                      |
 | fence tag | both (optional)     | The info string after ` ``` ` sets the source language (default `html`). |
 
