@@ -14,29 +14,38 @@
  * Sans Serif and `ff-serif` anywhere you wanted yourt Serif font.
  *
  * @group:font-family
+ * @overview:layout=stack
+ * ```
+ * <div class="{class} f-3">{class-mono} - A Truth to materials!</div>
+ * ```
  */
 
 /** Set the contents in the chosen sans-serif font 
+ * @omit
  */
 .ff-sans {
   font-family: var(--ff-sans);
 }
 /** Set the contents in the chosen sans-serif font 
+ * @omit
  */
 .ff-serif {
   font-family: var(--ff-serif);
 }
 /** Set the contents in the chosen monospace font 
+ * @omit
  */
 .ff-mono {
   font-family: var(--ff-mono);
 }
 /** Set the contents in the chosen cursive/handwriting font 
+ * @omit
  */
 .ff-cursive {
   font-family: var(--ff-cursive);
 }
 /** Set the contents in the chosen fantasy font 
+ * @omit
  */
 .ff-fantasy {
   font-family: var(--ff-fantasy);
@@ -55,6 +64,7 @@
 /* The smallest font. Note that this is likely very small and not legible in all situations. It's here in case you really
  * need something quite tiny, but try to use `.f-1` if you can.
  *
+ * @omit
  */
 .f-0 {
   font-size: var(--fs-0);
@@ -64,6 +74,7 @@
 }
 /** The second smallest font, which you should use general when you need something smaller than the body font.
  *
+ * @omit
  */
 .f-1 {
   font-size: var(--fs-1);
@@ -73,6 +84,7 @@
 /** The body font size, appropriate for all general text.  By default, this should be `1rem`, which will match the user
  * agent's configured font size
  *
+ * @omit
  */
 .f-2 {
   font-size: var(--fs-2);
@@ -80,6 +92,7 @@
   letter-spacing: var(--ls-2);
 }
 /** Third step of the scale, one steps larger than the body font.
+ * @omit
  */
 .f-3 {
   font-size: var(--fs-3);
@@ -87,6 +100,7 @@
   letter-spacing: var(--ls-3);
 }
 /** Fourth step of the scale, two steps larger than the body font.
+ * @omit
  */
 .f-4 {
   font-size: var(--fs-4);
@@ -94,6 +108,7 @@
   letter-spacing: var(--ls-4);
 }
 /** Fifth step of the scale, three steps larger than the body font.
+ * @omit
  */
 .f-5 {
   font-size: var(--fs-5);
@@ -101,6 +116,7 @@
   letter-spacing: var(--ls-5);
 }
 /** Sixth step of the scale, four steps larger than the body font.
+ * @omit
  */
 .f-6 {
   font-size: var(--fs-6);
@@ -108,6 +124,7 @@
   letter-spacing: var(--ls-6);
 }
 /** Seventh step of the scale, five steps larger than the body font.
+ * @omit
  */
 .f-7 {
   font-size: var(--fs-7);
@@ -115,6 +132,7 @@
   letter-spacing: var(--ls-7);
 }
 /** Eighth step of the scale, six steps larger than the body font.
+ * @omit
  */
 .f-8 {
   font-size: var(--fs-8);
@@ -122,6 +140,7 @@
   letter-spacing: var(--ls-8);
 }
 /** Largest size font 
+ * @omit
  */
 .f-9 {
   font-size: var(--fs-9);
@@ -133,46 +152,61 @@
  * Note that, depending on your font, not every weight will look distinct.
  *
  * @scale:font-weights
+ * @overview:layout=stack
+ * ```
+ * <div class="{class}">{class-mono} - truth to materials</div>
+ * ```
  */
 
 /* Normal font weight.
+ * @omit
  */
 .fw-normal {
   font-weight: normal;
 }
 /* Bold font weight.
+ * @omit
  */
 .fw-bold {
   font-weight: bold;
 }
 
 /* Lightest font weight.
+ * @omit
  */
 .fw-1 {
   font-weight: 100;
 }
+/* @omit */
 .fw-2 {
   font-weight: 200;
 }
+/* @omit */
 .fw-3 {
   font-weight: 300;
 }
+/* @omit */
 .fw-4 {
   font-weight: 400;
 }
+/* @omit */
 .fw-5 {
   font-weight: 500;
 }
+/* @omit */
 .fw-6 {
   font-weight: 600;
 }
+/* @omit */
 .fw-7 {
   font-weight: 700;
 }
+/* @omit */
 .fw-8 {
   font-weight: 800;
 }
 /* Heaviest font weight.
+ * @omit
  */
 .fw-9 {
   font-weight: 900;
@@ -181,15 +215,21 @@
 /* Font styles and variants.
  *
  * @group:styles-variants
+ * @overview:layout=stack
+ * ```
+ * <div class="{class}">{class-mono} - A truth to materials</div>
+ * ```
  */
 
 /* Normal styling.
+ * @omit
  */
 .fs-normal {
   font-style: normal;
 }
 
 /* Italic or slanted styling, depend on the font.
+ * @omit
  */
 .fs-italic {
   font-style: italic;
@@ -197,12 +237,14 @@
 
 
 /* Small caps variant
+ * @omit
  */
 .fv-sc {
   font-variant: small-caps;
 }
 
 /* Normal variant
+ * @omit
  */
 .fv-normal {
   font-variant: normal;
@@ -258,24 +300,33 @@
 /* Text decoration.
  *
  * @group:text-decoration
+ * @overview:layout=stack
+ * ```
+ * <div>{class-mono} - <span class="{class}">A Truth to materials!</span></div>
+ * ```
  */
-/* None */
+
+/* None 
+ * @omit
+ */
 .tdn {
   text-decoration: none;
 }
-/* Underline */
+/* Underline 
+ * @omit
+ */
 .tdu {
   text-decoration: underline;
 }
-/* Underline (alias) */
-.u {
-  text-decoration: underline;
-}
-/* Strikethrough */
+/* Strikethrough
+ * @omit
+ */
 .tds {
   text-decoration: line-through;
 }
-/* Overline */
+/* Overline 
+ * @omit
+ */
 .tdo {
   text-decoration: overline;
 }
@@ -403,6 +454,11 @@
   letter-spacing: var(--ls-2);
 }
 
+/* Shorthand for underlining text.
+ */
+.u {
+  text-decoration: underline;
+}
 /* Shorthand for a bold font.
  */
 .b {

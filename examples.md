@@ -88,6 +88,31 @@ fixed-height, scrollable preview box that per-class examples use).
 
 ---
 
+## `@omit`
+
+Drop `@omit` (on its own line) into a **rule's** doc comment to leave that rule
+out of the rendered output entirely — no heading, CSS, or example is emitted for
+it. It's for classes that are already covered by a section `@overview`, so the
+page isn't cluttered by one section per step of a long scale.
+
+```css
+/** Fourth step of the scale, two steps larger than the body font.
+ * @omit
+ */
+.f-4 {
+  font-size: var(--fs-4);
+}
+```
+
+An omitted rule is still a member of its section, so a `@overview` on the
+group/scale continues to include it. (In the font-size scale, `f-1`…`f-9` are
+omitted individually because the `stack` overview already shows them all.)
+
+`@omit` only applies to a rule — using it on a `@group`/`@scale` or the
+top-level `@category` comment fails the build.
+
+---
+
 ## Parameters
 
 Params are colon-separated `key=value` pairs after the annotation, e.g.
@@ -174,5 +199,7 @@ different layouts.
   layout that doesn't accept one all fail the build with a clear message.
 - `@overview` only makes sense on a `@group`/`@scale` — it iterates that
   section's member classes.
+- `@omit` only makes sense on a rule; an omitted rule is still counted as a
+  section member for `@overview` iteration.
 - Keep example markup small and representative; it is real HTML rendered on the
   page, styled by the actual `blok.css`.

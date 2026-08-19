@@ -13,31 +13,44 @@
 
 /* Padding on all sides
  * @scale:padding-all
+ * @overview:layout=ramp
+ * ```
+ * <div><span class="{class}">{class-mono}</span></div>
+ * ```
  */
+/* @omit */
 .pa-0 {
   padding: 0;
 }
+/* @omit */
 .pa-1 {
   padding: var(--sp-1);
 }
+/* @omit */
 .pa-2 {
   padding: var(--sp-2);
 }
+/* @omit */
 .pa-3 {
   padding: var(--sp-3);
 }
+/* @omit */
 .pa-4 {
   padding: var(--sp-4);
 }
+/* @omit */
 .pa-5 {
   padding: var(--sp-5);
 }
+/* @omit */
 .pa-6 {
   padding: var(--sp-6);
 }
+/* @omit */
 .pa-7 {
   padding: var(--sp-7);
 }
+/* @omit */
 .pa-8 {
   padding: var(--sp-8);
 }

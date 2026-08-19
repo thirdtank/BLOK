@@ -344,11 +344,15 @@ function parseReferenceComment(node, filePath) {
   const { examples, overviews, text } = extractExamples(node?.text ?? "", nodeLocation(node, filePath))
   const docLines = []
   const rules = []
+  let omit = false
 
   text.split("\n").forEach((line) => {
     const trimmed = line.trim()
 
-    if (trimmed.startsWith("@")) {
+    if (trimmed === "@omit") {
+      omit = true
+    }
+    else if (trimmed.startsWith("@")) {
       rules.push(parseReferenceRule(trimmed, node, filePath))
     }
     else {
@@ -361,6 +365,7 @@ function parseReferenceComment(node, filePath) {
     rules: rules,
     examples: examples,
     overviews: overviews,
+    omit: omit,
   }
 }
 
@@ -442,6 +447,9 @@ function parseReferenceFile(filePath, directory) {
   if (pageComment.overviews.length > 0) {
     docsError("uses @overview outside of a @group/@scale comment", firstNode, filePath)
   }
+  if (pageComment.omit) {
+    docsError("uses @omit on the top-level comment (it only applies to a rule)", firstNode, filePath)
+  }
 
   const sections = []
   const ungroupedRules = []
@@ -478,6 +486,10 @@ function parseReferenceFile(filePath, directory) {
         docsError("uses @overview outside of a @group/@scale comment", node, filePath)
       }
 
+      if (comment.omit && groupRules.length > 0) {
+        docsError("uses @omit on a @group/@scale comment (it only applies to a rule)", node, filePath)
+      }
+
       if (groupRules.length === 1) {
         currentSection = {
           kind: groupRules[0].key,
@@ -511,6 +523,7 @@ function parseReferenceFile(filePath, directory) {
       classNames: node.type === "rule" ? ruleClassNames(node) : [],
       css: node.toString().trim(),
       comment: pendingRuleComment,
+      omit: pendingRuleComment?.omit ?? false,
       examples: resolveExamples(pendingRuleComment, currentSection, pageComment),
       sourceNode: node,
     }
@@ -666,7 +679,7 @@ function renderReferencePage(page, references) {
     id: uniqueHeadingId(page.category.title, headingSeen),
     title: page.category.title,
     docHtml: renderMarkdownFragment(referenceDocToMarkdown(page.pageComment, references, null, page.sourcePath)),
-    ungrouped: page.ungroupedRules.map((entry) => buildRuleModel(entry, references, page.sourcePath, headingSeen)),
+    ungrouped: page.ungroupedRules.filter((entry) => !entry.omit).map((entry) => buildRuleModel(entry, references, page.sourcePath, headingSeen)),
     sections: page.sections.map((section) => ({
       id: uniqueHeadingId(section.title, headingSeen),
       title: section.title,
@@ -678,7 +691,7 @@ function renderReferencePage(page, references) {
             page.sourcePath,
           )
         : [],
-      rules: section.rules.map((entry) => buildRuleModel(entry, references, page.sourcePath, headingSeen)),
+      rules: section.rules.filter((entry) => !entry.omit).map((entry) => buildRuleModel(entry, references, page.sourcePath, headingSeen)),
     })),
   }
 

@@ -22,27 +22,35 @@
  * <div class="{class}"></div>
  * ```
  */
+/* @omit */
 .w-1 {
   width: var(--size-1);
 }
+/* @omit */
 .w-2 {
   width: var(--size-2);
 }
+/* @omit */
 .w-3 {
   width: var(--size-3);
 }
+/* @omit */
 .w-4 {
   width: var(--size-4);
 }
+/* @omit */
 .w-5 {
   width: var(--size-5);
 }
+/* @omit */
 .w-6 {
   width: var(--size-6);
 }
+/* @omit */
 .w-7 {
   width: var(--size-7);
 }
+/* @omit */
 .w-8 {
   width: var(--size-8);
 }
