@@ -15,7 +15,7 @@
 	font-weight: 700;
 }
 
-@layer blok-example {
+@layer pre-blok {
 	.preview {
 		contain: layout paint;
 		max-block-size: var(--size-7);
@@ -35,6 +35,7 @@
     --example-surface-block-size: var(--size-5);
   }
 
+  /* Grid background shared by every rig ---------------------------------- */
   .example-box,
   .example-container,
   .example-flex-items,
@@ -49,7 +50,8 @@
     background-size: var(--example-grid-size) var(--example-grid-size);
   }
 
-  .example-object,
+  /* The element that represents the "thing" being demonstrated gets the brand
+   * highlight so it stands out against the grid. */
   .example-flex-items > * > *,
   .example-sizing > *,
   .example-block-size > *,
@@ -59,6 +61,7 @@
     background-color: var(--highlighted-bg);
   }
 
+  /* box: a wrapping row of labelled boxes. General-purpose rig. ----------- */
   .example-box {
     display: flex;
     flex-wrap: wrap;
@@ -76,14 +79,13 @@
     background-color: var(--panel);
   }
 
-  .example--prose > * {
+  .example-box.example--prose > * {
     display: block;
   }
 
-  /* For examples where a border/radius/color/opacity needs a guaranteed visible
-   * fallback outline. Border utilities in the lesson still win because this is
-   * inside the blok-example layer. */
-  .example--outlined > * {
+  /* For border/radius/color/opacity demos that need a guaranteed visible
+   * outline. The lesson's own utilities still win (they're in a higher layer). */
+  .example-box.example--outlined > * {
     border-style: solid;
     border-width: var(--bw-1);
     border-color: currentcolor;
@@ -91,40 +93,17 @@
     background-color: var(--highlighted-bg);
   }
 
-  /* A root-level surface. Useful when the lesson's root element is the thing
-   * being demonstrated (text-align, indentation, display wrappers, etc.). */
-  .example-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-3);
-    align-items: flex-start;
-  }
-
+  /* container: a plain full-width block, for text/block-level demos
+   * (text-align, indentation) where the lesson root should fill the width. -- */
   .example-container > * {
     display: block;
-    min-block-size: var(--size-4);
-    min-inline-size: var(--size-5);
-    padding: var(--sp-3);
-    background-color: var(--panel);
   }
 
-  .example-container.example--narrow > * {
-    inline-size: var(--size-6);
-  }
-
-  /* A flex/gap/alignment rig: the lesson root is the flex container; its direct
-   * children are styled as demo objects. */
-  .example-flex-items {
-    display: block;
-  }
-
+  /* flex-items: THE flex rig. The lesson root is the flex container; its direct
+   * children are rendered as boxes so flow/alignment is visible. ----------- */
   .example-flex-items > * {
     inline-size: 100%;
     min-block-size: var(--example-surface-block-size);
-  }
-
-  .example-flex-items.example--tall {
-    --example-surface-block-size: var(--size-6);
   }
 
   .example-flex-items > * > * {
@@ -139,29 +118,27 @@
     border-color: currentcolor;
   }
 
-  .example-flex-items.example--gap {
-    --example-surface-block-size: var(--size-5);
+  .example-flex-items.example--tall {
+    --example-surface-block-size: var(--size-6);
   }
 
-  .example-flex-items.example--gap > * {
-    inline-size: var(--size-7);
+  /* Constrain the flex container so wrap / nowrap is demonstrable. */
+  .example-flex-items.example--narrow > * {
+    inline-size: var(--size-6);
+  }
+
+  /* Gap demos: drop item margins so the gap utility is what creates space. */
+  .example-flex-items.example--gap {
+    --example-surface-block-size: var(--size-5);
   }
 
   .example-flex-items.example--gap > * > * {
     margin: 0;
   }
 
-  /* Inline/block size rigs. These deliberately avoid min-inline/min-block
-   * fallbacks that would mask width/height utility values. */
-  .example-sizing {
-    display: block;
-  }
-
-  .example-sizing > * {
-    min-inline-size: 0;
-  }
- 
-  .example-sizing.example--dimension > *{
+  /* sizing: a single box that resizes with width/height/min/max utilities.
+   * Intentionally sets no min-size fallbacks that would mask the utility. --- */
+  .example-sizing.example--dimension > * {
     min-block-size: var(--size-4);
   }
 
@@ -178,6 +155,7 @@
     display: inline-block;
   }
 
+  /* block-size: a fixed-height frame for height / max-height clipping. ----- */
   .example-block-size {
     block-size: var(--size-6);
     padding: var(--sp-3);
@@ -190,19 +168,16 @@
     overflow: auto;
   }
 
+  /* inline-flow: an inline demo object inside a paragraph. ---------------- */
   .example-inline-flow {
     inline-size: var(--size-6);
-  }
-
-  .example-inline-flow > * {
-    min-block-size: var(--size-4);
-    min-inline-size: 0;
   }
 
   .example-inline-flow > * > * {
     border: var(--bw-1) solid var(--gray-300);
   }
 
+  /* overflow / ellipsis / measure: typography helpers. -------------------- */
   .example-overflow > *,
   .example-ellipsis > * {
     border: var(--bw-1) solid var(--gray-300);

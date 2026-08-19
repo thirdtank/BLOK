@@ -4,113 +4,64 @@
  * @see:group:display
  */
 
-/* General flex-establishing classes.
+/* Flexbox
  *
  * @group:flex-general
- * @example:layout=container
+ * @example:layout=flex-items
  * ```
- * <div>
- *   Before {class}
- *   <div class="{class}">
- *     <div>"one"</div>
- *     <div>"two"</div>
- *     <div>"three"</div>
- *   </div>
- *   After {class}
+ * <div class="flex {class}">
+ *   <span>one</span>
+ *   <span>two</span>
+ *   <span>three</span>
+ * </div>
+ * ```
+ */
+
+/*
+ * @example:layout=flex-items
+ * ```
+ * <div class="{class}">
+ *   <span>one</span>
+ *   <span>two</span>
+ *   <span>three</span>
  * </div>
  * ```
  */
 .flex {
   display: flex;
 }
+/* Inline flex */
 .inline-flex {
   display: inline-flex;
 }
-/*
- * @example:layout=container
- * ```
- * <div>
- *   Before {class}
- *   <div class="{class}">
- *     <span>"one"</span>
- *     <span>"two"</span>
- *     <span>"three"</span>
- *   </div>
- *   After {class}
- * </div>
- * ```
- */
-.flex-none {
-  flex: none;
-}
-/*
- * @example:layout=container
- * ```
- * <div>
- *   Before {class}
- *   <div class="{class}">
- *     <span>"one"</span>
- *     <span>"two"</span>
- *     <span>"three"</span>
- *   </div>
- *   After {class}
- * </div>
- * ```
- */
+
+/* Flex columns */
 .flex-column {
   flex-direction: column;
 }
+/* Flex rows. */
 .flex-row {
   flex-direction: row;
 }
-/*
- * @example:layout=container
- * ```
- * <div>
- *   Before {class}
- *   <div class="flex {class}">
- *     <span>"one"</span>
- *     <span>"two"</span>
- *     <span>"three"</span>
- *   </div>
- *   After {class}
- * </div>
- * ```
- */
+/* Flex column, reversed. */
 .flex-column-reverse {
   flex-direction: column-reverse;
 }
-/*
- * @example:layout=container
- * ```
- * <div>
- *   Before {class}
- *   <div class="flex {class}">
- *     <span>"one"</span>
- *     <span>"two"</span>
- *     <span>"three"</span>
- *   </div>
- *   After {class}
- * </div>
- * ```
- */
+/* Flex row, reversed. */
 .flex-row-reverse {
   flex-direction: row-reverse;
 }
+
 /*
- * @example:layout=container:setup=narrow
+ * @example:layout=flex-items:setup=narrow
  * ```
- * <div>
- *   Before {class}
- *   <div class="flex {class}">
- *     <span>"one"</span>
- *     <span>"two"</span>
- *     <span>"three"</span>
- *     <span>"four"</span>
- *     <span>"five"</span>
- *     <span>"six"</span>
- *   </div>
- *   After {class}
+ * <div class="flex {class}">
+ *   <span>one</span>
+ *   <span>two</span>
+ *   <span>three</span>
+ *   <span>four</span>
+ *   <span>five</span>
+ *   <span>six</span>
  * </div>
  * ```
  */
@@ -118,19 +69,15 @@
   flex-wrap: wrap;
 }
 /*
- * @example:layout=container:setup=narrow
+ * @example:layout=flex-items:setup=narrow
  * ```
- * <div>
- *   Before {class}
- *   <div class="flex {class}">
- *     <span>"one"</span>
- *     <span>"two"</span>
- *     <span>"three"</span>
- *     <span>"four"</span>
- *     <span>"five"</span>
- *     <span>"six"</span>
- *   </div>
- *   After {class}
+ * <div class="flex {class}">
+ *   <span>one</span>
+ *   <span>two</span>
+ *   <span>three</span>
+ *   <span>four</span>
+ *   <span>five</span>
+ *   <span>six</span>
  * </div>
  * ```
  */
@@ -144,9 +91,9 @@
  * @example:layout=flex-items
  * ```
  * <div class="flex {class}">
- *   <div>one</div>
- *   <div>two</div>
- *   <div>three</div>
+ *   <span>one</span>
+ *   <span>two</span>
+ *   <span>three</span>
  * </div>
  * ```
  */
@@ -172,9 +119,9 @@
  * @example:layout=flex-items
  * ```
  * <div class="flex">
- *   <div>one</div>
- *   <div class="{class}">two</div>
- *   <div>three</div>
+ *   <span>one</span>
+ *   <span class="{class}">two</span>
+ *   <span>three</span>
  * </div>
  * ```
  */
@@ -194,9 +141,9 @@
  * @example:layout=flex-items
  * ```
  * <div class="flex items-start">
- *   <div>one</div>
- *   <div class="{class}">two</div>
- *   <div>three</div>
+ *   <span>one</span>
+ *   <span class="{class}">two</span>
+ *   <span>three</span>
  * </div>
  * ```
  */
@@ -210,9 +157,9 @@
  * @example:layout=flex-items
  * ```
  * <div class="flex {class}">
- *   <div>one</div>
- *   <div>two</div>
- *   <div>three</div>
+ *   <span>one</span>
+ *   <span>two</span>
+ *   <span>three</span>
  * </div>
  * ```
  */
@@ -240,15 +187,15 @@
  * @example:layout=flex-items:setup=tall
  * ```
  * <div class="flex flex-wrap {class}">
- *   <div>one</div>
- *   <div>two</div>
- *   <div>three</div>
- *   <div>four</div>
- *   <div>five</div>
- *   <div>six</div>
- *   <div>seven</div>
- *   <div>eight</div>
- *   <div>nine</div>
+ *   <span>one</span>
+ *   <span>two</span>
+ *   <span>three</span>
+ *   <span>four</span>
+ *   <span>five</span>
+ *   <span>six</span>
+ *   <span>seven</span>
+ *   <span>eight</span>
+ *   <span>nine</span>
  * </div>
  * ```
  */
