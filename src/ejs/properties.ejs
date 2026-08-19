@@ -21,6 +21,9 @@
         <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
       <% } %>
     </h3>
+    <% if (prop.isColor) { %>
+      <span class="swatch" style="background-color: var(<%= prop.name %>)" title="var(<%= prop.name %>)" aria-hidden="true"></span>
+    <% } %>
     <% if (prop.docHtml) { %>
       <%- prop.docHtml %>
     <% } %>

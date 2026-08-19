@@ -133,6 +133,29 @@ function formatDeclaration(node) {
   return definition.endsWith(";") ? definition : `${definition};`
 }
 
+// Heuristic: does this custom-property value represent a color? We only need to
+// know whether to render a swatch; the browser resolves the actual value at
+// runtime (including relative-color oklch(from ...) definitions).
+const COLOR_FAMILIES = [
+  "brand", "gray", "red", "orange", "amber", "yellow", "lime",
+  "green", "teal", "cyan", "blue", "indigo", "purple", "pink",
+]
+
+function isColorValue(value) {
+  if (!value) return false
+  const v = value.trim().toLowerCase()
+  const families = COLOR_FAMILIES.join("|")
+  return (
+    // A color function: oklch(), color-mix(), rgb(), hsl(), etc.
+    /^(oklch|oklab|lch|lab|color|color-mix|rgba?|hsla?|hwb)\(/.test(v) ||
+    // A hex literal.
+    /^#[0-9a-f]{3,8}$/.test(v) ||
+    // A value that is solely a reference to another color-family custom property
+    // (e.g. var(--brand-base), var(--red-500)).
+    new RegExp(`^var\\(--(${families})(-[a-z0-9-]+)?\\)$`).test(v)
+  )
+}
+
 function parsePageDocFile(filePath) {
   if (!fs.existsSync(filePath)) return ""
 
@@ -196,6 +219,7 @@ function parsePropertiesFile(filePath) {
       doc: cleanDoc(propertyComment?.text ?? ""),
       definition: formatDeclaration(node),
       customization: propertyRules.customization ?? null,
+      isColor: isColorValue(node.value),
     })
 
     propertyComment = null
@@ -286,6 +310,7 @@ function renderPropertiesPage(pageData) {
         id: uniqueHeadingId(prop.name, headingSeen),
         name: prop.name,
         customization: prop.customization,
+        isColor: prop.isColor,
         docHtml: renderMarkdownFragment(prop.doc),
         cssHtml: `<pre><code class="language-css">${highlight(prop.definition, "css")}</code></pre>`,
       })),
@@ -856,6 +881,7 @@ function generate() {
 
   // Generate Custom Properties and CSS reference nav sections.
   const propPages = getPropertiesData(propsDir)
+  const propOverviewDoc = parsePageDocFile(path.join(propsDir, "index.css"))
   const propLinks = propPages.map((page) => ({
     text: page.title,
     href: `/docs/properties/${page.id}.html`,
@@ -876,8 +902,44 @@ function generate() {
   nav.sections = nav.sections.filter((section) => section.heading !== "Reference")
   nav.sections.splice(1, 0, {
     heading: "Custom Properties",
-    links: propLinks,
+    links: [
+      { text: "Overview", href: "/docs/properties/index.html" },
+      ...propLinks,
+    ],
   }, ...referenceSections)
+
+  // The Custom Properties section gets a top-level overview page, sourced from
+  // the leading comment in properties/index.css.
+  {
+    const relative = `docs/properties/index.md`
+    const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
+    ensureDir(path.dirname(outputPath))
+
+    const headingSeen = {}
+    const overviewModel = {
+      id: uniqueHeadingId("Custom Properties", headingSeen),
+      title: "Custom Properties",
+      overviewDocHtml: renderMarkdownFragment(propOverviewDoc),
+      pagesId: propLinks.length > 0 ? uniqueHeadingId("Pages", headingSeen) : null,
+      pages: propLinks.map((link) => ({ title: link.text, href: link.href })),
+    }
+    const overviewHtml = ejs.render(fs.readFileSync(referenceOverviewTplPath, "utf8"), overviewModel, { filename: referenceOverviewTplPath })
+    const overviewToc = overviewModel.pages.length > 0 ? [{ text: "Pages", id: overviewModel.pagesId }] : []
+    const currentPath = urlForOutput(outputPath)
+    const html = ejs.render(docsTpl, {
+      title: overviewModel.title,
+      blokCss: blokCssHref,
+      stylesCss: stylesCssHref,
+      body: overviewHtml,
+      toc: overviewToc,
+      nav: nav,
+      currentPath: currentPath,
+      eyebrow: findEyebrow(nav, currentPath),
+    })
+
+    fs.writeFileSync(outputPath, html)
+    console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
+  }
 
   // Process properties pages as if they were markdown files in siteDir
   propPages.forEach((page) => {

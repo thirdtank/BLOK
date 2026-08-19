@@ -17,7 +17,7 @@
    */
   --neutral-chroma: 0.10;
 
-  /* The gray/neutral for this palette based on the --brand-base 
+  /* The gray/neutral for this palette based on `--brand-base`
    *
    * @customization:discouraged
    */
