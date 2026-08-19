@@ -4,27 +4,7 @@
       "heading": "Getting Started",
       "links": [
         { "text": "Introduction", "href": "/docs/index.html" },
-        { "text": "Installation", "href": "/docs/index.html#installation" },
-        { "text": "Using utilities", "href": "/docs/index.html#using-utilities" },
-        { "text": "Next steps", "href": "/docs/index.html#next-steps" }
-      ]
-    },
-    {
-      "heading": "Reference",
-      "links": [
-        { "text": "Overview", "href": "/docs/reference/index.html" },
-        { "text": "Tokens", "href": "/docs/reference/index.html#tokens" },
-        { "text": "Utilities", "href": "/docs/reference/index.html#utilities" },
-        { "text": "Components", "href": "/docs/reference/index.html#components" }
-      ]
-    },
-    {
-      "heading": "Tutorials",
-      "links": [
-        { "text": "Overview", "href": "/docs/tutorials/index.html" },
-        { "text": "Your first page", "href": "/docs/tutorials/index.html#first-page" },
-        { "text": "Building a layout", "href": "/docs/tutorials/index.html#layout" },
-        { "text": "Theming", "href": "/docs/tutorials/index.html#theming" }
+        { "text": "Values", "href": "/docs/values.html" }
       ]
     }
   ]
