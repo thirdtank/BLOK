@@ -143,7 +143,7 @@ function expandPlaceholders(body, className) {
 function buildExample(example, className, location) {
   const lesson = expandPlaceholders(example.body, className).trim()
   const layout = renderLayout(example.layout, example.setup, lesson, location)
-  const heightAttr = example.height ? ` data-example-height="${example.height}"` : ""
+  const heightAttr = example.height ? ` height="${example.height}"` : ""
   const code = highlight(lesson, example.lang)
 
   return {

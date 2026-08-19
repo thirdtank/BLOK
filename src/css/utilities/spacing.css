@@ -286,6 +286,13 @@
 .ma-8 {
   margin: var(--sp-8);
 }
+/* Center an element both horizontally and vertically inside a flex or grid
+ * container by letting automatic margins soak up the free space on every side.
+ * @example:layout=margin-auto
+ * ```html
+ * <div class="{class}">{class-mono}</div>
+ * ```
+ */
 .ma-auto {
   margin: auto;
 }
@@ -321,6 +328,14 @@
 .ml-8 {
   margin-left: var(--sp-8);
 }
+/* Absorb all free space to the left of an element, pushing it (and anything
+ * after it) to the far right — the classic way to right-align a flex item.
+ * @example:layout=margin-auto
+ * ```html
+ * <div>logo</div>
+ * <div class="{class}">{class-mono}</div>
+ * ```
+ */
 .ml-auto {
   margin-left: auto;
 }
@@ -354,6 +369,14 @@
 .mr-8 {
   margin-right: var(--sp-8);
 }
+/* Absorb all free space to the right of an element, pushing the following
+ * siblings to the far edge while this one stays at the start.
+ * @example:layout=margin-auto
+ * ```html
+ * <div class="{class}">{class-mono}</div>
+ * <div>menu</div>
+ * ```
+ */
 .mr-auto {
   margin-right: auto;
 }
@@ -387,6 +410,14 @@
 .mt-8 {
   margin-top: var(--sp-8);
 }
+/* Absorb the free space above an element, pushing it to the bottom of a flex or
+ * grid column.
+ * @example:layout=margin-auto:setup=column
+ * ```html
+ * <div>header</div>
+ * <div class="{class}">{class-mono}</div>
+ * ```
+ */
 .mt-auto {
   margin-top: auto;
 }
@@ -420,6 +451,14 @@
 .mb-8 {
   margin-bottom: var(--sp-8);
 }
+/* Absorb the free space below an element, pushing the following siblings to the
+ * bottom of a flex or grid column while this one stays at the top.
+ * @example:layout=margin-auto:setup=column
+ * ```html
+ * <div class="{class}">{class-mono}</div>
+ * <div>footer</div>
+ * ```
+ */
 .mb-auto {
   margin-bottom: auto;
 }
@@ -462,6 +501,13 @@
   margin-left: var(--sp-8);
   margin-right: var(--sp-8);
 }
+/* Center an element horizontally with equal automatic left/right margins — the
+ * classic way to center a fixed-width block.
+ * @example:layout=margin-auto:height=sm
+ * ```html
+ * <div class="{class}">{class-mono}</div>
+ * ```
+ */
 .mh-auto {
   margin-left: auto;
   margin-right: auto;
@@ -505,6 +551,13 @@
   margin-top: var(--sp-8);
   margin-bottom: var(--sp-8);
 }
+/* Center an element vertically inside a flex or grid container with equal
+ * automatic top/bottom margins.
+ * @example:layout=margin-auto
+ * ```html
+ * <div class="{class}">{class-mono}</div>
+ * ```
+ */
 .mv-auto {
   margin-top: auto;
   margin-bottom: auto;

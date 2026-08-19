@@ -4,7 +4,9 @@
   --more-pronounced-background: light-dark(var(--gray-100), var(--gray-900));
 }
 
-blok-docs-rule-preview-container :not(pre) > code {
+/* Undo the article's inline-code "chip" (bg/rounded/padding) inside previews.
+   Scoped under `body.docs article` so it out-specifies that chip rule. */
+body.docs article blok-docs-rule-preview-container :not(pre) > code {
 	padding: revert;
 	border-radius: 0;
 	font-family: var(--ff-mono);
@@ -20,13 +22,18 @@ blok-docs-rule-preview-container :not(pre) > code {
 		contain: layout paint;
 		max-block-size: var(--size-7);
 		overflow: auto;
-		background-color: var(--bg);
+		--example-grid-size: calc(1.5 * var(--sp-2));
+		background-color: var(--more-pronounced-background);
+		background-image:
+			linear-gradient(var(--border) 1px, transparent 1px),
+			linear-gradient(90deg, var(--border) 1px, transparent 1px);
+		background-size: var(--example-grid-size) var(--example-grid-size);
     padding: var(--sp-2);
 	}
 
-	blok-docs-rule-preview-container[data-example-height="sm"] { max-block-size: var(--size-5); }
-	blok-docs-rule-preview-container[data-example-height="md"] { max-block-size: var(--size-7); }
-	blok-docs-rule-preview-container[data-example-height="lg"] { max-block-size: var(--size-8); }
+	blok-docs-rule-preview-container[height="sm"] { max-block-size: var(--size-5); }
+	blok-docs-rule-preview-container[height="md"] { max-block-size: var(--size-7); }
+	blok-docs-rule-preview-container[height="lg"] { max-block-size: var(--size-8); }
 
 	blok-docs-rule-preview-container[overview] {
 		contain: none;
@@ -36,24 +43,9 @@ blok-docs-rule-preview-container :not(pre) > code {
 
   blok-docs-rule-preview {
     display: block;
-    --example-grid-size: calc(1.5 * var(--sp-2));
     --example-object-block-size: var(--size-3);
     --example-object-inline-size: var(--size-4);
     --example-surface-block-size: var(--size-5);
-  }
-
-  blok-docs-rule-preview[layout="box"],
-  blok-docs-rule-preview[layout="container"],
-  blok-docs-rule-preview[layout="flex-items"],
-  blok-docs-rule-preview[layout="sizing"],
-  blok-docs-rule-preview[layout="block-size"],
-  blok-docs-rule-preview[layout="inline-flow"],
-  blok-docs-rule-preview[layout="measure"] {
-    background-color: var(--more-pronounced-background);
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: var(--example-grid-size) var(--example-grid-size);
   }
 
   blok-docs-rule-preview[layout="flex-items"] > * > *,
@@ -301,13 +293,47 @@ blok-docs-rule-preview-container :not(pre) > code {
     white-space: nowrap;
   }
 
+  /* measure paints its own graph paper: its 90ch content scrolls past the
+     container's painted (viewport-only) background. */
   blok-docs-rule-preview[layout="measure"] {
     display: block;
     inline-size: 90ch;
+    background-color: var(--more-pronounced-background);
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: var(--example-grid-size) var(--example-grid-size);
   }
 
   blok-docs-rule-preview[layout="measure"] > * {
     background: var(--panel);
     outline: var(--bw-1) dashed var(--border);
+  }
+
+  /* Auto-margin demos: a definite-size flex box (row by default, column with
+     setup=column) so `auto` margins have free space to absorb and visibly move
+     the labelled child boxes. */
+  blok-docs-rule-preview[layout="margin-auto"] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    block-size: var(--size-6);
+  }
+
+  blok-docs-rule-preview[layout="margin-auto"][setup~="column"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  blok-docs-rule-preview[layout="margin-auto"] > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-inline-size: var(--size-5);
+    block-size: var(--size-4);
+    padding-inline: var(--sp-2);
+    color: var(--ink-on-highlighted-bg);
+    background-color: var(--highlighted-bg);
   }
 }
