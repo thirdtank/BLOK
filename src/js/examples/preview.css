@@ -277,13 +277,13 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
   blok-docs-rule-preview[layout="ramp"] > * {
     display: flex;
     align-items: center;
-    color: var(--ink-on-highlighted-bg);
     gap: var(--sp-3);
   }
 
   blok-docs-rule-preview[layout="ramp"] > * > :first-child {
     flex: none;
     min-block-size: var(--size-3);
+    color: var(--ink-on-highlighted-bg);
     background-color: var(--highlighted-bg);
   }
 
