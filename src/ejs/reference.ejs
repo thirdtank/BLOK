@@ -7,7 +7,7 @@
 </header>
 <% section.overviews.forEach((overview) => { %><div class="section-overview">
 <%- overview.previewHtml %>
-<details class="rule-impl"><summary>Markup</summary><%- overview.codeHtml %></details>
+<details><summary>Markup</summary><%- overview.codeHtml %></details>
 </div>
 <% }) %><% section.rules.forEach((rule) => { %><%- include("_rule", rule) %><% }) %>
 <% }) %>

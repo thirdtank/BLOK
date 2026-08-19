@@ -4,7 +4,7 @@
   --more-pronounced-background: light-dark(var(--gray-100), var(--gray-900));
 }
 
-.preview :not(pre) > code {
+blok-docs-rule-preview-container :not(pre) > code {
 	padding: revert;
 	border-radius: 0;
 	font-family: var(--ff-mono);
@@ -15,7 +15,8 @@
 }
 
 @layer pre-blok {
-	.preview {
+	blok-docs-rule-preview-container {
+		display: block;
 		contain: layout paint;
 		max-block-size: var(--size-7);
 		overflow: auto;
@@ -23,17 +24,17 @@
     padding: var(--sp-2);
 	}
 
-	.preview[data-example-height="sm"] { max-block-size: var(--size-5); }
-	.preview[data-example-height="md"] { max-block-size: var(--size-7); }
-	.preview[data-example-height="lg"] { max-block-size: var(--size-8); }
+	blok-docs-rule-preview-container[data-example-height="sm"] { max-block-size: var(--size-5); }
+	blok-docs-rule-preview-container[data-example-height="md"] { max-block-size: var(--size-7); }
+	blok-docs-rule-preview-container[data-example-height="lg"] { max-block-size: var(--size-8); }
 
-	.preview-overview {
+	blok-docs-rule-preview-container[overview] {
 		contain: none;
 		max-block-size: none;
 		overflow: visible;
 	}
 
-  blok-example {
+  blok-docs-rule-preview {
     display: block;
     --example-grid-size: calc(1.5 * var(--sp-2));
     --example-object-block-size: var(--size-3);
@@ -41,13 +42,13 @@
     --example-surface-block-size: var(--size-5);
   }
 
-  blok-example[layout="box"],
-  blok-example[layout="container"],
-  blok-example[layout="flex-items"],
-  blok-example[layout="sizing"],
-  blok-example[layout="block-size"],
-  blok-example[layout="inline-flow"],
-  blok-example[layout="measure"] {
+  blok-docs-rule-preview[layout="box"],
+  blok-docs-rule-preview[layout="container"],
+  blok-docs-rule-preview[layout="flex-items"],
+  blok-docs-rule-preview[layout="sizing"],
+  blok-docs-rule-preview[layout="block-size"],
+  blok-docs-rule-preview[layout="inline-flow"],
+  blok-docs-rule-preview[layout="measure"] {
     background-color: var(--more-pronounced-background);
     background-image:
       linear-gradient(var(--border) 1px, transparent 1px),
@@ -55,21 +56,21 @@
     background-size: var(--example-grid-size) var(--example-grid-size);
   }
 
-  blok-example[layout="flex-items"] > * > *,
-  blok-example[layout="sizing"] > *,
-  blok-example[layout="block-size"] > * {
+  blok-docs-rule-preview[layout="flex-items"] > * > *,
+  blok-docs-rule-preview[layout="sizing"] > *,
+  blok-docs-rule-preview[layout="block-size"] > * {
     color: var(--ink-on-highlighted-bg);
     background-color: var(--highlighted-bg);
   }
 
-  blok-example[layout="box"] {
+  blok-docs-rule-preview[layout="box"] {
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-3);
     align-items: flex-start;
   }
 
-  blok-example[layout="box"] > * {
+  blok-docs-rule-preview[layout="box"] > * {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -79,11 +80,11 @@
     background-color: var(--panel);
   }
 
-  blok-example[layout="box"][setup~="prose"] > * {
+  blok-docs-rule-preview[layout="box"][setup~="prose"] > * {
     display: block;
   }
 
-  blok-example[layout="box"][setup~="outlined"] > * {
+  blok-docs-rule-preview[layout="box"][setup~="outlined"] > * {
     border-style: solid;
     border-width: var(--bw-1);
     border-color: currentcolor;
@@ -91,23 +92,23 @@
     background-color: var(--highlighted-bg);
   }
 
-  blok-example[layout="box"][setup~="bordered"] > * {
+  blok-docs-rule-preview[layout="box"][setup~="bordered"] > * {
     border-style: solid;
     border-width: var(--bw-2);
     border-color: var(--highlighted-bg);
     background-color: var(--panel);
   }
 
-  blok-example[layout="container"] > * {
+  blok-docs-rule-preview[layout="container"] > * {
     display: block;
   }
 
-  blok-example[layout="flex-items"] > * {
+  blok-docs-rule-preview[layout="flex-items"] > * {
     inline-size: 100%;
     min-block-size: var(--example-surface-block-size);
   }
 
-  blok-example[layout="flex-items"] > * > * {
+  blok-docs-rule-preview[layout="flex-items"] > * > * {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -119,84 +120,84 @@
     border-color: currentcolor;
   }
 
-  blok-example[layout="flex-items"][setup~="tall"] {
+  blok-docs-rule-preview[layout="flex-items"][setup~="tall"] {
     --example-surface-block-size: var(--size-6);
   }
 
-  blok-example[layout="flex-items"][setup~="narrow"] > * {
+  blok-docs-rule-preview[layout="flex-items"][setup~="narrow"] > * {
     inline-size: var(--size-6);
   }
 
-  blok-example[layout="flex-items"][setup~="flow"] > * {
+  blok-docs-rule-preview[layout="flex-items"][setup~="flow"] > * {
     inline-size: auto;
     min-block-size: 0;
     vertical-align: middle;
   }
 
-  blok-example[layout="flex-items"][setup~="flow"] > * > * {
+  blok-docs-rule-preview[layout="flex-items"][setup~="flow"] > * > * {
     margin: var(--size-1);
   }
 
-  blok-example[layout="flex-items"][setup~="gap"] {
+  blok-docs-rule-preview[layout="flex-items"][setup~="gap"] {
     --example-surface-block-size: var(--size-5);
   }
 
-  blok-example[layout="flex-items"][setup~="gap"] > * > * {
+  blok-docs-rule-preview[layout="flex-items"][setup~="gap"] > * > * {
     margin: 0;
   }
 
-  blok-example[layout="sizing"][setup~="dimension"] > * {
+  blok-docs-rule-preview[layout="sizing"][setup~="dimension"] > * {
     min-block-size: var(--size-4);
   }
 
-  blok-example[layout="sizing"][setup~="inline"] > * {
+  blok-docs-rule-preview[layout="sizing"][setup~="inline"] > * {
     display: inline-block;
     min-block-size: var(--size-4);
   }
 
-  blok-example[layout="sizing"][setup~="spacing"] {
+  blok-docs-rule-preview[layout="sizing"][setup~="spacing"] {
     display: flow-root;
   }
 
-  blok-example[layout="sizing"][setup~="spacing"] > * {
+  blok-docs-rule-preview[layout="sizing"][setup~="spacing"] > * {
     display: inline-block;
   }
 
-  blok-example[layout="block-size"] {
+  blok-docs-rule-preview[layout="block-size"] {
     block-size: var(--size-6);
     padding: var(--sp-3);
     border: var(--bw-1) solid var(--border);
   }
 
-  blok-example[layout="block-size"] > * {
+  blok-docs-rule-preview[layout="block-size"] > * {
     inline-size: var(--size-5);
     padding-inline: var(--sp-3);
     overflow: auto;
   }
 
-  blok-example[layout="stack"] {
+  blok-docs-rule-preview[layout="stack"] {
     display: flex;
     flex-direction: column;
     gap: var(--sp-3);
   }
 
-  blok-example[layout="stack"] > * > code {
+  blok-docs-rule-preview[layout="stack"] > * > code {
     margin-inline-end: var(--sp-2);
   }
 
-  blok-example[layout="swatches"] {
+  blok-docs-rule-preview[layout="swatches"] {
     display: flex;
     flex-direction: column;
     gap: var(--sp-1);
   }
 
-  blok-example[layout="swatches"] .overview-row {
+  blok-docs-rule-preview[layout="swatches"] .overview-row {
     display: grid;
     grid-template-columns: var(--size-4) 1fr;
     gap: var(--sp-2);
   }
 
-  blok-example[layout="swatches"] .overview-row-label {
+  blok-docs-rule-preview[layout="swatches"] .overview-row-label {
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -207,13 +208,13 @@
     color: var(--color-text);
   }
 
-  blok-example[layout="swatches"] .overview-row-items {
+  blok-docs-rule-preview[layout="swatches"] .overview-row-items {
     display: grid;
     grid-template-columns: repeat(11, 1fr);
     gap: var(--sp-1);
   }
 
-  blok-example[layout="swatches"] .overview-row-items > * {
+  blok-docs-rule-preview[layout="swatches"] .overview-row-items > * {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -223,7 +224,7 @@
     font-weight: 700;
   }
 
-  blok-example[layout="swatches"] .overview-head .overview-row-items > * {
+  blok-docs-rule-preview[layout="swatches"] .overview-head .overview-row-items > * {
     min-block-size: 0;
     border: 0;
     border-radius: 0;
@@ -232,44 +233,44 @@
     color: var(--muted);
   }
 
-  blok-example[layout="swatches"][setup~="text"] .overview-row:not(.overview-head) .overview-row-items > * {
+  blok-docs-rule-preview[layout="swatches"][setup~="text"] .overview-row:not(.overview-head) .overview-row-items > * {
     background-color: var(--panel);
   }
 
-  blok-example[layout="swatches"][setup~="outline"] .overview-row:not(.overview-head) .overview-row-items > * {
+  blok-docs-rule-preview[layout="swatches"][setup~="outline"] .overview-row:not(.overview-head) .overview-row-items > * {
     border-style: solid;
     border-width: var(--bw-3);
     background-color: var(--panel);
   }
 
-  blok-example[layout="ramp"] {
+  blok-docs-rule-preview[layout="ramp"] {
     display: flex;
     flex-direction: column;
     gap: var(--sp-2);
   }
 
-  blok-example[layout="ramp"] > * {
+  blok-docs-rule-preview[layout="ramp"] > * {
     display: flex;
     align-items: center;
     gap: var(--sp-3);
   }
 
-  blok-example[layout="ramp"] > * > :first-child {
+  blok-docs-rule-preview[layout="ramp"] > * > :first-child {
     flex: none;
     min-block-size: var(--size-3);
     background-color: var(--highlighted-bg);
   }
 
-  blok-example[layout="inline-flow"] {
+  blok-docs-rule-preview[layout="inline-flow"] {
     inline-size: var(--size-6);
   }
 
-  blok-example[layout="inline-flow"] > * > * {
+  blok-docs-rule-preview[layout="inline-flow"] > * > * {
     border: var(--bw-1) solid var(--gray-300);
   }
 
-  blok-example[layout="overflow"] > *,
-  blok-example[layout="ellipsis"] > * {
+  blok-docs-rule-preview[layout="overflow"] > *,
+  blok-docs-rule-preview[layout="ellipsis"] > * {
     color: var(--color-text);
     border: var(--bw-1) solid var(--gray-300);
     background-color: var(--panel);
@@ -279,33 +280,33 @@
     background-size: var(--example-grid-size) var(--example-grid-size);
   }
 
-  blok-example[layout="overflow"] > * {
+  blok-docs-rule-preview[layout="overflow"] > * {
     inline-size: var(--sp-5);
     block-size: var(--sp-5);
   }
 
-  blok-example[layout="overflow"][setup~="inline"] > * {
+  blok-docs-rule-preview[layout="overflow"][setup~="inline"] > * {
     inline-size: 30ch;
     block-size: calc(1rem * var(--lh-1));
     white-space: nowrap;
   }
 
-  blok-example[layout="overflow"][setup~="block"] > * {
+  blok-docs-rule-preview[layout="overflow"][setup~="block"] > * {
     inline-size: 30ch;
     block-size: calc(1rem * var(--lh-1));
   }
 
-  blok-example[layout="ellipsis"] > * {
+  blok-docs-rule-preview[layout="ellipsis"] > * {
     inline-size: 30ch;
     white-space: nowrap;
   }
 
-  blok-example[layout="measure"] {
+  blok-docs-rule-preview[layout="measure"] {
     display: block;
     inline-size: 90ch;
   }
 
-  blok-example[layout="measure"] > * {
+  blok-docs-rule-preview[layout="measure"] > * {
     background: var(--panel);
     outline: var(--bw-1) dashed var(--border);
   }

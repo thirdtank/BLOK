@@ -241,8 +241,8 @@ body.docs article {
     margin: var(--sp-4) 0 var(--sp-5);
   }
 
-  .section-overview .rule-impl {
-    margin-top: var(--sp-2);
+  .section-overview details {
+    margin: var(--sp-2) 0 0;
   }
 
   .section-desc p {
@@ -259,7 +259,8 @@ body.docs article {
 
   /* One card per class: header, a CSS disclosure, then the example (source above
      preview). Single column on purpose — no grid/overflow trickery. */
-  .rule {
+  blok-docs-rule {
+    display: block;
     margin: var(--sp-3) 0;
     border: var(--bw-1) solid var(--border);
     border-radius: var(--br-3);
@@ -267,7 +268,7 @@ body.docs article {
     scroll-margin-top: calc(var(--header-h) + var(--sp-4));
   }
 
-  .rule-head {
+  blok-docs-rule > header {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -277,7 +278,7 @@ body.docs article {
     border-bottom: var(--bw-1) solid var(--border);
   }
 
-  .rule-name {
+  blok-docs-rule > header h3 {
     margin: 0;
     font-family: var(--font-code);
     font-size: var(--fs-2);
@@ -286,22 +287,29 @@ body.docs article {
     color: var(--ink);
   }
 
-  .rule-desc {
+  blok-docs-rule > header > div {
     color: var(--muted);
   }
 
-  .rule-desc p {
+  blok-docs-rule > header > div p {
     display: inline;
     margin: 0;
   }
 
-  /* CSS disclosure: a summary row; the plain (un-themed) CSS reveals below it. */
-  .rule-impl {
+  /* CSS disclosure: a summary row; the plain (un-themed) CSS reveals below it.
+     The border-bottom is shared with the @overview "Markup" disclosure; the
+     box margins are set per-context (see .section-overview details above). */
+  blok-docs-rule > details {
     margin: 0;
+  }
+
+  blok-docs-rule > details,
+  .section-overview details {
     border-bottom: var(--bw-1) solid var(--border);
   }
 
-  .rule-impl summary {
+  blok-docs-rule > details summary,
+  .section-overview details summary {
     xlist-style: none;
     cursor: pointer;
     padding: var(--sp-2) var(--sp-3);
@@ -310,11 +318,13 @@ body.docs article {
     color: var(--muted);
   }
 
-  .rule-impl summary::-webkit-details-marker {
+  blok-docs-rule > details summary::-webkit-details-marker,
+  .section-overview details summary::-webkit-details-marker {
     display: none;
   }
 
-  .rule-impl pre {
+  blok-docs-rule > details pre,
+  .section-overview details pre {
     max-width: none;
     margin: 0;
     border-radius: 0;
@@ -323,17 +333,19 @@ body.docs article {
     background: var(--bg);
   }
 
-  .rule-impl [class^="tok-"] {
+  blok-docs-rule > details [class^="tok-"],
+  .section-overview details [class^="tok-"] {
     color: inherit;
     font-style: normal;
   }
 
-  .rule-source {
+  blok-docs-rule-source {
+    display: block;
     padding: var(--sp-3);
     border-bottom: var(--bw-1) solid var(--border);
   }
 
-  .rule-source pre {
+  blok-docs-rule-source pre {
     max-width: none;
     margin: 0;
   }

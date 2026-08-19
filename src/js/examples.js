@@ -2,8 +2,8 @@
 //
 // This module is self-contained: it knows how to pull `@example` blocks out of
 // CSS comments, expand the `{class}` placeholder, wrap the "lesson" markup in a
-// `<blok-example>` custom element (styled by preview.css), and emit the preview
-// + code HTML that gets embedded in the docs.
+// `<blok-docs-rule-preview>` custom element (styled by preview.css), and emit the
+// preview + code HTML that gets embedded in the docs.
 //
 // It is deliberately isolated from the rest of docs.js so the example feature
 // can evolve (or be removed) without touching the core reference parser.
@@ -97,15 +97,15 @@ export function extractExamples(rawText, location = "") {
   return { examples: examples, overviews: overviews, text: kept.join("\n").trim() }
 }
 
-// Wrap example markup in a `<blok-example>` custom element. The `layout` and
-// (optional) `setup` become attributes that preview.css targets via attribute
-// selectors, so there are no per-layout template files to maintain.
+// Wrap example markup in a `<blok-docs-rule-preview>` custom element. The
+// `layout` and (optional) `setup` become attributes that preview.css targets via
+// attribute selectors, so there are no per-layout template files to maintain.
 function renderLayout(layout, setup, slot, location) {
   if (!/^[a-z0-9-]+$/.test(layout)) {
     throw new Error(`${location} has malformed @example layout "${layout}"`)
   }
 
-  return `<blok-example layout="${layout}"${setupAttr(setup, location)}>${slot}</blok-example>`
+  return `<blok-docs-rule-preview layout="${layout}"${setupAttr(setup, location)}>${slot}</blok-docs-rule-preview>`
 }
 
 // Build the space-separated `setup` attribute (targetable with `[setup~="x"]`).
@@ -147,7 +147,7 @@ function buildExample(example, className, location) {
   const code = highlight(lesson, example.lang)
 
   return {
-    previewHtml: `<div class="preview"${heightAttr}>\n${layout}\n</div>`,
+    previewHtml: `<blok-docs-rule-preview-container${heightAttr}>\n${layout}\n</blok-docs-rule-preview-container>`,
     codeHtml: `<pre><code class="language-${example.lang}">${code}</code></pre>`,
   }
 }
@@ -215,7 +215,7 @@ function buildOverview(overview, classNames, location) {
   const code = highlight(overview.body, overview.lang)
 
   return {
-    previewHtml: `<div class="preview preview-overview">\n${layout}\n</div>`,
+    previewHtml: `<blok-docs-rule-preview-container overview>\n${layout}\n</blok-docs-rule-preview-container>`,
     codeHtml: `<pre><code class="language-${overview.lang}">${code}</code></pre>`,
   }
 }

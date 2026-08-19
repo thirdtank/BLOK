@@ -1,11 +1,11 @@
-<section class="rule" id="<%= id %>">
-<header class="rule-head">
-<h3 class="rule-name"><%- headingHtml %></h3>
-<div class="rule-desc"><%- docHtml %></div>
+<blok-docs-rule id="<%= id %>">
+<header>
+<h3><%- headingHtml %></h3>
+<div><%- docHtml %></div>
 </header>
-<details class="rule-impl"><summary>CSS</summary><%- cssHtml %></details>
-<% examples.forEach((example) => { %><div class="rule-body">
-<div class="rule-source"><%- example.codeHtml %></div>
+<details><summary>CSS</summary><%- cssHtml %></details>
+<% examples.forEach((example) => { %><div>
+<blok-docs-rule-source><%- example.codeHtml %></blok-docs-rule-source>
 <%- example.previewHtml %>
 </div>
-<% }) %></section>
+<% }) %></blok-docs-rule>
