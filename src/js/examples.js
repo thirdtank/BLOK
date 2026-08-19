@@ -2,22 +2,13 @@
 //
 // This module is self-contained: it knows how to pull `@example` blocks out of
 // CSS comments, expand the `{class}` placeholder, wrap the "lesson" markup in a
-// named layout, and emit the preview + code HTML that gets embedded in the docs.
+// `<blok-example>` custom element (styled by preview.css), and emit the preview
+// + code HTML that gets embedded in the docs.
 //
 // It is deliberately isolated from the rest of docs.js so the example feature
 // can evolve (or be removed) without touching the core reference parser.
 
-import fs                from "fs"
-import path              from "path"
-import { fileURLToPath } from "url"
 import { highlight }     from "./highlight.js"
-
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = path.dirname(__filename)
-
-const layoutsDir = path.join(__dirname, "examples/layouts")
-const layoutCache = new Map()
 
 // Strip the comment framing (leading/trailing ` * `) from a single line while
 // preserving any indentation that follows it. This mirrors docs.js's
@@ -106,28 +97,29 @@ export function extractExamples(rawText, location = "") {
   return { examples: examples, overviews: overviews, text: kept.join("\n").trim() }
 }
 
-function loadLayout(name, location) {
-  if (layoutCache.has(name)) return layoutCache.get(name)
-
-  const file = path.join(layoutsDir, `${name}.html`)
-  if (!fs.existsSync(file)) {
-    throw new Error(`${location} references unknown example layout "${name}"`)
+// Wrap example markup in a `<blok-example>` custom element. The `layout` and
+// (optional) `setup` become attributes that preview.css targets via attribute
+// selectors, so there are no per-layout template files to maintain.
+function renderLayout(layout, setup, slot, location) {
+  if (!/^[a-z0-9-]+$/.test(layout)) {
+    throw new Error(`${location} has malformed @example layout "${layout}"`)
   }
 
-  const template = fs.readFileSync(file, "utf8").trim()
-  layoutCache.set(name, template)
-  return template
+  return `<blok-example layout="${layout}"${setupAttr(setup, location)}>${slot}</blok-example>`
 }
 
-function setupClass(setup, location) {
+// Build the space-separated `setup` attribute (targetable with `[setup~="x"]`).
+function setupAttr(setup, location) {
   if (!setup) return ""
 
-  return setup.split(",").map((name) => name.trim()).filter(Boolean).map((name) => {
+  const tokens = setup.split(",").map((name) => name.trim()).filter(Boolean)
+  tokens.forEach((name) => {
     if (!/^[a-z0-9-]+$/.test(name)) {
       throw new Error(`${location} has malformed @example setup "${name}"`)
     }
-    return ` example--${name}`
-  }).join("")
+  })
+
+  return ` setup="${tokens.join(" ")}"`
 }
 
 // Expand the per-class placeholders in a fenced body:
@@ -150,13 +142,7 @@ function expandPlaceholders(body, className) {
 // template can arrange them.
 function buildExample(example, className, location) {
   const lesson = expandPlaceholders(example.body, className).trim()
-  const template = loadLayout(example.layout, location)
-  if (example.setup && !template.includes("{{setupClass}}")) {
-    throw new Error(`${location} uses setup on example layout "${example.layout}", but that layout does not accept setup`)
-  }
-  const layout = template
-    .split("{{slot}}").join(lesson)
-    .split("{{setupClass}}").join(setupClass(example.setup, location))
+  const layout = renderLayout(example.layout, example.setup, lesson, location)
   const heightAttr = example.height ? ` data-example-height="${example.height}"` : ""
   const code = highlight(lesson, example.lang)
 
@@ -225,13 +211,7 @@ function buildOverview(overview, classNames, location) {
   else {
     rows = classNames.map(expand).join("\n")
   }
-  const template = loadLayout(overview.layout, location)
-  if (overview.setup && !template.includes("{{setupClass}}")) {
-    throw new Error(`${location} uses setup on overview layout "${overview.layout}", but that layout does not accept setup`)
-  }
-  const layout = template.
-                   split("{{slot}}").join(rows).
-                   split("{{setupClass}}").join(setupClass(overview.setup, location))
+  const layout = renderLayout(overview.layout, overview.setup, rows, location)
   const code = highlight(overview.body, overview.lang)
 
   return {
