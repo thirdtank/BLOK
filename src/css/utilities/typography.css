@@ -5,7 +5,7 @@
  * @see:Web Fonts:https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts
  * @example:layout=box:setup=prose
  * ```
- * <p class="{class}">Hello from BLOK!</p>
+ * <p class="{class}">A truth to materials</p>
  * ```
  */
 
@@ -48,7 +48,7 @@
  * @scale:font-size
  * @overview:layout=stack
  * ```
- * <div class="{class}">{class-mono} The quick brown fox</div>
+ * <div class="{class}">{class-mono} - truth to materials</div>
  * ```
  */
 
@@ -183,7 +183,7 @@
  * @group:styles-variants
  */
 
-/* Normal styling, typically roman.
+/* Normal styling.
  */
 .fs-normal {
   font-style: normal;
@@ -284,8 +284,11 @@
  * @scale:indent
  * @example:layout=container
  * ```html
- * <p class="{class}">Hello! This is a long paragraph that should wrap and show off the sweet indentation
- * fucntion.</p>
+ * <p class="{class}">
+ * Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+ * nature of their construction, or to disguise the materials in which they were carried out, stood
+ * convicted of acting a lie. 
+ * </p>
  * ```
  */
 .indent--3 {
@@ -315,8 +318,11 @@
  * @group:text-overflow
  * @example:layout=ellipsis
  * ```html
- * <p class="overflow-hidden {class}">Hello! This is a long paragraph that should wrap and show off the sweet indentation
- * fucntion.</p>
+ * <p class="overflow-hidden {class}">
+ * Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+ * nature of their construction, or to disguise the materials in which they were carried out, stood
+ * convicted of acting a lie. 
+ * </p>
  * ```
  */
 .truncate {
@@ -332,11 +338,12 @@
  * @group:whitespace
  * @example:layout=box:setup=prose
  * ```html
- * <p class="{class} overflow-scroll">
- *   Hello! 
- *   This is a long paragraph that
- *       should wrap and show off the sweet indentation
- * function.
+ * <p class="overflow-scroll {class}">
+ * Structural truth at all costs was their motto
+ * and all buildings which attempted to conceal the true nature of their construction,
+ * or to disguise the materials in which they were carried out,
+ * stood convicted of acting a
+ * lie. 
  * </p>
  * ```
  */
@@ -355,10 +362,11 @@
  * @group:measure:Measure/Text Width
  * @example:layout=measure
  * ```html
- * <div class="{class}">
- *   Hello! This is a long paragraph that should wrap once it reaches the
- *   configured measure, so you can see how wide each measure class is.
- * </div>
+ * <p class="{class}">
+ * Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+ * nature of their construction, or to disguise the materials in which they were carried out, stood
+ * convicted of acting a lie. 
+ * </p>
  * ```
  */
 

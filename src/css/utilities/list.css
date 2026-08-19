@@ -4,11 +4,11 @@
  * @example:layout=box:setup=prose
  * ```
  * <div>
- * <ul class="{class}">
- *   <li>Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.</li>
- *   <li>Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.</li>
- *   <li>Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.</li>
- * </ul>
+ *   <ul class="{class}">
+ *     <li>Structural truth at all costs was their motto</li>
+ *     <li>and all buildings which attempted to conceal the true nature of their construction</li>
+ *     <li>or to disguise the materials in which they were carried out, stood convicted of acting a lie.</li>
+ *   </ul>
  * </div>
  * ```
  */

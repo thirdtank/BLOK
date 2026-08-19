@@ -134,7 +134,11 @@
  *
  * @example:layout=sizing
  * ```html
- * <div class="{class}">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</div>
+ * <div class="{class}">
+ * Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+ * nature of their construction, or to disguise the materials in which they were carried out, stood
+ * convicted of acting a lie. 
+ * </div>
  * ```
  */
 .mw-1 {
@@ -474,7 +478,11 @@
  *
  * @example:layout=block-size
  * ```html
- * <div class="{class}">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</div>
+ * <div class="{class}">
+ * Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+ * nature of their construction, or to disguise the materials in which they were carried out, stood
+ * convicted of acting a lie. 
+ * </div>
  * ```
  */
 .max-height-1 {

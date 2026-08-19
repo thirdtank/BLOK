@@ -37,7 +37,9 @@
  * @example:layout=overflow
  * ```
  * <div class="{class}">
- *    Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.
+ * Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+ * nature of their construction, or to disguise the materials in which they were carried out, stood
+ * convicted of acting a lie. 
  * </div>
  * ```
  */
@@ -65,7 +67,9 @@
  * @example:layout=overflow:setup=inline
  * ```
  * <div class="{class}">
- *    Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.
+ * Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+ * nature of their construction, or to disguise the materials in which they were carried out, stood
+ * convicted of acting a lie. 
  * </div>
  * ```
  */
@@ -92,7 +96,9 @@
  * @example:layout=overflow:setup=block
  * ```
  * <div class="{class}">
- *    Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor.
+ * Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+ * nature of their construction, or to disguise the materials in which they were carried out, stood
+ * convicted of acting a lie. 
  * </div>
  * ```
  */
