@@ -27,11 +27,11 @@
    * @customization:ok
    */
   --color-link-active: light-dark( var(--red-700),  var(--red-300)  );
-  /* The default color <hr>
+  /* The default color `<hr>`
    * @customization:ok
    */
   --color-hr:          currentcolor;
-  /* The default border width of an <hr>
+  /* The default border width of an `<hr>`
    * @customization:ok
    */
   --border-width-hr:   var(--size-1);

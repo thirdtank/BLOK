@@ -1,10 +1,32 @@
 <h1 id="<%= id %>"><%= title %></h1>
-<% if (pageDocHtml) { %><%- pageDocHtml %>
-<% } %><% subsections.forEach((sub) => { %><% if (sub.showTitle) { %><h2 id="<%= sub.titleId %>"><%= sub.title %></h2>
-<% } %><% if (sub.private) { %><details><summary><%- sub.fileDocHtml %></summary>
-<% } else if (sub.fileDocHtml) { %><%- sub.fileDocHtml %>
-<% } %><% sub.properties.forEach((prop) => { %><h3 id="<%= prop.id %>"><code><%= prop.name %></code><% if (prop.badge) { %> <span class="badge"><%= prop.badge %></span><% } %></h3>
-<% if (prop.docHtml) { %><%- prop.docHtml %>
-<% } %><%- prop.cssHtml %>
-<% }) %><% if (sub.private) { %></details>
-<% } %><% }) %>
+<% if (pageDocHtml) { %>
+  <%- pageDocHtml %>
+<% } %>
+<% subsections.forEach((sub) => { %>
+  <% if (sub.showTitle) { %>
+    <h2 id="<%= sub.titleId %>"><%= sub.title %></h2>
+  <% } %>
+  <% if (sub.private) { %>
+    <details>
+      <summary><%- sub.fileDocHtml %></summary>
+  <% } else if (sub.fileDocHtml) { %>
+    <%- sub.fileDocHtml %>
+  <% } %>
+  <% sub.properties.forEach((prop) => { %>
+    <h3 id="<%= prop.id %>">
+      <code><%= prop.name %></code>
+      <% if (prop.customization == "recommended") { %>
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      <% } else if (prop.customization == "discouraged") { %>
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      <% } %>
+    </h3>
+    <% if (prop.docHtml) { %>
+      <%- prop.docHtml %>
+    <% } %>
+    <%- prop.cssHtml %>
+  <% }) %>
+  <% if (sub.private) { %>
+    </details>
+  <% } %>
+<% }) %>

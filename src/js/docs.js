@@ -285,7 +285,7 @@ function renderPropertiesPage(pageData) {
       properties: data.properties.map((prop) => ({
         id: uniqueHeadingId(prop.name, headingSeen),
         name: prop.name,
-        badge: prop.customization,
+        customization: prop.customization,
         docHtml: renderMarkdownFragment(prop.doc),
         cssHtml: `<pre><code class="language-css">${highlight(prop.definition, "css")}</code></pre>`,
       })),

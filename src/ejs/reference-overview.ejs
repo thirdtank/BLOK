@@ -1,7 +1,12 @@
 <h1 id="<%= id %>"><%= title %></h1>
-<% if (overviewDocHtml) { %><%- overviewDocHtml %>
-<% } %><% if (pages.length > 0) { %><h2 id="<%= pagesId %>">Pages</h2>
-<ul class="lst-none">
-<% pages.forEach((page) => { %><li><a href="<%= page.href %>"><%= page.title %></a></li>
-<% }) %></ul>
+<% if (overviewDocHtml) { %>
+  <%- overviewDocHtml %>
+<% } %>
+<% if (pages.length > 0) { %>
+  <h2 id="<%= pagesId %>">Pages</h2>
+  <ul class="lst-none">
+    <% pages.forEach((page) => { %>
+      <li><a href="<%= page.href %>"><%= page.title %></a></li>
+    <% }) %>
+  </ul>
 <% } %>

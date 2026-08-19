@@ -1,12 +1,19 @@
 <h1 id="<%= id %>"><%= title %></h1>
 <%- docHtml %>
-<% ungrouped.forEach((rule) => { %><%- include("_rule", rule) %><% }) %>
-<% sections.forEach((section) => { %><header class="section-head">
-<h2 id="<%= section.id %>"><%= section.title %></h2>
-<div class="section-desc"><%- section.docHtml %></div>
-</header>
-<% section.overviews.forEach((overview) => { %><div class="section-overview">
-<%- overview.previewHtml %>
-</div>
-<% }) %><% section.rules.forEach((rule) => { %><%- include("_rule", rule) %><% }) %>
+<% ungrouped.forEach((rule) => { %>
+  <%- include("_rule", rule) %>
+<% }) %>
+<% sections.forEach((section) => { %>
+  <header class="section-head">
+    <h2 id="<%= section.id %>"><%= section.title %></h2>
+    <div class="section-desc"><%- section.docHtml %></div>
+  </header>
+  <% section.overviews.forEach((overview) => { %>
+    <div class="section-overview">
+      <%- overview.previewHtml %>
+    </div>
+  <% }) %>
+  <% section.rules.forEach((rule) => { %>
+    <%- include("_rule", rule) %>
+  <% }) %>
 <% }) %>

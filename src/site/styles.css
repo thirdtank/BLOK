@@ -45,6 +45,10 @@
   --border: light-dark(var(--gray-200), var(--gray-800));
   --bg: light-dark(var(--gray-50), var(--gray-950));
   --panel: light-dark(var(--gray-100), var(--gray-900));
+  --success: light-dark(var(--green-700), var(--green-400));
+  --success-bg: light-dark(var(--green-100), var(--green-900));
+  --danger: light-dark(var(--red-700), var(--red-400));
+  --danger-bg: light-dark(var(--red-100), var(--red-900));
 
   --header-h: var(--size-4);
 }
@@ -70,9 +74,6 @@ body.docs {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Header
-   -------------------------------------------------------------------------- */
 body.docs > header {
   position: sticky;
   top: 0;
@@ -120,9 +121,6 @@ body.docs > header {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Sidebar navigation
-   -------------------------------------------------------------------------- */
 body.docs nav.sections {
   position: sticky;
   top: var(--header-h);
@@ -187,9 +185,6 @@ body.docs nav.sections {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Article
-   -------------------------------------------------------------------------- */
 body.docs article {
   min-width: 0;
   padding: var(--sp-5) var(--sp-6) var(--sp-8);
@@ -362,6 +357,26 @@ body.docs article {
     &:hover {
       text-decoration: underline;
     }
+  }
+  .customization-recommendation {
+    font-size: var(--fs-0);
+    font-weight: normal;
+    text-transform: uppercase;
+    display: inline-block;
+    white-space: nowrap;
+    padding: var(--sp-2);
+    border-radius: var(--br-3);
+    letter-spacing: var(--ls-2);
+  }
+  .customization-recommended {
+    border: solid thin var(--success);
+    color: var(--success);
+    background: var(--success-bg);
+  }
+  .customization-discouraged {
+    border: solid thin var(--danger);
+    color: var(--danger);
+    background: var(--danger-bg);
   }
 
   /* Inline code chips */
