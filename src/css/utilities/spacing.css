@@ -11,7 +11,11 @@
  * ```
  */
 
-/* Padding on all sides
+/* Padding on all sides, for example:
+ *
+ * ```html
+ * <article class="pa-3">Nicely inset</article>
+ * ```
  * @scale:padding-all
  * @overview:layout=ramp
  * ```

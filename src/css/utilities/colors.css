@@ -1,14 +1,20 @@
-/* Color utilities, generated from the palette.  Every palette color — `brand`, `gray`, and the
- * named hues — is available across an 11-step scale from `50` (lightest) to `950` (darkest), for
- * setting text, background, and border colors.
+/* Colors for the palette.  There are 12 standard colors, plus one gray, plus the configurable brand
+ * color.  Each color has an 11-step scale:
  *
- * The individual classes are omitted from the reference (there are hundreds); use the compact
- * overview at the top of each group to browse the palette.
+ * * `«color»-50` - lightest, usable in place of pure white
+ * * `«color»-100`–`«color»-900` - lighter to darker for the color
+ * * `«color»-950` - darkest, usable in place of pure black
+ *
+ * The color utilties provides classes for `color:`, `background-color:` an `border-color:`. The exact classes are not listed for compactness, however you can construct them using the overviews. For example, to get the fourth lightest color of red, you'd combine `red` with `-300` to get `red-300`.  To get the fifth lightest color of blue for a border, you'd combine `bc-blue` with `-500` to get `bg-blue-500`.
  *
  * @category:colors
  */
 
-/* Text color.  Set the foreground (text) color to any palette color, e.g. `.blue-500`.
+/* Sets `color:`, for example:
+ *
+ * ```html
+ * <h3 class="red-300">Red text, fourth lightest</h3>
+ * ```
  *
  * @group:text-color:Text Color
  * @overview:layout=swatches:setup=text:group=base
@@ -633,7 +639,11 @@
   color: var(--pink-950);
 }
 
-/* Background color.  Set the background to any palette color, e.g. `.bg-blue-500`.
+/* Sets `background-color:`, for example:
+ *
+ * ```html
+ * <h3 class="bg-yellow-200">Yellow-highlighted text</h3>
+ * ```
  *
  * @group:background-color:Background Color
  * @overview:layout=swatches:setup=fill:group=base
@@ -1258,10 +1268,18 @@
   background-color: var(--pink-950);
 }
 
-/* Border color.  Set the border color to any palette color, e.g. `.bc-blue-500`.  Combine with a
- * border utility (see {@see:category:borders}) so the border is visible.
+/* Sets `border-color:`, for example:
+ *
+ * ```html
+ * <h3 class="bc-cyan-500">Text with a cyan border</h3>
+ * ```
+ *
+ * Note that this will not set `border:`, you must still do that via border utilities or CSS.
  *
  * @group:border-color:Border Color
+ *
+ * @see:group:borders
+ *
  * @overview:layout=swatches:setup=outline:group=base
  * ```
  * <span class="{class}" title="{class}"></span>

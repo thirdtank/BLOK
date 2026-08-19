@@ -259,6 +259,7 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
   blok-docs-rule-preview[layout="ramp"] > * {
     display: flex;
     align-items: center;
+    color: var(--ink-on-highlighted-bg);
     gap: var(--sp-3);
   }
 

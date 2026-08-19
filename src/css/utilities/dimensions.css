@@ -9,7 +9,11 @@
  * @category:dimensions
  */
 
-/* Numeric/fixed widths.
+/* Scale of widths, for example:
+ *
+ * ```html
+ * <div class="w-4">Fourth width</div>
+ * ```
  * @scale:widths
  *
  * @overview:layout=ramp
@@ -137,7 +141,7 @@
 .w-auto {
   width: auto;
 }
-/* Numeric/fixed maximum widths.
+/* Scale of maximum widths.
  * @group:max-width
  *
  * @example:layout=sizing
@@ -252,7 +256,7 @@
   max-width: 100vw;
 }
 
-/* Numeric/fixed minimum widths
+/* Scale of minimum widths.
  * @scale:min-width
  *
  * @example:layout=sizing:setup=inline
@@ -368,7 +372,8 @@
 .minw-auto {
   min-width: auto;
 }
-/* Numeric/fixed heights.
+/* Scale of heights.
+ *
  * @scale:heights
  *
  * @example:layout=block-size
@@ -481,7 +486,7 @@
 .h-auto {
   height: auto;
 }
-/* Numeric/fixed maximum heights.
+/* Scale of maximum heights.
  * @group:max-height
  *
  * @example:layout=block-size

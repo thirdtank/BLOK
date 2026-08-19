@@ -130,7 +130,7 @@ function setupAttr(setup, location) {
 function expandPlaceholders(body, className) {
   return body.
            split("{class-mono}").
-           join(`<code>${className}</code>`).
+           join(`<code>.${className}</code>`).
            split("{class-base}").
            join(className.replace(/-[^-]+$/, "")).
            split("{class}").
@@ -197,7 +197,7 @@ function buildOverview(overview, classNames, location) {
     const head = groups.length
       ? `<div class="overview-row overview-head">` +
         `<span class="overview-row-label"></span>` +
-        `<div class="overview-row-headers">${groups[0].items.map((className) => `<span>${stepOf(className)}</span>`).join("")}</div>` +
+        `<div class="overview-row-headers">${groups[0].items.map((className) => `<span>-${stepOf(className)}</span>`).join("")}</div>` +
         `</div>`
       : ""
     const body = groups.map((group) =>

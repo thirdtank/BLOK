@@ -9,9 +9,15 @@
  * ```
  */
 
-/* Font families for sans, serif, monospace, cursive, and fantasy.  The idea is that your design would not have more than one
- * font of each type, so you'd set  custom properties with the fonts you like, then use e.g. `.ff-sans` anywhere you wanted
- * Sans Serif and `ff-serif` anywhere you wanted yourt Serif font.
+/* Font families for sans, serif, monospace, cursive, and fantasy.  
+ * The idea is that your design would not have more than one
+ * font of each type, so you'd set  custom properties with the fonts you like, then use e.g. `.ff-sans` 
+ * anywhere you wanted Sans Serif and `ff-serif` anywhere you wanted yourt Serif font. For example:
+ *
+ * ```html
+ * <h1 class="ff-sans">Heading</h1>
+ * <p class="ff-serif">Body text</p>
+ * ```
  *
  * @group:font-family
  * @overview:layout=stack
@@ -51,8 +57,12 @@
   font-family: var(--ff-fantasy);
 }
 
-/* The modular scale of font sizes.  This provides 10 total steps, which should give you enough font sizes for any needed.
- * 0 is the smallest and 9 is the largest.
+/* The modular scale of font sizes.  This provides 10 total steps, which should give you enough font sizes for any needed. 0 is the smallest and 9 is the largest.  0 is quite small, so use sparingly.
+ *
+ * ```html
+ * <h1 class="f-1">A small header</h1>
+ * <p class="f-3">Pronounced body text</p>
+ * ```
  *
  * @scale:font-size
  * @overview:layout=stack
@@ -151,6 +161,12 @@
 /* Font Weights.  These go from 1 to 9, representing 100's, along with a normal class to undo any font weight.
  * Note that, depending on your font, not every weight will look distinct.
  *
+ * ```html
+ * <p>
+ *   This is a <strong class="fw-6">less strong</strong> bit of text
+ * </p>
+ * ```
+ *
  * @scale:font-weights
  * @overview:layout=stack
  * ```
@@ -212,12 +228,12 @@
   font-weight: 900;
 }
 
-/* Font styles and variants.
+/* Font styles.
  *
- * @group:styles-variants
+ * @group:font-styles
  * @overview:layout=stack
  * ```
- * <div class="{class}">{class-mono} - A truth to materials</div>
+ * <div>{class-mono} <span class="{class}">- A truth to materials</span></div>
  * ```
  */
 
@@ -235,6 +251,14 @@
   font-style: italic;
 }
 
+/* Font variants.
+ *
+ * @group:font-variants
+ * @overview:layout=stack
+ * ```
+ * <div>{class-mono} <span class="{class}">- A truth to materials</span></div>
+ * ```
+ */
 
 /* Small caps variant
  * @omit
@@ -279,20 +303,33 @@
 /* Text transformations.
  *
  * @group:text-transform
+ * @overview:layout=stack
+ * ```
+ * <div>{class-mono} <span class="{class}">- A truth to materials</span></div>
+ * ```
  */
-/* No text tranform */
+
+/* No text tranform. 
+ * @omit 
+ */
 .ttn {
   text-transform: none;
 }
-/* Upper case */
+/* Upper case
+ * @omit 
+ */
 .ttu {
   text-transform: uppercase;
 }
-/* Lower case */
+/* Lower case
+ * @omit 
+ */
 .ttl {
   text-transform: lowercase;
 }
-/* Capitalize */
+/* Capitalize
+ * @omit 
+ */
 .ttc {
   text-transform: capitalize;
 }
