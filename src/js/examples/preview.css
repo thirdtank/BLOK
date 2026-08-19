@@ -41,6 +41,12 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
 		overflow: visible;
 	}
 
+	/* Color overviews (swatches) read better on a plain surface than graph paper. */
+	blok-docs-rule-preview-container:has(> blok-docs-rule-preview[layout="swatches"]) {
+		background-color: var(--bg);
+		background-image: none;
+	}
+
   blok-docs-rule-preview {
     display: block;
     --example-object-block-size: var(--size-3);
@@ -200,20 +206,29 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
     color: var(--color-text);
   }
 
-  blok-docs-rule-preview[layout="swatches"] .overview-row-items {
+  blok-docs-rule-preview[layout="swatches"] .overview-row-items,
+  blok-docs-rule-preview[layout="swatches"] .overview-row-headers {
     display: grid;
     grid-template-columns: repeat(11, 1fr);
     gap: var(--sp-1);
   }
 
-  blok-docs-rule-preview[layout="swatches"] .overview-row-items > * {
+  blok-docs-rule-preview[layout="swatches"] .overview-row-items > *,
+  blok-docs-rule-preview[layout="swatches"] .overview-row-headers > * {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-block-size: var(--size-4);
     border-radius: var(--br-1);
-    font-size: var(--fs-0);
+  }
+  blok-docs-rule-preview[layout="swatches"] .overview-row-items > * {
+    font-size: var(--fs-3);
     font-weight: 700;
+    min-block-size: var(--size-4);
+  }
+  blok-docs-rule-preview[layout="swatches"] .overview-row-headers > * {
+    font-size: var(--fs-0);
+    font-family: var(--ff-mono);
+    color: var(--color-text);
   }
 
   blok-docs-rule-preview[layout="swatches"] .overview-head .overview-row-items > * {
