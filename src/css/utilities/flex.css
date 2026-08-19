@@ -17,20 +17,37 @@
  * ```
  */
 
-/*
- * @example:layout=flex-items
+/* A block-level flex container: it fills its line, so the text after it wraps
+ * to the next line.
+ *
+ * @example:layout=flex-items:setup=flow
  * ```
+ * Before
  * <div class="{class}">
  *   <span>one</span>
  *   <span>two</span>
  *   <span>three</span>
  * </div>
+ * After
  * ```
  */
 .flex {
   display: flex;
 }
-/* Inline flex */
+/* An inline-level flex container: it shrinks to its content and sits inline with
+ * the surrounding text.
+ *
+ * @example:layout=flex-items:setup=flow
+ * ```
+ * Before
+ * <div class="{class}">
+ *   <span>one</span>
+ *   <span>two</span>
+ *   <span>three</span>
+ * </div>
+ * After
+ * ```
+ */
 .inline-flex {
   display: inline-flex;
 }

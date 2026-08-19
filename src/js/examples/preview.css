@@ -54,9 +54,7 @@
    * highlight so it stands out against the grid. */
   .example-flex-items > * > *,
   .example-sizing > *,
-  .example-block-size > *,
-  .example-overflow > *,
-  .example-ellipsis > * {
+  .example-block-size > * {
     color: var(--ink-on-highlighted-bg);
     background-color: var(--highlighted-bg);
   }
@@ -83,14 +81,24 @@
     display: block;
   }
 
-  /* For border/radius/color/opacity demos that need a guaranteed visible
-   * outline. The lesson's own utilities still win (they're in a higher layer). */
+  /* outlined: a filled highlight box, for opacity/appearance demos where the
+   * fill fading toward the background is the point. */
   .example-box.example--outlined > * {
     border-style: solid;
     border-width: var(--bw-1);
     border-color: currentcolor;
     color: var(--ink-on-highlighted-bg);
     background-color: var(--highlighted-bg);
+  }
+
+  /* bordered: a neutral panel box with a thick, high-contrast border so border
+   * width/style/color/radius utilities are clearly legible. The lesson's own
+   * border utilities still win (they're in a higher layer). */
+  .example-box.example--bordered > * {
+    border-style: solid;
+    border-width: var(--bw-2);
+    border-color: var(--highlighted-bg);
+    background-color: var(--panel);
   }
 
   /* container: a plain full-width block, for text/block-level demos
@@ -125,6 +133,20 @@
   /* Constrain the flex container so wrap / nowrap is demonstrable. */
   .example-flex-items.example--narrow > * {
     inline-size: var(--size-6);
+  }
+
+  /* flow: for display-type demos (flex vs inline-flex). The container sizes to
+   * its content and sits in the surrounding text flow, so a block-level flex
+   * (fills its line) reads differently from an inline-flex (shrinks, stays
+   * inline). */
+  .example-flex-items.example--flow > * {
+    inline-size: auto;
+    min-block-size: 0;
+    vertical-align: middle;
+  }
+
+  .example-flex-items.example--flow > * > * {
+    margin: var(--size-1);
   }
 
   /* Gap demos: drop item margins so the gap utility is what creates space. */
@@ -177,10 +199,14 @@
     border: var(--bw-1) solid var(--gray-300);
   }
 
-  /* overflow / ellipsis / measure: typography helpers. -------------------- */
+  /* overflow / ellipsis / measure: typography helpers. These show text, so the
+   * demo object keeps the normal ink colour on a neutral surface (no brand
+   * highlight fill, which would make the text unreadable). */
   .example-overflow > *,
   .example-ellipsis > * {
+    color: var(--color-text);
     border: var(--bw-1) solid var(--gray-300);
+    background-color: var(--panel);
     background-image:
       linear-gradient(var(--border) 1px, transparent 1px),
       linear-gradient(90deg, var(--border) 1px, transparent 1px);
