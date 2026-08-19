@@ -7,62 +7,63 @@
 /* Undo the article's inline-code "chip" (bg/rounded/padding) inside previews.
    Scoped under `body.docs article` so it out-specifies that chip rule. */
 body.docs article blok-docs-rule-preview-container :not(pre) > code {
-	padding: revert;
-	border-radius: 0;
-	font-family: var(--ff-mono);
-	font-size: revert;
-	color: revert;
-	background: revert;
-	font-weight: 700;
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--ff-mono);
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  font-weight: 700;
 }
 
 @layer pre-blok {
-	blok-docs-rule-preview-container {
-		display: block;
-		contain: layout paint;
-		max-block-size: var(--size-7);
-		overflow: auto;
-		--example-grid-size: calc(1.5 * var(--sp-2));
-		background-color: var(--more-pronounced-background);
-		background-image:
-			linear-gradient(var(--border) 1px, transparent 1px),
-			linear-gradient(90deg, var(--border) 1px, transparent 1px);
-		background-size: var(--example-grid-size) var(--example-grid-size);
+  blok-docs-rule-preview-container {
+    display: block;
+    contain: paint;
+    max-block-size: var(--size-7);
+    overflow: auto;
+    --example-grid-size: calc(1.5 * var(--sp-2));
+    --example-grid-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-color: var(--more-pronounced-background);
+    background-image: var(--example-grid-image);
+    background-size: var(--example-grid-size) var(--example-grid-size);
     padding: var(--sp-2);
-	}
+  }
 
-	blok-docs-rule-preview-container[height="sm"] { max-block-size: var(--size-5); }
-	blok-docs-rule-preview-container[height="md"] { max-block-size: var(--size-7); }
-	blok-docs-rule-preview-container[height="lg"] { max-block-size: var(--size-8); }
+  blok-docs-rule-preview-container[height="sm"] { max-block-size: var(--size-5); }
+  blok-docs-rule-preview-container[height="md"] { max-block-size: var(--size-7); }
+  blok-docs-rule-preview-container[height="lg"] { max-block-size: var(--size-8); }
 
-	blok-docs-rule-preview-container[overview] {
-		contain: none;
-		max-block-size: none;
-		overflow: visible;
-	}
+  blok-docs-rule-preview-container[overview] {
+    contain: none;
+    max-block-size: none;
+    overflow: visible;
+  }
 
-	blok-docs-rule-preview-container:has(> blok-docs-rule-preview[layout="swatches"]) {
-		background-color: var(--bg);
-		background-image: none;
-		color-scheme: light;
-	}
+  blok-docs-rule-preview-container:has(> blok-docs-rule-preview[layout="swatches"]) {
+    background-color: var(--bg);
+    background-image: none;
+    color-scheme: light;
+  }
 
-	blok-docs-rule-preview-container:has(> blok-docs-rule-preview[layout="swatches"] .theme-toggle input:checked) {
-		color-scheme: dark;
-	}
+  blok-docs-rule-preview-container:has(> blok-docs-rule-preview[layout="swatches"] .theme-toggle input:checked) {
+    color-scheme: dark;
+  }
 
-	blok-docs-rule-preview[layout="swatches"] > .theme-toggle {
-		align-self: flex-end;
-		display: inline-flex;
-		align-items: center;
-		gap: var(--sp-1);
-		margin-block-end: var(--sp-1);
-		font-family: var(--ff-mono);
-		font-size: var(--fs-0);
-		color: var(--color-text);
-		cursor: pointer;
-		user-select: none;
-	}
+  blok-docs-rule-preview[layout="swatches"] > .theme-toggle {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    margin-block-end: var(--sp-1);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-0);
+    color: var(--color-text);
+    cursor: pointer;
+    user-select: none;
+  }
 
   blok-docs-rule-preview {
     display: block;
@@ -291,34 +292,32 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
   }
 
   blok-docs-rule-preview[layout="inline-flow"] > * > * {
-    border: var(--bw-1) solid var(--gray-300);
+    border: var(--bw-1) solid light-dark(var(--gray-300), var(--gray-700));
   }
 
   blok-docs-rule-preview[layout="overflow"] > *,
   blok-docs-rule-preview[layout="ellipsis"] > * {
     color: var(--color-text);
-    border: var(--bw-1) solid var(--gray-300);
+    border: var(--bw-1) solid light-dark(var(--gray-300), var(--gray-700));
     background-color: var(--panel);
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-image: var(--example-grid-image);
     background-size: var(--example-grid-size) var(--example-grid-size);
   }
 
   blok-docs-rule-preview[layout="overflow"] > * {
-    inline-size: var(--sp-5);
-    block-size: var(--sp-5);
+    inline-size: var(--size-4);
+    block-size: var(--size-4);
   }
 
   blok-docs-rule-preview[layout="overflow"][setup~="inline"] > * {
     inline-size: 30ch;
-    block-size: calc(1rem * var(--lh-1));
+    block-size: 1lh;
     white-space: nowrap;
   }
 
   blok-docs-rule-preview[layout="overflow"][setup~="block"] > * {
     inline-size: 30ch;
-    block-size: calc(1rem * var(--lh-1));
+    block-size: 1lh;
   }
 
   blok-docs-rule-preview[layout="ellipsis"] > * {
@@ -332,9 +331,7 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
     display: block;
     inline-size: 90ch;
     background-color: var(--more-pronounced-background);
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-image: var(--example-grid-image);
     background-size: var(--example-grid-size) var(--example-grid-size);
   }
 
