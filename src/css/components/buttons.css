@@ -109,10 +109,7 @@
     &:not(:disabled):active {
       --button-box-shadow: none;
       --button-cursor: grab;
-      --button-bc: light-dark(
-        oklch(from var(--gray-700) l c h / 45%),
-        oklch(from var(--gray-300) l c h / 50%)
-      );
+      --button-bc: var(--button-bc-active);
       --button-opacity: 90%;
       /* When active, the button should appear to be "pressed" into the floor */
       transform: translate(2px,2px);
@@ -120,14 +117,10 @@
 
     &:disabled {
       --button-box-shadow: none;
-      --button-transform: none;
       --button-cursor: not-allowed;
       --button-opacity: 70%;
       --button-color:  color-mix(in oklab, var(--button-color), white 30%);
-      --button-bc: light-dark(
-        rgb(0 0 0 / 20%),
-        rgb(255 255 255 / 20%)
-      );
+      --button-bc: var(--button-bc-disabled);
     }
   }
   input[type='file']::file-selector-button {
@@ -140,36 +133,22 @@
     &:not(:read-only):active::file-selector-button {
       --button-box-shadow: none;
       --button-cursor: grab;
-      --button-bc: light-dark(
-        oklch(from var(--gray-700) l c h / 45%),
-        oklch(from var(--gray-300) l c h / 50%)
-      );
+      --button-bc: var(--button-bc-active);
       --button-opacity: 90%;
       /* When active, the button should appear to be "pressed" into the floor */
       transform: translate(2px,2px);
     }
     &:disabled::file-selector-button {
       --button-box-shadow: none;
-      --button-transform: none;
       --button-cursor: not-allowed;
       --button-opacity: 70%;
-      --button-color: light-dark(
-        rgb(0 0 0 / 50%),
-        rgb(255 255 255 / 50%)
-      );
-      --button-bc: light-dark(
-        oklch(from var(--gray-700) l c h / 45%),
-        rgb(255 255 255 / 20%)
-      );
+      --button-color: color-mix(in oklab, var(--button-color), white 30%);
+      --button-bc: var(--button-bc-disabled);
     }
     &[readonly]::file-selector-button {
       --button-box-shadow: none;
-      --button-transform: none;
       --button-cursor: not-allowed;
-      --button-bc: light-dark(
-        oklch(from var(--gray-700) l c h / 45%),
-        oklch(from var(--gray-300) l c h / 50%)
-      );
+      --button-bc: var(--button-bc-active);
     }
   }
 }

@@ -55,4 +55,16 @@
     0                                /* spread radius */
     var(--button-shadow-hl-color);   /* shadow color */
 
+  /* Border colors for the pressed (active) and disabled button states.
+   * Shared so the same value isn't repeated across component rules.
+   */
+  --button-bc-active: light-dark(
+    oklch(from var(--gray-700) l c h / 45%),
+    oklch(from var(--gray-300) l c h / 50%)
+  );
+  --button-bc-disabled: light-dark(
+    rgb(0 0 0 / 20%),
+    rgb(255 255 255 / 20%)
+  );
+
 }

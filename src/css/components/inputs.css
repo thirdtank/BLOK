@@ -10,13 +10,23 @@
  */
 @scope ([data-blok]) to ([data-blok-off]) {
   input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='file']),
-  textarea {
+  textarea,
+  input[type='file'] {
     border-style: solid;
     border-width: 1px;
     border-color: light-dark(
       rgb(0 0 0 / 15%),
       rgb(255 255 255 / 5%)
     );
+    background-color: light-dark(
+      rgb(0 0 0 / 3%),
+      rgb(255 255 255 / 5%)
+    );
+    border-radius: var(--br-2);
+    padding: var(--sp-2);
+  }
+  input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='file']),
+  textarea {
     box-shadow:
       /* Main shadow that gives depth - sufficient for light mode */
       inset 2px 2px 3px light-dark(var(--gray-500),var(--gray-900)),
@@ -24,13 +34,6 @@
       inset -1px -1px 1px 0 light-dark(transparent,oklch(from var(--gray-500) l c h / 50%)),
       /* more depth that goes into the element, painting the bottom, to make it look less like a border */
       inset 0 1px 2px 2px light-dark(rgb(0 0 0 / 2%),rgb(255 255 255 / 4%));
-    background-color: light-dark(
-      rgb(0 0 0 / 3%),
-      rgb(255 255 255 / 5%)
-    );
-    border-radius: var(--br-2);
-    padding: var(--sp-2);
-
 
     &:disabled {
       cursor: not-allowed;
@@ -76,10 +79,7 @@
     }
     &:checked {
       box-shadow: none;
-      border-color: light-dark(
-        oklch(from var(--gray-700) l c h / 45%),
-        oklch(from var(--gray-300) l c h / 50%)
-      );
+      border-color: var(--button-bc-active);
       background-color: light-dark(
         var(--brand-700),
         var(--brand-300)
@@ -108,19 +108,7 @@
     border-radius: 100%;
   }
   input[type='file'] {
-    border-style: solid;
-    border-width: 1px;
-    border-color: light-dark(
-      rgb(0 0 0 / 15%),
-      rgb(255 255 255 / 5%)
-    );
-    background-color: light-dark(
-      rgb(0 0 0 / 3%),
-      rgb(255 255 255 / 5%)
-    );
-    border-radius: var(--br-2);
-    padding: var(--sp-2);
-    /* See buttons.css for how this elements button is styled */
+    /* See buttons.css for how this element's button is styled */
   }
 }
 
