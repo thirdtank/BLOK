@@ -9,6 +9,10 @@
   --brand-light-neutral: oklch(from var(--brand-base) 1 0 h);
   --brand-dark: oklch(from var(--brand-base) 0 c h);
   --brand-dark-neutral: oklch(from var(--brand-base) 0 0 h);
+  --brand-secondary-light: oklch(from var(--brand-secondary-base) 1 c h);
+  --brand-secondary-light-neutral: oklch(from var(--brand-secondary-base) 1 0 h);
+  --brand-secondary-dark: oklch(from var(--brand-secondary-base) 0 c h);
+  --brand-secondary-dark-neutral: oklch(from var(--brand-secondary-base) 0 0 h);
   --gray-light: oklch(from var(--gray-base) 1 c h);
   --gray-light-neutral: oklch(from var(--gray-base) 1 0 h);
   --gray-dark: oklch(from var(--gray-base) 0 c h);
@@ -73,6 +77,18 @@
   --brand-800: color-mix(in oklch, var(--brand-500) 48.333333%, color-mix(in oklch, var(--brand-dark) 28.387097%, var(--brand-dark-neutral)));
   --brand-900: color-mix(in oklch, var(--brand-500) 30%, color-mix(in oklch, var(--brand-dark) 14.285714%, var(--brand-dark-neutral)));
   --brand-950: color-mix(in oklch, var(--brand-500) 13.333333%, color-mix(in oklch, var(--brand-dark) 1.923077%, var(--brand-dark-neutral)));
+
+  --brand-secondary-50: color-mix(in oklch, var(--brand-secondary-500) 2.5%, color-mix(in oklch, var(--brand-secondary-light) 12.820513%, var(--brand-secondary-light-neutral)));
+  --brand-secondary-100: color-mix(in oklch, var(--brand-secondary-500) 7.5%, color-mix(in oklch, var(--brand-secondary-light) 35.135135%, var(--brand-secondary-light-neutral)));
+  --brand-secondary-200: color-mix(in oklch, var(--brand-secondary-500) 25%, color-mix(in oklch, var(--brand-secondary-light) 50.666667%, var(--brand-secondary-light-neutral)));
+  --brand-secondary-300: color-mix(in oklch, var(--brand-secondary-500) 47.5%, color-mix(in oklch, var(--brand-secondary-light) 66.666667%, var(--brand-secondary-light-neutral)));
+  --brand-secondary-400: color-mix(in oklch, var(--brand-secondary-500) 72.5%, color-mix(in oklch, var(--brand-secondary-light) 83.636364%, var(--brand-secondary-light-neutral)));
+  --brand-secondary-500: var(--brand-secondary-base);
+  --brand-secondary-600: color-mix(in oklch, var(--brand-secondary-500) 83.333333%, color-mix(in oklch, var(--brand-secondary-dark) 73%, var(--brand-secondary-dark-neutral)));
+  --brand-secondary-700: color-mix(in oklch, var(--brand-secondary-500) 66.666667%, color-mix(in oklch, var(--brand-secondary-dark) 47.5%, var(--brand-secondary-dark-neutral)));
+  --brand-secondary-800: color-mix(in oklch, var(--brand-secondary-500) 48.333333%, color-mix(in oklch, var(--brand-secondary-dark) 28.387097%, var(--brand-secondary-dark-neutral)));
+  --brand-secondary-900: color-mix(in oklch, var(--brand-secondary-500) 30%, color-mix(in oklch, var(--brand-secondary-dark) 14.285714%, var(--brand-secondary-dark-neutral)));
+  --brand-secondary-950: color-mix(in oklch, var(--brand-secondary-500) 13.333333%, color-mix(in oklch, var(--brand-secondary-dark) 1.923077%, var(--brand-secondary-dark-neutral)));
 
   --gray-50: color-mix(in oklch, var(--gray-500) 2.5%, color-mix(in oklch, var(--gray-light) 12.820513%, var(--gray-light-neutral)));
   --gray-100: color-mix(in oklch, var(--gray-500) 7.5%, color-mix(in oklch, var(--gray-light) 35.135135%, var(--gray-light-neutral)));

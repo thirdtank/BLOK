@@ -20,56 +20,7 @@
 /* Normal buttons
  */
 @scope ([data-blok]) to ([data-blok-off]) {
-  button {
-    /* To make a convincing drop-shadow in dark mode,
-     * the shadow is somewhat complex:
-     *
-     * 1 - a directional shadow that, in light mode, would be sufficient on its own
-     * 2 - an ambient light upon which the shadow is cast, only useful for dark mode
-     * 3 - a shadow to act like a highlight coming from a light above, again only needed in dark mode
-     */
-    --button-shadow-dir-color: light-dark(
-      oklch(from var(--gray-900) l c h / 60%),
-      oklch(from var(--gray-950) l c h / 70%)
-    );
-    --button-shadow-dir-depth: 2px;
-    --button-shadow-dir-blur: 6px;
-
-    --button-shadow-amb-color: light-dark(
-      oklch(from var(--gray-100) l c h / 50%),
-      oklch(from var(--gray-800) l c h / 65%)
-    );
-    --button-shadow-amb-depth: 8px;
-    --button-shadow-amb-blur: 24px;
-    --button-shadow-amb-spread: 3px;
-
-    --button-shadow-hl-color: light-dark(
-      oklch(from var(--brand-100) l c h / 15%),
-      oklch(from var(--brand-100) l c h / 25%)
-    );
-
-    --button-box-shadow:
-      /* Directional shadow - would be sufficient for light mode */
-      var(--button-shadow-dir-depth)   /* offset X */
-      var(--button-shadow-dir-depth)   /* offset Y */
-      var(--button-shadow-dir-blur)    /* blur radius */
-      0                                /* spread radius */
-      var(--button-shadow-dir-color),  /* shadow color */
-
-      /* Ambient shadow - needed for dark mode to slightly lighten the background */
-      var(--button-shadow-amb-depth)   /* offset X */
-      var(--button-shadow-amb-depth)   /* offset Y */
-      var(--button-shadow-amb-blur)    /* blur radius */
-      var(--button-shadow-amb-spread)  /* spread radius */
-      var(--button-shadow-amb-color),  /* shadow color */
-
-      /* Highlight shadow - fakes a light shining on the button - needed for dark mode */
-      inset
-      1px                              /* offset X */
-      1px                              /* offset Y */
-      0                                /* blur radius */
-      0                                /* spread radius */
-      var(--button-shadow-hl-color);   /* shadow color */
+  button, input[type='reset'], input[type='submit'], input[type='file']::file-selector-button {
 
     --button-bg-color: light-dark(var(--gray-50),var(--gray-950));
     --button-color: light-dark(var(--gray-950),var(--gray-50));
@@ -77,7 +28,6 @@
     /* To aid in the 3d effect, buttons are translated to the upper left and,
      * when pressed (or disabled), go "into" the floor by translating back to 0
      */
-    --button-transform: translate(-2px,-2px);
     --button-border-radius: var(--br-3);
     --button-padding-h: var(--sp-3);
     --button-padding-v: var(--sp-2);
@@ -93,17 +43,16 @@
     line-height: var(--button-lh);
     letter-spacing: var(--button-ls);
     box-shadow: var(--button-box-shadow);
-    transform: var(--button-transform);
     padding-left: var(--button-padding-h);
     padding-right: var(--button-padding-h);
     padding-top: var(--button-padding-v);
     padding-bottom: var(--button-padding-v);
+    cursor: var(--button-cursor);
+    opacity: var(--button-opacity);
     background-color: var(--button-bg-color);
     color: var(--button-color);
     border-radius: var(--button-border-radius);
-    cursor: var(--button-cursor);
     border-color: var(--button-bc);
-    opacity: var(--button-opacity);
 
     /* Buttons must all have a 1px solid border so
      * that if the shadow is taken away, the border
@@ -119,25 +68,23 @@
     justify-content: center;
     gap: var(--button-gap);
 
-    &[data-size="large"] {
+    &.large {
       --button-fs: var(--fs-3);
       --button-lh: var(--lh-3);
       --button-ls: var(--ls-3);
       --button-padding-h: var(--sp-4);
       --button-padding-v: var(--sp-3);
-      --button-transform: translate(-3px,-3px);
       --button-shadow-dir-depth: 4px;
       --button-shadow-dir-blur: 5px;
       --button-shadow-amb-spread: 5px;
     }
 
-    &[data-size="small"] {
+    &.small {
       --button-fs: var(--fs-1);
       --button-lh: var(--lh-1);
       --button-ls: var(--ls-1);
       --button-padding-h: var(--sp-2);
       --button-padding-v: var(--sp-1);
-      --button-transform: translate(-1px,-1px);
       --button-shadow-dir-depth: 1px;
       --button-shadow-dir-blur: 3px;
       --button-shadow-amb-depth: 0;
@@ -145,32 +92,30 @@
       --button-shadow-amb-spread: 0;
     }
 
-    &[data-variant='danger'] {
+    &.danger, &[type='reset']:not(.secondary, .info, .neutral, .primary) {
       --button-border-radius: var(--br-1);
       --button-bg-color: light-dark(var(--red-100),var(--red-800));
       --button-color: light-dark(var(--red-800),var(--red-100));
     }
-    &[data-variant='info'] {
-      --button-bg-color: light-dark(var(--indigo-100),var(--blue-800));
-      --button-color: light-dark(var(--indigo-800),var(--blue-100));
+    &.primary, &[type='submit']:not(.danger, .info, .neutral, .secondary) {
+      --button-bg-color: var(--bg-color-primary);
+      --button-color: var(--color-primary);
+      --button-border-radius: var(--br-4);
     }
-    &[data-variant='success'] {
-      --button-bg-color: light-dark(var(--green-100),var(--green-800));
-      --button-color: light-dark(var(--green-800),var(--green-100));
+    &.secondary {
+      --button-bg-color: var(--bg-color-secondary);
+      --button-color: var(--color-secondary);
     }
-    &[data-variant='warning'] {
-      --button-bg-color: light-dark(var(--amber-100),var(--amber-800));
-      --button-color: light-dark(var(--amber-800),var(--amber-100));
-    }
-    &:active {
+    &:not(:disabled):active {
       --button-box-shadow: none;
-      --button-transform: none;
       --button-cursor: grab;
       --button-bc: light-dark(
         oklch(from var(--gray-700) l c h / 45%),
         oklch(from var(--gray-300) l c h / 50%)
       );
       --button-opacity: 90%;
+      /* When active, the button should appear to be "pressed" into the floor */
+      transform: translate(2px,2px);
     }
 
     &:disabled {
@@ -179,6 +124,45 @@
       --button-cursor: not-allowed;
       --button-opacity: 70%;
       --button-color:  color-mix(in oklab, var(--button-color), white 30%);
+      --button-bc: light-dark(
+        oklch(from var(--gray-700) l c h / 45%),
+        oklch(from var(--gray-300) l c h / 50%)
+      );
+    }
+  }
+  input[type='file']::file-selector-button {
+    --button-padding-h: var(--sp-2);
+    --button-padding-v: var(--sp-1);
+    display: revert;
+  }
+  input[type='file'] {
+    &:not(:disabled):active::file-selector-button,
+    &:not(:read-only):active::file-selector-button {
+      --button-box-shadow: none;
+      --button-cursor: grab;
+      --button-bc: light-dark(
+        oklch(from var(--gray-700) l c h / 45%),
+        oklch(from var(--gray-300) l c h / 50%)
+      );
+      --button-opacity: 90%;
+      /* When active, the button should appear to be "pressed" into the floor */
+      transform: translate(2px,2px);
+    }
+    &:disabled::file-selector-button {
+      --button-box-shadow: none;
+      --button-transform: none;
+      --button-cursor: not-allowed;
+      --button-opacity: 70%;
+      --button-color:  color-mix(in oklab, var(--button-color), white 30%);
+      --button-bc: light-dark(
+        oklch(from var(--gray-700) l c h / 45%),
+        oklch(from var(--gray-300) l c h / 50%)
+      );
+    }
+    &[readonly]::file-selector-button {
+      --button-box-shadow: none;
+      --button-transform: none;
+      --button-cursor: not-allowed;
       --button-bc: light-dark(
         oklch(from var(--gray-700) l c h / 45%),
         oklch(from var(--gray-300) l c h / 50%)

@@ -10,6 +10,14 @@
    */
   --brand-base:  oklch(0.6 0.19 305);
 
+  /* A secondary brand color, if needed. By default, this is calculated
+   * as a compliment to the brand-base.
+   *
+   * @customization:recommended
+   */
+  --brand-secondary-base: oklch(from var(--brand-base) l c calc(h + 180));
+
+
   /** The percentage (as a number from 0-1) to apply to the --brand-base's chroma value
    * to determine the chroma of the neutral/gray.
    *

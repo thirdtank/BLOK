@@ -15,30 +15,57 @@
    * @customization:ok
    */
   --color-text:        light-dark( var(--gray-900), var(--gray-100) );
+
   /* The default color of the background
    * @customization:ok
    */
   --color-background:  light-dark( var(--gray-100), var(--gray-900) );
+
   /* The default color of links
    * @customization:ok
    */
   --color-link:        light-dark( var(--blue-700), var(--blue-300) );
+
   /* The default color of active links
    * @customization:ok
    */
   --color-link-active: light-dark( var(--red-700),  var(--red-300)  );
+
   /* The default color `<hr>`
    * @customization:ok
    */
   --color-hr:          currentcolor;
+
+  /* A color used whenever a primary color is needed for text, defaulting to the brand color.
+   * @customization:ok
+   */
+  --color-primary:     light-dark( var(--brand-800), var(--brand-200) );
+
+  /* A background color used whenever a primary color is needed for a background, defaulting to the brand color.
+   * @customization:ok
+   */
+  --bg-color-primary:     light-dark( var(--brand-100), var(--brand-900) );
+
+  /* A color used whenever a secondary color is needed for text, defaulting to the brand color.
+   * @customization:ok
+   */
+  --color-secondary:     light-dark( var(--brand-secondary-700), var(--brand-secondary-300) );
+
+  /* A background color used whenever a secondary color is needed for a background, defaulting to the brand color.
+   * @customization:ok
+   */
+  --bg-color-secondary:     light-dark( var(--brand-secondary-50), var(--brand-secondary-950) );
+
   /* The default border width of an `<hr>`
    * @customization:ok
    */
   --border-width-hr:   var(--size-1);
+
   /* The default horizontal padding inside table cells
    * @customization:ok
    */
   --ph-td:             var(--sp-2);
+
   /* The default veritical padding inside table cells
    * @customization:ok
    */

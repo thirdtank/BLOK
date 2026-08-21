@@ -1,4 +1,6 @@
 /*
  * UI Components designed to fit most normal needs.
  */
+@import "_properties.css";
 @import "buttons.css";
+@import "inputs.css";
