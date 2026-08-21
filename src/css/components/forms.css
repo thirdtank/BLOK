@@ -1,0 +1,18 @@
+/*
+ * Inputs
+ * @category:forms
+ */
+
+/* Normal inputs
+ * @group:forms
+ */
+/* Normal inputs
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+  label:has(input[type='checkbox'], input[type='radio']) {
+    --label-checkbox-gap: var(--sp-2);
+    display: flex;
+    align-items: center;
+    gap: var(--label-checkbox-gap);
+  }
+}

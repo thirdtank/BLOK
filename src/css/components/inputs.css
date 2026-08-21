@@ -9,39 +9,42 @@
 /* Normal inputs
  */
 @scope ([data-blok]) to ([data-blok-off]) {
-  input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='file']),
-  textarea,
-  input[type='file'] {
+  --input-box-shadow:
+    /* Main shadow that gives depth - sufficient for light mode */
+    inset 2px 2px 3px light-dark(var(--gray-500),var(--gray-900)),
+    /* A slight fake reflection on the bottom */
+    inset -1px -1px 1px 0 light-dark(transparent,oklch(from var(--gray-500) l c h / 50%)),
+    /* more depth that goes into the element, painting the bottom, to make it look less like a border */
+    inset 0 1px 2px 2px light-dark(rgb(0 0 0 / 2%),rgb(255 255 255 / 4%));
+  --input-bg-color: light-dark(
+    rgb(0 0 0 / 3%),
+    rgb(255 255 255 / 5%)
+  );
+  --input-br: var(--br-2);
+
+  input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio']),
+  textarea {
     border-style: solid;
     border-width: 1px;
     border-color: light-dark(
       rgb(0 0 0 / 15%),
       rgb(255 255 255 / 5%)
     );
-    background-color: light-dark(
-      rgb(0 0 0 / 3%),
-      rgb(255 255 255 / 5%)
-    );
-    border-radius: var(--br-2);
+    background-color: var(--input-bg-color);
+    border-radius: var(--input-br);
     padding: var(--sp-2);
   }
   input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='file']),
   textarea {
-    box-shadow:
-      /* Main shadow that gives depth - sufficient for light mode */
-      inset 2px 2px 3px light-dark(var(--gray-500),var(--gray-900)),
-      /* A slight fake reflection on the bottom */
-      inset -1px -1px 1px 0 light-dark(transparent,oklch(from var(--gray-500) l c h / 50%)),
-      /* more depth that goes into the element, painting the bottom, to make it look less like a border */
-      inset 0 1px 2px 2px light-dark(rgb(0 0 0 / 2%),rgb(255 255 255 / 4%));
+    box-shadow: var(--input-box-shadow);
 
     &:disabled {
-      cursor: not-allowed;
-      color: oklch(from currentcolor l c h / 30%);
-      background-color: light-dark(
+      --input-bg-color: light-dark(
         rgb(0 0 0 / 13%),
         rgb(255 255 255 / 10%)
       );
+      cursor: not-allowed;
+      color: oklch(from currentcolor l c h / 30%);
     }
     &:read-only {
       cursor: not-allowed;
@@ -52,12 +55,18 @@
       font-size: calc( ((1 / var(--fs-ratio)) * 100) * 1%);
       opacity: 1;
     }
+    &:user-invalid {
+      --input-br: var(--br-1);
+      --input-bg-color: var(--input-invalid-bg-color);
+      color: var(--input-invalid-color);
+    }
   }
-  label:has(input[type='checkbox'], input[type='radio']) {
-    --label-checkbox-gap: var(--sp-2);
-    display: flex;
-    align-items: center;
-    gap: var(--label-checkbox-gap);
+  input[type='file'] {
+    /* See buttons.css for how this element's button is styled */
+    box-shadow: var(--input-box-shadow);
+    &:disabled, &[readonly] {
+      box-shadow: none;
+    }
   }
   input[type='checkbox'], input[type='radio'] {
     appearance: none;
@@ -106,9 +115,6 @@
   }
   input[type='radio'] {
     border-radius: 100%;
-  }
-  input[type='file'] {
-    /* See buttons.css for how this element's button is styled */
   }
 }
 

@@ -128,28 +128,25 @@
     --button-padding-v: var(--sp-1);
     display: revert;
   }
-  input[type='file'] {
-    &:not(:disabled):active::file-selector-button,
-    &:not(:read-only):active::file-selector-button {
-      --button-box-shadow: none;
-      --button-cursor: grab;
-      --button-bc: var(--button-bc-active);
-      --button-opacity: 90%;
-      /* When active, the button should appear to be "pressed" into the floor */
-      transform: translate(2px,2px);
-    }
-    &:disabled::file-selector-button {
-      --button-box-shadow: none;
-      --button-cursor: not-allowed;
-      --button-opacity: 70%;
-      --button-color: color-mix(in oklab, var(--button-color), white 30%);
-      --button-bc: var(--button-bc-disabled);
-    }
-    &[readonly]::file-selector-button {
-      --button-box-shadow: none;
-      --button-cursor: not-allowed;
-      --button-bc: var(--button-bc-active);
-    }
+  input[type='file']:not(:disabled):active::file-selector-button {
+    --button-box-shadow: none;
+    --button-cursor: grab;
+    --button-bc: var(--button-bc-active);
+    --button-opacity: 90%;
+    /* When active, the button should appear to be "pressed" into the floor */
+    transform: translate(2px,2px);
+  }
+  input[type='file']:disabled::file-selector-button {
+    --button-box-shadow: none;
+    --button-cursor: not-allowed;
+    --button-opacity: 70%;
+    --button-color: color-mix(in oklab, var(--button-color), white 30%);
+    --button-bc: var(--button-bc-disabled);
+  }
+  input[type='file'][readonly]::file-selector-button {
+    --button-box-shadow: none;
+    --button-cursor: not-allowed;
+    --button-bc: var(--button-bc-active);
   }
 }
 
