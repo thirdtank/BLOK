@@ -125,8 +125,8 @@
       --button-opacity: 70%;
       --button-color:  color-mix(in oklab, var(--button-color), white 30%);
       --button-bc: light-dark(
-        oklch(from var(--gray-700) l c h / 45%),
-        oklch(from var(--gray-300) l c h / 50%)
+        rgb(0 0 0 / 20%),
+        rgb(255 255 255 / 20%)
       );
     }
   }
@@ -153,10 +153,13 @@
       --button-transform: none;
       --button-cursor: not-allowed;
       --button-opacity: 70%;
-      --button-color:  color-mix(in oklab, var(--button-color), white 30%);
+      --button-color: light-dark(
+        rgb(0 0 0 / 50%),
+        rgb(255 255 255 / 50%)
+      );
       --button-bc: light-dark(
         oklch(from var(--gray-700) l c h / 45%),
-        oklch(from var(--gray-300) l c h / 50%)
+        rgb(255 255 255 / 20%)
       );
     }
     &[readonly]::file-selector-button {

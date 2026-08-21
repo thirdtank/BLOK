@@ -150,7 +150,7 @@ sup {
   top: -0.5em;
 }
 
-/* Attempt to get form elements to use the font chosen on the page and not the sytstem
+/* Attempt to get form elements to use the font chosen on the page and not the system
  * font.  Further, removing margins that some browser may have set, so that behavior is consistent
  * and predictable before styling has been applied 
  */

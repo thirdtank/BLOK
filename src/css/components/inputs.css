@@ -30,6 +30,8 @@
     );
     border-radius: var(--br-2);
     padding: var(--sp-2);
+
+
     &:disabled {
       cursor: not-allowed;
       color: oklch(from currentcolor l c h / 30%);
@@ -41,6 +43,11 @@
     &:read-only {
       cursor: not-allowed;
       box-shadow: none;
+    }
+    &::placeholder {
+      color: oklch(from currentcolor l c h / 30%);
+      font-size: calc( ((1 / var(--fs-ratio)) * 100) * 1%);
+      opacity: 1;
     }
   }
   label:has(input[type='checkbox'], input[type='radio']) {
