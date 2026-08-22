@@ -21,8 +21,10 @@
     rgb(255 255 255 / 5%)
   );
   --input-br: var(--br-2);
+  --input-padding-h: var(--sp-2);
+  --input-padding-v: var(--sp-2);
 
-  input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio']),
+  input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='range']),
   textarea {
     border-style: solid;
     border-width: 1px;
@@ -32,9 +34,12 @@
     );
     background-color: var(--input-bg-color);
     border-radius: var(--input-br);
-    padding: var(--sp-2);
+    padding-left: var(--input-padding-h);
+    padding-right: var(--input-padding-h);
+    padding-top: var(--input-padding-v);
+    padding-bottom: var(--input-padding-v);
   }
-  input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='file']),
+  input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='file'], [type='color'], [type='range']),
   textarea {
     box-shadow: var(--input-box-shadow);
 
@@ -115,6 +120,26 @@
   }
   input[type='radio'] {
     border-radius: 100%;
+  }
+  input[type='color'] {
+    height: var(--size-4);
+    width: var(--size-4);
+    cursor: pointer;
+    box-shadow: var(--input-box-shadow);
+    &:disabled {
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+  }
+  input[type='search'] {
+    --input-br: 9999px;
+    --input-padding-h: var(--sp-3);
+  }
+  input[type='range'] {
+    accent-color: light-dark(
+      var(--brand-700),
+      var(--brand-300)
+    );
   }
 }
 
