@@ -1,12 +1,6 @@
-/*
- * Inputs
+/* Form layout helpers.  BLOK aligns checkboxes and radios next to their label text
+ * when they sit inside a `<label>`.
  * @category:forms
- */
-
-/* Normal inputs
- * @group:forms
- */
-/* Normal inputs
  */
 @scope ([data-blok]) to ([data-blok-off]) {
   label:has(input[type='checkbox'], input[type='radio']) {

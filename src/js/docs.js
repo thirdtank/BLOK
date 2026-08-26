@@ -5,7 +5,7 @@ import { Marked } from "marked"
 import postcss from "postcss"
 import ejs from "ejs"
 import { highlight, esc } from "./highlight.js"
-import { extractExamples, buildExamples, buildOverviews } from "./examples.js"
+import { extractExamples, buildExamples, buildLiteralExample, buildOverviews } from "./examples.js"
 
 
 const __filename = fileURLToPath(import.meta.url)
@@ -21,6 +21,7 @@ const layoutPath  = path.join(ejsDir, "layout.ejs")
 const docsTplPath = path.join(ejsDir, "docs.ejs")
 const referenceTplPath = path.join(ejsDir, "reference.ejs")
 const propertiesTplPath = path.join(ejsDir, "properties.ejs")
+const componentTplPath = path.join(ejsDir, "component.ejs")
 const referenceOverviewTplPath = path.join(ejsDir, "reference-overview.ejs")
 
 // Absolute hrefs for the two stylesheets every page references.
@@ -60,10 +61,13 @@ function slugify(text) {
     .replace(/^-+|-+$/g, "")
 }
 
-// Which @-rules each comment kind may use, and their allowed values.
+// Which @-rules each comment kind may use, and their allowed values.  A value
+// of `true` means the @-rule accepts any value that matches the rule grammar
+// (lowercase letters, digits, and dashes).
 const allowedDocRules = {
   file: {
     visibility: ["private"],
+    "property-group": true,
   },
   property: {
     customization: ["recommended", "ok", "discouraged", "disclosure"],
@@ -91,7 +95,9 @@ function normalizeComment(text) {
 }
 
 function parseDocRules(text, kind, node, filePath) {
-  const normalized = normalizeComment(text)
+  // Inline {@see:...} references are prose, not directives; remove them before
+  // tokenizing so they don't get mistaken for malformed @-rules.
+  const normalized = normalizeComment(text).replace(/\{@see:[^}]+\}/g, "")
   const allowed = allowedDocRules[kind]
   const rules = {}
   const ruleMatches = normalized.matchAll(/@\S+/g)
@@ -109,7 +115,7 @@ function parseDocRules(text, kind, node, filePath) {
       docsError(`uses @${key}, which is not allowed on ${kind} comments`, node, filePath)
     }
 
-    if (!allowed[key].includes(value)) {
+    if (allowed[key] !== true && !allowed[key].includes(value)) {
       docsError(`uses unsupported @${key}:${value}`, node, filePath)
     }
 
@@ -125,16 +131,9 @@ function parseDocRules(text, kind, node, filePath) {
 
 function cleanDoc(text) {
   return normalizeComment(text)
-    .replace(/@([a-z0-9-]+):([a-z0-9-]+)\s*/g, "")
+    // Strip standalone @-rule directives, but leave inline {@see:...} links alone.
+    .replace(/(?<!\{)@([a-z0-9-]+):([a-z0-9-]+)\s*/g, "")
     .trim()
-}
-
-function previousComment(nodes, targetNode) {
-  const index = nodes.indexOf(targetNode)
-  if (index < 1) return null
-
-  const previous = nodes[index - 1]
-  return previous?.type === "comment" ? previous : null
 }
 
 function formatDeclaration(node) {
@@ -174,58 +173,87 @@ function readLeadingComment(filePath, transform) {
   return firstNode?.type === "comment" ? transform(firstNode.text) : ""
 }
 
+// Like readLeadingComment, but return the first non-empty leading comment node
+// (or null) instead of its transformed text.
+function readLeadingCommentNode(filePath) {
+  if (!fs.existsSync(filePath)) return null
+
+  const content = fs.readFileSync(filePath, "utf8")
+  const ast = postcss.parse(content, { from: filePath })
+  const firstNode = ast.nodes.find((node) => node.type !== "comment" || cleanDoc(node.text) !== "")
+
+  return firstNode?.type === "comment" ? firstNode : null
+}
+
+// Collect every custom-property declaration in a list of PostCSS nodes,
+// regardless of the containing rule.  Comments applying to a declaration are
+// those immediately preceding it within the same block; a comment sitting just
+// before a nested rule is treated as a section comment and not propagated into
+// that rule's children.
+function collectProperties(nodes, filePath) {
+  const properties = []
+
+  const visit = (list) => {
+    let pendingComment = null
+
+    list.forEach((node) => {
+      if (node.type === "comment") {
+        pendingComment = node
+        return
+      }
+
+      if (node.type === "decl" && node.prop.startsWith("--")) {
+        const propertyRules = parseDocRules(pendingComment?.text ?? "", "property", pendingComment, filePath)
+
+        properties.push({
+          name: node.prop,
+          doc: cleanDoc(pendingComment?.text ?? ""),
+          definition: formatDeclaration(node),
+          customization: propertyRules.customization ?? null,
+          isColor: isColorValue(node.value),
+        })
+
+        pendingComment = null
+        return
+      }
+
+      if ((node.type === "rule" || node.type === "atrule") && Array.isArray(node.nodes)) {
+        // Drop any comment that preceded this rule and descend into its children.
+        visit(node.nodes)
+        pendingComment = null
+        return
+      }
+
+      pendingComment = null
+    })
+  }
+
+  visit(nodes)
+  return properties
+}
+
 function parsePropertiesFile(filePath) {
   const content = fs.readFileSync(filePath, "utf8")
   const ast = postcss.parse(content, { from: filePath })
-  const rootRules = []
 
-  ast.walkRules((rule) => {
-    if (rule.selector.trim() === ":root") {
-      rootRules.push(rule)
-    }
-  })
-
-  if (rootRules.length === 0) return null
-
-  if (rootRules.length > 1) {
-    docsError("must contain exactly one :root rule", rootRules[1], filePath)
-  }
-
-  const rootRule = rootRules[0]
-  const fileComment = previousComment(rootRule.parent.nodes, rootRule)
+  const fileComment = ast.nodes.find((node) => node.type === "comment" && cleanDoc(node.text) !== "") ?? null
   const fileRules = parseDocRules(fileComment?.text ?? "", "file", fileComment, filePath)
-  const properties = []
-  let propertyComment = null
-
-  rootRule.nodes.forEach((node) => {
-    if (node.type === "comment") {
-      propertyComment = node
-      return
-    }
-
-    if (node.type !== "decl" || !node.prop.startsWith("--")) {
-      propertyComment = null
-      return
-    }
-
-    const propertyRules = parseDocRules(propertyComment?.text ?? "", "property", propertyComment, filePath)
-
-    properties.push({
-      name: node.prop,
-      doc: cleanDoc(propertyComment?.text ?? ""),
-      definition: formatDeclaration(node),
-      customization: propertyRules.customization ?? null,
-      isColor: isColorValue(node.value),
-    })
-
-    propertyComment = null
-  })
 
   return {
     fileDoc: cleanDoc(fileComment?.text ?? ""),
     visibility: fileRules.visibility ?? null,
-    properties: properties,
+    groupName: fileRules["property-group"] ?? null,
+    properties: collectProperties(ast.nodes, filePath),
   }
+}
+
+// Return the @property-group name declared in a file's leading doc comment, or
+// null when the file does not declare one.
+function declaredPropertyGroupName(filePath) {
+  const comment = readLeadingCommentNode(filePath)
+  if (!comment) return null
+  const match = normalizeComment(comment.text).match(/@property-group:([a-z0-9-]+)/)
+  return match ? match[1] : null
 }
 
 function getPropertiesData(propertiesDir) {
@@ -250,6 +278,7 @@ function getPropertiesData(propertiesDir) {
         title: entry.name.charAt(0).toUpperCase() + entry.name.slice(1),
         pageDoc: readLeadingComment(path.join(fullPath, "index.css"), cleanDoc),
         subsections: subsections,
+        sourcePath: fullPath,
       })
     } else if (entry.name.endsWith(".css")) {
       const data = parsePropertiesFile(fullPath)
@@ -260,9 +289,53 @@ function getPropertiesData(propertiesDir) {
           title: id.charAt(0).toUpperCase() + id.slice(1),
           pageDoc: "",
           subsections: [{ fileName: entry.name, data }],
+          sourcePath: fullPath,
         })
       }
     }
+  })
+
+  return pages
+}
+
+// Discover property-group files outside base/properties/ (currently just
+// src/css/components/.css files that declare @property-group).  Files sharing a
+// group name become subsections of one page.  Public subsections come before
+// private ones.
+function getComponentPropertyPages(componentsDir) {
+  if (!fs.existsSync(componentsDir)) return []
+
+  const groups = new Map()
+
+  fs.readdirSync(componentsDir, { withFileTypes: true }).forEach((entry) => {
+    if (!entry.isFile() || !entry.name.endsWith(".css") || entry.name === "index.css") return
+
+    const fullPath = path.join(componentsDir, entry.name)
+    const groupName = declaredPropertyGroupName(fullPath)
+    if (!groupName) return
+
+    const data = parsePropertiesFile(fullPath)
+    if (!groups.has(groupName)) groups.set(groupName, [])
+    groups.get(groupName).push({ fileName: entry.name, data })
+  })
+
+  const pages = []
+
+  groups.forEach((subsections, groupName) => {
+    subsections.sort((a, b) => {
+      const aPrivate = a.data?.visibility === "private" ? 1 : 0
+      const bPrivate = b.data?.visibility === "private" ? 1 : 0
+      if (aPrivate !== bPrivate) return aPrivate - bPrivate
+      return a.fileName.localeCompare(b.fileName)
+    })
+
+    pages.push({
+      id: groupName,
+      title: humanize(groupName),
+      pageDoc: "",
+      subsections: subsections,
+      sourcePath: componentsDir,
+    })
   })
 
   return pages
@@ -272,38 +345,58 @@ function capitalize(word) {
   return word.slice(0,1).toUpperCase() + word.slice(1)
 }
 
+// Compute the stable heading ids for a properties page: the page title, then
+// each subsection title, then each property heading.  This runs the exact same
+// dedupe sequence used when rendering, so cross-reference anchors and rendered
+// ids always agree.
+function computePropertyPageHeadings(pageData) {
+  const headingSeen = {}
+  const multiple = pageData.subsections.length > 1
+  const pageId = uniqueHeadingId(pageData.title, headingSeen)
+
+  const sections = pageData.subsections.map((sub) => {
+    const name = path.basename(sub.fileName, ".css")
+    const sectionTitle = humanize(name)
+    const titleId = multiple ? uniqueHeadingId(sectionTitle, headingSeen) : null
+    const propertyIds = (sub.data?.properties ?? []).map((prop) => uniqueHeadingId(prop.name, headingSeen))
+
+    return { name, sectionTitle, titleId, propertyIds }
+  })
+
+  return { pageId, sections }
+}
+
 // Build a properties page as HTML via properties.ejs, plus its TOC. Doc-comment
 // prose stays Markdown; headings and CSS definitions are structural HTML.
-function renderPropertiesPage(pageData) {
-  const headingSeen = {}
+function renderPropertiesPage(pageData, references) {
+  const headings = computePropertyPageHeadings(pageData)
+  const multiple = pageData.subsections.length > 1
 
   const model = {
-    id: uniqueHeadingId(pageData.title, headingSeen),
+    id: headings.pageId,
     title: pageData.title,
-    pageDocHtml: renderMarkdownFragment(pageData.pageDoc),
+    pageDocHtml: renderMarkdownFragment(resolveInlineSee(pageData.pageDoc, references, null, pageData.sourcePath)),
     subsections: [],
   }
 
-  const multiple = pageData.subsections.length > 1
-
-  pageData.subsections.forEach((sub) => {
+  pageData.subsections.forEach((sub, index) => {
     const { data } = sub
     if (!data) return
 
-    const sectionTitle = humanize(sub.fileName.replace(".css", ""))
+    const section = headings.sections[index]
 
     model.subsections.push({
       showTitle: multiple,
-      titleId: multiple ? uniqueHeadingId(sectionTitle, headingSeen) : null,
-      title: sectionTitle,
+      titleId: section.titleId,
+      title: section.sectionTitle,
       private: data.visibility === "private",
-      fileDocHtml: renderMarkdownFragment(data.fileDoc),
-      properties: data.properties.map((prop) => ({
-        id: uniqueHeadingId(prop.name, headingSeen),
+      fileDocHtml: renderMarkdownFragment(resolveInlineSee(data.fileDoc, references, null, pageData.sourcePath)),
+      properties: data.properties.map((prop, propIndex) => ({
+        id: section.propertyIds[propIndex],
         name: prop.name,
         customization: prop.customization,
         isColor: prop.isColor,
-        docHtml: renderMarkdownFragment(prop.doc),
+        docHtml: renderMarkdownFragment(resolveInlineSee(prop.doc, references, null, pageData.sourcePath)),
         cssHtml: `<pre><code class="language-css">${highlight(prop.definition, "css")}</code></pre>`,
       })),
     })
@@ -319,7 +412,9 @@ function renderPropertiesPage(pageData) {
 
 function humanize(value) {
   return value
+    .replace(/^_+|_+$/g, "")
     .split("-")
+    .filter(Boolean)
     .map((word) => capitalize(word))
     .join(" ")
 }
@@ -413,7 +508,7 @@ function resolveExamples(ruleComment, section, pageComment) {
 }
 
 function inlineSeeMarkdown(ref, subref, references, node, filePath) {
-  if (["category", "group", "scale"].includes(ref)) {
+  if (["category", "group", "scale", "property-group", "property-scale"].includes(ref)) {
     const reference = references?.[ref]?.get(subref)
     if (!reference) {
       docsError(`references unknown @see:${ref}:${subref}`, node, filePath)
@@ -424,16 +519,25 @@ function inlineSeeMarkdown(ref, subref, references, node, filePath) {
   return `[${ref}](${subref})`
 }
 
-function referenceDocToMarkdown(comment, references, node, filePath) {
-  if (!comment) return ""
+// Replace every inline {@see:ref:subref} in a Markdown fragment with a link.
+function resolveInlineSee(markdown, references, node, filePath) {
+  if (!markdown) return ""
 
-  let doc = comment.doc.replace(/\{@see:([^:}]+):([^}]+)\}/g, (_match, ref, subref) => {
+  const result = markdown.replace(/\{@see:([^:}]+):([^}]+)\}/g, (_match, ref, subref) => {
     return inlineSeeMarkdown(ref, subref, references, node, filePath)
   })
 
-  if (doc.match(/\{@see:[^}]+\}/)) {
+  if (result.match(/\{@see:[^}]+\}/)) {
     docsError("has invalid inline @see reference", node, filePath)
   }
+
+  return result
+}
+
+function referenceDocToMarkdown(comment, references, node, filePath) {
+  if (!comment) return ""
+
+  let doc = resolveInlineSee(comment.doc, references, node, filePath)
 
   const seeRules = comment.rules.filter((rule) => rule.key === "see")
   if (seeRules.length > 0) {
@@ -589,7 +693,17 @@ function getReferenceData(rootDir) {
     fs.readdirSync(directoryPath, { withFileTypes: true }).forEach((entry) => {
       if (!entry.isFile() || !entry.name.endsWith(".css") || entry.name === "index.css") return
 
-      directory.pages.push(parseReferenceFile(path.join(directoryPath, entry.name), directory.name))
+      const fullPath = path.join(directoryPath, entry.name)
+
+      // Files declaring @property-group are Custom Properties pages, not
+      // reference pages; getComponentPropertyPages() picks them up.
+      if (declaredPropertyGroupName(fullPath)) return
+
+      const page = directory.name === "components"
+        ? parseComponentFile(fullPath)
+        : parseReferenceFile(fullPath, directory.name)
+
+      directory.pages.push(page)
     })
 
     directory.pages.sort((a, b) => a.category.title.localeCompare(b.category.title))
@@ -624,7 +738,8 @@ function buildReferenceIndex(directories) {
         href: referenceHref(page),
       })
 
-      page.sections.forEach((section) => {
+      const sections = page.sections ?? []
+      sections.forEach((section) => {
         if (references[section.kind].has(section.name)) {
           docsError(`defines duplicate @${section.kind}:${section.name}`, section.sourceNode, page.sourcePath)
         }
@@ -638,6 +753,34 @@ function buildReferenceIndex(directories) {
   })
 
   return references
+}
+
+// Build cross-reference maps for the Custom Properties pages: property groups
+// (a whole page of related properties) and property scales (a single subsection
+// within a page).  Both are targetable via @see:property-group:<name> and
+// @see:property-scale:<name>.
+function buildPropertyReferences(propPages) {
+  const groupMap = new Map()
+  const scaleMap = new Map()
+
+  propPages.forEach((page) => {
+    const href = `/docs/properties/${page.id}.html`
+
+    if (groupMap.has(page.id)) {
+      docsError(`defines duplicate property group "${page.id}"`, null, page.sourcePath)
+    }
+    groupMap.set(page.id, { title: page.title, href })
+
+    const headings = computePropertyPageHeadings(page)
+    headings.sections.forEach((section) => {
+      scaleMap.set(section.name, {
+        title: section.sectionTitle,
+        href: section.titleId ? `${href}#${section.titleId}` : href,
+      })
+    })
+  })
+
+  return { "property-group": groupMap, "property-scale": scaleMap }
 }
 
 // The heading tokens for a rule: [".ba"] or [".x", ".y"], or the raw selector
@@ -687,11 +830,68 @@ function buildRuleModel(entry, references, filePath, headingSeen) {
   }
 }
 
+// Parse a component file (src/css/components/*.css, excluding property-group
+// files).  Components are documented free-form: the top @category comment is
+// the page prose (Markdown, with @example previews).  Per-class CSS listings
+// don't apply here, so only the prose and previews are rendered.
+function parseComponentFile(filePath) {
+  const content = fs.readFileSync(filePath, "utf8")
+  const ast = postcss.parse(content, { from: filePath })
+
+  const firstNode = ast.nodes.find((node) => node.type !== "comment" || normalizeComment(node.text) !== "")
+  if (firstNode?.type !== "comment") {
+    docsError("must start with a documentation comment", firstNode, filePath)
+  }
+
+  const pageComment = parseReferenceComment(firstNode, filePath)
+  const categoryRules = pageComment.rules.filter((rule) => rule.key === "category")
+  if (categoryRules.length !== 1) {
+    docsError("must define exactly one @category rule in its top-level comment", firstNode, filePath)
+  }
+  if (pageComment.overviews.length > 0) {
+    docsError("uses @overview outside of a @group/@scale comment", firstNode, filePath)
+  }
+  if (pageComment.omit) {
+    docsError("uses @omit on the top-level comment (it only applies to a rule)", firstNode, filePath)
+  }
+
+  return {
+    kind: "component",
+    directory: "components",
+    sourcePath: filePath,
+    fileName: path.basename(filePath),
+    basename: path.basename(filePath, ".css"),
+    category: categoryRules[0],
+    pageComment: pageComment,
+  }
+}
+
+// Build a component page as HTML via component.ejs, plus its TOC.  Page prose
+// stays Markdown; @example blocks render as literal previews.
+function renderComponentPage(page, references) {
+  const doc = referenceDocToMarkdown(page.pageComment, references, null, page.sourcePath)
+  const renderedDoc = renderMarkdown(doc)
+
+  const model = {
+    id: uniqueHeadingId(page.category.title, {}),
+    title: page.category.title,
+    docHtml: renderedDoc.html,
+    examples: page.pageComment.examples.map((example) => buildLiteralExample(example, page.sourcePath)),
+  }
+
+  const html = ejs.render(fs.readFileSync(componentTplPath, "utf8"), model, { filename: componentTplPath })
+
+  return { html: html, toc: renderedDoc.toc }
+}
+
 // Build a reference page as HTML via reference.ejs (+ _rule.ejs), plus its TOC.
 // Doc-comment prose stays Markdown; headings, CSS and examples are structural.
 function renderReferencePage(page, references) {
-  const headingSeen = {}
+  if (page.kind === "component") {
+    return renderComponentPage(page, references)
+  }
 
+  const headingSeen = {}
 
   const model = {
     id: uniqueHeadingId(page.category.title, headingSeen),
@@ -925,7 +1125,7 @@ function generate() {
   const nav = loadNav()
 
   // Generate Custom Properties and CSS reference nav sections.
-  const propPages = getPropertiesData(propsDir)
+  const propPages = getPropertiesData(propsDir).concat(getComponentPropertyPages(path.join(cssDir, "components")))
   const propOverviewDoc = readLeadingComment(path.join(propsDir, "index.css"), cleanDoc)
   const propLinks = propPages.map((page) => ({
     text: page.title,
@@ -933,6 +1133,7 @@ function generate() {
   }))
   const referenceDirectories = getReferenceData(cssDir)
   const references = buildReferenceIndex(referenceDirectories)
+  Object.assign(references, buildPropertyReferences(propPages))
   const referenceSections = referenceDirectories.map((directory) => ({
     heading: directory.title,
     links: [
@@ -952,7 +1153,7 @@ function generate() {
   // Process properties pages as if they were markdown files in siteDir.
   propPages.forEach((page) => {
     const relative = `docs/properties/${page.id}.md`
-    const rendered = renderPropertiesPage(page)
+    const rendered = renderPropertiesPage(page, references)
     const template = isDocsPage(relative) ? docsTpl : layout
 
     writeDocPage({

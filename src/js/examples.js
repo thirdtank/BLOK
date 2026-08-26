@@ -90,7 +90,11 @@ export function extractExamples(rawText, location = "") {
       body: body.join("\n").replace(/^\n+|\n+$/g, ""),
     }
 
-    ;(tag === "overview" ? overviews : examples).push(block)
+    if (tag === "overview") {
+      overviews.push(block)
+    } else {
+      examples.push(block)
+    }
 
     i = close + 1
   }
@@ -166,6 +170,21 @@ function buildExample(example, className, location) {
 // Build every example for one rule, expanding `{class}` with the rule's class.
 export function buildExamples(examples, className, location = "") {
   return examples.map((example) => buildExample(example, className, location))
+}
+
+// Build one example that is already literal markup (no `{class}` placeholder
+// expansion).  Used by free-form component pages where examples are complete
+// HTML snippets rather than per-class templates.
+export function buildLiteralExample(example, location = "") {
+  const lesson = example.body.trim()
+  const layout = renderLayout(example.layout, example.setup, lesson, location)
+  const heightAttr = example.height ? ` height="${example.height}"` : ""
+  const code = highlight(lesson, example.lang)
+
+  return {
+    previewHtml: `<blok-docs-rule-preview-container${heightAttr}>\n${layout}\n</blok-docs-rule-preview-container>`,
+    codeHtml: `<pre><code class="language-${example.lang}">${code}</code></pre>`,
+  }
 }
 
 // Group class names into runs that share the same base (everything before the

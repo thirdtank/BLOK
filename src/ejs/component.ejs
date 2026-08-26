@@ -1,0 +1,8 @@
+<h1 id="<%= id %>"><%= title %></h1>
+<%- docHtml %>
+<% examples.forEach((example) => { %>
+  <div class="component-example">
+    <%- example.previewHtml %>
+    <%- example.codeHtml %>
+  </div>
+<% }) %>

@@ -1,0 +1,108 @@
+/* Internal values used to construct the look and feel of buttons, primarily
+ * the 3D drop shadow.  These are private implementation details: they exist so
+ * the same values can be reused across component rules, and you should not
+ * override them directly.  Prefer the public properties in
+ * {@see:property-group:components} (and the semantic colors those reference).
+ * @property-group:components
+ * @visibility:private
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+  /* To make a convincing drop-shadow in dark mode,
+   * the shadow is somewhat complex:
+   *
+   * 1 - a directional shadow that, in light mode, would be sufficient on its own
+   * 2 - an ambient light upon which the shadow is cast, only useful for dark mode
+   * 3 - a shadow to act like a highlight coming from a light above, again only needed in dark mode
+   * @customization:discouraged
+   */
+  --button-shadow-dir-color: light-dark(
+    oklch(from var(--gray-900) l c h / 60%),
+    oklch(from var(--gray-950) l c h / 70%)
+  );
+
+  /* Depth of the general shadow for buttons.
+   * @customization:discouraged
+   */
+  --button-shadow-dir-depth: 2px;
+
+  /* Blur radius of the general shadow for buttons.
+   * @customization:discouraged
+   */
+  --button-shadow-dir-blur: 6px;
+
+  /* Color of the ambient shadow, mostly useful for dark mode.
+   * @customization:discouraged
+   */
+  --button-shadow-amb-color: light-dark(
+    oklch(from var(--gray-100) l c h / 50%),
+    oklch(from var(--gray-800) l c h / 65%)
+  );
+
+  /* Depth of the ambient shadow.
+   * @customization:discouraged
+   */
+  --button-shadow-amb-depth: 8px;
+
+  /* Blur radius of the ambient shadow.
+   * @customization:discouraged
+   */
+  --button-shadow-amb-blur: 24px;
+
+  /* Spread radius of the ambient shadow.
+   * @customization:discouraged
+   */
+  --button-shadow-amb-spread: 3px;
+
+  /* Color of the shadow used as the "highlight" for dark mode. This is based on the brand color.
+   * @customization:discouraged
+   */
+  --button-shadow-hl-color: light-dark(
+    oklch(from var(--brand-100) l c h / 15%),
+    oklch(from var(--brand-100) l c h / 25%)
+  );
+
+  /* Box shadow to use for buttons. This is comprised of the other `--button-` properties, however
+   * these only exist to allow internal re-use and customization.
+   * @customization:discouraged
+   */
+  --button-box-shadow:
+    /* Directional shadow - would be sufficient for light mode */
+    var(--button-shadow-dir-depth)   /* offset X */
+    var(--button-shadow-dir-depth)   /* offset Y */
+    var(--button-shadow-dir-blur)    /* blur radius */
+    0                                /* spread radius */
+    var(--button-shadow-dir-color),  /* shadow color */
+
+    /* Ambient shadow - needed for dark mode to slightly lighten the background */
+    var(--button-shadow-amb-depth)   /* offset X */
+    var(--button-shadow-amb-depth)   /* offset Y */
+    var(--button-shadow-amb-blur)    /* blur radius */
+    var(--button-shadow-amb-spread)  /* spread radius */
+    var(--button-shadow-amb-color),  /* shadow color */
+
+    /* Highlight shadow - fakes a light shining on the button - needed for dark mode */
+    inset
+    1px                              /* offset X */
+    1px                              /* offset Y */
+    0                                /* blur radius */
+    0                                /* spread radius */
+    var(--button-shadow-hl-color);   /* shadow color */
+
+  /* Border colors for the pressed (active) button states.
+   * Shared so the same value isn't repeated across component rules.
+   * @customization:discouraged
+   */
+  --button-bc-active: light-dark(
+    oklch(from var(--gray-700) l c h / 45%),
+    oklch(from var(--gray-300) l c h / 50%)
+  );
+  /* Border colors for the disabled button states.
+   * Shared so the same value isn't repeated across component rules.
+   * @customization:discouraged
+   */
+  --button-bc-disabled: light-dark(
+    rgb(0 0 0 / 20%),
+    rgb(255 255 255 / 20%)
+  );
+
+}

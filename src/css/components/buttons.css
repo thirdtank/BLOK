@@ -1,23 +1,32 @@
 /*
- * Buttons
+ * Buttons. BLOK will only style `<button>`, `<input type="submit">`, `<input type="reset">`, and the
+ * button of an `<input type="file">`.  Styling a link as a button is not recommended and BLOK makes no
+ * affordance for doing that. Buttons are not for navigation, but for submitting information from the
+ * visitor to the website.
+ *
+ *
+ * ## Basic Buttons
+ *
+ * Inside `data-blok`, any `<button>` will be styled by BLOK.
+ * Button appearance is driven by custom properties: the `primary` and `secondary` purposes use the
+ * {@see:property-group:semantic} colors, and the internal shadow and state values live in
+ * {@see:property-group:components}.
  * @category:buttons
- */
-
-/* Normal buttons
- * @group:buttons
- */
-[data-dark] {
-  color-scheme: dark;
-  background-color: var(--gray-900);
-  color: var(--gray-100);
-}
-/* normasdfasdf */
-[data-light] {
-  color-scheme: light;
-  background-color: var(--gray-100);
-  color: var(--gray-900);
-}
-/* Normal buttons
+ *
+ * @example:layout=component-box
+ * ```html
+ * <div data-blok>
+ *   <button>Click Me</button>
+ * </div>
+ * ```
+ *
+ * @example:layout=component-box
+ * ```html
+ * <div data-blok>
+ *   <button disabled>Click Me</button>
+ * </div>
+ * ```
+ *
  */
 @scope ([data-blok]) to ([data-blok-off]) {
   button, input[type='reset'], input[type='submit'], input[type='file']::file-selector-button {

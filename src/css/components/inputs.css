@@ -1,13 +1,10 @@
 /*
- * Inputs
+ * Inputs and form fields.  BLOK provides styling for all standard input controls.  In some cases, BLOK
+ * provides no particular styling as the defaults are often sufficient.
+ *
  * @category:inputs
  */
 
-/* Normal inputs
- * @group:inputs
- */
-/* Normal inputs
- */
 @scope ([data-blok]) to ([data-blok-off]) {
   --input-box-shadow:
     /* Main shadow that gives depth - sufficient for light mode */

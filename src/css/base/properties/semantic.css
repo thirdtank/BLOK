@@ -1,4 +1,6 @@
-/* Semantic values that allow mapping from the raw values. */
+/* Semantic values that allow mapping from the raw values. 
+ * @property-group:semantic
+ */
 :root {
 
   /* Font used for body text, basically anything that's not an h1-h6, code, kbd, samp, pre.

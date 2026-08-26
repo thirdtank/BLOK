@@ -12,6 +12,11 @@
 * No semi-colons unless needed
 * Use import and export over require
 * no async/await, use promises
+* Prefer `if`/`else` statements for control flow. Avoid clever one-liners such as
+  `expr ? a : b` used for side effects.
+* Never use a leading semicolon (`;(...)`, `;[...]`, `` ;`...` ``) to guard against
+  automatic semicolon insertion. If the previous statement wasn't terminated,
+  fix the previous statement instead (or restructure the code).
 
 ## CSS for the docs site (`src/site/*.css`)
 

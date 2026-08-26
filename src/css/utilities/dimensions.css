@@ -1,5 +1,5 @@
 /* Dimensions, namely width and height. These are all using an 8-step scale with 1 being
- * the smallest width and 8 the largest.  These scales use the {@see:property-scale:widths-heights} scale, which, by default, is
+ * the smallest width and 8 the largest.  These scales use the {@see:property-scale:sizes} scale, which, by default, is
  * double the respective value from {@see:property-scale:spacing}.  This should result in harmonious designs that align on a
  * grid.
  *
