@@ -32,33 +32,36 @@ function parseParams(rest, location) {
   return params
 }
 
-// Pull every `@example` and `@overview` block out of a raw comment. Returns the
-// parsed blocks (split by kind) plus the comment text with those blocks removed
-// (so the normal doc/@-rule parser never sees them).
+// Pull every `@example` and `@overview` block out of a raw comment, preserving
+// the source order of the blocks and the Markdown between them.  Each returned
+// segment is either a Markdown run or an example/overview block.
 //
 // `@example` renders once per rule (with `{class}` expanded to that class).
 // `@overview` is declared on a @group/@scale comment and renders once for the
 // whole section, repeating its body for every member class.
-export function extractExamples(rawText, location = "") {
+export function extractOrdered(rawText, location = "") {
   const lines = (rawText ?? "").split("\n").map(stripCommentFraming)
-  const examples = []
-  const overviews = []
-  const kept = []
+  const segments = []
+  let markdown = []
   let i = 0
+
+  const flushMarkdown = () => {
+    if (markdown.length > 0) {
+      segments.push({ kind: "markdown", text: markdown.join("\n") })
+      markdown = []
+    }
+  }
 
   while (i < lines.length) {
     const match = lines[i].trim().match(/^@(example|overview)\b(.*)$/)
     if (!match) {
-      kept.push(lines[i])
+      markdown.push(lines[i])
       i += 1
       continue
     }
 
     const tag = match[1]
     const params = parseParams(match[2], location)
-    if (!params.layout) {
-      throw new Error(`${location} @${tag} requires a layout, e.g. @${tag}:layout=box`)
-    }
 
     // Find the opening fence, skipping any blank lines after the tag.
     let open = i + 1
@@ -90,14 +93,34 @@ export function extractExamples(rawText, location = "") {
       body: body.join("\n").replace(/^\n+|\n+$/g, ""),
     }
 
-    if (tag === "overview") {
-      overviews.push(block)
-    } else {
-      examples.push(block)
-    }
+    flushMarkdown()
+    segments.push({ kind: tag, block })
 
     i = close + 1
   }
+
+  flushMarkdown()
+  return segments
+}
+
+// The block/kind split used by the reference parser (which attaches examples to
+// rules rather than rendering them in place).  Built from extractOrdered so the
+// two stay in sync.
+export function extractExamples(rawText, location = "") {
+  const segments = extractOrdered(rawText, location)
+  const examples = []
+  const overviews = []
+  const kept = []
+
+  segments.forEach((segment) => {
+    if (segment.kind === "example") {
+      examples.push(segment.block)
+    } else if (segment.kind === "overview") {
+      overviews.push(segment.block)
+    } else {
+      kept.push(segment.text)
+    }
+  })
 
   return { examples: examples, overviews: overviews, text: kept.join("\n").trim() }
 }
@@ -106,6 +129,10 @@ export function extractExamples(rawText, location = "") {
 // `layout` and (optional) `setup` become attributes that preview.css targets via
 // attribute selectors, so there are no per-layout template files to maintain.
 function renderLayout(layout, setup, slot, location) {
+  if (!layout) {
+    throw new Error(`${location} requires a layout`)
+  }
+
   if (!/^[a-z0-9-]+$/.test(layout)) {
     throw new Error(`${location} has malformed @example layout "${layout}"`)
   }
@@ -172,18 +199,16 @@ export function buildExamples(examples, className, location = "") {
   return examples.map((example) => buildExample(example, className, location))
 }
 
-// Build one example that is already literal markup (no `{class}` placeholder
-// expansion).  Used by free-form component pages where examples are complete
-// HTML snippets rather than per-class templates.
-export function buildLiteralExample(example, location = "") {
+// Prepare a component example for rendering: its literal markup plus highlighted
+// source.  The surrounding HTML lives in `component-example.ejs`, so this stays
+// markup-free like the rest of the docs generation.
+export function buildComponentExample(example) {
   const lesson = example.body.trim()
-  const layout = renderLayout(example.layout, example.setup, lesson, location)
-  const heightAttr = example.height ? ` height="${example.height}"` : ""
-  const code = highlight(lesson, example.lang)
 
   return {
-    previewHtml: `<blok-docs-rule-preview-container${heightAttr}>\n${layout}\n</blok-docs-rule-preview-container>`,
-    codeHtml: `<pre><code class="language-${example.lang}">${code}</code></pre>`,
+    lesson: lesson,
+    lang: example.lang,
+    codeHtml: highlight(lesson, example.lang),
   }
 }
 

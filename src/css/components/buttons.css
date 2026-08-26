@@ -4,40 +4,125 @@
  * affordance for doing that. Buttons are not for navigation, but for submitting information from the
  * visitor to the website.
  *
+ * @category:buttons
  *
  * ## Basic Buttons
  *
- * Inside `data-blok`, any `<button>` will be styled by BLOK.
- * Button appearance is driven by custom properties: the `primary` and `secondary` purposes use the
- * {@see:property-group:semantic} colors, and the internal shadow and state values live in
- * {@see:property-group:components}.
- * @category:buttons
+ * Inside `data-blok`, any `<button>` will be styled by BLOK.  It will be given styles for normal,
+ * active, and disabled states.
  *
- * @example:layout=component-box
+ * @example
  * ```html
- * <div data-blok>
+ * <div class="flex gap-2">
  *   <button>Click Me</button>
+ *   <button disabled>I'm Disabled</button>
  * </div>
  * ```
  *
- * @example:layout=component-box
+ * ## Button Sizes
+ *
+ * Buttons come in three sizes: normal, small, and large.  Small and large are triggered by the class
+ * `small` or `large`, respectively.
+ *
+ * @example
  * ```html
- * <div data-blok>
- *   <button disabled>Click Me</button>
+ * <div class="flex items-baseline gap-2">
+ *   <button class="small">Small</button>
+ *   <button>Normal</button>
+ *   <button class="large">Large</button>
  * </div>
  * ```
  *
+ * ## Button Purpose
+ *
+ * Buttons can have one of four purposes:
+ *
+ * * Neutral (default)
+ * * Primary, based on `--color-primary`/`--bg-color-primary`, triggered by the class `primary`.
+ * * Secondary, based on `--color-secondary`/`--bg-color-primary`, triggered by the class `secondary`.
+ * * Danger, based on the reds from the palette, triggered by the class `danger`.
+ *
+ * @example
+ * ```html
+ * <div class="flex items-baseline gap-2">
+ *   <button>Neutral</button>
+ *   <button class="primary">Primary</button>
+ *   <button class="secondary">Secondary</button>
+ *   <button class="danger">Danger</button>
+ * </div>
+ * <div class="flex items-baseline gap-2 mt-2">
+ *   <button disabled>Neutral</button>
+ *   <button disabled class="primary">Primary</button>
+ *   <button disabled class="secondary">Secondary</button>
+ *   <button disabled class="danger">Danger</button>
+ * </div>
+ * ```
+ *
+ * By default, the `<input type="submit">` inside a form will be styled as primary, and an `<input
+ * type="reset">` will be styled as danger.
+ *
+ * @example
+ * ```html
+ * <form class="flex items-center align-end gap-3">
+ *   <input type="search">
+ *   <input type="reset">
+ *   <input type="submit">
+ * </form>
+ * ```
+ *
+ * ## Combinations
+ *
+ * Attributes can be combined.
+ *
+ * @example
+ * ```html
+ * <div class="flex items-baseline gap-2">
+ *   <button class="small primary">Small, Primary</button>
+ *   <button class="large danger">Large, Danger</button>
+ * </div>
+ * ```
+ *
+ * ## Customization
+ *
+ * Buttons can be customized with utility classes or CSS.
+ *
+ * ### Utility Classes
+ *
+ * Add them to `class=` as per usual, and they should override the component properties.
+ *
+ *
+ * @example
+ * ```html
+ * <div class="flex flex-column gap-3 align-start items-start">
+ *   <button class="danger br-pill">Danger, not pointy</button>
+ *   <button class="bg-blue-400 blue-800">Blue Buttton</button>
+ * </div>
+ * ```
+ *
+ * ### Using CSS
+ *
+ * To use CSS, override the button-specific properties (as documented in 
+ * {@see:property-group:components-buttons}). Notice that the active and disabled
+ * states derive from the custom properties so you do not have to style those states if you don't want
+ * to.
+ *
+ * @example
+ * ```html
+ * <style>
+ *   .success-button {
+ *     --button-color: light-dark(var(--green-100), var(--green-700));
+ *     --button-bg-color: light-dark(var(--green-700), var(--green-100));
+ *   }
+ * </style>
+ * <div class="flex flex-column gap-3 align-start items-start">
+ *   <button class="success-button">Success!</button>
+ *   <button class="success-button" disabled>Success Disabled</button>
+ * </div>
+ * ```
  */
 @scope ([data-blok]) to ([data-blok-off]) {
   button, input[type='reset'], input[type='submit'], input[type='file']::file-selector-button {
 
-    --button-bg-color: light-dark(var(--gray-50),var(--gray-950));
-    --button-color: light-dark(var(--gray-950),var(--gray-50));
-
-    /* To aid in the 3d effect, buttons are translated to the upper left and,
-     * when pressed (or disabled), go "into" the floor by translating back to 0
-     */
-    --button-border-radius: var(--br-3);
     --button-padding-h: var(--sp-3);
     --button-padding-v: var(--sp-2);
     --button-fs: var(--fs-2);
@@ -128,7 +213,7 @@
       --button-box-shadow: none;
       --button-cursor: not-allowed;
       --button-opacity: 70%;
-      --button-color:  color-mix(in oklab, var(--button-color), white 30%);
+      --button-color: light-dark(var(--gray-700),var(--gray-400));
       --button-bc: var(--button-bc-disabled);
     }
   }

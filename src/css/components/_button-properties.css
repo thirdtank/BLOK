@@ -3,10 +3,30 @@
  * the same values can be reused across component rules, and you should not
  * override them directly.  Prefer the public properties in
  * {@see:property-group:components} (and the semantic colors those reference).
- * @property-group:components
- * @visibility:private
+ * @property-group:components-buttons
  */
 @scope ([data-blok]) to ([data-blok-off]) {
+  /* Background color of a button. The value set here controls the default/neutral
+   * value, but the real reason to set this is if you want to create your own button style.
+   * Rather than set `background-color:`, you can set `--button-bg-color`.
+   * @customization:ok
+   */
+  --button-bg-color: light-dark(var(--gray-50),var(--gray-950));
+
+  /* Color of a button. The value set here controls the default/neutral
+   * value, but the real reason to set this is if you want to create your own button style.
+   * Rather than set `color:`, you can set `--button-bg-color`.
+   * @customization:ok
+   */
+  --button-color: light-dark(var(--gray-950),var(--gray-50));
+
+  /* Border radius of a button. The value set here controls the default/neutral
+   * value, but the real reason to set this is if you want to create your own button style.
+   * Rather than set `border-radius:`, you can set `--button-border-radius`.
+   * @customization:ok
+   */
+  --button-border-radius: var(--br-3);
+
   /* To make a convincing drop-shadow in dark mode,
    * the shadow is somewhat complex:
    *
@@ -19,6 +39,7 @@
     oklch(from var(--gray-900) l c h / 60%),
     oklch(from var(--gray-950) l c h / 70%)
   );
+
 
   /* Depth of the general shadow for buttons.
    * @customization:discouraged

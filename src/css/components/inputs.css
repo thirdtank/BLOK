@@ -3,8 +3,165 @@
  * provides no particular styling as the defaults are often sufficient.
  *
  * @category:inputs
+ *
+ * ## Text Fields
+ *
+ * Text fields have a sunken look:
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <input type="text" name="name" id="name"
+ *          placeholder="e.g. Pat">
+ *   <label for="name" class="mb-3">Name</label>
+ *
+ *   <input type="search" name="search" id="search"
+ *          placeholder="e.g. Brutalist Architecture">
+ *   <label for="search" class="mb-3">Search</label>
+ *
+ *   <input type="password" name="password" id="password">
+ *   <label for="password" class="mb-3">Password</label>
+ *
+ *   <input type="number" name="number" id="number">
+ *   <label for="number" class="mb-3">Number</label>
+ *
+ *   <textarea name="textarea" id="textarea" rows="5">
+ *   </textarea>
+ *   <label for="textarea" class="mb-3">Textarea</label>
+ * </form>
+ * ```
+ *
+ * Disabled and readonly states are also styled:
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <input type="text" name="name" id="name" disabled
+ *          value="Disabled Text">
+ *   <label for="name" class="mb-3">Name</label>
+ *
+ *   <input type="text" name2="name2" id="name2" readonly
+ *          value="Read-Only Text">
+ *   <label for="name2" class="mb-3">Name</label>
+ * </form>
+ * ```
+ *
+ * Error states are styled, for `user-invalid` only (the field below requires 3 character - edit it to
+ * reveal the state).
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <input type="text" name="name" id="name" minlength="3">
+ *   <label for="name" class="mb-3">Name (at least 3 characters)</label>
+ * </form>
+ * ```
+ *
+ *
+ * ## Checkboxes
+ *
+ * Checkboxes use the brand color and can be disabled as well.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <label>
+ *     <input type="checkbox">Enabled Checkbox</input>
+ *   </label>
+ *   <label>
+ *     <input type="checkbox" checked>Checked Checkbox</input>
+ *   </label>
+ *   <label>
+ *     <input type="checkbox" disabled>Disabled Checkbox</input>
+ *   </label>
+ *   <label>
+ *     <input type="checkbox" checked disabled>Checked, Disabled Checkbox</input>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * ## Radio Buttons
+ *
+ * Radio buttons use the brand color and can be disabled as well.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <label>
+ *     <input type="radio" name="radio">Enabled Radio Button</input>
+ *   </label>
+ *   <label>
+ *     <input type="radio" checked name="radio">Checked Radio Button</input>
+ *   </label>
+ *   <label>
+ *     <input type="radio" name="radio">Another Radio Button</input>
+ *   </label>
+ *   <hr>
+ *   <label>
+ *     <input type="radio" name="radio2" disabled>Disabled Radio Button</input>
+ *   </label>
+ *   <label>
+ *     <input type="radio" name="radio2" checked disabled>Checked, Disabled Radio Button</input>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * ## File Uploads
+ *
+ * File uploads have a button styled like other buttons.
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <input type="file" name="file" id="file">
+ *   <label for="file">
+ *   Upload
+ *   </label>
+ *
+ *   <input type="file" name="file-disabled" id="file-disabled" disabled>
+ *   <label for="file-disabled">
+ *   Upload (disabled)
+ *   </label>
+ * </form>
+ * ```
+ *
+ * ## Color
+ *
+ * Color inputs use the system UI for the most part.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <input type="color" name="color" id="color">
+ *   <label for="color">
+ *   Color
+ *   </label>
+ *
+ *   <input type="color" name="color-disabled" id="color-disabled" disabled>
+ *   <label for="color-disabled">
+ *   Color (disabled)
+ *   </label>
+ * </form>
+ * ```
+ *
+ * ## Range
+ *
+ * Range has no additional styling from BLOK.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <input type="range" name="range" id="range">
+ *   <label for="range">
+ *   Range
+ *   </label>
+ *
+ *   <input type="range" name="range-disabled" id="range-disabled" disabled>
+ *   <label for="range-disabled">
+ *   Range (disabled)
+ *   </label>
+ * </form>
+ * ```
  */
-
 @scope ([data-blok]) to ([data-blok-off]) {
   --input-box-shadow:
     /* Main shadow that gives depth - sufficient for light mode */
@@ -80,6 +237,7 @@
     border-color: transparent;
     border-style: solid;
     border-width: 1px;
+    cursor: pointer;
 
     &:disabled {
       box-shadow: none;
@@ -87,6 +245,7 @@
         oklch(from var(--gray-300) l c h / 45%),
         oklch(from var(--gray-700) l c h / 50%)
       );
+      cursor: not-allowed;
     }
     &:checked {
       box-shadow: none;
@@ -133,10 +292,14 @@
     --input-padding-h: var(--sp-3);
   }
   input[type='range'] {
+    cursor: pointer;
     accent-color: light-dark(
       var(--brand-700),
       var(--brand-300)
     );
+    &:disabled {
+      cursor: not-allowed;
+    }
   }
 }
 

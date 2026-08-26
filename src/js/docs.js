@@ -5,7 +5,7 @@ import { Marked } from "marked"
 import postcss from "postcss"
 import ejs from "ejs"
 import { highlight, esc } from "./highlight.js"
-import { extractExamples, buildExamples, buildLiteralExample, buildOverviews } from "./examples.js"
+import { extractExamples, extractOrdered, buildExamples, buildComponentExample, buildOverviews } from "./examples.js"
 
 
 const __filename = fileURLToPath(import.meta.url)
@@ -22,6 +22,7 @@ const docsTplPath = path.join(ejsDir, "docs.ejs")
 const referenceTplPath = path.join(ejsDir, "reference.ejs")
 const propertiesTplPath = path.join(ejsDir, "properties.ejs")
 const componentTplPath = path.join(ejsDir, "component.ejs")
+const componentExampleTplPath = path.join(ejsDir, "component-example.ejs")
 const referenceOverviewTplPath = path.join(ejsDir, "reference-overview.ejs")
 
 // Absolute hrefs for the two stylesheets every page references.
@@ -830,10 +831,47 @@ function buildRuleModel(entry, references, filePath, headingSeen) {
   }
 }
 
+// Parse a component file's top comment, preserving source order of Markdown
+// prose and @example/@overview blocks so previews render in place.  @-rule
+// directives (@category, @see, @omit) are stripped from the Markdown and
+// returned separately.
+function parseComponentComment(node, filePath) {
+  const segments = extractOrdered(node?.text ?? "", nodeLocation(node, filePath))
+  const rules = []
+  const keptSegments = []
+  let omit = false
+
+  segments.forEach((segment) => {
+    if (segment.kind !== "markdown") {
+      keptSegments.push(segment)
+      return
+    }
+
+    const docLines = []
+    segment.text.split("\n").forEach((line) => {
+      const trimmed = line.trim()
+
+      if (trimmed === "@omit") {
+        omit = true
+      } else if (trimmed.startsWith("@")) {
+        rules.push(parseReferenceRule(trimmed, node, filePath))
+      } else {
+        docLines.push(line)
+      }
+    })
+
+    const text = docLines.join("\n").trim()
+    if (text) {
+      keptSegments.push({ kind: "markdown", text })
+    }
+  })
+
+  return { segments: keptSegments, rules: rules, omit: omit }
+}
+
 // Parse a component file (src/css/components/*.css, excluding property-group
 // files).  Components are documented free-form: the top @category comment is
-// the page prose (Markdown, with @example previews).  Per-class CSS listings
-// don't apply here, so only the prose and previews are rendered.
+// the page prose (Markdown, with @example previews rendered in place).
 function parseComponentFile(filePath) {
   const content = fs.readFileSync(filePath, "utf8")
   const ast = postcss.parse(content, { from: filePath })
@@ -843,15 +881,15 @@ function parseComponentFile(filePath) {
     docsError("must start with a documentation comment", firstNode, filePath)
   }
 
-  const pageComment = parseReferenceComment(firstNode, filePath)
-  const categoryRules = pageComment.rules.filter((rule) => rule.key === "category")
+  const comment = parseComponentComment(firstNode, filePath)
+  const categoryRules = comment.rules.filter((rule) => rule.key === "category")
   if (categoryRules.length !== 1) {
     docsError("must define exactly one @category rule in its top-level comment", firstNode, filePath)
   }
-  if (pageComment.overviews.length > 0) {
+  if (comment.segments.some((segment) => segment.kind === "overview")) {
     docsError("uses @overview outside of a @group/@scale comment", firstNode, filePath)
   }
-  if (pageComment.omit) {
+  if (comment.omit) {
     docsError("uses @omit on the top-level comment (it only applies to a rule)", firstNode, filePath)
   }
 
@@ -862,21 +900,50 @@ function parseComponentFile(filePath) {
     fileName: path.basename(filePath),
     basename: path.basename(filePath, ".css"),
     category: categoryRules[0],
-    pageComment: pageComment,
+    segments: comment.segments,
+    rules: comment.rules,
   }
 }
 
-// Build a component page as HTML via component.ejs, plus its TOC.  Page prose
-// stays Markdown; @example blocks render as literal previews.
+// Build a component page as HTML via component.ejs, plus its TOC.  Markdown
+// segments and @example previews are rendered in source order; a sentinel per
+// example keeps heading ids and the TOC consistent across a single Markdown
+// render, then the sentinels are replaced with the preview HTML.
 function renderComponentPage(page, references) {
-  const doc = referenceDocToMarkdown(page.pageComment, references, null, page.sourcePath)
-  const renderedDoc = renderMarkdown(doc)
+  const parts = []
+  const previews = []
+  const componentExampleTpl = fs.readFileSync(componentExampleTplPath, "utf8")
+
+  page.segments.forEach((segment) => {
+    if (segment.kind === "markdown") {
+      parts.push(resolveInlineSee(segment.text, references, null, page.sourcePath))
+    } else if (segment.kind === "example") {
+      const index = previews.length
+      parts.push(`BLOK-EXAMPLE-SLOT-${index}`)
+      const example = buildComponentExample(segment.block)
+      previews.push(ejs.render(componentExampleTpl, example, { filename: componentExampleTplPath }))
+    }
+  })
+
+  let markdown = parts.join("\n\n")
+
+  const seeRules = page.rules.filter((rule) => rule.key === "see")
+  if (seeRules.length > 0) {
+    const links = seeRules.map((rule) => inlineSeeMarkdown(rule.ref, rule.subref, references, null, page.sourcePath))
+    markdown = `${markdown}\n\nSee also: ${links.join(", ")}`.trim()
+  }
+
+  const renderedDoc = renderMarkdown(markdown)
+
+  let bodyHtml = renderedDoc.html
+  previews.forEach((previewHtml, index) => {
+    bodyHtml = bodyHtml.split(`<p>BLOK-EXAMPLE-SLOT-${index}</p>`).join(previewHtml)
+  })
 
   const model = {
     id: uniqueHeadingId(page.category.title, {}),
     title: page.category.title,
-    docHtml: renderedDoc.html,
-    examples: page.pageComment.examples.map((example) => buildLiteralExample(example, page.sourcePath)),
+    docHtml: bodyHtml,
   }
 
   const html = ejs.render(fs.readFileSync(componentTplPath, "utf8"), model, { filename: componentTplPath })

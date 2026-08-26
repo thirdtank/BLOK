@@ -205,8 +205,11 @@ because component rules style native elements and nested states rather than a fl
 * The file's top comment must contain exactly one `@category` (the page title and cross-reference name).
 * Everything else in that top comment is the page body, written as Markdown. Use Markdown headings
   (`## Sizes`, `## States`) to organize the page; they become the page's "On this Page" TOC.
-* `@example` blocks in the top comment render as live previews of *literal* markup (no `{class}`
-  placeholder expansion), so you can show what buttons look like in each size, state, or purpose.
+* `@example` blocks in the top comment render **in place** (in source order) as live previews of
+  *literal* markup (no `{class}` placeholder expansion). Each preview is wrapped in a
+  `<blok-docs-component-example data-blok>` element: the `data-blok` attribute scopes component styles
+  to the markup inside (so example bodies need no `<div data-blok>` wrapper), and the element includes
+  an always-on dark/light toggle that flips the preview's own `color-scheme` without affecting the page.
   The component's CSS itself is not rendered into the page.
 * The "extension mechanism" of a component is documented with cross-references to property groups, e.g.
   `{@see:property-group:components}` for the button internal values and `{@see:property-group:semantic}`

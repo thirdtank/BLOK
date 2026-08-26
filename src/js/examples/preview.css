@@ -42,6 +42,46 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
     overflow: visible;
   }
 
+  /* Component showcase: carries data-blok so component styles apply to the
+     markup inside.  The always-on toggle flips its own color-scheme (JS-free). */
+  blok-docs-component-example {
+    display: block;
+    padding: var(--sp-3);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--gray-500);
+    border-radius: var(--br-3);
+  }
+
+  blok-docs-component-example label.theme-toggle {
+    display: block;
+    margin-bottom: var(--sp-3);
+    font-size: var(--fs-1);
+  }
+
+  blok-docs-component-example > .component-canvas {
+    color-scheme: light;
+    padding: var(--sp-3);
+    border-radius: var(--br-3);
+    color: light-dark(
+      var(--gray-900),
+      var(--gray-100)
+    );
+    background-color: light-dark(
+      var(--gray-100),
+      var(--gray-900)
+    );
+  }
+
+  blok-docs-component-example:has(.theme-toggle input:checked) > .component-canvas{
+    color-scheme: dark;
+  }
+
+
+  blok-docs-component-example > details {
+    margin-block-start: var(--sp-2);
+  }
+
   blok-docs-rule-preview-container:has(> blok-docs-rule-preview[layout="swatches"]) {
     background-color: var(--bg);
     background-image: none;
