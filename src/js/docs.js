@@ -62,6 +62,52 @@ function slugify(text) {
     .replace(/^-+|-+$/g, "")
 }
 
+// Read the @import order declared in a directory's index.css, returning the
+// imported file names (basenames) in source order. Returns [] when the file is
+// missing or has no @import rules.
+function importOrder(directoryPath) {
+  const indexPath = path.join(directoryPath, "index.css")
+  if (!fs.existsSync(indexPath)) return []
+
+  let ast
+  try {
+    ast = postcss.parse(fs.readFileSync(indexPath, "utf8"), { from: indexPath })
+  } catch {
+    return []
+  }
+
+  const order = []
+  ast.nodes?.forEach((node) => {
+    if (node.type === "atrule" && node.name === "import") {
+      const match = node.params?.match(/["']([^"']+)["']/)
+      if (match) {
+        order.push(path.basename(match[1]))
+      }
+    }
+  })
+
+  return order
+}
+
+// Compare two items by the position of a name in an import-order list. Names
+// missing from the list sort after all listed names, alphabetically among
+// themselves.
+function importOrderComparator(order, nameOf) {
+  const position = (name) => {
+    const index = order.indexOf(name)
+    return index === -1 ? order.length : index
+  }
+
+  return (a, b) => {
+    const aName = nameOf(a)
+    const bName = nameOf(b)
+    const aIndex = position(aName)
+    const bIndex = position(bName)
+    if (aIndex !== bIndex) return aIndex - bIndex
+    return aName.localeCompare(bName)
+  }
+}
+
 // Which @-rules each comment kind may use, and their allowed values.  A value
 // of `true` means the @-rule accepts any value that matches the rule grammar
 // (lowercase letters, digits, and dashes).
@@ -72,6 +118,7 @@ const allowedDocRules = {
   },
   property: {
     customization: ["recommended", "ok", "discouraged", "disclosure"],
+    visibility: ["private"],
   },
 }
 
@@ -211,6 +258,7 @@ function collectProperties(nodes, filePath) {
           doc: cleanDoc(pendingComment?.text ?? ""),
           definition: formatDeclaration(node),
           customization: propertyRules.customization ?? null,
+          visibility: propertyRules.visibility ?? null,
           isColor: isColorValue(node.value),
         })
 
@@ -301,8 +349,8 @@ function getPropertiesData(propertiesDir) {
 
 // Discover property-group files outside base/properties/ (currently just
 // src/css/components/.css files that declare @property-group).  Files sharing a
-// group name become subsections of one page.  Public subsections come before
-// private ones.
+// group name become subsections of one page.  Pages and subsections follow the
+// @import order declared in the directory's index.css.
 function getComponentPropertyPages(componentsDir) {
   if (!fs.existsSync(componentsDir)) return []
 
@@ -320,16 +368,10 @@ function getComponentPropertyPages(componentsDir) {
     groups.get(groupName).push({ fileName: entry.name, data })
   })
 
+  const order = importOrder(componentsDir)
   const pages = []
 
   groups.forEach((subsections, groupName) => {
-    subsections.sort((a, b) => {
-      const aPrivate = a.data?.visibility === "private" ? 1 : 0
-      const bPrivate = b.data?.visibility === "private" ? 1 : 0
-      if (aPrivate !== bPrivate) return aPrivate - bPrivate
-      return a.fileName.localeCompare(b.fileName)
-    })
-
     pages.push({
       id: groupName,
       title: humanize(groupName),
@@ -339,7 +381,36 @@ function getComponentPropertyPages(componentsDir) {
     })
   })
 
+  pages.sort(importOrderComparator(order, (page) => page.subsections[0]?.fileName ?? ""))
+  pages.forEach((page) => {
+    page.subsections.sort(importOrderComparator(order, (sub) => sub.fileName))
+  })
+
   return pages
+}
+
+// Remove private properties from property pages. A property is private when it
+// declares @visibility:private, or inherits it from a file-level
+// @visibility:private. Private properties are omitted entirely (rather than
+// hidden behind a <details>); subsections left with no visible properties are
+// dropped.
+function stripPrivateProperties(pages) {
+  pages.forEach((page) => {
+    page.subsections = page.subsections
+      .map((sub) => {
+        if (!sub.data) return null
+
+        const filePrivate = sub.data.visibility === "private"
+        const properties = (sub.data.properties ?? []).filter(
+          (prop) => prop.visibility !== "private" && !filePrivate,
+        )
+
+        if (properties.length === 0) return null
+
+        return { ...sub, data: { ...sub.data, properties } }
+      })
+      .filter(Boolean)
+  })
 }
 
 function capitalize(word) {
@@ -390,7 +461,6 @@ function renderPropertiesPage(pageData, references) {
       showTitle: multiple,
       titleId: section.titleId,
       title: section.sectionTitle,
-      private: data.visibility === "private",
       fileDocHtml: renderMarkdownFragment(resolveInlineSee(data.fileDoc, references, null, pageData.sourcePath)),
       properties: data.properties.map((prop, propIndex) => ({
         id: section.propertyIds[propIndex],
@@ -707,7 +777,7 @@ function getReferenceData(rootDir) {
       directory.pages.push(page)
     })
 
-    directory.pages.sort((a, b) => a.category.title.localeCompare(b.category.title))
+    directory.pages.sort(importOrderComparator(importOrder(directoryPath), (page) => page.fileName))
   })
 
   return directories
@@ -1193,6 +1263,7 @@ function generate() {
 
   // Generate Custom Properties and CSS reference nav sections.
   const propPages = getPropertiesData(propsDir).concat(getComponentPropertyPages(path.join(cssDir, "components")))
+  stripPrivateProperties(propPages)
   const propOverviewDoc = readLeadingComment(path.join(propsDir, "index.css"), cleanDoc)
   const propLinks = propPages.map((page) => ({
     text: page.title,

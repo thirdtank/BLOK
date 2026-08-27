@@ -6,10 +6,7 @@
   <% if (sub.showTitle) { %>
     <h2 id="<%= sub.titleId %>"><%= sub.title %></h2>
   <% } %>
-  <% if (sub.private) { %>
-    <details>
-      <summary><%- sub.fileDocHtml %></summary>
-  <% } else if (sub.fileDocHtml) { %>
+  <% if (sub.fileDocHtml) { %>
     <%- sub.fileDocHtml %>
   <% } %>
   <% sub.properties.forEach((prop) => { %>
@@ -29,7 +26,4 @@
     <% } %>
     <%- prop.cssHtml %>
   <% }) %>
-  <% if (sub.private) { %>
-    </details>
-  <% } %>
 <% }) %>
