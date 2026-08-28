@@ -8,7 +8,7 @@
    *
    * @customization:recommended
    */
-  --brand-base:  oklch(0.6 0.19 305);
+  --brand-base:  oklch(58% 0.16 255);
 
   /* A secondary brand color, if needed. By default, this is calculated
    * as a compliment to the brand-base.

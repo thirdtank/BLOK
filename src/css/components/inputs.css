@@ -46,13 +46,25 @@
  * </form>
  * ```
  *
- * Error states are styled, for `user-invalid` only (the field below requires 3 character - edit it to
+ * Error states are styled, for `user-invalid` (the field below requires 3 character - edit it to
  * reveal the state).
  *
  * @example
  * ```html
  * <form class="flex flex-column gap-1">
  *   <input type="text" name="name" id="name" minlength="3">
+ *   <label for="name" class="mb-3">Name (at least 3 characters)</label>
+ * </form>
+ * ```
+ *
+ * If an input is rendered with invalid data, especially if the error is based on server logic
+ * the browser cannot know about, set `data-invalid` on the input, which will also trigger
+ * the error styling.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <input type="text" name="name" id="name" data-invalid>
  *   <label for="name" class="mb-3">Name (at least 3 characters)</label>
  * </form>
  * ```
@@ -214,7 +226,7 @@
       font-size: calc( ((1 / var(--fs-ratio)) * 100) * 1%);
       opacity: 1;
     }
-    &:user-invalid {
+    &:user-invalid, &[data-invalid] {
       --input-br: var(--br-1);
       --input-bg-color: var(--input-invalid-bg-color);
       color: var(--input-invalid-color);

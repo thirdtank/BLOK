@@ -110,8 +110,9 @@
  * ```html
  * <style>
  *   .success-button {
- *     --button-color: light-dark(var(--green-100), var(--green-700));
- *     --button-bg-color: light-dark(var(--green-700), var(--green-100));
+ *     --button-color: var(--green-100);
+ *     --button-bg-color: var(--green-700);
+ *     --button-br: 999px;
  *   }
  * </style>
  * <div class="flex flex-column gap-3 align-start items-start">
@@ -134,6 +135,7 @@
     --button-gap: var(--sp-1);
 
     font-size: var(--button-fs);
+    font-weight: 500;
     line-height: var(--button-lh);
     letter-spacing: var(--button-ls);
     box-shadow: var(--button-box-shadow);
@@ -145,7 +147,7 @@
     opacity: var(--button-opacity);
     background-color: var(--button-bg-color);
     color: var(--button-color);
-    border-radius: var(--button-border-radius);
+    border-radius: var(--button-br);
     border-color: var(--button-bc);
 
     /* Buttons must all have a 1px solid border so
@@ -187,14 +189,14 @@
     }
 
     &.danger, &[type='reset']:not(.secondary, .info, .neutral, .primary) {
-      --button-border-radius: var(--br-1);
-      --button-bg-color: light-dark(var(--red-100),var(--red-800));
-      --button-color: light-dark(var(--red-800),var(--red-100));
+      --button-br: var(--br-1);
+      --button-bg-color: var(--red-600);
+      --button-color: var(--red-100);
     }
     &.primary, &[type='submit']:not(.danger, .info, .neutral, .secondary) {
       --button-bg-color: var(--bg-color-primary);
       --button-color: var(--color-primary);
-      --button-border-radius: var(--br-4);
+      --button-br: var(--br-4);
     }
     &.secondary {
       --button-bg-color: var(--bg-color-secondary);
@@ -213,7 +215,6 @@
       --button-box-shadow: none;
       --button-cursor: not-allowed;
       --button-opacity: 70%;
-      --button-color: light-dark(var(--gray-700),var(--gray-400));
       --button-bc: var(--button-bc-disabled);
     }
   }

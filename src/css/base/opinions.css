@@ -21,95 +21,17 @@ body {
 }
 
 
-/* h1 should be somewhat bold and at font-size 7 */
-h1 {
-  font-size: var(--fs-7);
-  line-height: var(--lh-7);
-  letter-spacing: var(--ls-7);
-  font-weight: 700;
-}
-/* h2 should be somewhat bold and at font-size 6 */
-h2 {
-  font-size: var(--fs-6);
-  line-height: var(--lh-6);
-  letter-spacing: var(--ls-6);
-  font-weight: 700;
-}
-/* h3 should be somewhat bold and at font-size 5 */
-h3 {
-  font-size: var(--fs-5);
-  line-height: var(--lh-5);
-  letter-spacing: var(--ls-5);
-  font-weight: 700;
-}
-/* h4 should be somewhat bold and at font-size 4 */
-h4 {
-  font-size: var(--fs-4);
-  line-height: var(--lh-4);
-  letter-spacing: var(--ls-4);
-  font-weight: 700;
-}
-/* h5 should be somewhat bold and at font-size 3 */
-h5 {
-  font-size: var(--fs-3);
-  line-height: var(--lh-3);
-  letter-spacing: var(--ls-3);
-  font-weight: 700;
-}
-/* h6 should be quite bold and at font-size 2 */
-h6 {
-  font-size: var(--fs-2);
-  line-height: var(--lh-2);
-  letter-spacing: var(--ls-2);
-  font-weight: 900;
-}
-
-/* Headings should have better text-wrapping than the default */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--header-font);
-  text-wrap: balance;
-}
-
-/* small should slightly reduce font-size as opposed to doing nothing */
-small {
-  font-size: 90%;
-}
-
-/* Most browsers use a somewhat small font-size for code and friends. This attempts to fix that
- * plus set the typography to monospaced */
-code, kbd, samp, pre {
-  font-family: var(--ff-mono);
-  font-size: 1rem;
-  line-height: var(--lh-2);
-  letter-spacing: var(--ls-2);
-}
-
 /* I can't think of a time we'd want `pre` contents blowing out their container */
 pre {
   overflow-x: auto;
 }
 
-/* Links should have a color */
-a {
-  color: var(--color-link);
-  text-decoration-color: var(--color-link);
-}
-
-/* We don't care about differentiating visited links */
-a:visited {
-  color: var(--color-link);
-}
-
-/* Activated links should have a color */
-a:active {
-  color: var(--color-link-active);
-}
 
 /* Attempt to make hr look a bit better */
 hr {
   border: 0;
   border-top: var(--border-width-hr) solid var(--color-hr);
-  margin-block: var(--blok-space-4);
+  margin-block: var(--sp-2);
 }
 
 /* Prevent media from blowing out its containers */

@@ -14,9 +14,41 @@
   );
   /** Color for an input that is `user-invalid`.
    * @customization:ok
-   * */
+   */
   --input-invalid-color: light-dark(
-    var(--red-900),
-    var(--red-100)
+    var(--red-700),
+    var(--red-200)
   );
+
+  /** Vertical margin for paragraphs.  By default, there is none, however
+   * if you have heavy text, you may want to set this.
+   * @customization:ok
+   */
+  --p-mv: 0;
+
+  /** When a `<cite>` follows a `<blockquote>`, this is the value to use before
+   * its content as a dash.
+   * @customization:ok
+   */
+  --cite-dash: "—";
+
+  /** Value to put before a `<blockquote>`. Default is nothing.
+   * @customization:ok
+   */
+  --blockquote-quote-before: "";
+
+  /** Value to put after a `<blockquote>`. Default is nothing.
+   * @customization:ok
+   */
+  --blockquote-quote-after: "";
+
+  /** Value to put before a `<q>`. Default is `open-quote`.
+   * @customization:ok
+   */
+  --q-quote-before: open-quote;
+
+  /** Value to put after a `<q>`. Default is `close-quote`.
+   * @customization:ok
+   */
+  --q-quote-after: close-quote;
 }

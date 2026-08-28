@@ -1,0 +1,544 @@
+/* A form field in BLOK is comprised of up to four elements:
+ *
+ * * The input/field itself
+ * * A label
+ * * An error message
+ * * Supplemental/helper text
+ *
+ * BLOK provides formatting for all of this via the use of standard HTML elements and autonomous custom
+ * elements.
+ *
+ * @category:form-fields
+ *
+ * ## Text Fields
+ *
+ * A basic text field as an input and a label.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <label>
+ *     <input type="text" name="name" placeholder="e.g. Pat Smith">
+ *     Name
+ *   </label>
+ * </form>
+ * ```
+ *
+ * Helper text can be provided using `<small>`:
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <label>
+ *     <input type="text" name="name" placeholder="e.g. Pat Smith">
+ *     Name
+ *     <small>Your full, legal name</small>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * For client-side constraint validations, you should include an empty `<blok-cv-messages>`, and the
+ * combination of `<blok-form>` and other elements can insert messages as needed.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <label>
+ *     <input required type="text" name="name" placeholder="e.g. Pat Smith">
+ *     Your Name
+ *     <small>Your full, legal name</small>
+ *     <blok-cv-messages>
+ *     </blok-cv-messages>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * For errors generated from the server, set `data-invalid` on the `<input>`
+ * and include a `<blok-cv-messages>` tag that contains one or more `<blok-cv>` tags, one for each
+ * message.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <label>
+ *     <input data-invalid type="text" name="name" value="Chris">
+ *     Your Name
+ *     <small>Your full, legal name</small>
+ *     <blok-cv-messages>
+ *       <blok-cv input-name="name">This field is required</blok-cv>
+ *       <blok-cv input-name="name">This must be 2 or more words</blok-cv>
+ *     </blok-cv-messages>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * ## Checkboxes
+ *
+ * Checkboxes work slightly differently.  With a single label, it's rendered on one line:
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <label>
+ *     <input type="checkbox">
+ *     Are you experienced?
+ *   </label>
+ * </form>
+ * ```
+ *
+ * With helper text, use `<small>`, but the non-helper text must be wrapped in a `<span>`:
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <label>
+ *     <input type="checkbox">
+ *     <span>Are you experienced?</span>
+ *     <small>Check here if you have the minimum experience level</small>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * With errors, use `<blok-cv-messages>` with one or more `<blok-cv>` elements inside:
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <label>
+ *     <input type="checkbox">
+ *     <span>Are you experienced?</span>
+ *     <small>Check here if you have the minimum experience level</small>
+ *     <blok-cv-messages>
+ *       <blok-cv>You must check this</blok-cv>
+ *     </blok-cv-messages>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * `<blok-cv-messages>` can be empty, and `<small>` can be omitted.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <label>
+ *     <input type="checkbox">
+ *     <span>Are you experienced?</span>
+ *     <blok-cv-messages>
+ *     </blok-cv-messages>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * ## Radio Buttons
+ *
+ * Radio buttons are similar to checkboxes: each button has a label and optional helper text.  Error
+ * messages aren't part of a radio button, however.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <label>
+ *     <input name="building" value="metro" type="radio">
+ *     <span>Metro Center</span>
+ *   </label>
+ *   <label>
+ *     <input name="building" value="hud" type="radio">
+ *     <span>HUD</span>
+ *     <small>House and Urban Development</small>
+ *   </label>
+ *   <label>
+ *     <input name="building" value="fbi" type="radio">
+ *     <span>J. Edgar Hoover Building</span>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * Radio buttons are better managed in groups.
+ *
+ * ## Radio Button Groups
+ *
+ * While `name` logically groups radio buttons, you will want to style them together.  To do this
+ * Use `<fieldset>` and `<legend>`.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <fieldset>
+ *     <legend>Choose Your Favorite</legend>
+ *     <label>
+ *       <input name="building" value="metro" type="radio">
+ *       <span>Metro Center</span>
+ *     </label>
+ *     <label>
+ *       <input name="building" value="hud" type="radio">
+ *       <span>HUD</span>
+ *       <small>House and Urban Development</small>
+ *     </label>
+ *     <label>
+ *       <input name="building" value="fbi" type="radio">
+ *       <span>J. Edgar Hoover Building</span>
+ *     </label>
+ *   </fieldset>
+ * </form>
+ * ```
+ *
+ * Note that if you need more control over the legend, you can omit `<legend>` and use anything else you
+ * like.  Just be sure to use `aria-` attributes properly. The `legend` CSS class will apply the same
+ * typography styles as `<legend>`.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <fieldset aria-labeled-by="building-radio-group-legend">
+ *     <label>
+ *       <input name="building" value="metro" type="radio">
+ *       <span>Metro Center</span>
+ *     </label>
+ *     <label>
+ *       <input name="building" value="hud" type="radio">
+ *       <span>HUD</span>
+ *       <small>House and Urban Development</small>
+ *     </label>
+ *     <label>
+ *       <input name="building" value="fbi" type="radio">
+ *       <span>J. Edgar Hoover Building</span>
+ *     </label>
+ *     <div class="legend" id="building-radio-group-legend">Choose Your Favorite</div>
+ *   </fieldset>
+ * </form>
+ * ```
+ *
+ * You can also create a more compact inline radio group via the class `inline`:
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <fieldset class="inline">
+ *     <legend>Choose Your Favorite</legend>
+ *     <label>
+ *       <input name="building" value="metro" type="radio">
+ *       <span>Metro Center</span>
+ *     </label>
+ *     <label>
+ *       <input name="building" value="hud" type="radio">
+ *       <span>HUD</span>
+ *     </label>
+ *     <label>
+ *       <input name="building" value="fbi" type="radio">
+ *       <span>J. Edgar Hoover Building</span>
+ *     </label>
+ *   </fieldset>
+ * </form>
+ * ```
+ *
+ * And, because the `<legend>` has limits on layout, use `.legend` to be even more compact:
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <fieldset class="inline" aria-labeled-by="building-radio-group-legend">
+ *     <div class="legend" id="building-radio-group-legend">Choose Your Favorite</div>
+ *     <label>
+ *       <input name="building" value="metro" type="radio">
+ *       <span>Metro Center</span>
+ *     </label>
+ *     <label>
+ *       <input name="building" value="hud" type="radio">
+ *       <span>HUD</span>
+ *     </label>
+ *     <label>
+ *       <input name="building" value="fbi" type="radio">
+ *       <span>J. Edgar Hoover Building</span>
+ *     </label>
+ *   </fieldset>
+ * </form>
+ * ```
+ *
+ * ## Selects
+ *
+ * Select markup works like input fields.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-2">
+ *   <label>
+ *     <select>
+ *       <option>Boston City Hall</option>
+ *       <option>Habitat 67</option>
+ *       <option>Metro Center</option>
+ *       <option>Trellick Tower</option>
+ *    </select>
+ *    Favorite Brutalism
+ *   </label>
+ * </form>
+ * ```
+ *
+ * Helper text uses `<small>`:
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-2">
+ *   <label>
+ *     <select>
+ *       <option>Boston City Hall</option>
+ *       <option>Habitat 67</option>
+ *       <option>Metro Center</option>
+ *       <option>Trellick Tower</option>
+ *    </select>
+ *    Favorite Brutalism
+ *    <small>Of these four, which is the best one?</small>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * Errors should be in `<blok-cv-messages>`:
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-2">
+ *   <label>
+ *     <select data-invalid>
+ *       <option>Boston City Hall</option>
+ *       <option>Habitat 67</option>
+ *       <option selected>Metro Center</option>
+ *       <option>Trellick Tower</option>
+ *    </select>
+ *    Favorite Brutalism
+ *    <small>Of these four, which is the best one?</small>
+ *    <blok-cv-messages>
+ *      <blok-cv>You should choose a building actually</blok-cv>
+ *      <blok-cv>Metro Center is closed for repairs</blok-cv>
+ *    </blok-cv-messages>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * ## Range
+ *
+ * A range control may need labels on either side.  This can be achieved by using `<span>` elements
+ * before and after the input.  If you do this, you must put your label text in its own `<span>`.  The
+ * relative locations of the elements in the markup determines their purpose.
+ *
+ * @example
+ * ```html
+ * <label>
+ *   <span>0</span>
+ *   <input min="0" max="50" value="10" type="range" name="experience">
+ *   <span>50</span>
+ *   <span>Experience</span>
+ *   <small>An estimate of your experience level</small>
+ * </label>
+ * ```
+ *
+ * Errors should use `<blok-cv-messages>`, after `<small>`.
+ *
+ * @example
+ * ```html
+ *   <label>
+ *     <span>0</span>
+ *     <input min="0" max="50" value="10" type="range" name="experience">
+ *     <span>50</span>
+ *     <span>Experience</span>
+ *     <small>An estimate of your experience level</small>
+ *     <blok-cv-messages>
+ *       <blok-cv>Must be at least 30</blok-cv>
+ *     </blok-cv-messages>
+ *   </label>
+ * ```
+ *
+ * ## Putting it All Together
+ *
+ * With just BLOK's styled, you can make a form that works well without any customization:
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-3">
+ *   <label>
+ *     <input type="email" name="email">
+ *     Email
+ *     <small>This email address will be your username, and it can't be changed later</small>
+ *   </label>
+ *   <label>
+ *     <input type="password" name="password" minlength=8>
+ *     Password
+ *     <small>Must be at least 8 characters.</small>
+ *   </label>
+ *   <label>
+ *     <input type="password" name="password-repeat" minlength=8>
+ *     Repeat Password
+ *   </label>
+ *   <label>
+ *     <input type="checkbox" name="admin">
+ *     Request Admin?
+ *     <small>Admin privileges are not guaranteed</small>
+ *   </label>
+ *   <label>
+ *     <span>0</span>
+ *     <input min="0" max="50" value="10" type="range" name="experience">
+ *     <span>50</span>
+ *     <span>Experience</span>
+ *   </label>
+ *
+ *   <fieldset class="inline">
+ *     <legend>Department</legend>
+ *     <label>
+ *       <input type="radio" name="department" value="cx">Customer Service
+ *     </label>
+ *     <label>
+ *       <input type="radio" name="department" value="hr">HR
+ *     </label>
+ *     <label>
+ *       <input type="radio" name="department" value="it">IT
+ *     </label>
+ *     <label>
+ *       <input type="radio" name="department" value="ops">Ops
+ *     </label>
+ *   </fieldset>
+ *
+ *   <label>
+ *     <select required>
+ *       <option value="">-- Choose --</option>
+ *       <option value="mon">Monday</option>
+ *       <option value="tue">Tuesday</option>
+ *       <option value="wed">Wednesday</option>
+ *       <option value="thu">Thursday</option>
+ *       <option value="fri">Friday</option>
+ *     </select>
+ *     Start Day?
+ *   </label>
+ *
+ *   <div class="flex justify-end items-center gap-2">
+ *     <input class="small" type="reset">
+ *     <input type="submit" value="Save">
+ *   </div>
+ * </form>
+ * ```
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+  label:has(input, textarea, select) {
+
+    display: flex;
+    font-size: var(--fs-1);
+    font-weight: 600;
+
+    input, textarea, select {
+      font-size: initial;
+      margin-bottom: var(--sp-1);
+    }
+
+    small {
+      font-size: inherit;
+      font-style: italic;
+      font-weight: 400;
+      opacity: 70%;
+    }
+    blok-cv-messages {
+      display: block;
+      blok-cv {
+        font-weight: bold;
+        color: var(--input-invalid-color);
+        &::after {
+          content: ", ";
+        }
+        &:last-child::after {
+          content: "";
+        }
+      }
+    }
+  }
+
+  label:has(input[type='checkbox'], input[type='radio']) {
+    font-size: var(--fs-2);
+    font-weight: 500;
+    display: grid;
+
+    grid-template-areas:
+      "input label"
+      ".     helper"
+      ".     errors"
+    ;
+
+    grid-template-columns: auto 1fr;
+    row-gap: 0;
+    column-gap: var(--sp-2);
+    > input {
+      grid-area: input;
+      align-self: center;
+    }
+    > span {
+      grid-area: label;
+      align-self: center;
+    }
+    > small {
+      grid-area: helper;
+      font-size: var(--fs-1);
+      align-self: start;
+    }
+    > blok-cv-messages {
+      grid-area: errors;
+      font-size: var(--fs-1);
+      align-self: start;
+    }
+  }
+
+  label:has(input[type='range']):has(span) {
+    display: grid;
+
+    grid-template-areas:
+      "min input  max"
+      ".   label  label"
+      ".   helper helper"
+      ".   error  error"
+    ;
+
+    grid-template-columns: auto 1fr auto;
+    row-gap: 0;
+    column-gap: var(--sp-2);
+    > input {
+      grid-area: input;
+    }
+    > span:nth-child(1) {
+      grid-area: min;
+    }
+    > span:nth-child(3) {
+      grid-area: max;
+    }
+    > span:nth-child(4) {
+      grid-area: label;
+    }
+    > small {
+      grid-area: helper;
+      font-size: var(--fs-1);
+    }
+    > blok-cv-messages {
+      grid-area: errors;
+      font-size: var(--fs-1);
+    }
+  }
+
+  label:has(textarea,select,input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'])) {
+    flex-direction: column;
+  }
+
+  fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    font-size: var(--fs-1);
+    &.inline {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--sp-3);
+    }
+    legend, .legend {
+      font-weight: 600;
+      padding-bottom: var(--sp-2);
+    }
+    &.inline .legend {
+      padding-bottom: 0;
+    }
+    label span {
+      font-weight: normal;
+    }
+  }
+}

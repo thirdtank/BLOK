@@ -1,0 +1,187 @@
+/*
+ * Select controls.
+ *
+ * @category:selects
+ *
+ * ## Single-Selects/Pop-up Menus
+ *
+ * These are lightly styled, relying mostly on the system as the system select boxes are unobtrusive,
+ * usable, and work well with most styles.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column items-start gap-3">
+ *   <select>
+ *     <option>Boston City Hall</option>
+ *     <option>Habitat 67</option>
+ *     <option>Metro Center</option>
+ *     <option>Trellick Tower</option>
+ *   </select>
+ *   <select disabled>
+ *     <option>Independance Hall</option>
+ *     <option>Mount Vernon</option>
+ *     <option>Old State House</option>
+ *     <option>Paul Revere House</option>
+ *   </select>
+ * </form>
+ * ```
+ *
+ * Error states are shown for `user-invalid` (to trigger this, select a value, then select
+ * the initial blank value).
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column items-start gap-3">
+ *   <select required>
+ *     <option value="">Choose a Brutalist Masterpiece</option>
+ *     <option value="1">Boston City Hall</option>
+ *     <option value="2">Habitat 67</option>
+ *     <option value="3">Metro Center</option>
+ *     <option value="4">Trellick Tower</option>
+ *   </select>
+ * </form>
+ * ```
+ *
+ * If you are generating an select whose value is invalid according to the server, set `data-invalid`.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column items-start gap-3">
+ *   <select data-invalid>
+ *     <option value="">Choose a Brutalist Masterpiece</option>
+ *     <option value="1">Boston City Hall</option>
+ *     <option value="2" selected>Habitat 67</option>
+ *     <option value="3">Metro Center</option>
+ *     <option value="4">Trellick Tower</option>
+ *   </select>
+ * </form>
+ * ```
+ *
+ * ## Multi-selects
+ *
+ * These are lightly styled, relying mostly on the system as the system select boxes are unobtrusive,
+ * usable, and work well with most styles.  That said, mult-selects are notoriously difficult for most
+ * users to use, so a list of checkboxes may be better.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column items-start gap-3">
+ *   <select multiple>
+ *     <option>DC Engine Company 02</option>
+ *     <option>HHS</option>
+ *     <option>HUD</option>
+ *     <option>J. Edgar Hoover Building</option>
+ *     <option>Metro Center</option>
+ *   </select>
+ *   <select multiple disabled>
+ *     <option>Independance Hall</option>
+ *     <option>Mount Vernon</option>
+ *     <option>Old State House</option>
+ *     <option>Paul Revere House</option>
+ *     <option>The Rotunda @ UVA</option>
+ *   </select>
+ * </form>
+ * ```
+ *
+ * The use of Option Groups is also very lightly styled:
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column items-start gap-3">
+ *   <select multiple>
+ *     <optgroup label="DC">
+ *       <option>DC Engine Company 02</option>
+ *       <option>HUD</option>
+ *       <option>J. Edgar Hoover Building</option>
+ *       <option>Metro Center</option>
+ *     </optgroup>
+ *     <optgroup label="Elsewhere">
+ *       <option>Boston City Hall</option>
+ *       <option>Habitat 67</option>
+ *       <option>Trellick Tower</option>
+ *     </optgroup>
+ *   </select>
+ *   <select multiple disabled>
+ *     <optgroup label="UVA">
+ *       <option>Pavilion V</option>
+ *       <option>Pavilion VII</option>
+ *       <option>Pavilion X</option>
+ *       <option>The Rotunda</option>
+ *     </optgroup>
+ *     <optgroup label="Other">
+ *       <option>Independance Hall</option>
+ *       <option>Mount Vernon</option>
+ *       <option>Old State House</option>
+ *       <option>Paul Revere House</option>
+ *     </optgroup>
+ *   </select>
+ * </form>
+ * ```
+ *
+ * Error states are shown for `user-invalid` (to trigger this, select a value, then 
+ * use cmd/ctrl/whatever click to de-select it).
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column items-start gap-3">
+ *   <select multiple required>
+ *     <option value="1">DC Engine Company 02</option>
+ *     <option value="2">HHS</option>
+ *     <option value="3">HUD</option>
+ *     <option value="4">J. Edgar Hoover Building</option>
+ *     <option value="5">Metro Center</option>
+ *   </select>
+ *   <select multiple required>
+ *     <optgroup label="DC">
+ *       <option value="1">DC Engine Company 02</option>
+ *       <option value="2">HUD</option>
+ *       <option value="3">J. Edgar Hoover Building</option>
+ *       <option value="4">Metro Center</option>
+ *     </optgroup>
+ *     <optgroup label="Elsewhere">
+ *       <option value="5">Boston City Hall</option>
+ *       <option value="6">Habitat 67</option>
+ *       <option value="7">Trellick Tower</option>
+ *     </optgroup>
+ *   </select>
+ * </form>
+ * ```
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+  select {
+    --select-border-radius: var(--br-2);
+    box-shadow: var(--button-box-shadow);
+    border-radius: var(--br-2);
+    background-color: var(--button-bg-color);
+    border-width: 1px;
+    color: var(--button-color);
+    border-color: var(--button-bc);
+    padding-left: var(--input-padding-h);
+    padding-right: var(--input-padding-h);
+    padding-top: var(--input-padding-v);
+    padding-bottom: var(--input-padding-v);
+    cursor: pointer;
+    &:disabled {
+      --input-bg-color: light-dark(
+        rgb(0 0 0 / 13%),
+        rgb(255 255 255 / 10%)
+      );
+      box-shadow: none;
+      cursor: not-allowed;
+      color: oklch(from currentcolor l c h / 30%);
+    }
+    &:user-invalid, &[data-invalid] {
+      --select-border-radius: var(--br-1);
+      background-color: var(--input-invalid-bg-color);
+      color: var(--input-invalid-color);
+    }
+  }
+  option {
+    margin-top: var(--sp-1);
+    margin-bottom: var(--sp-1);
+  }
+  optgroup {
+    font-style: normal;
+    font-weight: bold;
+  }
+}

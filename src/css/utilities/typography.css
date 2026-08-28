@@ -482,15 +482,6 @@
  * @group:typography-aliases
  */
 
-/* Set reasonable typography for body text.
- */
-.p {
-  max-width: var(--tw);
-  line-height: var(--lh-2);
-  font-size: var(--fs-2);
-  letter-spacing: var(--ls-2);
-}
-
 /* Shorthand for underlining text.
  */
 .u {

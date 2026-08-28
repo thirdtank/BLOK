@@ -1,0 +1,454 @@
+/* BLOK sets up basic typography on various elements. In some cases, classes are provided
+ * to allow you to provide similar typography to other elements.
+ *
+ * @category:text
+ *
+ * ## Basic Text
+ *
+ * A `<p>` tag will create readable text with a reasonable line height and measure using the default
+ * body font and font size. If you want vertical margins around your `<p>`, you can set `--p-mv`.
+ *
+ * @example
+ * ```html
+ * <p>
+ *   Structural truth at all costs was their motto and
+ *   all buildings which attempted to conceal the true nature
+ *   of their construction, or to disguise the 
+ *   materials in which they were carried out,
+ *   stood convicted of acting a lie. 
+ * </p>
+ * ```
+ *
+ * You can also apply this style to any element via the `p` class,
+ * though you should just use `<p>`.
+ *
+ * @example
+ * ```html
+ * <div class="p">
+ *   Structural truth at all costs was their motto and
+ *   all buildings which attempted to conceal the true nature
+ *   of their construction, or to disguise the 
+ *   materials in which they were carried out,
+ *   stood convicted of acting a lie. 
+ * </div>
+ * ```
+ *
+ * ## Inline Styles
+ *
+ * `<b>`, `<strong>`, `<i>`, `<em>`, `<code>`, `<kbd>`, `<samp>`, and `<small>` all will be styled reasonably.
+ *
+ * @example
+ * ```html
+ * <p>
+ * You can <strong>use the strong tag</strong>, or the more
+ * expedient <b>b tag</b>.  Simiarly, the <em>em tag
+ * for emphasis</em> works just like the old school
+ * <i>i tag does</i>.  Of course, <code>code_works()</code>
+ * as does talking about <kbd>Ctrl-C</kbd>.
+ * And <samp>sample output can be used</samp>. Lastly, you
+ * can <small>make small text</small>.
+ * </p>
+ * ```
+ *
+ * Note that `<small>` should do its best to use the font size one lower in the scale:
+ *
+ * @example
+ * ```html
+ * <div class="f-5">
+ *   Text at <code>.f-5</code> and <small>small text</small>
+ * </div>
+ * <div class="f-3">
+ *   Text at <code>.f-3</code> and <small>small text</small>l
+ * </div>
+ * ```
+ *
+ * ## Links
+ *
+ * Hyperlinks are underlined using `--color-link` (which is based on the 
+ * brand color). Visited links are styled the same way. Activated links are 
+ * styled use `--color-link-active` (based on the red from the palette).
+ * There is no class to make something that is not a hyperlink appear as a one—that's just mean, man.
+ *
+ * @example
+ * ```html
+ * <p>
+ *   The tenets of <a href="https://brutalist-web.design">Brutalist
+ *   Web Design</a> result in a readable website.
+ * </p>
+ * ```
+ *
+ * ## Headings
+ *
+ * Headings `<h1>`–`</h6>` are styled appropriately. There are not innate margins, 
+ * so if you are using BLOK to format a term paper, you will need to apply those yourself.
+ *
+ * @example
+ * ```html
+ * <h1>Heading Level 1</h1>
+ * <h2>Heading Level 2</h2>
+ * <h3>Heading Level 3</h3>
+ * <h4>Heading Level 4</h4>
+ * <h5>Heading Level 5</h5>
+ * <h6>Heading Level 6</h6>
+ * ```
+ *
+ * If you have elements that behave as headings but are not `<h1>`–`<h6>`, the styles will be applied if
+ * you use the correct `role` and `aria-level`.
+ *
+ * @example
+ * ```html
+ * <div role="heading" aria-level="1">Heading Level 1</div>
+ * <div role="heading" aria-level="2">Heading Level 2</div>
+ * <div role="heading" aria-level="3">Heading Level 3</div>
+ * <div role="heading" aria-level="4">Heading Level 4</div>
+ * <div role="heading" aria-level="5">Heading Level 5</div>
+ * <div role="heading" aria-level="6">Heading Level 6</div>
+ * ```
+ *
+ * You can also apply the styles via CSS classes `.h1`–`.h6`.  These classes only work
+ * on `<h1>`–`<h6>`, or any element role `role="heading"`, to discourage styling non-headings as if they
+ * are headings.
+ *
+ * @example
+ * ```html
+ * <h2 class="h1">H2 styled as a H1</h2>
+ * <h1 class="h2">H1 styled as an H2</h1>
+ * <h1 class="h3">H1 styled as an H3</h1>
+ * <h1 class="h4">H1 styled as an H4</h1>
+ * <h1 class="h5">H1 styled as an H5</h1>
+ * <h1 class="h6">H1 styled as an H6</h1>
+ *
+ * <div class="h1" role="heading" aria-level="2">
+ *   DIV styled as a H1
+ * </div>
+ * <div class="h2" role="heading" aria-level="1">
+ *   DIV styled as an H2
+ * </div>
+ * <div class="h3" role="heading" aria-level="2">
+ *   DIV styled as an H3
+ * </div>
+ * <div class="h4" role="heading" aria-level="2">
+ *   DIV styled as an H4
+ * </div>
+ * <div class="h5" role="heading" aria-level="2">
+ *   DIV styled as an H5
+ * </div>
+ * <div class="h6" role="heading" aria-level="2">
+ *   DIV styled as an H6
+ * </div>
+ * ```
+ *
+ * ## Quotes
+ *
+ * By default, blockquotes are lightly styled with italics and a reduced font size.
+ *
+ * By default, blockquotes will not have quotes around them, and a sibling `<cite>` will be prefixed with
+ * an emdash:
+ *
+ * @example
+ * ```html
+ * <p>
+ *   In our survey of Brutalist architecture, we find Hatherley to be enlightening:
+ * </p>
+ * <blockquote
+ *    cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+ *    architecture was Modernism's angry underside, and was never, much as some would
+ *    rather it were, a mere aesthetic style.</blockquote>
+ * <cite>
+ *   Owen Hatherley, A Guide to the New Ruins of
+ *   Great Britain
+ * </cite>
+ * ```
+ *
+ * To add quotes to a single `<blockquote>` use the `.with-quotes` class.  Similarly, to remove the dash
+ * from a single `<cite>`, use the `.no-dash` class.
+ *
+ * @example
+ * ```html
+ * <p>
+ *   In our survey of Brutalist architecture, we find Hatherley to be enlightening:
+ * </p>
+ * <blockquote class="with-quotes"
+ *    cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+ *    architecture was Modernism's angry underside, and was never, much as some would
+ *    rather it were, a mere aesthetic style.</blockquote>
+ * <cite class="no-dash">
+ *   Owen Hatherley, A Guide to the New Ruins of
+ *   Great Britain
+ * </cite>
+ * ```
+ *
+ * To control this behavior globally, change `--blockquote-quote-before`, `--blockquote-quote-after`, or
+ * `--cite-dash`.
+ *
+ * The `<q>` element has a similar style, but maintains the font size of its container, since it's
+ * intended to be used inline.
+ *
+ * @example
+ * ```html
+ * <p>
+ *   In our survey of Brutalist architecture, we find Hatherley to be enlightening, where 
+ *   he says that 
+ *   <q cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+ *   architecture was Modernism's angry underside, and was never,
+ *   much as some would rather it were, a mere aesthetic style</q>.  Indeed.
+ * </p>
+ * ```
+ *
+ * The browser's automatically-added quotes can be removed with `.no-quotes`:
+ *
+ * @example
+ * ```html
+ * <p>
+ *   In our survey of Brutalist architecture, we find Hatherley to be enlightening, where 
+ *   he says that 
+ *   <q class="no-quotes"
+ *      cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+ *   architecture was Modernism's angry underside, and was never,
+ *   much as some would rather it were, a mere aesthetic style</q>.  Indeed.
+ * </p>
+ * ```
+ *
+ * You can also control this behavior globally by setting `--q-quote-before` and `--q-quote-after`.
+ *
+ * ## Highlighted Text
+ *
+ * Highlighted text using `<mark>` uses the amber colors from the palette.
+ *
+ * @example
+ * ```html
+ * <p>
+ *   Brutalist architecture was <mark>Modernism's angry underside</mark>, and was never,
+ *   much as some would rather it were, a mere aesthetic style</q>.  Indeed.
+ *</p>
+ *```
+ *
+ * ## Deleted/Inserted Text
+ *
+ * Deleted and inserted text looks mostly like what the browser does, but
+ * with subtle changes to avoid confusion with hyperlinks.
+ *
+ * @example
+ * ```html
+ * <p>
+ *   Brutalist architecture was Modernism's <del>blocky</del><ins>angry</ins> underside, and was never,
+ *   much as some would rather it were, a mere aesthetic style</q>.  Indeed.
+ *</p>
+ *```
+ *
+ * ## Junk Drawer
+ *
+ * BLOK generally leaves `<abbr>`, `<dfn>`, `<var>`, `<time>`, `<address>`, `<sup>`, `<sub>`, and 
+ * `<hr>` alone, or has a very light touch.
+ *
+ * @example
+ * ```html
+ * <p class="mb-2">
+ *   <abbr>HUD</abbr> (Housing and Urban Development) is in a brutalist masterpiece and
+ *   opens to the public around <time>9am</time>.<sup>&dagger;</sup> It can be found in DC:
+ * </p>
+ * <address>451 Seventh Street, SW Washington, DC 20410</address>
+ * <hr>
+ * <p>
+ *   <dfn>Brutalism</dfn> is the style of modernism exemplified
+ *   by large concrete forms.  The
+ *   compressive strength of concrete, <var>f<sub>c</sub></var>
+ *   is <var>P</var>÷<var>A</var>, where <var>P</var> is the maximum load
+ *   at failure with <var>A</var> being the 
+ *   cross-sectional area of the specimen
+ * </p>
+ * <hr>
+ * <p class="f-1">
+ *   <sup>&dagger;</sup> Not really. You probably need an appointment or something.
+ * </p>
+ * ```
+ */
+
+@scope ([data-blok]) to ([data-blok-off]) {
+
+  h1,
+  h2.h1,
+  h3.h1,
+  h4.h1,
+  h5.h1,
+  h6.h1,
+  [role="heading"][aria-level].h1,
+  [role="heading"][aria-level="1"] {
+    font-size: var(--fs-7);
+    line-height: var(--lh-7);
+    letter-spacing: var(--ls-7);
+    font-weight: 600;
+    font-family: var(--header-font);
+    text-wrap: balance;
+  }
+  h2,
+  h1.h2,
+  h3.h2,
+  h4.h2,
+  h5.h2,
+  h6.h2,
+  [role="heading"][aria-level].h2,
+  [role="heading"][aria-level="2"] {
+    font-size: var(--fs-6);
+    line-height: var(--lh-6);
+    letter-spacing: var(--ls-6);
+    font-weight: 600;
+    font-family: var(--header-font);
+    text-wrap: balance;
+  }
+  h3,
+  h1.h3,
+  h2.h3,
+  h4.h3,
+  h5.h3,
+  h6.h3,
+  [role="heading"][aria-level].h3,
+  [role="heading"][aria-level="3"] {
+    font-size: var(--fs-5);
+    line-height: var(--lh-5);
+    letter-spacing: var(--ls-5);
+    font-weight: 600;
+    font-family: var(--header-font);
+    text-wrap: balance;
+  }
+  h4,
+  h1.h4,
+  h2.h4,
+  h3.h4,
+  h5.h4,
+  h6.h4,
+  [role="heading"][aria-level].h4,
+  [role="heading"][aria-level="4"] {
+    font-size: var(--fs-4);
+    line-height: var(--lh-4);
+    letter-spacing: var(--ls-4);
+    font-weight: 600;
+    font-family: var(--header-font);
+    text-wrap: balance;
+  }
+  h5,
+  h1.h5,
+  h2.h5,
+  h3.h5,
+  h4.h5,
+  h6.h5,
+  [role="heading"][aria-level].h5,
+  [role="heading"][aria-level="5"] {
+    font-size: var(--fs-3);
+    line-height: var(--lh-3);
+    letter-spacing: var(--ls-3);
+    font-weight: 600;
+    font-family: var(--header-font);
+    text-wrap: balance;
+  }
+  h6,
+  h1.h6,
+  h2.h6,
+  h3.h6,
+  h4.h6,
+  h5.h6,
+  [role="heading"][aria-level].h6,
+  [role="heading"][aria-level="6"] {
+    font-size: var(--fs-2);
+    line-height: var(--lh-2);
+    letter-spacing: var(--ls-2);
+    font-weight: 900;
+    font-family: var(--header-font);
+    text-wrap: balance;
+  }
+
+  small {
+    font-size: calc( 1em / var(--fs-ratio) );
+    /* Not changing line-height since we assume this is
+     * used inline and we don't want to change leading that way */
+  }
+
+  code, kbd, samp, pre {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-monospace-tweak);
+  }
+
+  p, .p {
+    font-size: var(--fs-2);
+    line-height: var(--lh-2);
+    letter-spacing: var(--ls-2);
+    max-width: var(--tw);
+    margin-top: var(--p-mv);
+    margin-bottom: var(--p-mv);
+  }
+
+
+  /* Links should have a color */
+  a {
+    color: var(--color-link);
+    text-decoration-color: var(--color-link);
+    &:visited {
+      color: var(--color-link);
+    }
+    &:active {
+      color: var(--color-link-active);
+    }
+  }
+
+  blockquote {
+    padding-left: var(--sp-3);
+    font-style: italic;
+    font-size: calc( 1em / var(--fs-ratio) );
+    line-height: var(--lh-4);
+    &::before {
+      content: var(--blockquote-quote-before);
+    }
+    &::after {
+      content: var(--blockquote-quote-after);
+    }
+    &.with-quotes {
+      &::before {
+        content: open-quote;
+      }
+      &::after {
+        content: close-quote;
+      }
+    }
+  }
+  blockquote + cite {
+    padding-left: var(--sp-3);
+    font-size: calc( 1em / var(--fs-ratio) );
+    font-style: normal;
+    &::before {
+      content: var(--cite-dash);
+    }
+    &.no-dash::before {
+      content: "";
+    }
+  }
+  q {
+    font-style: italic;
+    quotes: var(--q-quote-before) var(--q-quote-after);
+    &.no-quotes {
+      quotes: none;
+    }
+  }
+  mark {
+    background-color: light-dark(
+      var(--amber-200),
+      var(--amber-600)
+    );
+    border-radius: var(--br-1);
+    padding-left: calc(0.5 * var(--sp-1));
+    padding-right: calc(0.5 * var(--sp-1));
+    margin-left: calc(-1 * 0.5 * var(--sp-1));
+    margin-right: calc(-1 * 0.5 * var(--sp-1));
+    color: inherit;
+  }
+  del {
+    text-decoration-line: line-through;
+    text-decoration-style: double;
+    opacity: 60%;
+  }
+  ins {
+    text-decoration-line: underline;
+    text-decoration-style: double;
+  }
+}
+
+

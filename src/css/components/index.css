@@ -1,8 +1,58 @@
 /*
- * UI Components designed to fit most normal needs.
+ * UI Components designed to fit most normal needs.  BLOK components work by adding classes directly to
+ * elements to provide default look and feel.  CSS classes can be added to customize this look and feel.
+ * Because BLOK works directly on elements, you must ensure that all such elements are inside an element
+ * with `data-blok`:
+ *
+ * ```html
+ * <main data-blok>
+ *   <button>Click</button> <!-- styled by BLOK -->
+ * </main>
+ * <footer>
+ *   <button>Click</button> <!-- NOT styled by BLOK -->
+ * </footer>
+ * ```
+ *
+ * You can suspend this behavior by using `data-blok-off`:
+ *
+ * ```html
+ * <main data-blok>
+ *   <button>Click</button> <!-- styled by BLOK -->
+ *   <div data-blok-off>
+ *     <button>Click</button> <!-- NOT styled by BLOK -->
+ *   </div>
+ * </main>
+ * ```
+ *
+ * BLOK is not intended to be particularly flexible, and strives to lean on the web platform where
+ * possible. For example, BLOK does not provide a customized `<input type="range">` since the platform
+ * behavior of this control is fine for most needs.
+ *
+ * That said, BLOK's components are generally designed to be extensible via CSS, but setting values for
+ * custom properties.  For example, to make a green button, you can create a new class
+ * that sets `--button-color` and `--button-bg-color`, like so:
+ *
+ * ```html
+ * <style>
+ *   .success-button {
+ *     --button-color: light-dark(var(--green-100), var(--green-700));
+ *     --button-bg-color: light-dark(var(--green-700), var(--green-100));
+ *   }
+ * </style>
+ * <main>
+ *   <button class="success-button">Success!</button>
+ *   <button class="success-button" disabled>Success Disabled</button>
+ * </main>
+ * ```
+ *
+ * This will inherit all of BLOK's button styling, but change the `color:` and `background-color:`
+ * values.  Because you set custom properties (instead of setting CSS properties directly), BLOK's
+ * derivation of values (such as for a disabled state) keep working.
  */
 @import "_properties.css";
 @import "_button-properties.css";
+@import "text.css";
 @import "buttons.css";
 @import "inputs.css";
-@import "forms.css";
+@import "selects.css";
+@import "form-fields.css";
