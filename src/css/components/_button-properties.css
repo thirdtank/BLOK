@@ -25,7 +25,7 @@
    * Rather than set `border-radius:`, you can set `--button-border-radius`.
    * @customization:ok
    */
-  --button-border-radius: var(--br-3);
+  --button-br: var(--br-3);
 
   /* To make a convincing drop-shadow in dark mode,
    * the shadow is somewhat complex:
@@ -56,13 +56,13 @@
    */
   --button-shadow-amb-color: light-dark(
     oklch(from var(--gray-100) l c h / 50%),
-    oklch(from var(--gray-800) l c h / 65%)
+    oklch(from var(--gray-400) l c h / 30%)
   );
 
   /* Depth of the ambient shadow.
    * @customization:discouraged
    */
-  --button-shadow-amb-depth: 8px;
+  --button-shadow-amb-depth: 2px;
 
   /* Blur radius of the ambient shadow.
    * @customization:discouraged
@@ -72,7 +72,7 @@
   /* Spread radius of the ambient shadow.
    * @customization:discouraged
    */
-  --button-shadow-amb-spread: 3px;
+  --button-shadow-amb-spread: 0;
 
   /* Color of the shadow used as the "highlight" for dark mode. This is based on the brand color.
    * @customization:discouraged
@@ -107,7 +107,16 @@
     1px                              /* offset Y */
     0                                /* blur radius */
     0                                /* spread radius */
-    var(--button-shadow-hl-color);   /* shadow color */
+    var(--button-shadow-hl-color),    /* shadow color */
+
+    /* Secondary border/highlight */
+    inset
+    -1px                              /* offset X */
+    -1px                              /* offset Y */
+    10px                                /* blur radius */
+    0                                /* spread radius */
+    var(--button-shadow-hl-color)    /* shadow color */
+    ;
 
   /* Border colors for the pressed (active) button states.
    * Shared so the same value isn't repeated across component rules.

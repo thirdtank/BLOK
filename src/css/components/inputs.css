@@ -245,11 +245,11 @@
     height: calc(var(--lh-2) * 1em);
     font-size: var(--fs-2);
     line-height: var(--lh-2);
-    box-shadow: var(--button-box-shadow);
     border-color: transparent;
     border-style: solid;
     border-width: 1px;
     cursor: pointer;
+    box-shadow: var(--button-box-shadow);
 
     &:disabled {
       box-shadow: none;
@@ -260,7 +260,7 @@
       cursor: not-allowed;
     }
     &:checked {
-      box-shadow: none;
+      box-shadow:  none;
       border-color: var(--button-bc-active);
       background-color: light-dark(
         var(--brand-700),

@@ -203,7 +203,14 @@
       --button-color: var(--color-secondary);
     }
     &:not(:disabled):active {
-      --button-box-shadow: none;
+      /* Hand-crafted */
+      --button-box-shadow: 
+        0
+        0
+        calc(4 * var(--button-shadow-amb-blur))    /* blur radius */
+        calc(var(--button-shadow-amb-spread) / 2) /* spread radius */
+        var(--button-shadow-amb-color)  /* shadow color */
+      ;
       --button-cursor: grab;
       --button-bc: var(--button-bc-active);
       --button-opacity: 90%;
@@ -212,7 +219,7 @@
     }
 
     &:disabled {
-      --button-box-shadow: none;
+      --button-box-shadow:  none;
       --button-cursor: not-allowed;
       --button-opacity: 70%;
       --button-bc: var(--button-bc-disabled);
