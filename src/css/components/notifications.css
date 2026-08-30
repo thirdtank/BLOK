@@ -174,7 +174,7 @@
     display: none;
   }
 
-  blok-notification:defined > button[type='button'] {
+  blok-notification:defined button[type='button'] {
     visibility: visible;
   }
 
