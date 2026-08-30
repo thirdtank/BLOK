@@ -13,7 +13,7 @@ export default class Notification extends BaseCustomElement {
   #dismissListener = (event) => {
     this.setAttribute("dismissed","")
   }
-  connectedCallback() {
+  update() {
     this.querySelectorAll("button[type='button']").forEach((button) => {
       button.addEventListener("click", this.#dismissListener)
     })

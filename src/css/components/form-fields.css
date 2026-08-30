@@ -593,6 +593,34 @@
  * </label>
  * ```
  *
+ * If your browser has JS enabled, you can use the custom element `<blok-range-value>` which will show
+ * the current value of the range, dynamically updated.  It will locate the range input by finding its
+ * parent `<label>`, then finding the range from there. If you surround `<blok-range-value>` with a
+ * `<span>`, then it will be hidden until JS is availble and the custom element is defined.  This will
+ * allow you to add static content around the value if the value is being displayed.
+ *
+ * @example
+ * ```html
+ * <label>
+ *   <span>0</span>
+ *   <input min="0"
+ *          max="50"
+ *          value="10"
+ *          type="range"
+ *          name="experience">
+ *   <span>50</span>
+ *   <span>
+ *     Experience
+ *     <span>(<blok-range-value>24</blok-range-value>)</span>
+ *   </span>
+ *   <small>
+ *     An estimate of your experience level
+ *   </small>
+ *   <blok-cv-messages>
+ *   </blok-cv-messages>
+ * </label>
+ * ```
+ *
  * ## Putting it All Together
  *
  * With just BLOK's styled, you can make a form that works well without any customization:
@@ -817,6 +845,12 @@
     }
     > blok-cv-messages {
       grid-area: errors;
+    }
+    span:has(> blok-range-value), blok-range-value {
+      visibility: hidden;
+    }
+    span:has(> blok-range-value:defined), blok-range-value:defined {
+      visibility: visible;
     }
   }
 
