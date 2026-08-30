@@ -1,0 +1,319 @@
+/* Notifilcations are used to present time-sensitive information, such
+ * as the confirmation of an action or the indicator of a general error.
+ *
+ * BLOK alerts are based on a `role` attribute of `status` or `alert`.
+ *
+ * ## Status Notifications
+ *
+ * Status notifications are useful for non-error information such as the confirmation
+ * of an action.
+ *
+ * @example
+ * ```html
+ * <div role="status">
+ *   Your data was saved.
+ * </div>
+ * ```
+ *
+ * You can also have a title and text by using `<strong>` for the title and `<p>` for the text.
+ *
+ * @example
+ * ```html
+ * <div role="status">
+ *   <strong>Your data was saved.</strong>
+ *   <p>
+ *     You will see the update in your dashboard in a
+ *     few minutes after everything propagates
+ *    </p>
+ * </div>
+ * ```
+ *
+ * You can also include an image by adding an element with `role="img"`.  Note that if you want
+ * and image but do not have supplemental text, your title should be in a `<strong>`.
+ *
+ * @example
+ * ```html
+ * <div role="status">
+ *   <span role="img" aria-label="light bulb">💡</span>
+ *   <strong>Your data was saved.</strong>
+ *   <p>
+ *     You will see the update in your dashboard in a
+ *     few minutes after everything propagates
+ *   </p>
+ * </div>
+ * <div role="status" class="mt-3">
+ *   <span role="img" aria-label="light bulb">💡</span>
+ *   <strong>Your data was saved.</strong>
+ * </div>
+ * ```
+ *
+ * Lastly, a styled "dismiss" button can be added using `<button type="button">...</button>`.
+ * If your button has `aria-label` on it, it's assumed that the contents of the button
+ * will be a single character, and BLOK will try to make the button square.
+ *
+ * @example
+ * ```html
+ * <div role="status">
+ *   <span role="img" aria-label="light bulb">💡</span>
+ *   <strong>Your data was saved.</strong>
+ *   <p>
+ *     You will see the update in your dashboard in a
+ *     few minutes after everything propagates
+ *   </p>
+ *   <button type="button" aria-label="Dismiss">&times;</button>
+ * </div>
+ * <div role="status" class="mt-3">
+ *   <span role="img" aria-label="light bulb">💡</span>
+ *   <strong>Your data was saved.</strong>
+ *   <p>
+ *     You will see the update in your dashboard in a
+ *     few minutes after everything propagates
+ *   </p>
+ *   <button type="button">Dismiss</button>
+ * </div>
+ * ```
+ *
+ * ## Alert Notifications
+ *
+ * Alerts are for more urgent notifications such as errors.
+ *
+ * @example
+ * ```html
+ * <div role="alert">
+ *   Couldn't save your data, see errors below.
+ * </div>
+ * ```
+ *
+ * ou can also have a title and text by using `<strong>` for the title and `<p>` for the text.
+ *
+ * @example
+ * ```html
+ * <div role="alert">
+ *   <strong>Couldn't save your data.</strong>
+ *   <p>
+ *     There are one or more errors in the data you provided,
+ *     please see the fields below for more information on each issue.
+ *   </p>
+ * </div>
+ * ```
+ *
+ * You can also include an image by adding an element with `role="img"`.  Note that if you want
+ * and image but do not have supplemental text, your title should be in a `<strong>`.
+ *
+ * @example
+ * ```html
+ * <div role="alert">
+ *   <span role="img" aria-label="stop sign">🛑</span>
+ *   <strong>Couldn't save your data.</strong>
+ *   <p>
+ *     There are one or more errors in the data you provided,
+ *     please see the fields below for more information on each issue.
+ *   </p>
+ * </div>
+ * <div role="alert" class="mt-3">
+ *   <span role="img" aria-label="stop sign">🛑</span>
+ *   <strong>Couldn't save your data.</strong>
+ * </div>
+ * ```
+ *
+ * Lastly, a styled "dismiss" button can be added using `<button type="button">...</button>`.
+ * If your button has `aria-label` on it, it's assumed that the contents of the button
+ * will be a single character, and BLOK will try to make the button square.
+ *
+ * @example
+ * ```html
+ * <div role="alert">
+ *   <span role="img" aria-label="light bulb">💡</span>
+ *   <span role="img" aria-label="stop sign">🛑</span>
+ *   <strong>Couldn't save your data.</strong>
+ *   <p>
+ *     There are one or more errors in the data you provided,
+ *     please see the fields below for more information on each issue.
+ *   </p>
+ *   <button type="button" aria-label="Dismiss">&times;</button>
+ * </div>
+ * <div role="alert" class="mt-3">
+ *   <span role="img" aria-label="stop sign">🛑</span>
+ *   <strong>Couldn't save your data.</strong>
+ *   <p>
+ *     There are one or more errors in the data you provided,
+ *     please see the fields below for more information on each issue.
+ *   </p>
+ *   <button type="button">Dismiss</button>
+ * </div>
+ * ```
+ *
+ * ## Customized Notifications
+ *
+ * You can customize notifications using custom properties:
+ *
+ * @example
+ * ```html
+ * <style>
+ *   .success {
+ *     --notification-shadow-color: light-dark(
+ *       var(--gray-500),
+ *       var(--green-800)
+ *     );
+ *     --notification-shadow-border-color: light-dark(
+ *       transparent,
+ *       var(--green-700)
+ *     );
+ *     --notification-background-color: light-dark(
+ *       var(--green-200),
+ *       var(--green-900)
+ *     );
+ *     --notification-color: light-dark(
+ *       var(--green-800),
+ *       var(--green-200)
+ *     );
+ *   }
+ * </style>
+ * <div role="status" class="success">
+ *   <span role="img" aria-label="checkmark">✅️</span>
+ *   <strong>The transaction went through!</strong>
+ *   <p>
+ *     Look out for an email with tracking info.
+ *   </p>
+ * </div>
+ * ```
+ *
+ * @category:notifications
+ *
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+
+  --notification-shadow-color: light-dark(
+    var(--gray-500),
+    var(--gray-800)
+  );
+  --notification-shadow-border-color: light-dark(
+    transparent,
+    var(--gray-700)
+  );
+  --notification-background-color: light-dark(
+    var(--gray-200),
+    var(--gray-900)
+  );
+  --notification-color: light-dark(
+    var(--gray-800),
+    var(--gray-200)
+  );
+  --notification-border-radius: var(--br-4);
+  --notification-title-fw: 600;
+
+  [role='status'], [role='alert'] {
+    max-width: var(--tw);
+    padding: var(--sp-3);
+    font-weight: var(--notification-title-fw);
+    box-shadow: 
+      5px 
+      5px 
+      10px
+      0
+      var(--notification-shadow-color),
+
+      inset
+      1px
+      1px
+      1px
+      0
+      var(--notification-shadow-border-color)
+    ;
+    border-radius: var(--notification-border-radius);
+    background-color: var(--notification-background-color);
+    color: var(--notification-color);
+
+    display: grid;
+    grid-template-areas:
+      "img strong button"
+      "img p      ."
+    ;
+    grid-template-columns: auto 1fr auto;
+    row-gap: 0;
+    column-gap: var(--sp-3);
+
+    > [role='img'] {
+      grid-area: img;
+      align-self: center;
+    }
+
+    > strong {
+      grid-area: strong;
+      font-weight: var(--notification-title-fw);
+    }
+    > p {
+      grid-area: p;
+      font-weight: normal;
+      font-size: var(--fs-1);
+    }
+    > button[type='button'] {
+      --button-fs: var(--fs-1);
+      --button-lh: var(--lh-1);
+      --button-bg-color: light-dark(
+        rgb(255 255 255 / 40%),
+        rgb(0   0   0   / 40%)
+      );
+      --button-shadow-dir-depth: 1px;
+      --button-shadow-dir-blur: 3px;
+      --button-shadow-amb-depth: 0;
+      --button-shadow-amb-blur: 0;
+      --button-shadow-amb-spread: 0;
+      --button-padding-h: var(--sp-2);
+      --button-padding-v: var(--sp-1);
+      --button-br: var(--br-2);
+
+      grid-area: button;
+      margin-top: calc(-1 * var(--sp-1));
+      margin-right: calc(-1 * var(--sp-1));
+
+      &[aria-label] {
+        --button-padding-h: 0;
+        --button-padding-v: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: calc(var(--lh-1) * 1em);
+        height: calc(var(--lh-1) * 1em);
+      }
+    }
+  }
+  [role='status'] {
+    --notification-shadow-color: light-dark(
+      var(--gray-500),
+      var(--blue-800)
+    );
+    --notification-shadow-border-color: light-dark(
+      transparent,
+      var(--blue-700)
+    );
+    --notification-background-color: light-dark(
+      var(--blue-200),
+      var(--blue-900)
+    );
+    --notification-color: light-dark(
+      var(--blue-800),
+      var(--blue-200)
+    );
+  }
+
+  [role='alert'] {
+    --notification-shadow-color: light-dark(
+      var(--gray-500),
+      var(--red-800)
+    );
+    --notification-shadow-border-color: light-dark(
+      transparent,
+      var(--red-800)
+    );
+    --notification-background-color: light-dark(
+      var(--red-200),
+      var(--red-900)
+    );
+    --notification-color: light-dark(
+      var(--red-800),
+      var(--red-200)
+    );
+    --notification-border-radius: var(--br-1);
+  }
+}
