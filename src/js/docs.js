@@ -14,6 +14,7 @@ const __dirname = path.dirname(__filename)
 const siteDir     = path.join(__dirname, "../site")
 const ejsDir      = path.join(__dirname, "../ejs")
 const cssPath     = path.join(__dirname, "../../dist/blok.css")
+const jsPath      = path.join(__dirname, "../../dist/blok.js")
 const propsDir    = path.join(__dirname, "../css/base/properties")
 const cssDir      = path.join(__dirname, "../css")
 const outputDir   = path.join(__dirname, "../../blok.brutrb.com")
@@ -25,8 +26,9 @@ const componentTplPath = path.join(ejsDir, "component.ejs")
 const componentExampleTplPath = path.join(ejsDir, "component-example.ejs")
 const referenceOverviewTplPath = path.join(ejsDir, "reference-overview.ejs")
 
-// Absolute hrefs for the two stylesheets every page references.
+// Absolute hrefs for the stylesheets and script every page references.
 const blokCssHref   = "/blok.css"
+const blokJsHref    = "/blok.js"
 const stylesCssHref = "/styles.css"
 
 // Color-family token prefixes used to recognize color custom properties.
@@ -1179,6 +1181,7 @@ function writeDocPage({ relative, outputPath, title, body, toc, nav, template })
   const html = ejs.render(template, {
     title: title,
     blokCss: blokCssHref,
+    blokJs: blokJsHref,
     stylesCss: stylesCssHref,
     body: body,
     toc: toc,
@@ -1244,6 +1247,11 @@ function generate() {
     process.exit(1)
   }
 
+  if (!fs.existsSync(jsPath)) {
+    console.error(`Expected built custom elements at ${jsPath}. Run bin/build first.`)
+    process.exit(1)
+  }
+
   if (!fs.existsSync(siteDir)) {
     console.error(`No site content found at ${siteDir}.`)
     process.exit(1)
@@ -1251,8 +1259,9 @@ function generate() {
 
   ensureDir(outputDir)
 
-  // Always ship the freshly built stylesheet alongside the docs.
+  // Always ship the freshly built stylesheet and custom elements alongside the docs.
   copyAsset(cssPath, "blok.css")
+  copyAsset(jsPath, "blok.js")
 
   // Ship the inline-example preview styles (used only by docs pages).
   copyAsset(path.join(__dirname, "examples/preview.css"), "examples/preview.css")

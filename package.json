@@ -12,6 +12,7 @@
     "postcss-import": "^16.1.1"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "stylelint": "^17.14.0",
     "stylelint-config-standard": "^40.0.0"
   }

@@ -1,3 +1,6 @@
 #!/bin/bash
 echo "Building BLOK CSS..."
 node src/js/build.js
+
+echo "Building BLOK custom elements..."
+node src/js/build-custom-elements.js
