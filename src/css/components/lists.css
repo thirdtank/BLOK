@@ -1,0 +1,193 @@
+/* BLOK provides some basic styling for lists of text.  BLOK's base styles remove all list styles so they
+ * can be used for lists of anything without including default styling that only makes sense for
+ * lists comprised of text.  Thus, to get that styling back, use the class `list`.  `list` will
+ * turn the list on which it's applied and **all child lists** into a text list similar to the browser's
+ * basic styles.
+ *
+ * BLOK will style the lists mostly using browser defaults, but with slight tweaks for readability and
+ * predictability.
+ *
+ * @category:list-styles
+ *
+ * ## Unordered Lists
+ *
+ * `<ul class="list">` will look mostly how the browser's default renders, including alternating bullet
+ * types in nested lists.  BLOK uses an outside-style typography, but positioned where inside-style would
+ * position the bullets.
+ *
+ * @example
+ * ```html
+ * <p>
+ *   Here are some brutalist buildings by city:
+ * </p>
+ * <ul class="list">
+ *   <li>Washington, DC:
+ *     <ul>
+ *     <li class="measure-narrow">
+ *       Hubert H. Humphrey Building,
+ *       HHS (Department of Health and Human Services)
+ *     </li>
+ *     <li>Metro
+ *       <ul>
+ *         <li>Metro Center</li>
+ *         <li>Federal Triangle</li>
+ *         <li>Eastern Market</li>
+ *       </ul>
+ *     </li>
+ *     <li>J. Edgar Hoover Building</li>
+ *     </ul>
+ *   </li>
+ *   <li>London:
+ *     <ul>
+ *     <li>Barbican</li>
+ *     <li>Southbank Center</li>
+ *     <li>Trellick Tower</li>
+ *     </ul>
+ *   </li>
+ * </ul>
+ * ```
+ *
+ * ## Ordered Lists
+ *
+ * `<ol class="list">` will look mostly how the browser's default renders, however nested lists will
+ * use alternating numeric systems. BLOK uses an outside-style typography, but positioned 
+ * where inside-style would position the bullets.
+ *
+ * @example
+ * ```html
+ * <p>
+ *   Here are some brutalist buildings to see in order:
+ * </p>
+ * <ol class="list">
+ *   <li>Washington, DC:
+ *     <ol>
+ *     <li class="measure-narrow">
+ *       Hubert H. Humphrey Building,
+ *       HHS (Department of Health and Human Services)
+ *     </li>
+ *     <li>Metro
+ *       <ol>
+ *         <li>Metro Center</li>
+ *         <li>Federal Triangle</li>
+ *         <li>Eastern Market</li>
+ *       </ol>
+ *     </li>
+ *     <li>J. Edgar Hoover Building</li>
+ *     </ol>
+ *   </li>
+ *   <li>London:
+ *     <ol>
+ *     <li>Barbican</li>
+ *     <li>Southbank Center</li>
+ *     <li>Trellick Tower</li>
+ *     </ol>
+ *   </li>
+ * </ol>
+ * ```
+ *
+ * ## Definition Lists
+ *
+ * `<dl class="list">` will attempt to format the contents in a more useful way without requiring extra
+ * markup.
+ *
+ * @example
+ * ```html
+ * <dl class="list">
+ *   <dt>Metro Center</dt>
+ *   <dd>Located in downtown Washington, DC</dd>
+ *   <dt>HHS</dt>
+ *   <dd>The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services</dd>
+ *   <dt>Hirshhorn</dt>
+ *   <dd>A cylindrical museum of modern art that is more brutalist-adjacent.</dd>
+ * </dl>
+ * ```
+ *
+ * The `<dt>` can be right-aligned with `dt-right-align`:
+ *
+ * @example
+ * ```html
+ * <dl class="list dt-right-align">
+ *   <dt>Metro Center</dt>
+ *   <dd>Located in downtown Washington, DC</dd>
+ *   <dt>HHS</dt>
+ *   <dd>The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services</dd>
+ *   <dt>Hirshhorn</dt>
+ *   <dd>A cylindrical museum of modern art that is more brutalist-adjacent.</dd>
+ * </dl>
+ * ```
+ *
+ * You can, of course, add additional styling as needed.  The example below uses the utility classes, but
+ * you can use CSS just as easily:
+ *
+ * @example
+ * ```html
+ * <dl class="list">
+ *   <dt class="fw-normal self-center">Metro Center</dt>
+ *   <dd class="f-1 self-center measure-narrow">Located in downtown Washington, DC</dd>
+ *   <dt class="fw-normal self-center">HHS</dt>
+ *   <dd class="f-1 self-center measure-narrow">The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services</dd>
+ *   <dt class="fw-normal self-center">Hirshhorn</dt>
+ *   <dd class="f-1 self-center measure-narrow">A cylindrical museum of modern art that is more brutalist-adjacent.</dd>
+ * </dl>
+ * ```
+ */
+
+@scope ([data-blok]) to ([data-blok-off]) {
+  ul.list, ol.list {
+    list-style-position: outside;
+    padding-inline-start: 1em;
+
+    ul, ol {
+      padding: revert;
+      margin: revert;
+    }
+    ul {
+      list-style-type: revert;
+    }
+
+    li {
+      margin: revert;
+    }
+  }
+  ul.list {
+    list-style-type: revert;
+  }
+  ol.list {
+    list-style-type: decimal;
+    li > ol {
+      list-style-type: lower-alpha;
+      li > ol {
+        list-style-type: lower-roman;
+        li > ol {
+          list-style-type: upper-alpha;
+          li > ol {
+            list-style-type: upper-roman;
+            ol {
+              list-style-type: revert;
+            }
+          }
+        }
+      }
+    }
+  }
+  dl.list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: var(--sp-2);
+
+    dt {
+      grid-column: 1;
+      font-weight: 700;
+    }
+    dd {
+      grid-column: 2;
+      margin: 0;
+    }
+    &.dt-right-align dt {
+      justify-self: end;
+    }
+  }
+
+}
+
+
