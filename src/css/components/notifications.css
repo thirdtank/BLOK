@@ -3,15 +3,17 @@
  *
  * BLOK alerts are based on a `role` attribute of `status` or `alert`.
  *
- * ## Status Notifications
+ * ## Notifications
  *
- * Status notifications are useful for non-error information such as the confirmation
- * of an action.
+ * Notifications have either a `role="status"` or `role="alert"`.
  *
  * @example
  * ```html
  * <div role="status">
  *   Your data was saved.
+ * </div>
+ * <div role="alert" class="mt-4">
+ *   Couldn't save your data, see errors below.
  * </div>
  * ```
  *
@@ -26,7 +28,16 @@
  *     few minutes after everything propagates
  *    </p>
  * </div>
+ * <div role="alert" class="mt-4">
+ *   <strong>Couldn't save your data.</strong>
+ *   <p>
+ *     There are one or more errors in the data you provided,
+ *     please see the fields below for more information on each issue.
+ *   </p>
+ * </div>
  * ```
+ *
+ * ## Notifications with Images
  *
  * You can also include an image by adding an element with `role="img"`.  Note that if you want
  * and image but do not have supplemental text, your title should be in a `<strong>`.
@@ -45,64 +56,7 @@
  *   <span role="img" aria-label="light bulb">💡</span>
  *   <strong>Your data was saved.</strong>
  * </div>
- * ```
- *
- * Lastly, a styled "dismiss" button can be added using `<button type="button">...</button>`.
- * If your button has `aria-label` on it, it's assumed that the contents of the button
- * will be a single character, and BLOK will try to make the button square.
- *
- * @example
- * ```html
- * <div role="status">
- *   <span role="img" aria-label="light bulb">💡</span>
- *   <strong>Your data was saved.</strong>
- *   <p>
- *     You will see the update in your dashboard in a
- *     few minutes after everything propagates
- *   </p>
- *   <button type="button" aria-label="Dismiss">&times;</button>
- * </div>
- * <div role="status" class="mt-3">
- *   <span role="img" aria-label="light bulb">💡</span>
- *   <strong>Your data was saved.</strong>
- *   <p>
- *     You will see the update in your dashboard in a
- *     few minutes after everything propagates
- *   </p>
- *   <button type="button">Dismiss</button>
- * </div>
- * ```
- *
- * ## Alert Notifications
- *
- * Alerts are for more urgent notifications such as errors.
- *
- * @example
- * ```html
- * <div role="alert">
- *   Couldn't save your data, see errors below.
- * </div>
- * ```
- *
- * ou can also have a title and text by using `<strong>` for the title and `<p>` for the text.
- *
- * @example
- * ```html
- * <div role="alert">
- *   <strong>Couldn't save your data.</strong>
- *   <p>
- *     There are one or more errors in the data you provided,
- *     please see the fields below for more information on each issue.
- *   </p>
- * </div>
- * ```
- *
- * You can also include an image by adding an element with `role="img"`.  Note that if you want
- * and image but do not have supplemental text, your title should be in a `<strong>`.
- *
- * @example
- * ```html
- * <div role="alert">
+ * <div role="alert" class="mt-4">
  *   <span role="img" aria-label="stop sign">🛑</span>
  *   <strong>Couldn't save your data.</strong>
  *   <p>
@@ -116,32 +70,6 @@
  * </div>
  * ```
  *
- * Lastly, a styled "dismiss" button can be added using `<button type="button">...</button>`.
- * If your button has `aria-label` on it, it's assumed that the contents of the button
- * will be a single character, and BLOK will try to make the button square.
- *
- * @example
- * ```html
- * <div role="alert">
- *   <span role="img" aria-label="light bulb">💡</span>
- *   <span role="img" aria-label="stop sign">🛑</span>
- *   <strong>Couldn't save your data.</strong>
- *   <p>
- *     There are one or more errors in the data you provided,
- *     please see the fields below for more information on each issue.
- *   </p>
- *   <button type="button" aria-label="Dismiss">&times;</button>
- * </div>
- * <div role="alert" class="mt-3">
- *   <span role="img" aria-label="stop sign">🛑</span>
- *   <strong>Couldn't save your data.</strong>
- *   <p>
- *     There are one or more errors in the data you provided,
- *     please see the fields below for more information on each issue.
- *   </p>
- *   <button type="button">Dismiss</button>
- * </div>
- * ```
  *
  * ## Customized Notifications
  *
@@ -178,6 +106,46 @@
  * </div>
  * ```
  *
+ * ## Dismissable Notifications
+ *
+ * By using `<blok-notification>` instead of `<div>`, your notification can become dismissable. Any
+ * `<button type="button">` found inside will be assumed to trigger dismissal. This button will not
+ * be visible by default, only becoming visible if JS is enabled and the custom element
+ * goes through its lifecycle.
+ *
+ * The button will be styled in one of two ways:
+ *
+ * * If it has an `aria-label` on it, the element's text content is assumed to be a single character and
+ * the button will be styled as a square.
+ * * Otherwise, the button is styled as a `small` button.
+ *
+ * When the button is clicked, it will set the attribute `dismissed` on the custom element.
+ *
+ * @example
+ * ```html
+ * <blok-notification role="status">
+ *   <span role="img" aria-label="light bulb">💡</span>
+ *   <strong>Your data was saved.</strong>
+ *   <p>
+ *     You will see the update in your dashboard in a
+ *     few minutes after everything propagates
+ *   </p>
+ *   <button type="button" aria-label="Dismiss">&times;</button>
+ * </blok-notification>
+ * <blok-notification role="alert" class="mt-3">
+ *   <span role="img" aria-label="stop sign">🛑</span>
+ *   <strong>Couldn't save your data.</strong>
+ *   <p>
+ *     There are one or more errors in the data you provided,
+ *     please see the fields below for more information on each issue.
+ *   </p>
+ *   <button type="button">Dismiss</button>
+ * </blok-notification>
+ * <blok-notification role="alert" dismissed>
+ *   This has been dismissed
+ * </blok-notification>
+ * ```
+ *
  * @category:notifications
  *
  */
@@ -201,6 +169,10 @@
   );
   --notification-border-radius: var(--br-4);
   --notification-title-fw: 600;
+
+  blok-notification[dismissed] {
+    display: none;
+  }
 
   [role='status'], [role='alert'] {
     max-width: var(--tw);
@@ -263,6 +235,7 @@
       --button-padding-v: var(--sp-1);
       --button-br: var(--br-2);
 
+      visibility: hidden;
       grid-area: button;
       margin-top: calc(-1 * var(--sp-1));
       margin-right: calc(-1 * var(--sp-1));
