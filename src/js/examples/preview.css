@@ -55,13 +55,6 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
     border-radius: var(--br-3);
   }
 
-  blok-docs-component-example label.theme-toggle {
-    align-self: flex-end;
-    display: block;
-    margin-bottom: var(--sp-3);
-    font-size: var(--fs-1);
-  }
-
   blok-docs-component-example > .component-canvas {
     color-scheme: light;
     padding: var(--sp-3);
@@ -95,7 +88,7 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
     color-scheme: dark;
   }
 
-  blok-docs-rule-preview[layout="swatches"] > .theme-toggle {
+  .theme-toggle {
     align-self: flex-end;
     display: inline-flex;
     align-items: center;

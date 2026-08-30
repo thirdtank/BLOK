@@ -69,6 +69,24 @@
  * </form>
  * ```
  *
+ * If you are creating your own {@see:category:form-fields} instead of using BLOK's, you can use the CSS
+ * classes `small` or `large` to adjust the size of the inputs.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <input class="small" value="Small field"
+ *          type="text" placeholder="e.g. Pat">
+ *   <textarea class="small" name="textarea" rows="5">Small textarea
+ *   </textarea>
+ *   <hr>
+ *   <input class="large" value="Large field"
+ *          type="text" placeholder="e.g. Pat">
+ *   <textarea class="large" name="textarea" rows="5">Large textarea
+ *   </textarea>
+ * </form>
+ * ```
+ *
  *
  * ## Checkboxes
  *
@@ -77,18 +95,21 @@
  * @example
  * ```html
  * <form class="flex flex-column gap-1">
- *   <label>
- *     <input type="checkbox">Enabled Checkbox</input>
- *   </label>
- *   <label>
- *     <input type="checkbox" checked>Checked Checkbox</input>
- *   </label>
- *   <label>
- *     <input type="checkbox" disabled>Disabled Checkbox</input>
- *   </label>
- *   <label>
- *     <input type="checkbox" checked disabled>Checked, Disabled Checkbox</input>
- *   </label>
+ *   <input type="checkbox">Enabled Checkbox
+ *   <input type="checkbox" checked>Checked Checkbox
+ *   <input type="checkbox" disabled>Disabled Checkbox
+ *   <input type="checkbox" checked disabled>Checked, Disabled Checkbox
+ * </form>
+ * ```
+ *
+ * If not using BLOK's {@see:category:form-fields}, you can use `.small` or `.large` to adjust the size
+ * checkboxes.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <input class="small" type="checkbox">Small Checkbox
+ *   <input class="large" type="checkbox">Large Checkbox
  * </form>
  * ```
  *
@@ -99,40 +120,45 @@
  * @example
  * ```html
  * <form class="flex flex-column gap-1">
- *   <label>
- *     <input type="radio" name="radio">Enabled Radio Button</input>
- *   </label>
- *   <label>
- *     <input type="radio" checked name="radio">Checked Radio Button</input>
- *   </label>
- *   <label>
- *     <input type="radio" name="radio">Another Radio Button</input>
- *   </label>
+ *   <input type="radio" name="radio">Enabled Radio Button
+ *   <input type="radio" checked name="radio">Checked Radio Button
+ *   <input type="radio" name="radio">Another Radio Button
  *   <hr>
- *   <label>
- *     <input type="radio" name="radio2" disabled>Disabled Radio Button</input>
- *   </label>
- *   <label>
- *     <input type="radio" name="radio2" checked disabled>Checked, Disabled Radio Button</input>
- *   </label>
+ *   <input type="radio" name="radio2" disabled>Disabled Radio Button
+ *   <input type="radio" name="radio2" checked disabled>Checked, Disabled Radio Button
+ * </form>
+ * ```
+ *
+ * If not using BLOK's {@see:category:form-fields}, you can use `.small` or `.large` to adjust the size
+ * radio buttons.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-1">
+ *   <input class="small" type="radio" name="radio">Small Radio Button
+ *   <input class="large" type="radio" name="radio">Large Radio Button
  * </form>
  * ```
  *
  * ## File Uploads
  *
  * File uploads have a button styled like other buttons.
+ *
  * @example
  * ```html
  * <form class="flex flex-column gap-1">
- *   <input type="file" name="file" id="file">
- *   <label for="file">
- *   Upload
- *   </label>
+ *   <input type="file">
+ *   <input type="file" disabled>
+ * </form>
+ * ```
  *
- *   <input type="file" name="file-disabled" id="file-disabled" disabled>
- *   <label for="file-disabled">
- *   Upload (disabled)
- *   </label>
+ * File uploads can also be `small` or `large`:
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <input class="small" type="file">Small Upload
+ *   <input class="large" type="file">Large Upload
  * </form>
  * ```
  *
@@ -189,6 +215,15 @@
   --input-br: var(--br-2);
   --input-padding-h: var(--sp-2);
   --input-padding-v: var(--sp-2);
+  --input-fs: var(--fs-2);
+
+  --input-padding-v-small: var(--sp-1);
+  --input-padding-h-small: var(--sp-2);
+  --input-fs-small: var(--fs-1);
+
+  --input-padding-v-large: var(--sp-3);
+  --input-padding-h-large: var(--sp-3);
+  --input-fs-large: var(--fs-3);
 
   input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='range']),
   textarea {
@@ -204,6 +239,19 @@
     padding-right: var(--input-padding-h);
     padding-top: var(--input-padding-v);
     padding-bottom: var(--input-padding-v);
+    font-size: var(--input-fs);
+
+
+    &.small {
+      --input-padding-v: var(--input-padding-v-small);
+      --input-padding-h: var(--input-padding-h-small);
+      --input-fs: var(--input-fs-small);
+    }
+    &.large {
+      --input-padding-v: var(--input-padding-v-large);
+      --input-padding-h: var(--input-padding-h-large);
+      --input-fs: var(--input-fs-large);
+    }
   }
   input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='file'], [type='color'], [type='range']),
   textarea {
@@ -235,6 +283,9 @@
   input[type='file'] {
     /* See buttons.css for how this element's button is styled */
     box-shadow: var(--input-box-shadow);
+    &.small {
+      --input-padding-v: var(--sp-2);
+    }
     &:disabled, &[readonly] {
       box-shadow: none;
     }
@@ -243,13 +294,20 @@
     appearance: none;
     width: calc(var(--lh-2) * 1em);
     height: calc(var(--lh-2) * 1em);
-    font-size: var(--fs-2);
+    font-size: var(--input-fs);
     line-height: var(--lh-2);
     border-color: transparent;
     border-style: solid;
     border-width: 1px;
     cursor: pointer;
     box-shadow: var(--button-box-shadow);
+
+    &.small {
+      --input-fs: var(--input-fs-small);
+    }
+    &.large {
+      --input-fs: var(--input-fs-large);
+    }
 
     &:disabled {
       box-shadow: none;

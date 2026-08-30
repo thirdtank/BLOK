@@ -1,12 +1,48 @@
-/* A form field in BLOK is comprised of up to four elements:
+/* A *form field* or *field* in BLOK is a higher-level component that contains an input, but als
+ * includes a label, and other optional components.  In almost every case, a field is
+ * comprised of up to four elements:
  *
- * * The input/field itself
- * * A label
- * * An error message
- * * Supplemental/helper text
+ * * The input/field itself (required)
+ * * A label (required)
+ * * Supplemental/helper text (optional)
+ * * An error message (optional, but recommended)
+ *
+ * All fields have markup like so:
+ *
+ * ```html
+ * <label>                    <!-- declares the field -->
+ *   <input ...>              <!-- the actual input -->
+ *   Label Text               <!-- can be text content in most cases -->
+ *   <small>...</small>       <!-- helper text -->
+ *   <blok-cv-messages>       <!-- holds error messages, recommended
+ *                                 even if there are none -->
+ *     <blok-cv>...</blok-cv> <!-- zero or more error messages -->
+ *   </blok-cv-messages>
+ * </label>
+ * ```
+ *
+ * In certain cases, the label's main text needs to be in a `<span>`.  The documentation calls this out,
+ * but it's always fine to wrap that text in a `<span>`.
+ *
+ * ```html
+ * <label>
+ *   <input ...>
+ *   <span>Label Text</span> <!-- sometimes required for layout -->
+ *   <small>...</small>
+ *   <blok-cv-messages>
+ *     <blok-cv>...</blok-cv>
+ *   </blok-cv-messages>
+ * </label>
+ * ```
  *
  * BLOK provides formatting for all of this via the use of standard HTML elements and autonomous custom
  * elements.
+ *
+ * Do note the overall lack of flexibilty. BLOK attempts to take plain HTML and format it reasonably
+ * without the need for classes or `data-` attributes.  Also note that BLOK assumes the combination of
+ * the label and the helper text is acceptable for screen readers as the input's label.  ARIA has no
+ * notion of supplemental helper text for an input.  If your field's label + helper text doesn't work for
+ * this, you can always use `aria-label` to override the default behavior.
  *
  * @category:form-fields
  *
@@ -62,6 +98,58 @@
  * <form>
  *   <label>
  *     <input data-invalid type="text" name="name" value="Chris">
+ *     Your Name
+ *     <small>Your full, legal name</small>
+ *     <blok-cv-messages>
+ *       <blok-cv input-name="name">This field is required</blok-cv>
+ *       <blok-cv input-name="name">This must be 2 or more words</blok-cv>
+ *     </blok-cv-messages>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * A smaller version of everything can be accessed via `small` on the `<label>` and a larger
+ * version with `large`:
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <label class="small">
+ *     <input type="text" name="name" required placeholder="e.g. Pat Smith">
+ *     Your Name
+ *     <small>Your full, legal name</small>
+ *     <blok-cv-messages>
+ *       <blok-cv input-name="name">This field is required</blok-cv>
+ *       <blok-cv input-name="name">This must be 2 or more words</blok-cv>
+ *     </blok-cv-messages>
+ *   </label>
+ *   <label class="large mt-3">
+ *     <input type="text" name="name" required placeholder="e.g. Pat Smith">
+ *     Your Name
+ *     <small>Your full, legal name</small>
+ *     <blok-cv-messages>
+ *       <blok-cv input-name="name">This field is required</blok-cv>
+ *       <blok-cv input-name="name">This must be 2 or more words</blok-cv>
+ *     </blok-cv-messages>
+ *   </label>
+ * </form>
+ * ```
+ *
+ * This works with `<textarea>` as well:
+ * @example
+ * ```html
+ * <form>
+ *   <label class="small">
+ *     <textarea name="name" rows="5"></textarea>
+ *     Your Name
+ *     <small>Your full, legal name</small>
+ *     <blok-cv-messages>
+ *       <blok-cv input-name="name">This field is required</blok-cv>
+ *       <blok-cv input-name="name">This must be 2 or more words</blok-cv>
+ *     </blok-cv-messages>
+ *   </label>
+ *   <label class="large mt-3">
+ *     <textarea name="name" rows="5"></textarea>
  *     Your Name
  *     <small>Your full, legal name</small>
  *     <blok-cv-messages>
@@ -129,6 +217,124 @@
  * </form>
  * ```
  *
+ * ## Checkbox Groups
+ *
+ * Instead of multi-selects, grouped checkboxes can be more useful.  You can create this using a
+ * `<fieldset>`.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <fieldset>
+ *     <legend>Which have you visited?</legend>
+ *     <label>
+ *       <input type="checkbox" value="1">Boston City Hall
+ *     </label>
+ *     <label>
+ *       <input type="checkbox" value="2">Habitat 67
+ *     </label>
+ *     <label>
+ *       <input type="checkbox" value="3">Metro Center
+ *       <small>The metro station in Washington, DC</small>
+ *     </label>
+ *     <label>
+ *       <input type="checkbox" value="4">Trellick Tower
+ *     </label>
+ *   </fieldset>
+ * </form>
+ * ```
+ *
+ * Note that if you need more control over the legend, you can omit `<legend>` and use anything else you
+ * like.  Just be sure to use `aria-` attributes properly. The `legend` CSS class will apply the same
+ * typography styles as `<legend>`, but **only** if you set `aria-labeled-by` on the `<fieldset>`.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <fieldset aria-labeled-by="building-checkbox-group-legend">
+ *     <label>
+ *       <input type="checkbox" value="1">Boston City Hall
+ *     </label>
+ *     <label>
+ *       <input type="checkbox" value="2">Habitat 67
+ *     </label>
+ *     <label>
+ *       <input type="checkbox" value="3">Metro Center
+ *       <small>The metro station in Washington, DC</small>
+ *     </label>
+ *     <label>
+ *       <input type="checkbox" value="4">Trellick Tower
+ *     </label>
+ *     <div class="legend" id="building-checkbox-group-legend">
+ *       Which have you visited?
+ *     </div>
+ *   </fieldset>
+ * </form>
+ * ```
+ *
+ * Finally, note that if you have many checkboxes and want to allow them to scroll in their own
+ * pane, that works by wrapping the fields in a `<div>`.  This example styles
+ * that using utility classes, but you can use CSS.
+ *
+ * @example
+ * ```html
+ * <form>
+ *   <fieldset>
+ *     <legend>
+ *       Which have you visited?
+ *       <small>Check all that apply</small>
+ *     </legend>
+ *     <div class="max-height-5 overflow-x-scroll pa-2 ba bc-gray-500 br-2">
+ *       <label>
+ *         <input type="checkbox" value="1">Boston City Hall
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="5">Gelman Library
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="2" >Habitat 67
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="6">Hirshhorn Museum
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="7">HHS
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="8">J. Edgar Hoover Building
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="9">James V. Forrestal Building
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="10">L'Enfant Plaza
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="11">Lauinger Library
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="3">Metro Center
+ *         <small>The metro station in Washington, DC</small>
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="12">
+ *         Robert C. Weaver Federal Building
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="13">
+ *         Third Church of Christ, Scientist (RIP)
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="4">Trellick Tower
+ *       </label>
+ *       <label>
+ *         <input type="checkbox" value="14">Washington Hilton
+ *       </label>
+ *     </div>
+ *   </fieldset>
+ * </form>
+ * ```
+ *
  * ## Radio Buttons
  *
  * Radio buttons are similar to checkboxes: each button has a label and optional helper text.  Error
@@ -184,7 +390,7 @@
  *
  * Note that if you need more control over the legend, you can omit `<legend>` and use anything else you
  * like.  Just be sure to use `aria-` attributes properly. The `legend` CSS class will apply the same
- * typography styles as `<legend>`.
+ * typography styles as `<legend>`, but **only** if you set `aria-labeled-by` on the `<fieldset>`.
  *
  * @example
  * ```html
@@ -237,7 +443,9 @@
  * ```html
  * <form>
  *   <fieldset class="inline" aria-labeled-by="building-radio-group-legend">
- *     <div class="legend" id="building-radio-group-legend">Choose Your Favorite</div>
+ *     <div class="legend" id="building-radio-group-legend">
+ *       Choose Your Favorite
+ *     </div>
  *     <label>
  *       <input name="building" value="metro" type="radio">
  *       <span>Metro Center</span>
@@ -313,37 +521,76 @@
  * </form>
  * ```
  *
+ * Small and large versions are available with the CSS classes `small` and `large` on the `<label>`,
+ * respectively.
+ *
+ * @example
+ * ```html
+ * <form class="flex flex-column gap-2">
+ *   <label class="small">
+ *     <select>
+ *       <option>Boston City Hall</option>
+ *       <option>Habitat 67</option>
+ *       <option selected>Metro Center</option>
+ *       <option>Trellick Tower</option>
+ *    </select>
+ *    Favorite Brutalism
+ *    <small>Of these four, which is the best one?</small>
+ *    <blok-cv-messages>
+ *      <blok-cv>You should choose a building actually</blok-cv>
+ *      <blok-cv>Metro Center is closed for repairs</blok-cv>
+ *    </blok-cv-messages>
+ *   </label>
+ *   <label class="large mt-3">
+ *     <select>
+ *       <option>Boston City Hall</option>
+ *       <option>Habitat 67</option>
+ *       <option selected>Metro Center</option>
+ *       <option>Trellick Tower</option>
+ *    </select>
+ *    Favorite Brutalism
+ *    <small>Of these four, which is the best one?</small>
+ *    <blok-cv-messages>
+ *      <blok-cv>You should choose a building actually</blok-cv>
+ *      <blok-cv>Metro Center is closed for repairs</blok-cv>
+ *    </blok-cv-messages>
+ *   </label>
+ * </form>
+ * ```
+ *
  * ## Range
  *
- * A range control may need labels on either side.  This can be achieved by using `<span>` elements
- * before and after the input.  If you do this, you must put your label text in its own `<span>`.  The
- * relative locations of the elements in the markup determines their purpose.
+ * By default, a range will format like text fields.
  *
  * @example
  * ```html
  * <label>
- *   <span>0</span>
  *   <input min="0" max="50" value="10" type="range" name="experience">
- *   <span>50</span>
- *   <span>Experience</span>
+ *   Experience
  *   <small>An estimate of your experience level</small>
  * </label>
  * ```
  *
- * Errors should use `<blok-cv-messages>`, after `<small>`.
+ * If you want min/max labels, use `<span>` elements, whose positioning determines their purpose:
  *
  * @example
  * ```html
- *   <label>
- *     <span>0</span>
- *     <input min="0" max="50" value="10" type="range" name="experience">
- *     <span>50</span>
- *     <span>Experience</span>
- *     <small>An estimate of your experience level</small>
- *     <blok-cv-messages>
- *       <blok-cv>Must be at least 30</blok-cv>
- *     </blok-cv-messages>
- *   </label>
+ * <label>
+ *   <span>0</span>                         <!-- label for min -->
+ *   <input min="0"
+ *          max="50"
+ *          value="10"
+ *          type="range"
+ *          name="experience">
+ *   <span>50</span>                        <!-- label for max -->
+ *   <span>Experience</span>                <!-- main label -->
+ *   <small>
+ *     An estimate of your experience level
+ *   </small>                               <!-- helper text -->
+ *   <blok-cv-messages>
+ *     <blok-cv>Must be at least 30</blok-cv>
+ *   </blok-cv-messages>
+ * </label>
  * ```
  *
  * ## Putting it All Together
@@ -415,41 +662,86 @@
  * ```
  */
 @scope ([data-blok]) to ([data-blok-off]) {
+
+  --field-helper-fw: 400;
+  --blok-cv-fw: bold;
+  --blok-cv-separator: ", ";
+  --field-fw: 600;
+  --field-fs: var(--fs-1);
+  --field-helper-fs: inherit;
+  --blok-cv-fs: inherit;
+
+  /** The label defines a "field" in BLOK's parlance, as long as it surrounds
+   * an input
+   */
   label:has(input, textarea, select) {
 
+    font-size: var(--field-fs);
+    font-weight: var(--field-fw);
+
     display: flex;
-    font-size: var(--fs-1);
-    font-weight: 600;
 
     input, textarea, select {
       font-size: initial;
       margin-bottom: var(--sp-1);
     }
 
+    /** A <small> is assumed to be helper text */
     small {
-      font-size: inherit;
+      font-size: var(--field-helper-fs);
       font-style: italic;
-      font-weight: 400;
+      font-weight: var(--field-helper-fw);
       opacity: 70%;
     }
+
+    /** This contains error messages */
     blok-cv-messages {
       display: block;
       blok-cv {
-        font-weight: bold;
+        font-weight: var(--blok-cv-fw);
+        font-size: var(--blok-cv-fs);
         color: var(--input-invalid-color);
         &::after {
-          content: ", ";
+          content: var(--blok-cv-separator);
         }
         &:last-child::after {
           content: "";
         }
       }
     }
+
+    /** A smaller field */
+    &.small {
+      --field-fw: 400;
+      --blok-cv-fw: 600;
+      --input-padding-v: var(--input-padding-v-small);
+      --input-padding-h: var(--input-padding-h-small);
+      --input-fs: var(--input-fs-small);
+    }
+
+    /** A larger field */
+    &.large {
+      --field-fs: var(--fs-2);
+      --field-helper-fs: var(--fs-1);
+      --input-padding-v: var(--input-padding-v-large);
+      --input-padding-h: var(--input-padding-h-large);
+      --input-fs: var(--input-fs-large);
+    }
+  }
+
+  label:has(
+    textarea,
+    select,
+    input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'])
+  ) {
+    flex-direction: column;
   }
 
   label:has(input[type='checkbox'], input[type='radio']) {
-    font-size: var(--fs-2);
-    font-weight: 500;
+    --field-fs: var(--fs-2);
+    --field-fw: 500;
+    --blok-cv-fs: var(--fs-1);
+
     display: grid;
 
     grid-template-areas:
@@ -461,34 +753,44 @@
     grid-template-columns: auto 1fr;
     row-gap: 0;
     column-gap: var(--sp-2);
+
     > input {
       grid-area: input;
       align-self: center;
     }
+    /* A <span> is assumed to contain the main label's text. */
     > span {
       grid-area: label;
       align-self: center;
     }
+    /* A <small> is assumed to be the helper text */
     > small {
       grid-area: helper;
       font-size: var(--fs-1);
       align-self: start;
     }
+    /* Contains any error messages */
     > blok-cv-messages {
       grid-area: errors;
-      font-size: var(--fs-1);
       align-self: start;
     }
   }
 
+  /* A range field has labels for min and max, plus a normal
+   * label, plus helper text, plus errors.  It will use
+   * the default input styles unless there is a <span> inside, which
+   * indicates min/max is being used.
+   */
   label:has(input[type='range']):has(span) {
+
+    --xfield-helper-fs: var(--fs-1);
     display: grid;
 
     grid-template-areas:
       "min input  max"
       ".   label  label"
       ".   helper helper"
-      ".   error  error"
+      ".   errors errors"
     ;
 
     grid-template-columns: auto 1fr auto;
@@ -497,27 +799,25 @@
     > input {
       grid-area: input;
     }
+    /* First <span> is assumed to be the min */
     > span:nth-child(1) {
       grid-area: min;
     }
+    /* The second <span>, assumed to come right after the <input>, is the max */
     > span:nth-child(3) {
       grid-area: max;
     }
+    /* The third <span>, assumed to come right after max's <span>, is the label */
     > span:nth-child(4) {
       grid-area: label;
     }
+    /* <small> is optional helper text */
     > small {
       grid-area: helper;
-      font-size: var(--fs-1);
     }
     > blok-cv-messages {
       grid-area: errors;
-      font-size: var(--fs-1);
     }
-  }
-
-  label:has(textarea,select,input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'])) {
-    flex-direction: column;
   }
 
   fieldset {
@@ -530,14 +830,20 @@
       align-items: center;
       gap: var(--sp-3);
     }
-    legend, .legend {
+    legend, &[aria-labeled-by] .legend {
       font-weight: 600;
       padding-bottom: var(--sp-2);
+      > small {
+        font-weight: normal;
+        font-size: var(--fs-1);
+        font-style: italic;
+        display: block;
+      }
     }
     &.inline .legend {
       padding-bottom: 0;
     }
-    label span {
+    label {
       font-weight: normal;
     }
   }

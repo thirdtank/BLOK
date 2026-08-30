@@ -150,7 +150,7 @@ function themeToggle(theme, location) {
     throw new Error(`${location} has unsupported @overview theme "${theme}" (only "toggle" is supported)`)
   }
 
-  return `<label class="theme-toggle"><input type="checkbox"> Dark</label>\n`
+  return `<label class="theme-toggle"><input type="checkbox"> Dark Mode</label>\n`
 }
 
 // Build the space-separated `setup` attribute (targetable with `[setup~="x"]`).

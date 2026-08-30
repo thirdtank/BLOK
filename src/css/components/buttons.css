@@ -230,6 +230,31 @@
     --button-padding-v: var(--sp-1);
     display: revert;
   }
+
+  input[type='file'].small::file-selector-button {
+    --button-fs: var(--fs-1);
+    --button-lh: var(--lh-1);
+    --button-ls: var(--ls-1);
+    --button-padding-h: var(--sp-2);
+    --button-padding-v: var(--sp-1);
+    --button-shadow-dir-depth: 1px;
+    --button-shadow-dir-blur: 3px;
+    --button-shadow-amb-depth: 0;
+    --button-shadow-amb-blur: 0;
+    --button-shadow-amb-spread: 0;
+  }
+
+  input[type='file'].large::file-selector-button {
+    --button-fs: var(--fs-3);
+    --button-lh: var(--lh-3);
+    --button-ls: var(--ls-3);
+    --button-padding-h: var(--sp-4);
+    --button-padding-v: var(--sp-3);
+    --button-shadow-dir-depth: 4px;
+    --button-shadow-dir-blur: 5px;
+    --button-shadow-amb-spread: 5px;
+  }
+
   input[type='file']:not(:disabled):active::file-selector-button {
     --button-box-shadow: none;
     --button-cursor: grab;
