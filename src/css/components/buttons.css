@@ -19,6 +19,44 @@
  * </div>
  * ```
  *
+ * If a button has an `aria-label`, it's assumed that it's text content is minimal—one character or an
+ * icon—and the button will be sized to appear square.
+ *
+ * @example
+ * ```html
+ * <div class="flex gap-2">
+ *   <button aria-label="Click Me">👇</button>
+ *   <button aria-label="Close">&times;</button>
+ * </div>
+ * ```
+ *
+ * ## Buttons with Images
+ *
+ * Buttons use flexbox, so you can place images or emojis in them and they will render properly.  You
+ * don't have to put the main label in an element, but it can help with predictable layout.
+ *
+ * Note that `<svg>` elements will be scaled down to `1em` in height, and have their path's color set to
+ * `currentcolor`.  For monochrome icon-style SVGs, this will generally do the right thing. If you set
+ * the class `natural` on the `<svg>` the path color won't be touched.
+ *
+ * @example
+ * ```html
+ * <div class="flex gap-2">
+ *   <button><span role="img" aria-label="finger pointing down">👇</span> Click Me</button>
+ *   <button><span role="img" aria-label="times sign">&times;</span><span>Close</span></button>
+ *   <button>
+ *     <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+ *       <path d="M1196.1,600.9c-0.3,324.7-262.4,590.1-590.3,589.9c-325.7-0.2-589.6-263.1-589.5-590.2C16.4,273.1,281.4,11.1,606.3,11
+ *                C931.9,10.9,1196.1,275.3,1196.1,600.9z M708.1,730.1c0-72.7-0.1-145.3,0.1-218c0.1-27.5-9.7-50.8-30-68.9
+ *                c-32-28.6-69.2-34.6-109.1-20.5c-38.1,13.5-63.6,50.1-63.4,91.5c0.8,144.8,0.4,289.6,0.2,434.4c0,81.8,70.1,95.6,103.6,95.5
+ *                c50.4-0.2,99.9-40.8,98.9-99.1C707.1,873.4,708.1,801.7,708.1,730.1z M715,265.5c-0.1-60.4-48.3-108.5-108.8-108.5
+ *                c-60.6,0-109,48.5-108.9,109.1c0.1,59.9,49,108.7,109,108.7C666.7,374.8,715,326.2,715,265.5z"/>
+ *     </svg>
+ *     <span>Get Info</span>
+ *   </button>
+ * </div>
+ * ```
+ *
  * ## Button Sizes
  *
  * Buttons come in three sizes: normal, small, and large.  Small and large are triggered by the class
@@ -30,6 +68,11 @@
  *   <button class="small">Small</button>
  *   <button>Normal</button>
  *   <button class="large">Large</button>
+ * </div>
+ * <div class="flex items-baseline gap-2 mt-3">
+ *   <button class="small" aria-label="Small">&times;</button>
+ *   <button aria-label="Normal Size">&middot;</button>
+ *   <button class="large" aria-label="Click Me">👇</button>
  * </div>
  * ```
  *
@@ -122,7 +165,11 @@
  * ```
  */
 @scope ([data-blok]) to ([data-blok-off]) {
-  button, input[type='reset'], input[type='submit'], input[type='file']::file-selector-button {
+  button, 
+  details.drop-down summary,
+  input[type='reset'],
+  input[type='submit'],
+  input[type='file']::file-selector-button {
 
     --button-padding-h: var(--sp-3);
     --button-padding-v: var(--sp-2);
@@ -133,6 +180,8 @@
     --button-bc: transparent;
     --button-opacity: 100%;
     --button-gap: var(--sp-1);
+    --button-justify-content: center;
+    --button-transform: none;
 
     font-size: var(--button-fs);
     font-weight: 500;
@@ -149,6 +198,7 @@
     color: var(--button-color);
     border-radius: var(--button-br);
     border-color: var(--button-bc);
+    z-index: 0;
 
     /* Buttons must all have a 1px solid border so
      * that if the shadow is taken away, the border
@@ -161,8 +211,28 @@
      * putting additional stuff in them */
     display: flex;
     align-items: baseline;
-    justify-content: center;
+    justify-content: var(--button-justify-content);
     gap: var(--button-gap);
+    transform: var(--button-transform);
+    
+    svg {
+      height: 1em;
+      width: auto;
+      align-self: center;
+      &:not(.natural) {
+        path {
+          fill: currentcolor;
+        }
+      }
+    }
+
+    &[aria-label] {
+      --button-padding-h: 0;
+      --button-padding-v: 0;
+      width: calc(var(--lh-2) * 1.5em);
+      height: calc(var(--lh-2) * 1.5em);
+      align-items: center;
+    }
 
     &.large {
       --button-fs: var(--fs-3);
@@ -173,6 +243,12 @@
       --button-shadow-dir-depth: 4px;
       --button-shadow-dir-blur: 5px;
       --button-shadow-amb-spread: 5px;
+      &[aria-label] {
+        --button-padding-h: 0;
+        --button-padding-v: 0;
+        width: calc(var(--lh-2) * 2em);
+        height: calc(var(--lh-2) * 2em);
+      }
     }
 
     &.small {
@@ -186,6 +262,12 @@
       --button-shadow-amb-depth: 0;
       --button-shadow-amb-blur: 0;
       --button-shadow-amb-spread: 0;
+      &[aria-label] {
+        --button-padding-h: 0;
+        --button-padding-v: 0;
+        width: calc(var(--lh-2) * 1.25em);
+        height: calc(var(--lh-2) * 1.25em);
+      }
     }
 
     &.danger, &[type='reset']:not(.secondary, .info, .neutral, .primary) {
@@ -196,7 +278,6 @@
     &.primary, &[type='submit']:not(.danger, .info, .neutral, .secondary) {
       --button-bg-color: var(--bg-color-primary);
       --button-color: var(--color-primary);
-      --button-br: var(--br-4);
     }
     &.secondary {
       --button-bg-color: var(--bg-color-secondary);
@@ -215,7 +296,7 @@
       --button-bc: var(--button-bc-active);
       --button-opacity: 90%;
       /* When active, the button should appear to be "pressed" into the floor */
-      transform: translate(2px,2px);
+      --button-transform: var(--button-transform-pressed);
     }
 
     &:disabled {
@@ -223,6 +304,8 @@
       --button-cursor: not-allowed;
       --button-opacity: 70%;
       --button-bc: var(--button-bc-disabled);
+      /** Disabled buttons are already "pressed" in and thus cannot be pushed */
+      --button-transform: var(--button-transform-pressed);
     }
   }
   input[type='file']::file-selector-button {
@@ -261,7 +344,7 @@
     --button-bc: var(--button-bc-active);
     --button-opacity: 90%;
     /* When active, the button should appear to be "pressed" into the floor */
-    transform: translate(2px,2px);
+    --button-transform: var(--button-transform-pressed);
   }
   input[type='file']:disabled::file-selector-button {
     --button-box-shadow: none;

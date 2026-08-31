@@ -135,4 +135,7 @@
     rgb(255 255 255 / 20%)
   );
 
+  /** Transform applied when a button should appear pressed into the background */
+  --button-transform-pressed: translate(2px,2px);
+
 }

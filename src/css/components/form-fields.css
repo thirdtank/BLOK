@@ -335,32 +335,6 @@
  * </form>
  * ```
  *
- * ## Radio Buttons
- *
- * Radio buttons are similar to checkboxes: each button has a label and optional helper text.  Error
- * messages aren't part of a radio button, however.
- *
- * @example
- * ```html
- * <form>
- *   <label>
- *     <input name="building" value="metro" type="radio">
- *     <span>Metro Center</span>
- *   </label>
- *   <label>
- *     <input name="building" value="hud" type="radio">
- *     <span>HUD</span>
- *     <small>House and Urban Development</small>
- *   </label>
- *   <label>
- *     <input name="building" value="fbi" type="radio">
- *     <span>J. Edgar Hoover Building</span>
- *   </label>
- * </form>
- * ```
- *
- * Radio buttons are better managed in groups.
- *
  * ## Radio Button Groups
  *
  * While `name` logically groups radio buttons, you will want to style them together.  To do this
@@ -378,7 +352,7 @@
  *     <label>
  *       <input name="building" value="hud" type="radio">
  *       <span>HUD</span>
- *       <small>House and Urban Development</small>
+ *       <small>Robert C. Weaver Federal Building, home of US Department of Housing and Urban Development</small>
  *     </label>
  *     <label>
  *       <input name="building" value="fbi" type="radio">
@@ -403,7 +377,7 @@
  *     <label>
  *       <input name="building" value="hud" type="radio">
  *       <span>HUD</span>
- *       <small>House and Urban Development</small>
+ *       <small>Robert C. Weaver Federal Building, home of US Department of Housing and Urban Development</small>
  *     </label>
  *     <label>
  *       <input name="building" value="fbi" type="radio">
@@ -780,7 +754,7 @@
 
     grid-template-columns: auto 1fr;
     row-gap: 0;
-    column-gap: var(--sp-2);
+    column-gap: var(--sp-3);
 
     > input {
       grid-area: input;
@@ -794,8 +768,11 @@
     /* A <small> is assumed to be the helper text */
     > small {
       grid-area: helper;
-      font-size: var(--fs-1);
+      font-size: revert;
+      font-style: normal;
+      font-size: var(--fs-2);
       align-self: start;
+      max-width: var(--tw-narrow);
     }
     /* Contains any error messages */
     > blok-cv-messages {
@@ -857,16 +834,18 @@
   fieldset {
     display: flex;
     flex-direction: column;
-    gap: var(--sp-2);
+    gap: var(--sp-3);
     font-size: var(--fs-1);
     &.inline {
       flex-direction: row;
       align-items: center;
       gap: var(--sp-3);
     }
+    legend {
+      padding-bottom: var(--sp-3);
+    }
     legend, &[aria-labeled-by] .legend {
-      font-weight: 600;
-      padding-bottom: var(--sp-2);
+      font-weight: bold;
       > small {
         font-weight: normal;
         font-size: var(--fs-1);
@@ -876,9 +855,6 @@
     }
     &.inline .legend {
       padding-bottom: 0;
-    }
-    label {
-      font-weight: normal;
     }
   }
 }
