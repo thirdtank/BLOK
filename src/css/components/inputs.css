@@ -176,15 +176,15 @@
  *
  * @example
  * ```html
- * <form class="flex flex-column gap-1">
- *   <input type="range" name="range" id="range">
+ * <form class="flex flex-column gap-3">
  *   <label for="range">
  *   Range
+ *   <input type="range" name="range" id="range">
  *   </label>
  *
- *   <input type="range" name="range-disabled" id="range-disabled" disabled>
  *   <label for="range-disabled">
  *   Range (disabled)
+ *   <input type="range" name="range-disabled" id="range-disabled" disabled>
  *   </label>
  * </form>
  * ```

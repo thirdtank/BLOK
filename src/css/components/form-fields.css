@@ -789,10 +789,10 @@
     display: grid;
 
     grid-template-areas:
-      ".   label  label"
-      ".   helper helper"
-      "min input  max"
-      ".   errors errors"
+      "label  label  label"
+      "helper helper helper"
+      "min    input  max"
+      "errors errors errors"
     ;
 
     grid-template-columns: auto 1fr auto;

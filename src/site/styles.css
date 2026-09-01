@@ -173,7 +173,7 @@ body.docs nav.sections {
   }
 }
 
-body.docs article {
+body.docs article:not([data-blok] *) {
   min-width: 0;
   padding: var(--sp-5) var(--sp-6) var(--sp-8);
 

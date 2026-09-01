@@ -1,12 +1,14 @@
 /* BLOK sets up basic typography on various elements. In some cases, classes are provided
- * to allow you to provide similar typography to other elements.
+ * to allow you to provide similar typography to other elements.  These styles aren't designed for prose
+ * or e.g. blog posts.  If you want styles that work well with prose or long-form writing, see
+ * {@see:category:prose}.
  *
  * @category:text
  *
  * ## Basic Text
  *
  * A `<p>` tag will create readable text with a reasonable line height and measure using the default
- * body font and font size. If you want vertical margins around your `<p>`, you can set `--p-mv`.
+ * body font and font size. If you want vertical margins around your `<p>`, you can set `--p-margin-block`.
  *
  * @example
  * ```html
@@ -280,6 +282,7 @@
     font-weight: 600;
     font-family: var(--header-font);
     text-wrap: balance;
+    margin-block: var(--h-margin-block);
   }
   h2,
   h1.h2,
@@ -295,6 +298,7 @@
     font-weight: 600;
     font-family: var(--header-font);
     text-wrap: balance;
+    margin-block: var(--h-margin-block);
   }
   h3,
   h1.h3,
@@ -310,6 +314,7 @@
     font-weight: 600;
     font-family: var(--header-font);
     text-wrap: balance;
+    margin-block: var(--h-margin-block);
   }
   h4,
   h1.h4,
@@ -325,6 +330,7 @@
     font-weight: 600;
     font-family: var(--header-font);
     text-wrap: balance;
+    margin-block: var(--h-margin-block);
   }
   h5,
   h1.h5,
@@ -340,6 +346,7 @@
     font-weight: 600;
     font-family: var(--header-font);
     text-wrap: balance;
+    margin-block: var(--h-margin-block);
   }
   h6,
   h1.h6,
@@ -355,6 +362,7 @@
     font-weight: 900;
     font-family: var(--header-font);
     text-wrap: balance;
+    margin-block: var(--h-margin-block);
   }
 
   small {
@@ -368,13 +376,11 @@
     font-size: var(--fs-monospace-tweak);
   }
 
-  p, .p {
+  p, .p, ul.list li, ol.list li, dl.list dd {
     font-size: var(--fs-2);
     line-height: var(--lh-2);
     letter-spacing: var(--ls-2);
-    max-width: var(--tw);
-    margin-top: var(--p-mv);
-    margin-bottom: var(--p-mv);
+    margin-block: var(--p-margin-block);
   }
 
 

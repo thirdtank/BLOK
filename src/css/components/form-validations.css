@@ -36,23 +36,25 @@
  * <blok-form show-warnings>
  *   <form>
  *     <label>
- *       <input type="text" name="identifier" required minlength="2" pattern="\d+">
  *       Identifier
+ *       <input type="text" name="identifier" required minlength="2" pattern="\d+">
  *       <blok-cv-messages>
  *       </blok-cv-messages>
  *     </label>
  *     <label>
+ *       Do you?
  *       <select required name="doyou">
  *         <option value="">Choose</option>
  *         <option value="yes">Yes</option>
  *         <option value="yes">No</option>
  *         <option value="yes">Maybe</option>
  *       </select>
- *       Do you?
  *       <blok-cv-messages>
  *       </blok-cv-messages>
  *     </label>
- *     <input type="submit" value="Save">
+ *     <div>
+ *       <input type="submit" value="Save">
+ *     </div>
  *   </form>
  * </blok-form>
  * ```
@@ -79,18 +81,21 @@
  * <blok-form show-warnings>
  *   <form>
  *     <label>
- *       <input type="email" name="email">
  *       Email
+ *       <input type="email" name="email">
  *       <blok-cv-messages>
  *       </blok-cv-messages>
  *     </label>
  *     <label>
- *       <input type="email" name="backup-email">
  *       Backup Email
+ *       <small>Used in case we can't reach you at your primary email</small>
+ *       <input type="email" name="backup-email">
  *       <blok-cv-messages>
  *       </blok-cv-messages>
  *     </label>
- *     <input type="submit" value="Save">
+ *     <div>
+ *       <input type="submit" value="Save">
+ *     </div>
  *   </form>
  * </blok-form>
  * ```
@@ -124,17 +129,18 @@
  * <blok-form show-warnings>
  *   <form>
  *     <label>
+ *       Email
  *       <input aria-invalid aria-errormessage="email-errors"
  *              type="email" name="email" value="pat@example.com">
- *       Email
  *       <blok-cv-messages id="email-errors">
  *         <blok-cv server-generated server-side>That email is already taken</blok-cv>
  *       </blok-cv-messages>
  *     </label>
  *     <label>
+ *       Backup Email
+ *       <small>Used in case we can't reach you at your primary email</small>
  *       <input aria-invalid aria-errormessage="backup-email-errors"
  *              type="email" name="backup-email">
- *       Backup Email
  *       <blok-cv-messages id="backup-email-errors">
  *         <blok-cv server-generated client-side>Backup Email is required</blok-cv>
  *       </blok-cv-messages>

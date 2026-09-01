@@ -13,7 +13,7 @@
  *
  * `<ul class="list">` will look mostly how the browser's default renders, including alternating bullet
  * types in nested lists.  BLOK uses an outside-style typography, but positioned where inside-style would
- * position the bullets.
+ * position the bullets.  Each `<li>` is given the same styles as `<p>`.
  *
  * @example
  * ```html

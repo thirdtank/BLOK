@@ -462,19 +462,19 @@
  * size.
  */
 .measure {
-  max-width: var(--tw);
+  max-inline-size: var(--tw);
 }
 
 /* A slighter wider, but still readable width.
  */
 .measure-wide {
-  max-width: var(--tw-wide);
+  max-inline-size: var(--tw-wide);
 }
 
 /* A slighter narrower, but still readable width.
  */
 .measure-narrow {
-  max-width: var(--tw-narrow);
+  max-inline-size: var(--tw-narrow);
 }
 
 /* Aliases to save precious keystrokes.
