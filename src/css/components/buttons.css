@@ -177,7 +177,6 @@
     --button-lh: var(--lh-2);
     --button-ls: var(--ls-2);
     --button-cursor: pointer;
-    --button-bc: transparent;
     --button-opacity: 100%;
     --button-gap: var(--sp-1);
     --button-justify-content: center;

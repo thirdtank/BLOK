@@ -118,6 +118,11 @@
     var(--button-shadow-hl-color)    /* shadow color */
     ;
 
+  /* Border color for normal buttons.  Default is transparent, since the box-shadow
+   * should make the button's boundaries clear.
+   */
+  --button-bc: transparent;
+
   /* Border colors for the pressed (active) button states.
    * Shared so the same value isn't repeated across component rules.
    * @customization:discouraged

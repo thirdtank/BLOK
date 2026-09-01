@@ -1,7 +1,7 @@
-/* BLOK sets up basic typography on various elements. In some cases, classes are provided
- * to allow you to provide similar typography to other elements.  These styles aren't designed for prose
- * or e.g. blog posts.  If you want styles that work well with prose or long-form writing, see
- * {@see:category:prose}.
+/* BLOK sets up typography in a basic and hopefully usable way, geared toward a web *app* and not a 
+ * web *page*.  As such, font sizes and typography should be usable for most screens that require
+ * text, but the styles are not sufficient for text-heavy pages like blog posts or FAQs.  For those
+ * sorts of needs, see {@see:category:prose}.
  *
  * @category:text
  *
@@ -60,7 +60,7 @@
  *   Text at <code>.f-5</code> and <small>small text</small>
  * </div>
  * <div class="f-3">
- *   Text at <code>.f-3</code> and <small>small text</small>l
+ *   Text at <code>.f-3</code> and <small>small text</small>
  * </div>
  * ```
  *
@@ -81,8 +81,8 @@
  *
  * ## Headings
  *
- * Headings `<h1>`–`</h6>` are styled appropriately. There are not innate margins, 
- * so if you are using BLOK to format a term paper, you will need to apply those yourself.
+ * Headings `<h1>`–`</h6>` are styled appropriately. There are not innate margins.
+ * For formatting heavy text content, see {@see:category:prose}.
  *
  * @example
  * ```html
@@ -140,79 +140,6 @@
  * </div>
  * ```
  *
- * ## Quotes
- *
- * By default, blockquotes are lightly styled with italics and a reduced font size.
- *
- * By default, blockquotes will not have quotes around them, and a sibling `<cite>` will be prefixed with
- * an emdash:
- *
- * @example
- * ```html
- * <p>
- *   In our survey of Brutalist architecture, we find Hatherley to be enlightening:
- * </p>
- * <blockquote
- *    cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
- *    architecture was Modernism's angry underside, and was never, much as some would
- *    rather it were, a mere aesthetic style.</blockquote>
- * <cite>
- *   Owen Hatherley, A Guide to the New Ruins of
- *   Great Britain
- * </cite>
- * ```
- *
- * To add quotes to a single `<blockquote>` use the `.with-quotes` class.  Similarly, to remove the dash
- * from a single `<cite>`, use the `.no-dash` class.
- *
- * @example
- * ```html
- * <p>
- *   In our survey of Brutalist architecture, we find Hatherley to be enlightening:
- * </p>
- * <blockquote class="with-quotes"
- *    cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
- *    architecture was Modernism's angry underside, and was never, much as some would
- *    rather it were, a mere aesthetic style.</blockquote>
- * <cite class="no-dash">
- *   Owen Hatherley, A Guide to the New Ruins of
- *   Great Britain
- * </cite>
- * ```
- *
- * To control this behavior globally, change `--blockquote-quote-before`, `--blockquote-quote-after`, or
- * `--cite-dash`.
- *
- * The `<q>` element has a similar style, but maintains the font size of its container, since it's
- * intended to be used inline.
- *
- * @example
- * ```html
- * <p>
- *   In our survey of Brutalist architecture, we find Hatherley to be enlightening, where 
- *   he says that 
- *   <q cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
- *   architecture was Modernism's angry underside, and was never,
- *   much as some would rather it were, a mere aesthetic style</q>.  Indeed.
- * </p>
- * ```
- *
- * The browser's automatically-added quotes can be removed with `.no-quotes`:
- *
- * @example
- * ```html
- * <p>
- *   In our survey of Brutalist architecture, we find Hatherley to be enlightening, where 
- *   he says that 
- *   <q class="no-quotes"
- *      cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
- *   architecture was Modernism's angry underside, and was never,
- *   much as some would rather it were, a mere aesthetic style</q>.  Indeed.
- * </p>
- * ```
- *
- * You can also control this behavior globally by setting `--q-quote-before` and `--q-quote-after`.
- *
  * ## Highlighted Text
  *
  * Highlighted text using `<mark>` uses the amber colors from the palette.
@@ -240,8 +167,8 @@
  *
  * ## Junk Drawer
  *
- * BLOK generally leaves `<abbr>`, `<dfn>`, `<var>`, `<time>`, `<address>`, `<sup>`, `<sub>`, and 
- * `<hr>` alone, or has a very light touch.
+ * BLOK generally leaves `<abbr>`, `<dfn>`, `<var>`, `<time>`, `<address>`, `<sup>`, `<sub>`, `<q>`, 
+ * `<blockquote>` and `<hr>` alone, or has a very light touch.
  *
  * @example
  * ```html
@@ -257,8 +184,19 @@
  *   compressive strength of concrete, <var>f<sub>c</sub></var>
  *   is <var>P</var>÷<var>A</var>, where <var>P</var> is the maximum load
  *   at failure with <var>A</var> being the 
- *   cross-sectional area of the specimen
+ *   cross-sectional area of the specimen.
  * </p>
+ * <p>
+ * As to Brutalism's relationship to modernism, it's considered an <q>angry underside</q>:
+ * </p>
+ * <blockquote
+ *    cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+ *    architecture was Modernism's angry underside, and was never, much as some would
+ *    rather it were, a mere aesthetic style.</blockquote>
+ * <cite>
+ *   Owen Hatherley, A Guide to the New Ruins of
+ *   Great Britain
+ * </cite>
  * <hr>
  * <p class="f-1">
  *   <sup>&dagger;</sup> Not really. You probably need an appointment or something.
@@ -276,12 +214,11 @@
   h6.h1,
   [role="heading"][aria-level].h1,
   [role="heading"][aria-level="1"] {
-    font-size: var(--fs-7);
-    line-height: var(--lh-7);
-    letter-spacing: var(--ls-7);
+    font-size: var(--fs-8);
+    line-height: var(--lh-8);
+    letter-spacing: var(--ls-8);
     font-weight: 600;
     font-family: var(--header-font);
-    text-wrap: balance;
     margin-block: var(--h-margin-block);
   }
   h2,
@@ -292,12 +229,11 @@
   h6.h2,
   [role="heading"][aria-level].h2,
   [role="heading"][aria-level="2"] {
-    font-size: var(--fs-6);
-    line-height: var(--lh-6);
-    letter-spacing: var(--ls-6);
+    font-size: var(--fs-7);
+    line-height: var(--lh-7);
+    letter-spacing: var(--ls-7);
     font-weight: 600;
     font-family: var(--header-font);
-    text-wrap: balance;
     margin-block: var(--h-margin-block);
   }
   h3,
@@ -308,12 +244,11 @@
   h6.h3,
   [role="heading"][aria-level].h3,
   [role="heading"][aria-level="3"] {
-    font-size: var(--fs-5);
-    line-height: var(--lh-5);
-    letter-spacing: var(--ls-5);
+    font-size: var(--fs-6);
+    line-height: var(--lh-6);
+    letter-spacing: var(--ls-6);
     font-weight: 600;
     font-family: var(--header-font);
-    text-wrap: balance;
     margin-block: var(--h-margin-block);
   }
   h4,
@@ -329,7 +264,6 @@
     letter-spacing: var(--ls-4);
     font-weight: 600;
     font-family: var(--header-font);
-    text-wrap: balance;
     margin-block: var(--h-margin-block);
   }
   h5,
@@ -345,7 +279,6 @@
     letter-spacing: var(--ls-3);
     font-weight: 600;
     font-family: var(--header-font);
-    text-wrap: balance;
     margin-block: var(--h-margin-block);
   }
   h6,
@@ -361,7 +294,6 @@
     letter-spacing: var(--ls-2);
     font-weight: 900;
     font-family: var(--header-font);
-    text-wrap: balance;
     margin-block: var(--h-margin-block);
   }
 
@@ -395,45 +327,16 @@
       color: var(--color-link-active);
     }
   }
-
   blockquote {
-    padding-left: var(--sp-3);
-    font-style: italic;
+    padding-inline-start: var(--sp-3);
     font-size: calc( 1em / var(--fs-ratio) );
-    line-height: var(--lh-4);
-    &::before {
-      content: var(--blockquote-quote-before);
-    }
-    &::after {
-      content: var(--blockquote-quote-after);
-    }
-    &.with-quotes {
-      &::before {
-        content: open-quote;
-      }
-      &::after {
-        content: close-quote;
-      }
+    & + cite {
+      font-size: calc( 1em / var(--fs-ratio) );
+      padding-inline-start: var(--sp-3);
+      font-style: normal;
     }
   }
-  blockquote + cite {
-    padding-left: var(--sp-3);
-    font-size: calc( 1em / var(--fs-ratio) );
-    font-style: normal;
-    &::before {
-      content: var(--cite-dash);
-    }
-    &.no-dash::before {
-      content: "";
-    }
-  }
-  q {
-    font-style: italic;
-    quotes: var(--q-quote-before) var(--q-quote-after);
-    &.no-quotes {
-      quotes: none;
-    }
-  }
+
   mark {
     background-color: light-dark(
       var(--amber-200),

@@ -6,68 +6,468 @@
  *
  * @category:prose
  *
+ * ## Basic Text Styles
+ *
+ * Inside `class="prose"`, BLOK will add margins and set other typography features more appropriate for
+ * long form writing.
+ *
  * @example
  * ```html
  * <article class="prose">
- * <h1>Overview of the topic</h1>
+ * <h1>On BLOK's Prose Style</h1>
  * <p>
- *   Structural truth at all costs was their motto and
- *   all buildings which attempted to conceal the true nature
- *   of their construction, or to disguise the 
- *   materials in which they were carried out,
- *   stood convicted of acting a lie. 
+ *   You probably don't want to create a blog using BLOK, but
+ *   you could!  If your app also has a blog or help text
+ *   or FAQs, you can just set the <code>prose</code> class
+ *   on, say, an <code>article</code>, you'll get styling more appropriate
+ *   for text.
  * </p>
  * <p>
- *   Structural truth at all costs was their motto and
- *   all buildings which attempted to conceal the true nature
- *   of their construction, or to disguise the 
- *   materials in which they were carried out,
- *   stood convicted of acting a lie. 
+ *   This means you can use <code>p</code> and friends in your app
+ *   without all the annoying margins, but still have them on occasion.
+ *   And, since it's activated with a class, you can use them
+ *   on any page of your app as needed.
  * </p>
- * <h2>A subheading to go deeper</h2>
+ * <h2>How it Works</h2>
  * <p>
- *   Structural truth at all costs was their motto and
- *   all buildings which attempted to conceal the true nature
- *   of their construction, or to disguise the 
- *   materials in which they were carried out,
- *   stood convicted of acting a lie. 
+ *   BLOK establishes a CSS <code>@scope</code> based on the class <code>prose</code>
+ *   that will "activate" the prose styles.  What you are reading now is inside
+ *   an <code>&lt;article class="prose"&gt</code>.
+ * </p>
+ * <h2>What it Does</h2>
+ * <p>
+ *   BLOK's prose style does a few things:
+ * </p>
+ * <ul>
+ *   <li>Set margins and text-width around paragraphs and list items.</li>
+ *   <li>Set margins around headers:
+ *     <ul>
+ *       <li><code>&lt;h1&gt;</code> has no margin before it, but a small margin after.</li>
+ *       <li>All other headers have a large margin before and a small after.</li>
+ *     </ul>
+ *   </li>
+ *   <li>Set headers to use the <code>balanced</code> text wrapping.</li>
+ *   <li>Style lists and nested lists appropriately.</li>
+ * </ul>
+ * <h3>Paragraphs</h3>
+ * <p>
+ * Paragraphs will have a solid text width set on them for readability.  They also will
+ * get block margins so each is separated.
  * </p>
  * <p>
- *   Structural truth at all costs was their motto and
- *   all buildings which attempted to conceal the true nature
- *   of their construction, or to disguise the 
- *   materials in which they were carried out,
- *   stood convicted of acting a lie. 
+ *   This also applies to <code>li</code> elements, since
+ *   they often function as paragraphs.
+ * </p>
+ * <h3>Headers</h3>
+ * <p>
+ * Headers get a larger top margin to give space before a new section.  They get the same margin after
+ * that paragraphs get, as this is a reasonable default.
+ * </p>
+ * <p>
+ * The <code>h1</code>, however, gets no margin before it, since it is presumably the first thing on a
+ * page or article, and you don't want a bunch of space at the top.
+ * </p>
+ * <h3>Lists</h3>
+ * <p>
+ * Lists are detailed below, but essentially, lists get indents for nesting, alternating bullets,
+ * and reasonable alternating numeric styles for ordered lists.
+ * </p>
+ * <p>
+ * Definition lists are also formatted much more reasonably.  Note that their <code>dd</code> elements
+ * get the same treatments as paragraphs.
+ * </p>
+ * <h4>Unordered Lists</h4>
+ * <p>Unordered lists are formatted as an outside list, but indented so that the bullet appears
+ * inside.</p>
+ * <h4>Ordered Lists</h4>
+ * <p>Ordered lists are formatted as an outside list, but indented so that the bullet appears
+ * inside. Additionally, up to five nested layers get different numbering schemes.</p>
+ * <h4>Description Lists</h4>
+ * <p>Description lists are notoriously ugly and hard to manage. BLOK's prose style for them
+ * is a tabular format that has the first column showing the terms and the second showing
+ * the descriptions.
+ * </p>
+ * <h5>Term Formatting</h5>
+ * <p>
+ * Terms can be formatted as right-aligned or left-aligned.
+ * </p>
+ * <h6>Left Aligned</h6>
+ * <p>Left-aligning the terms is best when each term is of a similar width. This preserves the space
+ * betwen the term and its description.
+ * </p>
+ * <h6>Right Aligned</h6>
+ * <p>Left-aligning the terms is best when the width of terms is varied. This results in the terms being
+ * placed physically closer to their descriptions.
+ * </p>
+ * <h5>Description Formatting</h5>
+ * <p>
+ * Descriptions are formatted slightly narrower than normal paragraphs, but generally treated the same
+ * way.
  * </p>
  * </article>
  * ```
+ *
+ * ## Unordered Lists
+ *
+ * `<ul class="prose">` will look mostly how the browser's default renders, including alternating bullet
+ * types in nested lists.  BLOK uses an outside-style typography, but positioned where inside-style would
+ * position the bullets.  Each `<li>` is given the same styles as `<p>`.
+ *
+ * @example
+ * ```html
+ * <p>
+ *   Here are some brutalist buildings by city:
+ * </p>
+ * <ul class="prose">
+ *   <li>Washington, DC:
+ *     <ul>
+ *     <li class="measure-narrow">
+ *       Hubert H. Humphrey Building,
+ *       HHS (Department of Health and Human Services)
+ *     </li>
+ *     <li>Metro
+ *       <ul>
+ *         <li>Metro Center</li>
+ *         <li>Federal Triangle</li>
+ *         <li>Eastern Market</li>
+ *       </ul>
+ *     </li>
+ *     <li>J. Edgar Hoover Building</li>
+ *     </ul>
+ *   </li>
+ *   <li>London:
+ *     <ul>
+ *     <li>Barbican</li>
+ *     <li>Southbank Center</li>
+ *     <li>Trellick Tower</li>
+ *     </ul>
+ *   </li>
+ * </ul>
+ * ```
+ *
+ * ## Ordered Lists
+ *
+ * `<ol class="prose">` will look mostly how the browser's default renders, however nested lists will
+ * use alternating numeric systems. BLOK uses an outside-style typography, but positioned 
+ * where inside-style would position the bullets.
+ *
+ * @example
+ * ```html
+ * <p>
+ *   Here are some brutalist buildings to see in order:
+ * </p>
+ * <ol class="prose">
+ *   <li>Washington, DC:
+ *     <ol>
+ *     <li class="measure-narrow">
+ *       Hubert H. Humphrey Building,
+ *       HHS (Department of Health and Human Services)
+ *     </li>
+ *     <li>Metro
+ *       <ol>
+ *         <li>Metro Center</li>
+ *         <li>Federal Triangle</li>
+ *         <li>Eastern Market</li>
+ *       </ol>
+ *     </li>
+ *     <li>J. Edgar Hoover Building</li>
+ *     </ol>
+ *   </li>
+ *   <li>London:
+ *     <ol>
+ *     <li>Barbican</li>
+ *     <li>Southbank Center</li>
+ *     <li>Trellick Tower</li>
+ *     </ol>
+ *   </li>
+ * </ol>
+ * ```
+ *
+ * ## Description Lists
+ *
+ * `<dl class="prose">` will attempt to format the contents in a more useful way without requiring extra
+ * markup.
+ *
+ * @example
+ * ```html
+ * <dl class="prose">
+ *   <dt>Metro Center</dt>
+ *   <dd>Located in downtown Washington, DC</dd>
+ *   <dt>HHS</dt>
+ *   <dd>The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services</dd>
+ *   <dt>Hirshhorn</dt>
+ *   <dd>A cylindrical museum of modern art that is more brutalist-adjacent.</dd>
+ * </dl>
+ * ```
+ *
+ * The `<dt>` can be right-aligned with `dt-right-align`:
+ *
+ * @example
+ * ```html
+ * <dl class="prose dt-right-align">
+ *   <dt>Metro Center</dt>
+ *   <dd>Located in downtown Washington, DC</dd>
+ *   <dt>HHS</dt>
+ *   <dd>The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services</dd>
+ *   <dt>Hirshhorn</dt>
+ *   <dd>A cylindrical museum of modern art that is more brutalist-adjacent.</dd>
+ * </dl>
+ * ```
+ *
+ * You can treat the `<dt>`/`<dd>` pair as a paragraph with the term being inlined:
+ *
+ * @example
+ * ```html
+ * <dl class="prose inline">
+ *   <dt>Metro Center</dt>
+ *   <dd>It's located in downtown Washington, DC, connecting several metro lines.</dd>
+ *   <dt>HHS</dt>
+ *   <dd>Also known as the Hubert H. Humphrey Building, it houses the US Department of Health and Human Services.</dd>
+ *   <dt>Hirshhorn</dt>
+ *   <dd>A cylindrical museum of modern art that is more brutalist-adjacent. Rotating art accompanies a
+ *   permanent collection.</dd>
+ * </dl>
+ * ```
+ *
+ * You can, of course, add additional styling as needed.  The example below uses the utility classes, but
+ * you can use CSS just as easily:
+ *
+ * @example
+ * ```html
+ * <dl class="prose">
+ *   <dt class="fw-normal self-center">Metro Center</dt>
+ *   <dd class="f-1 self-center measure-narrow">Located in downtown Washington, DC</dd>
+ *   <dt class="fw-normal self-center">HHS</dt>
+ *   <dd class="f-1 self-center measure-narrow">The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services</dd>
+ *   <dt class="fw-normal self-center">Hirshhorn</dt>
+ *   <dd class="f-1 self-center measure-narrow">A cylindrical museum of modern art that is more brutalist-adjacent.</dd>
+ * </dl>
+ * ```
+ *
+ * ## Quotes
+ *
+ * By default, blockquotes are lightly styled with italics and a reduced font size.
+ *
+ * By default, blockquotes will not have quotes around them, and a sibling `<cite>` will be prefixed with
+ * an emdash:
+ *
+ * @example
+ * ```html
+ * <article class="prose">
+ *   <p>
+ *     In our survey of Brutalist architecture, we find Hatherley to be enlightening:
+ *   </p>
+ *   <blockquote
+ *      cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+ *      architecture was Modernism's angry underside, and was never, much as some would
+ *      rather it were, a mere aesthetic style.</blockquote>
+ *   <cite>
+ *     Owen Hatherley, A Guide to the New Ruins of
+ *     Great Britain
+ *   </cite>
+ * </article>
+ * ```
+ *
+ * To add quotes to a single `<blockquote>` use the `.with-quotes` class.  Similarly, to remove the dash
+ * from a single `<cite>`, use the `.no-dash` class.
+ *
+ * @example
+ * ```html
+ * <article class="prose">
+ *   <p>
+ *     In our survey of Brutalist architecture, we find Hatherley to be enlightening:
+ *   </p>
+ *   <blockquote
+ *      class="with-quotes"
+ *      cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+ *      architecture was Modernism's angry underside, and was never, much as some would
+ *      rather it were, a mere aesthetic style.</blockquote>
+ *   <cite>
+ *     Owen Hatherley, A Guide to the New Ruins of
+ *     Great Britain
+ *   </cite>
+ * </article>
+ * ```
+ *
+ * To control this behavior globally, change `--blockquote-quote-before`, `--blockquote-quote-after`, or
+ * `--cite-dash`.
+ *
+ * The `<q>` element has a similar style, but maintains the font size of its container, since it's
+ * intended to be used inline.
+ *
+ * @example
+ * ```html
+ * <article class="prose">
+ *   <p>
+ *     In our survey of Brutalist architecture, we find Hatherley to be enlightening, where 
+ *     he says that 
+ *     <q cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+ *     architecture was Modernism's angry underside, and was never,
+ *     much as some would rather it were, a mere aesthetic style</q>.  Indeed.
+ *   </p>
+ * </article>
+ * ```
+ *
+ * The browser's automatically-added quotes can be removed with `.no-quotes`:
+ *
+ * @example
+ * ```html
+ * <article class="prose">
+ *   <p>
+ *     In our survey of Brutalist architecture, we find Hatherley to be enlightening, where 
+ *     he says that 
+ *     <q class="no-quotes"
+ *        cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+ *     architecture was Modernism's angry underside, and was never,
+ *     much as some would rather it were, a mere aesthetic style</q>.  Indeed.
+ *   </p>
+ * </article>
+ * ```
+ *
+ * You can also control this behavior globally by setting `--q-quote-before` and `--q-quote-after`.
+ *
  */
 @scope ([data-blok]) to ([data-blok-off]) {
-  @scope (.prose) to (.prose-off) {
+  @scope (.prose)  {
     --p-margin-block: var(--sp-2);
-    --h-margin-block: var(--sp-2);
+    --h-margin-block: var(--sp-4) var(--sp-2);
 
     h1,
     [role="heading"][aria-level="1"] {
+      --h-margin-block: 0 var(--sp-2);
+      text-wrap: balance;
     }
     h2,
     [role="heading"][aria-level="2"] {
+      text-wrap: balance;
     }
     h3,
     [role="heading"][aria-level="3"] {
+      text-wrap: balance;
     }
     h4,
     [role="heading"][aria-level="4"] {
+      text-wrap: balance;
     }
     h5,
     [role="heading"][aria-level="5"] {
+      text-wrap: balance;
+      --h-margin-block: var(--sp-2) 0;
     }
     h6,
     [role="heading"][aria-level="6"] {
+      text-wrap: balance;
+      --h-margin-block: var(--sp-2) 0;
     }
 
-    p, .p, ul.list li, ol.list li, dl.list dd {
+    p, .p, li, dd {
       max-inline-size: var(--tw);
+    }
+    ul, ol, :scope:is(ul,ol) {
+      list-style-position: outside;
+      padding-inline-start: 1em;
+
+      ul, ol {
+        padding: revert;
+        margin: revert;
+      }
+      ul {
+        list-style-type: revert;
+      }
+
+      li {
+        margin: revert;
+      }
+    }
+    ul, :scope:is(ul) {
+      list-style-type: revert;
+    }
+    ol, :scope:is(ol) {
+      list-style-type: decimal;
+      li > ol {
+        list-style-type: lower-alpha;
+        li > ol {
+          list-style-type: lower-roman;
+          li > ol {
+            list-style-type: upper-alpha;
+            li > ol {
+              list-style-type: upper-roman;
+              ol {
+                list-style-type: revert;
+              }
+            }
+          }
+        }
+      }
+    }
+    dl, :scope:is(dl) {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      column-gap: var(--sp-2);
+
+      dt {
+        grid-column: 1;
+        font-weight: 700;
+        margin-block: var(--p-margin-block);
+      }
+      dd {
+        grid-column: 2;
+        margin: 0;
+        margin-block: var(--p-margin-block);
+        max-inline-size: var(--tw-narrow);
+      }
+      &.dt-right-align dt {
+        justify-self: end;
+      }
+
+      &.inline {
+        display: block;
+
+        dt,
+        dd {
+          display: inline;
+          margin: 0;
+        }
+
+        dd::after {
+          content: "";
+          display: block;
+          margin-block-end: var(--p-margin-block);
+        }
+      }
+    }
+    blockquote {
+      font-style: italic;
+      line-height: var(--lh-4);
+      &::before {
+        content: var(--blockquote-quote-before);
+      }
+      &::after {
+        content: var(--blockquote-quote-after);
+      }
+      &.with-quotes {
+        &::before {
+          content: open-quote;
+        }
+        &::after {
+          content: close-quote;
+        }
+      }
+    }
+    blockquote + cite {
+      &::before {
+        content: var(--cite-dash);
+      }
+      &.no-dash::before {
+        content: "";
+      }
+    }
+    q {
+      font-style: italic;
+      quotes: var(--q-quote-before) var(--q-quote-after);
+      &.no-quotes {
+        quotes: none;
+      }
     }
   }
 }

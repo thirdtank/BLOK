@@ -81,6 +81,7 @@
     border-radius: var(--br-2);
     background-color: var(--button-bg-color);
     border-width: 1px;
+    border-style: solid;
     color: var(--button-color);
     border-color: var(--button-bc);
     padding-left: var(--input-padding-h);
@@ -107,9 +108,19 @@
         rgb(0 0 0 / 13%),
         rgb(255 255 255 / 10%)
       );
+      --button-bc: var(--button-bc-disabled);
       box-shadow: none;
       cursor: not-allowed;
       color: oklch(from currentcolor l c h / 30%);
+    }
+    &:active {
+      --input-bg-color: light-dark(
+        rgb(0 0 0 / 13%),
+        rgb(255 255 255 / 10%)
+      );
+      --button-bc: var(--button-bc-disabled);
+      --button-cursor: grab;
+      box-shadow: none;
     }
     &[aria-invalid] {
       --select-border-radius: var(--br-1);
