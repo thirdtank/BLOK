@@ -26,31 +26,16 @@
  * </form>
  * ```
  *
- * Error states are shown for `user-invalid` (to trigger this, select a value, then select
- * the initial blank value).
+ * Error states are shown when `aria-invalid` is set on the `<select>` (see
+ * {@see:category:form-validations} for how to use client-side validations).
  *
  * @example
  * ```html
  * <form class="flex flex-column items-start gap-3">
- *   <select required>
+ *   <select aria-invalid>
  *     <option value="">Choose a Brutalist Masterpiece</option>
  *     <option value="1">Boston City Hall</option>
  *     <option value="2">Habitat 67</option>
- *     <option value="3">Metro Center</option>
- *     <option value="4">Trellick Tower</option>
- *   </select>
- * </form>
- * ```
- *
- * If you are generating an select whose value is invalid according to the server, set `data-invalid`.
- *
- * @example
- * ```html
- * <form>
- *   <select data-invalid>
- *     <option value="">Choose a Brutalist Masterpiece</option>
- *     <option value="1">Boston City Hall</option>
- *     <option value="2" selected>Habitat 67</option>
  *     <option value="3">Metro Center</option>
  *     <option value="4">Trellick Tower</option>
  *   </select>
@@ -126,7 +111,7 @@
       cursor: not-allowed;
       color: oklch(from currentcolor l c h / 30%);
     }
-    &:user-invalid, &[data-invalid] {
+    &[aria-invalid] {
       --select-border-radius: var(--br-1);
       background-color: var(--input-invalid-bg-color);
       color: var(--input-invalid-color);
@@ -135,5 +120,14 @@
   option {
     margin-top: var(--sp-1);
     margin-bottom: var(--sp-1);
+  }
+  blok-form[submitted-invalid] {
+    select {
+      &:user-invalid {
+        --select-border-radius: var(--br-1);
+        background-color: var(--input-invalid-bg-color);
+        color: var(--input-invalid-color);
+      }
+    }
   }
 }

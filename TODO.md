@@ -5,3 +5,5 @@
 * tabs
 * tags/badges
 * other layout thingies?
+* dialogs
+* Toast?

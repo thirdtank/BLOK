@@ -1,0 +1,162 @@
+/* Constraint violations (AKA form validations) can be managed with custom elements.
+ * This can allow you to  provide your own UX for constraints evaluated in the browser and
+ * to unify them to constriant violations you may generate from the server.
+ *
+ * @category:form-validations
+ *
+ * ## Basic Validations
+ *
+ * Given a form with a required field, you can include `<blok-i18n-translation>` elements
+ * to control the messaging used. The keys you should use are prefixed with 
+ * `cv.cs.` (for "constraint violation", "client-side"). The remainder of the key should be a value
+ * from a `ValidityState`.
+ *
+ * To make this behavior work, you must surround your `<form>` with `<blok-form>`.  The error messages
+ * will not be triggered until the form is submitted.
+ *
+ * When an error occurs, a `<blok-cv-messages>` will be located and filled with `<blok-cv>` elements
+ * whose keys match the keys from the field's validity state.  This will trigger a lookup of the correct
+ * `<blok-i18n-translation>` element to provide the actual error message.
+ *
+ * The Browser's native UX will not be shown - the "invalid" event will be blocked under the covers.  To
+ * ensure accessibility of errors, `aria-invalid` will be set on all fields with invalid data and
+ * `aria-errormessage` will be set to the id of the `<blok-cv-messages>` element.
+ *
+ * @example
+ * ```html
+ * <blok-i18n-translation key="cv.cs.tooShort"
+ *                        value="Value too short">
+ * </blok-i18n-translation>
+ * <blok-i18n-translation key="cv.cs.valueMissing"
+ *                        value="Value is required">
+ * </blok-i18n-translation>
+ * <blok-i18n-translation key="cv.cs.patternMismatch" 
+ *                        value="Value doesn't match the correct pattern">
+ * </blok-i18n-translation>
+ * <blok-form show-warnings>
+ *   <form>
+ *     <label>
+ *       <input type="text" name="identifier" required minlength="2" pattern="\d+">
+ *       Identifier
+ *       <blok-cv-messages>
+ *       </blok-cv-messages>
+ *     </label>
+ *     <label>
+ *       <select required name="doyou">
+ *         <option value="">Choose</option>
+ *         <option value="yes">Yes</option>
+ *         <option value="yes">No</option>
+ *         <option value="yes">Maybe</option>
+ *       </select>
+ *       Do you?
+ *       <blok-cv-messages>
+ *       </blok-cv-messages>
+ *     </label>
+ *     <input type="submit" value="Save">
+ *   </form>
+ * </blok-form>
+ * ```
+ *
+ * The field name can be included in the error if you wish.  By default, the field's name will be "this
+ * field" (in English).  You can override this by inserting a `<blok-i18n-translation>` with the key
+ * `cv.cs.fieldNames.«input name»`, or `cv.this_field` to contain a generic field name (another
+ * language's equivalent of "this field".
+ *
+ * The error messages can contain `%{field}` in the `value`.  Submit the form below using invalid emails
+ * to see the difference.
+ *
+ * @example
+ * ```html
+ * <blok-i18n-translation key="cv.cs.typeMismatch"
+ *                        value="%{field} isn't the right type">
+ * </blok-i18n-translation>
+ * <blok-i18n-translation key="cv.this_field"
+ *                        value="The field">
+ * </blok-i18n-translation>
+ * <blok-i18n-translation key="cv.cs.fieldNames.email"
+ *                        value="Primary Email">
+ * </blok-i18n-translation>
+ * <blok-form show-warnings>
+ *   <form>
+ *     <label>
+ *       <input type="email" name="email">
+ *       Email
+ *       <blok-cv-messages>
+ *       </blok-cv-messages>
+ *     </label>
+ *     <label>
+ *       <input type="email" name="backup-email">
+ *       Backup Email
+ *       <blok-cv-messages>
+ *       </blok-cv-messages>
+ *     </label>
+ *     <input type="submit" value="Save">
+ *   </form>
+ * </blok-form>
+ * ```
+ *
+ * ## Mixing Server and Client Validations
+ *
+ * Some constraints can't be evaluated on the client, so the server will need to generate
+ * messages.  As discussed, it should set `aria-invalid` on the form elements that have errors.
+ *
+ * For each `<blok-cv>` you generate on the server, be sure to set `server-generated`.  This 
+ * tells BLOK to display this error message by default.
+ *
+ * If the constraint violation is something only the server can check, set `server-side` as well. This
+ * prevents BLOK from removing the message when the form is re-validated.  Otherwise set `client-side`
+ * (which would happen if you were re-checking client-side constraints on the server).  These will be
+ * removed when re-validating the form, replaced by whatever the current set of violations are.
+ *
+ * In the form below, provide an invalid email for "Backup Email" and submit the form.
+ *
+ * @example
+ * ```html
+ * <blok-i18n-translation key="cv.cs.tooShort"
+ *                        value="Value too short">
+ * </blok-i18n-translation>
+ * <blok-i18n-translation key="cv.cs.valueMissing"
+ *                        value="Value is required">
+ * </blok-i18n-translation>
+ * <blok-i18n-translation key="cv.cs.patternMismatch"
+ *                        value="Value doesn't match the correct pattern">
+ * </blok-i18n-translation>
+ * <blok-form show-warnings>
+ *   <form>
+ *     <label>
+ *       <input aria-invalid aria-errormessage="email-errors"
+ *              type="email" name="email" value="pat@example.com">
+ *       Email
+ *       <blok-cv-messages id="email-errors">
+ *         <blok-cv server-generated server-side>That email is already taken</blok-cv>
+ *       </blok-cv-messages>
+ *     </label>
+ *     <label>
+ *       <input aria-invalid aria-errormessage="backup-email-errors"
+ *              type="email" name="backup-email">
+ *       Backup Email
+ *       <blok-cv-messages id="backup-email-errors">
+ *         <blok-cv server-generated client-side>Backup Email is required</blok-cv>
+ *       </blok-cv-messages>
+ *     </label>
+ *     <input type="submit" value="Save">
+ *   </form>
+ * </blok-form>
+ * ```
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+  blok-form {
+    form {
+      blok-cv:not([server-generated]) {
+        display: none;
+      }
+    }
+    &[submitted-invalid] {
+      form {
+        blok-cv {
+          display: revert;
+        }
+      }
+    }
+  }
+}

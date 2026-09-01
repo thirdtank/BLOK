@@ -2,18 +2,18 @@
  * includes a label, and other optional components.  In almost every case, a field is
  * comprised of up to four elements:
  *
- * * The input/field itself (required)
  * * A label (required)
  * * Supplemental/helper text (optional)
+ * * The input/field itself (required)
  * * An error message (optional, but recommended)
  *
  * All fields have markup like so:
  *
  * ```html
  * <label>                    <!-- declares the field -->
- *   <input ...>              <!-- the actual input -->
  *   Label Text               <!-- can be text content in most cases -->
  *   <small>...</small>       <!-- helper text -->
+ *   <input ...>              <!-- the actual input -->
  *   <blok-cv-messages>       <!-- holds error messages, recommended
  *                                 even if there are none -->
  *     <blok-cv>...</blok-cv> <!-- zero or more error messages -->
@@ -26,9 +26,9 @@
  *
  * ```html
  * <label>
- *   <input ...>
  *   <span>Label Text</span> <!-- sometimes required for layout -->
  *   <small>...</small>
+ *   <input ...>
  *   <blok-cv-messages>
  *     <blok-cv>...</blok-cv>
  *   </blok-cv-messages>
@@ -54,8 +54,8 @@
  * ```html
  * <form>
  *   <label>
- *     <input type="text" name="name" placeholder="e.g. Pat Smith">
  *     Name
+ *     <input type="text" name="name" placeholder="e.g. Pat Smith">
  *   </label>
  * </form>
  * ```
@@ -66,43 +66,44 @@
  * ```html
  * <form>
  *   <label>
- *     <input type="text" name="name" placeholder="e.g. Pat Smith">
  *     Name
  *     <small>Your full, legal name</small>
+ *     <input type="text" name="name" placeholder="e.g. Pat Smith">
  *   </label>
  * </form>
  * ```
  *
- * For client-side constraint validations, you should include an empty `<blok-cv-messages>`, and the
- * combination of `<blok-form>` and other elements can insert messages as needed.
+ * It's recommended to include `<blok-cv-messages>` to hold error messages.
+ * See {@see:category:form-validations} for how this works with client-side validations.
  *
- * @example
  * ```html
  * <form>
  *   <label>
- *     <input required type="text" name="name" placeholder="e.g. Pat Smith">
  *     Your Name
  *     <small>Your full, legal name</small>
+ *     <input required type="text" name="name" placeholder="e.g. Pat Smith">
  *     <blok-cv-messages>
  *     </blok-cv-messages>
  *   </label>
  * </form>
  * ```
  *
- * For errors generated from the server, set `data-invalid` on the `<input>`
+ * For errors generated from the server, set `aria-invalid` on the `<input>`
  * and include a `<blok-cv-messages>` tag that contains one or more `<blok-cv>` tags, one for each
- * message.
+ * message. If you can, set an `id` on `<blok-cv-messages>` and use that id for the `aria-errormessage`
+ * on the `<input>`.
  *
  * @example
  * ```html
  * <form>
  *   <label>
- *     <input data-invalid type="text" name="name" value="Chris">
  *     Your Name
  *     <small>Your full, legal name</small>
- *     <blok-cv-messages>
- *       <blok-cv input-name="name">This field is required</blok-cv>
- *       <blok-cv input-name="name">This must be 2 or more words</blok-cv>
+ *     <input aria-invalid aria-errormessage='name-errors' 
+ *            type="text" name="name" value="Chris">
+ *     <blok-cv-messages id="name-errors">
+ *       <blok-cv>This field is required</blok-cv>
+ *       <blok-cv>This must be 2 or more words</blok-cv>
  *     </blok-cv-messages>
  *   </label>
  * </form>
@@ -115,46 +116,47 @@
  * ```html
  * <form>
  *   <label class="small">
- *     <input type="text" name="name" required placeholder="e.g. Pat Smith">
  *     Your Name
  *     <small>Your full, legal name</small>
+ *     <input type="text" name="name" required placeholder="e.g. Pat Smith">
  *     <blok-cv-messages>
- *       <blok-cv input-name="name">This field is required</blok-cv>
- *       <blok-cv input-name="name">This must be 2 or more words</blok-cv>
+ *       <blok-cv>This field is required</blok-cv>
+ *       <blok-cv>This must be 2 or more words</blok-cv>
  *     </blok-cv-messages>
  *   </label>
  *   <label class="large mt-3">
- *     <input type="text" name="name" required placeholder="e.g. Pat Smith">
  *     Your Name
  *     <small>Your full, legal name</small>
+ *     <input type="text" name="name" required placeholder="e.g. Pat Smith">
  *     <blok-cv-messages>
- *       <blok-cv input-name="name">This field is required</blok-cv>
- *       <blok-cv input-name="name">This must be 2 or more words</blok-cv>
+ *       <blok-cv>This field is required</blok-cv>
+ *       <blok-cv>This must be 2 or more words</blok-cv>
  *     </blok-cv-messages>
  *   </label>
  * </form>
  * ```
  *
  * This works with `<textarea>` as well:
+ *
  * @example
  * ```html
  * <form>
  *   <label class="small">
- *     <textarea name="name" rows="5"></textarea>
  *     Your Name
  *     <small>Your full, legal name</small>
+ *     <textarea name="name" rows="5"></textarea>
  *     <blok-cv-messages>
- *       <blok-cv input-name="name">This field is required</blok-cv>
- *       <blok-cv input-name="name">This must be 2 or more words</blok-cv>
+ *       <blok-cv>This field is required</blok-cv>
+ *       <blok-cv>This must be 2 or more words</blok-cv>
  *     </blok-cv-messages>
  *   </label>
  *   <label class="large mt-3">
- *     <textarea name="name" rows="5"></textarea>
  *     Your Name
  *     <small>Your full, legal name</small>
+ *     <textarea name="name" rows="5"></textarea>
  *     <blok-cv-messages>
- *       <blok-cv input-name="name">This field is required</blok-cv>
- *       <blok-cv input-name="name">This must be 2 or more words</blok-cv>
+ *       <blok-cv>This field is required</blok-cv>
+ *       <blok-cv>This must be 2 or more words</blok-cv>
  *     </blok-cv-messages>
  *   </label>
  * </form>
@@ -193,10 +195,10 @@
  * ```html
  * <form>
  *   <label>
- *     <input type="checkbox">
+ *     <input type="checkbox" aria-invalid="true" aria-errormessage="checkbox-error">
  *     <span>Are you experienced?</span>
  *     <small>Check here if you have the minimum experience level</small>
- *     <blok-cv-messages>
+ *     <blok-cv-messages id="checkbox-error">
  *       <blok-cv>You must check this</blok-cv>
  *     </blok-cv-messages>
  *   </label>
@@ -273,8 +275,7 @@
  * ```
  *
  * Finally, note that if you have many checkboxes and want to allow them to scroll in their own
- * pane, that works by wrapping the fields in a `<div>`.  This example styles
- * that using utility classes, but you can use CSS.
+ * pane, that works by wrapping the fields in a `<div class="scrollable">`.
  *
  * @example
  * ```html
@@ -284,7 +285,7 @@
  *       Which have you visited?
  *       <small>Check all that apply</small>
  *     </legend>
- *     <div class="max-height-5 overflow-x-scroll pa-2 ba bc-gray-500 br-2">
+ *     <div class="scrollable">
  *       <label>
  *         <input type="checkbox" value="1">Boston City Hall
  *       </label>
@@ -444,13 +445,13 @@
  * ```html
  * <form class="flex flex-column gap-2">
  *   <label>
+ *    Favorite Brutalism
  *     <select>
  *       <option>Boston City Hall</option>
  *       <option>Habitat 67</option>
  *       <option>Metro Center</option>
  *       <option>Trellick Tower</option>
  *    </select>
- *    Favorite Brutalism
  *   </label>
  * </form>
  * ```
@@ -461,14 +462,14 @@
  * ```html
  * <form class="flex flex-column gap-2">
  *   <label>
+ *    Favorite Brutalism
+ *    <small>Of these four, which is the best one?</small>
  *     <select>
  *       <option>Boston City Hall</option>
  *       <option>Habitat 67</option>
  *       <option>Metro Center</option>
  *       <option>Trellick Tower</option>
  *    </select>
- *    Favorite Brutalism
- *    <small>Of these four, which is the best one?</small>
  *   </label>
  * </form>
  * ```
@@ -479,14 +480,14 @@
  * ```html
  * <form class="flex flex-column gap-2">
  *   <label>
- *     <select data-invalid>
+ *    Favorite Brutalism
+ *    <small>Of these four, which is the best one?</small>
+ *     <select aria-invalid>
  *       <option>Boston City Hall</option>
  *       <option>Habitat 67</option>
  *       <option selected>Metro Center</option>
  *       <option>Trellick Tower</option>
  *    </select>
- *    Favorite Brutalism
- *    <small>Of these four, which is the best one?</small>
  *    <blok-cv-messages>
  *      <blok-cv>You should choose a building actually</blok-cv>
  *      <blok-cv>Metro Center is closed for repairs</blok-cv>
@@ -502,31 +503,27 @@
  * ```html
  * <form class="flex flex-column gap-2">
  *   <label class="small">
+ *    Favorite Brutalism
+ *    <small>Of these four, which is the best one?</small>
  *     <select>
  *       <option>Boston City Hall</option>
  *       <option>Habitat 67</option>
  *       <option selected>Metro Center</option>
  *       <option>Trellick Tower</option>
  *    </select>
- *    Favorite Brutalism
- *    <small>Of these four, which is the best one?</small>
  *    <blok-cv-messages>
- *      <blok-cv>You should choose a building actually</blok-cv>
- *      <blok-cv>Metro Center is closed for repairs</blok-cv>
  *    </blok-cv-messages>
  *   </label>
  *   <label class="large mt-3">
+ *    Favorite Brutalism
+ *    <small>Of these four, which is the best one?</small>
  *     <select>
  *       <option>Boston City Hall</option>
  *       <option>Habitat 67</option>
  *       <option selected>Metro Center</option>
  *       <option>Trellick Tower</option>
  *    </select>
- *    Favorite Brutalism
- *    <small>Of these four, which is the best one?</small>
  *    <blok-cv-messages>
- *      <blok-cv>You should choose a building actually</blok-cv>
- *      <blok-cv>Metro Center is closed for repairs</blok-cv>
  *    </blok-cv-messages>
  *   </label>
  * </form>
@@ -539,28 +536,28 @@
  * @example
  * ```html
  * <label>
- *   <input min="0" max="50" value="10" type="range" name="experience">
  *   Experience
  *   <small>An estimate of your experience level</small>
+ *   <input min="0" max="50" value="10" type="range" name="experience">
  * </label>
  * ```
  *
- * If you want min/max labels, use `<span>` elements, whose positioning determines their purpose:
+ * If you want min/max labels, use `<blok-range-min>` and `<blok-range-max>` elements.
  *
  * @example
  * ```html
  * <label>
- *   <span>0</span>                         <!-- label for min -->
+ *   <span>Experience</span>
+ *   <small>
+ *     An estimate of your experience level
+ *   </small>
+ *   <blok-range-min>0</blok-range-min>
  *   <input min="0"
  *          max="50"
  *          value="10"
  *          type="range"
  *          name="experience">
- *   <span>50</span>                        <!-- label for max -->
- *   <span>Experience</span>                <!-- main label -->
- *   <small>
- *     An estimate of your experience level
- *   </small>                               <!-- helper text -->
+ *   <blok-range-max>50</blok-range-max>
  *   <blok-cv-messages>
  *     <blok-cv>Must be at least 30</blok-cv>
  *   </blok-cv-messages>
@@ -576,13 +573,6 @@
  * @example
  * ```html
  * <label>
- *   <span>0</span>
- *   <input min="0"
- *          max="50"
- *          value="10"
- *          type="range"
- *          name="experience">
- *   <span>50</span>
  *   <span>
  *     Experience
  *     <span>(<blok-range-value>24</blok-range-value>)</span>
@@ -590,6 +580,13 @@
  *   <small>
  *     An estimate of your experience level
  *   </small>
+ *   <blok-range-min>0</blok-range-min>
+ *   <input min="0"
+ *          max="50"
+ *          value="10"
+ *          type="range"
+ *          name="experience">
+ *   <blok-range-max>50</blok-range-max>
  *   <blok-cv-messages>
  *   </blok-cv-messages>
  * </label>
@@ -597,24 +594,27 @@
  *
  * ## Putting it All Together
  *
- * With just BLOK's styled, you can make a form that works well without any customization:
+ * With just BLOK's styles, you can make a form that works well without any customization.  It's
+ * recommended to wrap it in `<blok-form>` as this enables {@see:category:form-validations}, plus it will
+ * apply a basic layout to the contents. The very last `<div>` of the `<form>` inside `<blok-form>` that
+ * contains a button will be assumed to be the form buttons and right-aligned, plus spaced out.
  *
  * @example
  * ```html
- * <form class="flex flex-column gap-3">
+ * <blok-form><form>
  *   <label>
- *     <input type="email" name="email">
  *     Email
  *     <small>This email address will be your username, and it can't be changed later</small>
+ *     <input type="email" name="email">
  *   </label>
  *   <label>
- *     <input type="password" name="password" minlength=8>
  *     Password
  *     <small>Must be at least 8 characters.</small>
+ *     <input type="password" name="password" minlength=8>
  *   </label>
  *   <label>
- *     <input type="password" name="password-repeat" minlength=8>
  *     Repeat Password
+ *     <input type="password" name="password-repeat" minlength=8>
  *   </label>
  *   <label>
  *     <input type="checkbox" name="admin">
@@ -622,10 +622,10 @@
  *     <small>Admin privileges are not guaranteed</small>
  *   </label>
  *   <label>
- *     <span>0</span>
- *     <input min="0" max="50" value="10" type="range" name="experience">
- *     <span>50</span>
  *     <span>Experience</span>
+ *     <blok-range-min>0</blok-range-min>
+ *     <input min="0" max="50" value="10" type="range" name="experience">
+ *     <blok-range-max>50</blok-range-max>
  *   </label>
  *
  *   <fieldset class="inline">
@@ -645,6 +645,7 @@
  *   </fieldset>
  *
  *   <label>
+ *     Start Day?
  *     <select required>
  *       <option value="">-- Choose --</option>
  *       <option value="mon">Monday</option>
@@ -653,25 +654,24 @@
  *       <option value="thu">Thursday</option>
  *       <option value="fri">Friday</option>
  *     </select>
- *     Start Day?
  *   </label>
  *
- *   <div class="flex justify-end items-center gap-2">
+ *   <div>
  *     <input class="small" type="reset">
  *     <input type="submit" value="Save">
  *   </div>
- * </form>
+ * </form></blok-form>
  * ```
  */
 @scope ([data-blok]) to ([data-blok-off]) {
 
   --field-helper-fw: 400;
-  --blok-cv-fw: bold;
+  --blok-cv-fw: 500;
+  --blok-cv-fs: var(--fs-1);
   --blok-cv-separator: ", ";
-  --field-fw: 600;
-  --field-fs: var(--fs-1);
-  --field-helper-fs: inherit;
-  --blok-cv-fs: inherit;
+  --field-fw: 500;
+  --field-fs: var(--fs-2);
+  --field-helper-fs: var(--fs-1);
 
   /** The label defines a "field" in BLOK's parlance, as long as it surrounds
    * an input
@@ -680,18 +680,15 @@
 
     font-size: var(--field-fs);
     font-weight: var(--field-fw);
+    gap: var(--sp-3);
 
     display: flex;
 
-    input, textarea, select {
-      font-size: initial;
-      margin-bottom: var(--sp-1);
-    }
 
     /** A <small> is assumed to be helper text */
     small {
+      margin-top: calc(-1 * var(--sp-3));
       font-size: var(--field-helper-fs);
-      font-style: italic;
       font-weight: var(--field-helper-fw);
       opacity: 70%;
     }
@@ -723,7 +720,7 @@
 
     /** A larger field */
     &.large {
-      --field-fs: var(--fs-2);
+      --field-fw: bold;
       --field-helper-fs: var(--fs-1);
       --input-padding-v: var(--input-padding-v-large);
       --input-padding-h: var(--input-padding-h-large);
@@ -768,11 +765,11 @@
     /* A <small> is assumed to be the helper text */
     > small {
       grid-area: helper;
-      font-size: revert;
-      font-style: normal;
-      font-size: var(--fs-2);
       align-self: start;
+      margin-top: revert;
       max-width: var(--tw-narrow);
+      font-size: var(--field-helper-fs);
+      font-weight: var(--field-helper-fw);
     }
     /* Contains any error messages */
     > blok-cv-messages {
@@ -792,29 +789,27 @@
     display: grid;
 
     grid-template-areas:
-      "min input  max"
       ".   label  label"
       ".   helper helper"
+      "min input  max"
       ".   errors errors"
     ;
 
     grid-template-columns: auto 1fr auto;
-    row-gap: 0;
+    row-gap: var(--sp-3);
     column-gap: var(--sp-2);
     > input {
       grid-area: input;
     }
-    /* First <span> is assumed to be the min */
+    /* The first <span>, assumed to come right after max's <span>, is the label */
     > span:nth-child(1) {
+      grid-area: label;
+    }
+    > blok-range-min {
       grid-area: min;
     }
-    /* The second <span>, assumed to come right after the <input>, is the max */
-    > span:nth-child(3) {
+    > blok-range-max {
       grid-area: max;
-    }
-    /* The third <span>, assumed to come right after max's <span>, is the label */
-    > span:nth-child(4) {
-      grid-area: label;
     }
     /* <small> is optional helper text */
     > small {
@@ -832,10 +827,33 @@
   }
 
   fieldset {
+
+    --field-checkboxgroup-gap: var(--sp-3);
+
     display: flex;
     flex-direction: column;
-    gap: var(--sp-3);
-    font-size: var(--fs-1);
+    gap: var(--field-checkboxgroup-gap);
+
+    > div.scrollable {
+      display: flex;
+      flex-direction: column;
+      gap: var(--field-checkboxgroup-gap);
+      width: max-content;
+      max-height: var(--size-5);
+      overflow-y: scroll;
+      padding: var(--sp-3);
+      background-color: light-dark(
+        rgb(255 255 255 / 50%),
+        rgb(  0   0   0 / 50%)
+      );
+      border-radius: var(--br-2);
+      border-style: solid;
+      border-width: 1px;
+      border-color: light-dark(
+        rgb(  0   0   0 / 30%),
+        rgb(255 255 255 / 30%)
+      );
+    }
     &.inline {
       flex-direction: row;
       align-items: center;
@@ -845,16 +863,32 @@
       padding-bottom: var(--sp-3);
     }
     legend, &[aria-labeled-by] .legend {
-      font-weight: bold;
+      font-size: var(--field-fs);
+      font-weight: var(--field-fw);
       > small {
-        font-weight: normal;
-        font-size: var(--fs-1);
-        font-style: italic;
         display: block;
+        font-size: var(--field-helper-fs);
+        font-weight: var(--field-helper-fw);
       }
     }
     &.inline .legend {
       padding-bottom: 0;
+    }
+  }
+
+  blok-form {
+    display: block;
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-4);
+
+      div:has(button,input[type='reset'],input[type='submit']):last-child {
+        display: flex;
+        gap: var(--sp-2);
+        justify-content: flex-end;
+        align-items: center;
+      }
     }
   }
 }

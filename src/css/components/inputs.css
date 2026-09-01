@@ -46,25 +46,14 @@
  * </form>
  * ```
  *
- * Error states are styled, for `user-invalid` (the field below requires 3 character - edit it to
- * reveal the state).
+ * Error states are styled, but BLOK avoids showing error states until a form has been submitted.
+ * {@see:category:form-validations} details this process, but for server-generated inputs containing
+ * invalid data, set `aria-invalid` on the `<input>`.
  *
  * @example
  * ```html
  * <form class="flex flex-column gap-1">
- *   <input type="text" name="name" id="name" minlength="3">
- *   <label for="name" class="mb-3">Name (at least 3 characters)</label>
- * </form>
- * ```
- *
- * If an input is rendered with invalid data, especially if the error is based on server logic
- * the browser cannot know about, set `data-invalid` on the input, which will also trigger
- * the error styling.
- *
- * @example
- * ```html
- * <form class="flex flex-column gap-1">
- *   <input type="text" name="name" id="name" data-invalid>
+ *   <input type="text" name="name" id="name" aria-invalid value="Pa">
  *   <label for="name" class="mb-3">Name (at least 3 characters)</label>
  * </form>
  * ```
@@ -203,13 +192,14 @@
 @scope ([data-blok]) to ([data-blok-off]) {
   --input-box-shadow:
     /* Main shadow that gives depth - sufficient for light mode */
-    inset 2px 2px 3px light-dark(var(--gray-500),var(--gray-900)),
+    inset 2px 2px 3px light-dark(rgb(0 0 0 / 50%),var(--gray-900)),
     /* A slight fake reflection on the bottom */
     inset -1px -1px 1px 0 light-dark(transparent,oklch(from var(--gray-500) l c h / 50%)),
     /* more depth that goes into the element, painting the bottom, to make it look less like a border */
     inset 0 1px 2px 2px light-dark(rgb(0 0 0 / 2%),rgb(255 255 255 / 4%));
+
   --input-bg-color: light-dark(
-    rgb(0 0 0 / 3%),
+    rgb(0 0 0 / 1%),
     rgb(255 255 255 / 5%)
   );
   --input-br: var(--br-2);
@@ -225,14 +215,16 @@
   --input-padding-h-large: var(--sp-3);
   --input-fs-large: var(--fs-3);
 
+  --input-bc: light-dark(
+    rgb(0 0 0 / 15%),
+    rgb(255 255 255 / 5%)
+  );
+
   input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='range']),
   textarea {
     border-style: solid;
     border-width: 1px;
-    border-color: light-dark(
-      rgb(0 0 0 / 15%),
-      rgb(255 255 255 / 5%)
-    );
+    border-color: var(--input-bc);
     background-color: var(--input-bg-color);
     border-radius: var(--input-br);
     padding-left: var(--input-padding-h);
@@ -274,9 +266,9 @@
       font-size: calc( ((1 / var(--fs-ratio)) * 100) * 1%);
       opacity: 1;
     }
-    &:user-invalid, &[data-invalid] {
-      --input-br: var(--br-1);
+    &[aria-invalid] {
       --input-bg-color: var(--input-invalid-bg-color);
+      --input-bc: var(--input-invalid-color);
       color: var(--input-invalid-color);
     }
   }
@@ -291,15 +283,17 @@
     }
   }
   input[type='checkbox'], input[type='radio'] {
+    --input-bc: transparent;
     appearance: none;
     width: calc(var(--lh-2) * 1em);
     height: calc(var(--lh-2) * 1em);
     font-size: var(--input-fs);
     line-height: var(--lh-2);
-    border-color: transparent;
+    border-color: var(--input-bc);
     border-style: solid;
     border-width: 1px;
     cursor: pointer;
+    background-color: var(--input-bg-color);
     box-shadow: var(--button-box-shadow);
 
     &.small {
@@ -330,6 +324,11 @@
           var(--gray-700)
         );
       }
+    }
+    &[aria-invalid] {
+      --input-bg-color: var(--input-invalid-bg-color);
+      --input-bc: var(--input-invalid-color);
+      color: var(--input-invalid-color);
     }
   }
   input[type='checkbox'] {
@@ -369,6 +368,15 @@
     );
     &:disabled {
       cursor: not-allowed;
+    }
+  }
+  blok-form[submitted-invalid] {
+    input:not([type='reset'], [type='submit'], [type='checkbox'], [type='radio'], [type='file'], [type='color'], [type='range']),
+    textarea {
+      &:user-invalid {
+        --input-bg-color: var(--input-invalid-bg-color);
+        color: var(--input-invalid-color);
+      }
     }
   }
 }

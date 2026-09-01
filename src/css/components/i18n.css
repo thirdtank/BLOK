@@ -1,0 +1,96 @@
+/* BLOK provides custom elements to help manage dynamic locale-aware messaging.
+ * This is most useful with {@see:category:form-validations} but can be used in a variety of ways.
+ * The basic idea is that your server will generate `<blok-i18n-translation>` elements that map keys to
+ * messages in the current locale.  Other elements can then use them when dynamic information is
+ * required.
+ *
+ * @category:i18n-translations
+ *
+ * ## Basic Messages
+ *
+ * `<blok-message>` accepts a `key` that will locate the `<blok-i18n-translation>` element with that key
+ * and replace the `<blok-message>`'s text content with the `<blok-i18n-translation>`'s `value`
+ * attribute.
+ *
+ * @example
+ * ```html
+ * <blok-i18n-translation key="greeting" value="Hello there!">
+ * </blok-i18n-translation>
+ * <h1><blok-message key="greeting"></blok-message></h1>
+ * ```
+ *
+ * This isn't particularly useful on its own, but provides the building blocks for more sophisticated
+ * interactions. Below you can see that dynamically inserting a `<blok-message>` with just a key will do
+ * the lookup automatically. This means your server could send `<blok-message>` elements to control
+ * client-side messaging instead of plain text.
+ *
+ * @example
+ * ```html
+ * <blok-i18n-translation key="save-successful" value="Data was saved.">
+ * </blok-i18n-translation>
+ * <blok-i18n-translation key="save-failed" value="Data could not be saved.">
+ * </blok-i18n-translation>
+ * <div id="status">
+ * </div>
+ * <div class="flex gap-3 mt-3">
+ *   <button id="trigger-save" class="primary">Trigger Save</button>
+ *   <button id="trigger-fail" class="danger">Trigger Fail</button>
+ * </div>
+ * <script>
+ *   const status = document.getElementById("status")
+ *   document.getElementById("trigger-save").
+ *            addEventListener("click", () => {
+ *     const message = document.createElement("blok-message")
+ *     message.setAttribute("key","save-successful")
+ *     status.textContent = ""
+ *     status.setAttribute("role","status")
+ *     status.appendChild(message)
+ *   })
+ *   document.getElementById("trigger-fail").
+ *            addEventListener("click", () => {
+ *     const message = document.createElement("blok-message")
+ *     message.setAttribute("key","save-failed")
+ *     status.textContent = ""
+ *     status.setAttribute("role","alert")
+ *     status.appendChild(message)
+ *   })
+ * </script>
+ * ```
+ *
+ * ## Interpolation in Messages
+ *
+ * The messages can have interpolations in them.  Using this requires calling the `translation` method of
+ * the underlying `<blok-i18-translation>` element, but can allow for more sophisticated messages.
+ *
+ * @example
+ * ```html
+ * <blok-i18n-translation key="greeting-with-name" value="Greetings, %{name}!">
+ * </blok-i18n-translation>
+ * <h1 id="greeting-h1"></h1>
+ * <div class="flex gap-3 mt-3">
+ *   <button id="trigger-greeting-pat"   class="primary">
+ *     Trigger Greeting for Pat
+ *   </button>
+ *   <button id="trigger-greeting-chris" class="secondary">
+ *     Trigger Greeting for Chris
+ *   </button>
+ * </div>
+ * <script>
+ *   const h1 = document.getElementById("greeting-h1")
+ *   const i18n = document.querySelector("[key='greeting-with-name']")
+ *   document.getElementById("trigger-greeting-pat").
+ *            addEventListener("click", () => {
+ *     h1.textContent  = i18n.translation({ name: "Pat" })
+ *   })
+ *   document.getElementById("trigger-greeting-chris").
+ *            addEventListener("click", () => {
+ *     h1.textContent  = i18n.translation({ name: "Chris" })
+ *   })
+ * </script>
+ * ```
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+  blok-i18n-translation {
+    display: none;
+  }
+}

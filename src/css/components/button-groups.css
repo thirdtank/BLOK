@@ -286,7 +286,7 @@
         z-index: 1;
         margin-top: calc( var(--sp-1) / 2);
         transform: var(--button-transform-pressed);
-        &[align=right] {
+        &[align='right'] {
           left: revert;
           right: 0;
         }
@@ -298,7 +298,7 @@
         button:nth-child(1) {
           border-top-left-radius: 0;
         }
-        &[orientation=vertical] {
+        &[orientation='vertical'] {
           min-width: 100%;
           width: max-content;
           button {
@@ -336,7 +336,7 @@
       border-top-right-radius: var(--button-br);
       border-bottom-right-radius: var(--button-br);
     }
-    &[orientation=vertical] {
+    &[orientation='vertical'] {
       display: grid;
       width: max-content;
       button:nth-child(1) {
