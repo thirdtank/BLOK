@@ -1,8 +1,7 @@
 /*
- * UI Components designed to fit most normal needs.  BLOK components work by adding classes directly to
- * elements to provide default look and feel.  CSS classes can be added to customize this look and feel.
- * Because BLOK works directly on elements, you must ensure that all such elements are inside an element
- * with `data-blok`:
+ * UI Components designed to fit most normal needs.   BLOK is designed to style elements directly so
+ * that, for example, just writing `<button>Click</button>` will provide a styled button. To give some
+ * flexibility, this means that you must place all your elements inside an element with `data-blok`:
  *
  * ```html
  * <main data-blok>
@@ -28,26 +27,13 @@
  * possible. For example, BLOK does not provide a customized `<input type="range">` since the platform
  * behavior of this control is fine for most needs.
  *
- * That said, BLOK's components are generally designed to be extensible via CSS, but setting values for
- * custom properties.  For example, to make a green button, you can create a new class
- * that sets `--button-color` and `--button-bg-color`, like so:
+ * BLOK's components have a few ways of modifying their default look, feel, and behavior:
  *
- * ```html
- * <style>
- *   .success-button {
- *     --button-color: light-dark(var(--green-100), var(--green-700));
- *     --button-bg-color: light-dark(var(--green-700), var(--green-100));
- *   }
- * </style>
- * <main>
- *   <button class="success-button">Success!</button>
- *   <button class="success-button" disabled>Success Disabled</button>
- * </main>
- * ```
- *
- * This will inherit all of BLOK's button styling, but change the `color:` and `background-color:`
- * values.  Because you set custom properties (instead of setting CSS properties directly), BLOK's
- * derivation of values (such as for a disabled state) keep working.
+ * * Documented classes and custom attributes.  For example, `<blok-tag type="badge">` changes how tags work.
+ * * Use of the utility classes. These should supercede BLOK's defaults.
+ * * Use of your CSS via custom properties.  Many aspects of BLOK components are driven by custom
+ * properties that you can change.
+ * * Use your own CSS via…CSS.
  */
 @import "_properties.css";
 @import "_button-properties.css";

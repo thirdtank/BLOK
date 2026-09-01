@@ -3,10 +3,12 @@
   <%- overviewDocHtml %>
 <% } %>
 <% if (pages.length > 0) { %>
+  <section class="overview-pages">
   <h2 id="<%= pagesId %>">Pages</h2>
-  <ul class="lst-none">
+  <ul>
     <% pages.forEach((page) => { %>
       <li><a href="<%= page.href %>"><%= page.title %></a></li>
     <% }) %>
   </ul>
+  </section>
 <% } %>

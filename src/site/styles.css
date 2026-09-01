@@ -126,6 +126,7 @@ body.docs nav.sections {
   > ul > li {
     margin-bottom: var(--sp-3);
   }
+  
 
   /* Section heading */
   li > p {
@@ -181,6 +182,24 @@ body.docs article:not([data-blok] *) {
     max-width: none;
     margin: 0 0 var(--sp-2);
     color: light-dark(var(--brand-500), var(--brand-300));
+  }
+
+  ul, ol {
+    color: var(--muted);
+    list-style-position: outside;
+    padding-inline-start: var(--sp-3);
+  }
+  a {
+    color: var(--color-link);
+    &:visited {
+      color: var(--color-link);
+    }
+  }
+  section.overview-pages {
+    ul, ol {
+      padding-inline-start: 0;
+      list-style-type: none;
+    }
   }
 
   h1:not([data-blok] *) {
