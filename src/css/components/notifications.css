@@ -179,7 +179,7 @@
   }
 
   [role='status'], [role='alert'] {
-    max-width: var(--tw);
+    max-inline-size: var(--tw);
     padding: var(--sp-3);
     font-weight: var(--notification-title-fw);
     box-shadow: 

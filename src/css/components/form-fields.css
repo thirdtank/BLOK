@@ -767,7 +767,7 @@
       grid-area: helper;
       align-self: start;
       margin-top: revert;
-      max-width: var(--tw-narrow);
+      max-inline-size: var(--tw-narrow);
       font-size: var(--field-helper-fs);
       font-weight: var(--field-helper-fw);
     }
