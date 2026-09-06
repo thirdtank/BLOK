@@ -228,7 +228,9 @@
  * ```html
  * <form>
  *   <fieldset>
- *     <legend>Which have you visited?</legend>
+ *     <legend>Which have you visited?
+ *       <small>Check all that apply</small>
+ *     </legend>
  *     <label>
  *       <input type="checkbox" value="1">Boston City Hall
  *     </label>
@@ -269,6 +271,7 @@
  *     </label>
  *     <div class="legend" id="building-checkbox-group-legend">
  *       Which have you visited?
+ *       <small>Check all that apply</small>
  *     </div>
  *   </fieldset>
  * </form>
@@ -345,7 +348,9 @@
  * ```html
  * <form>
  *   <fieldset>
- *     <legend>Choose Your Favorite</legend>
+ *     <legend>Choose Your Favorite
+ *     <small>There can be only one</small>
+ *     </legend>
  *     <label>
  *       <input name="building" value="metro" type="radio">
  *       <span>Metro Center</span>
@@ -622,7 +627,10 @@
  *     <small>Admin privileges are not guaranteed</small>
  *   </label>
  *   <label>
- *     <span>Experience</span>
+ *     <span>
+ *       Experience
+ *       <span>(<blok-range-value></blok-range-value>)</span>
+ *     </span>
  *     <blok-range-min>0</blok-range-min>
  *     <input min="0" max="50" value="10" type="range" name="experience">
  *     <blok-range-max>50</blok-range-max>
@@ -832,6 +840,10 @@
     display: flex;
     flex-direction: column;
     gap: var(--field-checkboxgroup-gap);
+
+    label:has(input[type='checkbox'],input[type='radio']) {
+      --field-fw: 400;
+    }
 
     > div.scrollable {
       display: flex;
