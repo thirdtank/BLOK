@@ -134,6 +134,8 @@
  * If your tag has an `aria-label`, it's assumed that the contents are a single character. In that case,
  * the tag will be formatted slightly different.
  *
+ * Also note that hyperlinks are underlined, so if you put your `<a>` outside the tag and you don't want an underline for your image, place the text content in its own `<span>`.
+ *
  * @example
  * ```html
  * <ul>
@@ -152,13 +154,13 @@
  *   <li>
  *     Hirshorn
  *     <blok-tag>
- *       <span role="img" aria-hidden="true">🎨</span>
+ *       <span role="img" aria-hidden="true">🏢</span>
  *       <span>museum</span>
  *     </blok-tag>
  *     <a href="https://en.wikipedia.org/wiki/Brutalist_architecture">
  *       <blok-tag color="lime">
- *       <span role="img" aria-hidden="true">🏢</span>
- *         brutalist
+ *       <span role="img" aria-hidden="true">🎨</span>
+ *       <span>brutalist</span>
  *       </blok-tag>
  *     </a>
  *   </li>
@@ -173,10 +175,18 @@
  * @example
  * ```html
  * <p class="flex flex-wrap gap-2 items-start">
- *   <blok-tag type="badge" color="brand">brand</blok-tag>
- *   <blok-tag type="badge" color="brand-secondary">brand-secondary</blok-tag>
- *   <blok-tag type="badge" color="amber">amber</blok-tag>
- *   <blok-tag type="badge" color="blue">blue</blok-tag>
+ *   <blok-tag type="badge" color="brand"><a href="#">brand</a></blok-tag>
+ *   <a href="#"><blok-tag type="badge" color="brand-secondary">brand-secondary</blok-tag></a>
+ *   <blok-tag type="badge" color="amber">
+ *     <span role="img" aria-hidden="true">🏢</span>
+ *     amber
+ *   </blok-tag>
+ *   <a href="https://en.wikipedia.org/wiki/Brutalist_architecture">
+ *     <blok-tag type="badge" color="blue">
+ *       <span role="img" aria-hidden="true">🎨</span>
+ *       <span>blue</span>
+ *     </blok-tag>
+ *   </a>
  *   <blok-tag type="badge" color="cyan">cyan</blok-tag>
  *   <blok-tag type="badge" color="gray">gray</blok-tag>
  *   <blok-tag type="badge" color="green">green</blok-tag>
@@ -541,13 +551,19 @@
         text-decoration-color: currentcolor;
       }
     }
-
   }
-  a > blok-tag {
-    text-decoration: underline;
-    [role='img'] {
-      text-decoration: none;
+  a:has(> blok-tag) {
+    blok-tag {
+      text-decoration: underline;
+      &:has(> span[role="img"]):has(> span:not([role="img"])) {
+        text-decoration: none;
+        span {
+          text-decoration: underline;
+          &[role='img'] {
+            text-decoration: none;
+          }
+        }
+      }
     }
   }
-
 }

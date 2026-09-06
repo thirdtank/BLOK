@@ -174,7 +174,7 @@ body.docs nav.sections {
   }
 }
 
-body.docs article:not([data-blok] *) {
+body.docs article.docs {
   min-width: 0;
   padding: var(--sp-5) var(--sp-6) var(--sp-8);
 
@@ -189,7 +189,7 @@ body.docs article:not([data-blok] *) {
     list-style-position: outside;
     padding-inline-start: var(--sp-3);
   }
-  a {
+  a:not([data-blok] *) {
     color: var(--color-link);
     &:visited {
       color: var(--color-link);
@@ -345,7 +345,9 @@ body.docs article:not([data-blok] *) {
     margin: 0;
   }
 
-  p:not([data-blok] *) {
+  p:not([data-blok] *),
+  ul:not([data-blok] *),
+  ol:not([data-blok] *) {
     max-width: var(--tw-wide);
     margin: var(--sp-3) 0;
     color: var(--muted);

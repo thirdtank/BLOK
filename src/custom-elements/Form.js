@@ -1,6 +1,6 @@
 import BaseCustomElement from "./BaseCustomElement"
 import RichString from "./RichString"
-import AjaxSubmit from "./AjaxSubmit"
+// import AjaxSubmit from "./AjaxSubmit"
 import ConstraintViolationMessages from "./ConstraintViolationMessages"
 
 /** A web component that enhances a form it contains to make constraint validations
@@ -100,10 +100,12 @@ class Form extends BaseCustomElement {
         formElement.addEventListener("invalid", this.#markFormSubmittedInvalid)
         formElement.addEventListener("input", this.#updateValidity)
       })
+      /* XXX: Resinstan once AjaxSubmit is brought back in, if at all
       form.querySelectorAll(AjaxSubmit.tagName).forEach( (ajaxSubmits) => {
         ajaxSubmits.addEventListener("blok:submitok", this.#sendValid)
         ajaxSubmits.addEventListener("blok:submitinvalid", this.#sendInvalid)
       })
+      */
     })
   }
 

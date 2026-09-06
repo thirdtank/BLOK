@@ -1,0 +1,385 @@
+/* Progress bars show the status of an operation in progress, meters show a visualization of the amount
+ * of something. BLOK doesn't provide a custom look for either control, but can provide nice formatting
+ * for explicit min/max values, along with live updating of the value.
+ *
+ * @category:progress-and-meter
+ *
+ * ## Basic Progress Bar
+ *
+ * Progress bars can be formatted like form fields by placing them inside a `<label>`.  `<small>` can be
+ * used for supplemental/help text. BLOK retains the system UX as it is sufficient.  BLOK will set the
+ * `accent-color` to the brand color.
+ *
+ * @example
+ * ```html
+ * <div class="flex flex-column gap-4">
+ *   <label>
+ *     Concrete Curing
+ *     <progress max=100 value=50>
+ *   </label>
+ *   <label>
+ *     Aggregate Delivery on its Way
+ *     <small>
+ *     A truck with more gravel is en route to you now
+ *     </small>
+ *     <progress max=100 value=50>
+ *   </label>
+ *   <label>
+ *     New Batch Mixing
+ *     <progress>
+ *   </label>
+ * </div>
+ * ```
+ *
+ * # Colored Progress Bars
+ *
+ * Progress bars' accent colors can be set by using the names of colors from the palette.
+ *
+ * @example
+ * ```html
+ * <div class="flex flex-column gap-4">
+ *   <label>
+ *     amber
+ *     <progress max="100" value="50" class="amber"></progress>
+ *   </label>
+ *   <label>
+ *     blue
+ *     <progress max="100" value="50" class="blue"></progress>
+ *   </label>
+ *   <label>
+ *     brand
+ *     <progress max="100" value="50" class="brand"></progress>
+ *   </label>
+ *   <label>
+ *     brand-secondary
+ *     <progress max="100" value="50" class="brand-secondary"></progress>
+ *   </label>
+ *   <label>
+ *     cyan
+ *     <progress max="100" value="50" class="cyan"></progress>
+ *   </label>
+ *   <label>
+ *     gray
+ *     <progress max="100" value="50" class="gray"></progress>
+ *   </label>
+ *   <label>
+ *     green
+ *     <progress max="100" value="50" class="green"></progress>
+ *   </label>
+ *   <label>
+ *     indigo
+ *     <progress max="100" value="50" class="indigo"></progress>
+ *   </label>
+ *   <label>
+ *     lime
+ *     <progress max="100" value="50" class="lime"></progress>
+ *   </label>
+ *   <label>
+ *     orange
+ *     <progress max="100" value="50" class="orange"></progress>
+ *   </label>
+ *   <label>
+ *     pink
+ *     <progress max="100" value="50" class="pink"></progress>
+ *   </label>
+ *   <label>
+ *     purple
+ *     <progress max="100" value="50" class="purple"></progress>
+ *   </label>
+ *   <label>
+ *     red
+ *     <progress max="100" value="50" class="red"></progress>
+ *   </label>
+ *   <label>
+ *     teal
+ *     <progress max="100" value="50" class="teal"></progress>
+ *   </label>
+ *   <label>
+ *     yellow
+ *     <progress max="100" value="50" class="yellow"></progress>
+ *   </label>
+ * </div>
+ * ```
+ *
+ * ## Meters
+ *
+ * Meters can be formatted like form fields by placing them inside a `<label>`.  `<small>` can be
+ * used for supplemental/help text. BLOK retains the system UX as it is sufficient.
+ *
+ * @example
+ * ```html
+ * <div class="flex flex-column gap-4">
+ *   <label>
+ *     Concrete Hardness
+ *     <small>It must be hard enough for its purpose, but not so much that it cracks.</small>
+ *     <meter min="0" max="100" low="40" high="60" optimum="50" value="49"></meter>
+ *   </label>
+ *   <label>
+ *     Too Low
+ *     <meter min="0" max="100" low="40" high="60" optimum="50" value="39"></meter>
+ *   </label>
+ *   <label>
+ *     Too High
+ *     <meter min="0" max="100" low="40" high="60" optimum="50" value="61"></meter>
+ *   </label>
+ * </div>
+ * ```
+ * 
+ * ## Including Actual Values
+ *
+ * When the specific values a `<progress>` or `<meter>` are showing matter, you can include them via
+ * custom elements.  It's strongly recommended that you set `aria-hidden=true` on them as they are not
+ * part of the label (and screen readers should already have access to the values via the markup).
+ * Note that a `<progress>` has no explicit minimum value, so a `<blok-range-min>` will not be shown.
+ * Also note that you must put your main text label in a `<span>` to make the layout work.
+ *
+ *
+ *
+ * @example
+ * ```html
+ * <div class="flex flex-column gap-4">
+ *   <label>
+ *     <span>Concrete Curing</span>
+ *     <progress max=100 value=75></progress>
+ *     <blok-range-max aria-hidden="true">100</blok-range-max>
+ *     <blok-range-value aria-hidden="true">75</blok-range-value>
+ *   </label>
+ *   <label>
+ *     <span>Concrete Hardness</span>
+ *     <small>
+ *       It must be hard enough for its purpose,
+ *       but not so much that it cracks.
+ *     </small>
+ *     <meter min="0"
+ *            max="100"
+ *            low="40"
+ *            high="60"
+ *            optimum="50"
+ *            value="23"></meter>
+ *     <blok-range-min aria-hidden="true">0</blok-range-min>
+ *     <blok-range-max aria-hidden="true">100</blok-range-max>
+ *     <blok-range-value aria-hidden="true">23</blok-range-value>
+ *   </label>
+ * </div>
+ * ```
+ *
+ * ## Dynamic Updating
+ *
+ * If you have other client-side code that updates the value of your `<progress>` or `<meter>`, simply
+ * updating the value of the element will update the contents of `<blok-range-value>`. For
+ * a `<progress>`, if there is no value, a `<span>` surrounding `<blok-range-value>` will
+ * be hidden, which allows you to format a value only if present.
+ *
+ *
+ * @example
+ * ```html
+ * <div class="flex flex-column gap-4">
+ *   <label>
+ *     <span>Concrete Curing</span>
+ *     <progress id="progress" max=100></progress>
+ *     <span>
+ *       <blok-range-value aria-hidden="true">75</blok-range-value>% Complete
+ *     </span>
+ *     <blok-range-max aria-hidden="true">100</blok-range-max>
+ *   </label>
+ *   <label>
+ *     <span>Concrete Hardness</span>
+ *     <blok-range-min aria-hidden="true">0</blok-range-min>
+ *     <blok-range-max aria-hidden="true">100</blok-range-max>
+ *     <blok-range-value aria-hidden="true">23</blok-range-value>
+ *     <meter id="meter"
+ *            min="0"
+ *            max="100"
+ *            low="40"
+ *            high="60"
+ *            optimum="50"
+ *            value="23"></meter>
+ *   </label>
+ * </div>
+ * <blok-button-group class="mt-3">
+ *   <button id="set-progress">Set Progress Value</button>
+ *   <button id="clear-progress">Clear Progress Value</button>
+ *   <button id="set-meter">Change Meter Value</button>
+ * </blok-button-group>
+ * <script>
+ * document.getElementById("set-progress").addEventListener("click", (e) => {
+ *   const progress = document.getElementById("progress")
+ *   progress.value = progress.value + 1
+ * })
+ * document.getElementById("clear-progress").addEventListener("click", (e) => {
+ *   const progress = document.getElementById("progress")
+ *   progress.removeAttribute("value")
+ * })
+ * document.getElementById("set-meter").addEventListener("click", (e) => {
+ *   const meter = document.getElementById("meter")
+ *   meter.value = meter.value + 1
+ * })
+ * </script>
+ * ```
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+  label:has(progress,meter) {
+    font-size: var(--field-fs);
+    font-weight: var(--field-fw);
+    gap: var(--sp-3);
+    accent-color: var(--brand-base);
+    display: flex;
+    flex-direction: column;
+
+
+    &:has(> span) {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        "label  label   label"
+        "helper helper  helper"
+        "min    control max"
+        ".      value   ."
+      ;
+      > progress, > meter {
+        grid-area: control;
+      }
+      > span:first-child {
+        grid-area: label;
+      }
+      > blok-range-min {
+        grid-area: min;
+      }
+      > blok-range-max {
+        grid-area: max;
+      }
+      > blok-range-value,
+      > span:has(blok-range-value) {
+        grid-area: value;
+        text-align: center;
+        margin-block-start: calc(-1 * var(--sp-3));
+      }
+      &:has(> progress) {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "label   label"
+          "helper  helper"
+          "control max"
+          "value   ."
+        ;
+        > blok-range-min {
+          display: none;
+        }
+      }
+    }
+
+    &:has(blok-range-value:defined) {
+      blok-range-value, span:has(> blok-range-value) {
+        visibility: hidden;
+      }
+      &:has(meter[value],progress[value]) {
+        blok-range-value, span:has(> blok-range-value) {
+          visibility: visible;
+        }
+      }
+    }
+
+    small {
+      grid-area: helper;
+      margin-top: calc(-1 *   var(--sp-3));
+      font-size: var(--field-helper-fs);
+      font-weight: var(--field-helper-fw);
+      opacity: 70%;
+    }
+
+    progress {
+      &.amber {
+        accent-color: light-dark(
+          var(--amber-500),
+          var(--amber-400)
+        );
+      }
+
+      &.blue {
+        accent-color: light-dark(
+          var(--blue-500),
+          var(--blue-400)
+        );
+      }
+      &.brand {
+        accent-color: light-dark(
+          var(--brand-500),
+          var(--brand-400)
+        );
+      }
+      &.brand-secondary {
+        accent-color: light-dark(
+          var(--brand-secondary-500),
+          var(--brand-secondary-400)
+        );
+      }
+      &.cyan {
+        accent-color: light-dark(
+          var(--cyan-500),
+          var(--cyan-400)
+        );
+      }
+      &.gray {
+        accent-color: light-dark(
+          var(--gray-500),
+          var(--gray-400)
+        );
+      }
+      &.green {
+        accent-color: light-dark(
+          var(--green-500),
+          var(--green-400)
+        );
+      }
+      &.indigo {
+        accent-color: light-dark(
+          var(--indigo-500),
+          var(--indigo-400)
+        );
+      }
+      &.lime {
+        accent-color: light-dark(
+          var(--lime-500),
+          var(--lime-400)
+        );
+      }
+      &.orange {
+        accent-color: light-dark(
+          var(--orange-500),
+          var(--orange-400)
+        );
+      }
+      &.pink {
+        accent-color: light-dark(
+          var(--pink-500),
+          var(--pink-400)
+        );
+      }
+      &.purple {
+        accent-color: light-dark(
+          var(--purple-500),
+          var(--purple-400)
+        );
+      }
+      &.red {
+        accent-color: light-dark(
+          var(--red-500),
+          var(--red-400)
+        );
+      }
+      &.teal {
+        accent-color: light-dark(
+          var(--teal-500),
+          var(--teal-400)
+        );
+      }
+      &.yellow {
+        accent-color: light-dark(
+          var(--yellow-500),
+          var(--yellow-400)
+        );
+      }
+    }
+  }
+
+}

@@ -785,7 +785,6 @@
    */
   label:has(input[type='range']):has(span) {
 
-    --xfield-helper-fs: var(--fs-1);
     display: grid;
 
     grid-template-areas:
@@ -878,17 +877,17 @@
 
   blok-form {
     display: block;
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--sp-4);
+  }
+  blok-form form, .blok-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
 
-      div:has(button,input[type='reset'],input[type='submit']):last-child {
-        display: flex;
-        gap: var(--sp-2);
-        justify-content: flex-end;
-        align-items: center;
-      }
+    div:has(button,input[type='reset'],input[type='submit']):last-child {
+      display: flex;
+      gap: var(--sp-2);
+      justify-content: flex-end;
+      align-items: center;
     }
   }
 }

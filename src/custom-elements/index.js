@@ -1,4 +1,3 @@
-import AjaxSubmit from "./AjaxSubmit"
 import ButtonGroup from "./ButtonGroup"
 import ConstraintViolationMessage from "./ConstraintViolationMessage"
 import ConstraintViolationMessages from "./ConstraintViolationMessages"
@@ -8,7 +7,6 @@ import Message from "./Message"
 import Notification from "./Notification"
 import RangeValue from "./RangeValue"
 
-AjaxSubmit.define()
 ButtonGroup.define()
 ConstraintViolationMessage.define()
 ConstraintViolationMessages.define()

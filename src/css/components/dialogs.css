@@ -1,0 +1,215 @@
+/* Dialogs are used to display modal/immediate information
+ * to the visitor.
+ *
+ * @category:dialogs
+ *
+ * ## Basic Alert Dialog
+ *
+ * A basic dialog to alert the user of information they must dismiss or acknowledge can be created using
+ * `<dialog>`.  The dialog's markup is assumed to:
+ *
+ * * Have `aria-labeledby` set on `<dialog>`. This *must* be present since your dialog
+ * should have a name, and it's *recommended* that this refer to the id of your dialog's `<h2>`.
+ * * `<h2>` with a title/summary (required)
+ * * `<p>` with more details (optional, conflicts with `<section>`)
+ * * `<section>` that contains anything needed to provide complex details (optional, conflicts with `<p>`)
+ * * `<button command='request-close">` or `<button command="close">`.
+ *
+ * For basic alerting, you can use the Invoker API.
+ *
+ * @example
+ * ```html
+ * <div class="flex gap-3">
+ *   <button commandfor="dialog-basic-alert" command="show-modal">
+ *     Show Dialog
+ *   </button>
+ * </div>
+ * <dialog id="dialog-basic-alert"
+ *         closedby="any"
+ *         aria-labeledby="dialog-basic-alert-title">
+ *   <h2 id="dialog-basic-alert-title">This is a Dialog</h2>
+ *   <p>
+ *     There are many like it, but this one is yours.
+ *     Do not put your dialog into bed with you, that's not recommended.
+ *     Also, do not over-obsess on your dialog, even if you have the right
+ *     to do so. It's just not healthy.
+ *   </p>
+ *   <button commandfor="dialog-basic-alert"
+ *           command="request-close">
+ *     Got It
+ *   </button>
+ * </dialog>
+ * ```
+ *
+ * ## Confirm Form Submission
+ *
+ * Instead of using `confirm(...)` and JavaScript, the simplest way to confirm a form
+ * submission is to replace your form's submit button wiht the button used to 
+ * open the dialog. Then move your form's submit button into the dialog itself.
+ *
+ * You can also place a `<button type="button">` inside the dialog to act as a
+ * "Cancel" or "Nevermind" button.  To ensure formatting works, place both buttons
+ * in a `<div>`.
+ *
+ * @example
+ * ```html
+ * <blok-form>
+ *   <form method="GET" id="sample-form">
+ *     <input type="hidden" name="hidden-value" value="form was submitted">
+ *     <label>
+ *       Sample Value
+ *       <input type="text" name="sample">
+ *     </label>
+ *   <div>
+ *     <button type="button" commandfor="dialog-form-confirm" command="show-modal" class="primary">
+ *       Submit
+ *     </button>
+ *   </div>
+ *   </form>
+ * </blok-form>
+ * <dialog id="dialog-form-confirm" aria-labeledby="dialog-form-confirm-title">
+ *   <h2 id="dialog-form-confirm-title">Submit this?</h2>
+ *   <p>
+ *     Once you submit your sample, it can't be undone.
+ *   </p>
+ *   <div>
+ *     <button class="small"
+ *             commandfor="dialog-form-confirm"
+ *             command="request-close">
+ *       Nevermind
+ *     </button>
+ *     <button form="sample-form" class="primary">
+ *       Submit Sample
+ *     </button>
+ *   </div>
+ * </dialog>
+ * ```
+ *
+ * Note that this technique is broadly applicable to a lot of user actions, as long as all user *actions*
+ * are ultimately submitting a form.  This is how the web is designed, so this should cover most of your
+ * needs and should not require the use of e.g. `confirm(...)`.
+ *
+ * ## Dialogs with Forms
+ *
+ * A dialog can be used to collect information beyond just confirming an action or informing the user of
+ * something. If your `<dialog>` contains a `<blok-form><form>...`, all is well, but if your dialog's
+ * markup is part of another form, you can simulate the `<blok-form><form>` styling by placing the
+ * `blok-form` class on a container like `<section>`:
+ *
+ * @example
+ * ```html
+ * <blok-form>
+ *   <form method="GET" id="sample-form">
+ *     <input type="hidden" name="hidden-value" value="form was submitted">
+ *     <label>
+ *       Sample Value
+ *       <input type="text" name="sample">
+ *     </label>
+ *     <button type="button" commandfor="dialog-form-data" command="show-modal" class="small self-start">
+ *       Add Details…
+ *     </button>
+ *     <dialog id="dialog-form-data" aria-labeledby="dialog-form-data-title">
+ *       <h2 id="dialog-form-data-title">Sample Details</h2>
+ *       <section class="blok-form">
+ *         <label>
+ *           Min
+ *           <input type="number" name="min">
+ *         </label>
+ *         <label>
+ *           Max
+ *           <input type="number" name="max">
+ *         </label>
+ *         <label>
+ *           Notes
+ *           <textarea name="notes"></textarea>
+ *         </label>
+ *       </section> <!-- NOTE: form styling ends here -->
+ *       <div>
+ *         <button class="secondary"
+ *                 type="button"
+ *                 commandfor="dialog-form-data"
+ *                 command="request-close">
+ *           Save Details
+ *         </button>
+ *       </div>
+ *     </dialog>
+ *     <div>
+ *       <input type="submit" value="Save">
+ *     </div>
+ *   </form>
+ * </blok-form>
+ * ```
+ *
+ * *What* you do with the data depends on your needs.  There are three primary options:
+ *
+ * * Include the `<dialog>` as part of the form (this is what the example above does).  The values in the
+ * inputs shown to the user will be submitted when the form is submitted.
+ * * Set `form=` on the inputs inside the `<dialog>`.
+ * * Use a `<form method="dialog">` and write JavaScript to access the form fields after its been closed.
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+
+  dialog[aria-labeledby] {
+    inline-size: max-content;
+    min-inline-size: min(var(--tw, 50vi));
+    max-inline-size: min(var(--tw-wide, 90vi));
+    padding: var(--sp-3);
+    border-style: solid;
+    border-width: 1px;
+    border-color: transparent;
+    border-top-left-radius: var(--br-4);
+    border-top-right-radius: var(--br-1);
+    border-bottom-left-radius: var(--br-1);
+    border-bottom-right-radius: var(--br-4);
+    box-shadow: 
+      1px
+      1px
+      25px
+      15px
+      light-dark(
+        var(--gray-600),
+        var(--gray-800)
+      )
+    ;
+    &[open] {
+      display: flex;
+      flex-direction: column;
+      --align-items: flex-start;
+      gap: var(--sp-3);
+    }
+
+    &::backdrop {
+      backdrop-filter: blur(4px);
+    }
+
+    > h2 {
+      font-size: var(--fs-4);
+      align-self: center;
+    }
+    > p {
+      max-inline-size: var(--tw);
+      margin-block: var(--sp-2);
+    }
+    > brut-form {
+      width: 100%;
+    }
+    > button[command='close'],
+    > button[command='request-close'] {
+      align-self: flex-end;
+    }
+    &:has(> div button) {
+      > div {
+        width: 100%;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        > button[command='close'],
+        > button[command='request-close'] {
+          align-self: revert;
+        }
+      }
+    }
+
+  }
+
+}

@@ -4,9 +4,17 @@
  * @category:opinions
  */
 
-/* We want to support both light and dark color schemes */
+/* We want to support both light and dark color schemes.
+ * We also want to prevent scrolling when a modal dialog is shown. In that case,
+ * we don't want any scrollbars messing with width, so the scrollbar
+ * gutter is set to stable.
+ */
 html {
   color-scheme: light dark;
+  scrollbar-gutter: stable;
+  &:has(dialog:modal) {
+    overflow: hidden;
+  }
 }
 
 /* Body should have no margin by default, and have reasonably minimal typography setup. */
