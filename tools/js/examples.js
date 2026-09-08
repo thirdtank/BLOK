@@ -2,7 +2,7 @@
 //
 // This module is self-contained: it knows how to pull `@example` blocks out of
 // CSS comments, expand the `{class}` placeholder, wrap the "lesson" markup in a
-// `<blok-docs-rule-preview>` custom element (styled by preview.css), and emit the
+// `<blok-docs-rule-preview>` custom element (styled by site/examples.css), and emit the
 // preview + code HTML that gets embedded in the docs.
 //
 // It is deliberately isolated from the rest of docs.js so the example feature
@@ -126,7 +126,7 @@ export function extractExamples(rawText, location = "") {
 }
 
 // Wrap example markup in a `<blok-docs-rule-preview>` custom element. The
-// `layout` and (optional) `setup` become attributes that preview.css targets via
+// `layout` and (optional) `setup` become attributes that site/examples.css targets via
 // attribute selectors, so there are no per-layout template files to maintain.
 function renderLayout(layout, setup, slot, location) {
   if (!layout) {
@@ -141,7 +141,7 @@ function renderLayout(layout, setup, slot, location) {
 }
 
 // An optional, JS-free light/dark toggle for an overview. The checkbox flips the
-// preview's `color-scheme` via `:has()` (see preview.css), so `light-dark()`
+// preview's `color-scheme` via `:has()` (see site/examples.css), so `light-dark()`
 // tokens re-resolve within the overview only.
 function themeToggle(theme, location) {
   if (!theme) return ""

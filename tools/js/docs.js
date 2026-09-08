@@ -11,12 +11,12 @@ import { extractExamples, extractOrdered, buildExamples, buildComponentExample, 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-const siteDir     = path.join(__dirname, "../site")
+const siteDir     = path.join(__dirname, "../../site")
 const ejsDir      = path.join(__dirname, "../ejs")
 const cssPath     = path.join(__dirname, "../../dist/blok.css")
 const jsPath      = path.join(__dirname, "../../dist/blok.js")
-const propsDir    = path.join(__dirname, "../css/base/properties")
-const cssDir      = path.join(__dirname, "../css")
+const propsDir    = path.join(__dirname, "../../src/css/base/properties")
+const cssDir      = path.join(__dirname, "../../src/css")
 const outputDir   = path.join(__dirname, "../../blok.brutrb.com")
 const layoutPath  = path.join(ejsDir, "layout.ejs")
 const docsTplPath = path.join(ejsDir, "docs.ejs")
@@ -1375,9 +1375,6 @@ function generate() {
   // Always ship the freshly built stylesheet and custom elements alongside the docs.
   copyAsset(cssPath, "blok.css")
   copyAsset(jsPath, "blok.js")
-
-  // Ship the inline-example preview styles (used only by docs pages).
-  copyAsset(path.join(__dirname, "examples/preview.css"), "examples/preview.css")
 
   const layout = fs.readFileSync(layoutPath, "utf8")
   const docsTpl = fs.readFileSync(docsTplPath, "utf8")

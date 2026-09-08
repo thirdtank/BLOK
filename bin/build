@@ -2,7 +2,7 @@
 set -e
 
 echo "Building BLOK CSS..."
-node src/js/build.js
+node tools/js/build.js
 
-echo "Building BLOK custom elements..."
-node src/js/build-custom-elements.js
+echo "Building BLOK JavaScript..."
+node tools/js/build-custom-elements.js

@@ -7,4 +7,4 @@ echo "Building BLOK CSS..."
 "$DIR/build"
 
 echo "Generating BLOK docs..."
-node "$DIR/../src/js/docs.js"
+node "$DIR/../tools/js/docs.js"

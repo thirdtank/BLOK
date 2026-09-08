@@ -18,7 +18,7 @@ element (its canvas carries the `BLOK` class) that includes an always-on dark/li
 toggle — so the example body needs no `BLOK` wrapper and can be toggled between light
 and dark without affecting the page's own scheme.
 
-All example/overview blocks are parsed in `src/js/examples.js` and stripped out
+All example/overview blocks are parsed in `tools/js/examples.js` and stripped out
 of the comment before the normal doc/`@`-rule parser runs, so they never leak
 into the prose.
 
@@ -165,10 +165,10 @@ A `setup` is only valid on a layout that opts in (its template contains a
 
 ## Layouts
 
-Layout templates live in `src/js/examples/layouts/*.html`. Each is a tiny
+Layout templates live in `tools/js/examples/layouts/*.html`. Each is a tiny
 wrapper with a `{{slot}}` (where the markup goes) and, optionally, a
 `{{setupClass}}` slot. Their scaffolding styles live in the `pre-blok` layer of
-`src/js/examples/preview.css`, so the utility being demonstrated always wins over
+`site/examples.css`, so the utility being demonstrated always wins over
 the rig.
 
 | Layout        | Use for                                                              | Accepts `setup` |
@@ -210,14 +210,14 @@ different layouts.
 
 ## Adding a new layout or setup
 
-1. **Layout** — add `src/js/examples/layouts/<name>.html`:
+1. **Layout** — add `tools/js/examples/layouts/<name>.html`:
    ```html
    <div class="example example-<name>{{setupClass}}">{{slot}}</div>
    ```
    (Omit `{{setupClass}}` if the layout won't accept setups.) Then add its
-   scaffolding rules under `@layer pre-blok` in `src/js/examples/preview.css`.
+   scaffolding rules under `@layer pre-blok` in `site/examples.css`.
 
-2. **Setup** — add a `.example-<layout>.example--<name>` rule to `preview.css`.
+2. **Setup** — add a `.example-<layout>.example--<name>` rule to `site/examples.css`.
    Keep rig styles minimal: they should provide *scaffolding* (backgrounds,
    grids, sizing frames) and never set the property a utility is meant to
    demonstrate — utilities live in a higher cascade layer and will win, but

@@ -10,7 +10,11 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 const siteDir = path.join(__dirname, "../../blok.brutrb.com")
-const watchDir = path.join(__dirname, "..")
+const watchDirs = [
+  path.join(__dirname, "../../src"),
+  path.join(__dirname, "../../tools"),
+  path.join(__dirname, "../../site"),
+]
 const docsBin = path.join(__dirname, "../../bin/docs")
 const port = 8088
 
@@ -67,12 +71,12 @@ function scheduleBuild() {
 
 function watch() {
   chokidar
-    .watch(watchDir, { ignoreInitial: true })
+    .watch(watchDirs, { ignoreInitial: true })
     .on("all", (event, filePath) => {
-      console.log(`Changed: ${path.relative(watchDir, filePath)}`)
+      console.log(`Changed: ${path.relative(path.join(__dirname, "../.."), filePath)}`)
       scheduleBuild()
     })
-  console.log(`Watching ${watchDir} for changes`)
+  console.log(`Watching src/, tools/, and site/ for changes`)
 }
 
 function contentType(filePath) {

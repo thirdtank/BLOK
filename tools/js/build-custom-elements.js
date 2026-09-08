@@ -7,10 +7,10 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 function build() {
-  const inputPath = path.join(__dirname, "../custom-elements/index.js")
+  const inputPath = path.join(__dirname, "../../src/js/index.js")
   const outputPath = path.join(__dirname, "../../dist/blok.js")
 
-  console.log(`Reading custom elements from: ${inputPath}`)
+  console.log(`Reading BLOK JavaScript from: ${inputPath}`)
 
   return esbuild.build({
     entryPoints: [inputPath],
@@ -19,7 +19,7 @@ function build() {
     format: "esm",
   })
     .then(() => {
-      console.log(`Successfully built custom elements to: ${outputPath}`)
+      console.log(`Successfully built BLOK JavaScript to: ${outputPath}`)
     })
     .catch((error) => {
       console.error("Error building custom elements:", error)

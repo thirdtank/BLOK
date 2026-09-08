@@ -7,7 +7,6 @@ import Message from "./Message"
 import Notification from "./Notification"
 import RangeValue from "./RangeValue"
 import Tabs from "./Tabs"
-import { polyfillInvokerCommands } from "./InvokerCommands"
 
 ButtonGroup.define()
 ConstraintViolationMessage.define()
@@ -18,6 +17,4 @@ Message.define()
 Notification.define()
 RangeValue.define()
 Tabs.define()
-
-polyfillInvokerCommands()
 

@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 function build() {
-  const inputPath = path.join(__dirname, "../css/index.css")
+  const inputPath = path.join(__dirname, "../../src/css/index.css")
   const outputPath = path.join(__dirname, "../../dist/blok.css")
 
   console.log(`Reading CSS from: ${inputPath}`)

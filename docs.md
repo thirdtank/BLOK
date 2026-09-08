@@ -9,17 +9,17 @@ In phase 1, we want to set up the infrastructure needed to produce an entire web
 
 We'll use EJS to produce HTML files.
 
-* EJS files will live in `src/ejs`
-* Static content authored by me will life in `src/site`
+* EJS files will live in `tools/ejs`
+* Static content authored by me will life in `site`
 * Output will live `blok.brutrb.com`
 * Static content will be Markdown by default. The path to the file will be the path to 
-  the generated HTML. For example, `src/site/about.md` will generate `blok.brutrb.com/about.html`.
+  the generated HTML. For example, `site/about.md` will generate `blok.brutrb.com/about.html`.
 * All HTML files will reference `blok.css`, eg `blok.brutrb.com/blok.css` should be udpated with the
 latest source
 
-To drive all this, `bin/docs` will call a new CLI app in `src/js/docs.js`.  `src/js/docs.js` should
+To drive all this, `bin/docs` will call a new CLI app in `tools/js/docs.js`.  `tools/js/docs.js` should
 follow existing JS conventions.  `bin/build` must succeed before `docs.js` is called.  `docs.js` will
-then examine `src/site` and convert any markdown files to html as described above. Any other files found
+then examine `site` and convert any markdown files to html as described above. Any other files found
 should just be copied to `blok.brutrb.com`
 
 ## Phase 2 - Outline of the actual site
@@ -44,12 +44,12 @@ The `/docs/` section should use the now-standard three-column approach:
 
 ### Deliverables
 
-* `src/site/index.md` - basic update to act as a marketing page as described above
-* `src/site/docs/index.md` - basic content for "getting started", but using a different EJS template so
+* `site/index.md` - basic update to act as a marketing page as described above
+* `site/docs/index.md` - basic content for "getting started", but using a different EJS template so
 that we see the navs.
-* `src/site/docs/nav.json` - a standin for a future dynamic nav - this can just have three sections of 4
+* `site/docs/nav.json` - a standin for a future dynamic nav - this can just have three sections of 4
 links each, boilerplate must to vet the design
-* `src/site/docs.css` - CSS for the doc site
+* `site/docs.css` - CSS for the doc site
 
 ### Constraints
 
