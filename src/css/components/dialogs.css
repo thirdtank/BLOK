@@ -197,8 +197,8 @@
 
   dialog[aria-labeledby] {
     inline-size: max-content;
-    min-inline-size: min(var(--tw, 50vi));
-    max-inline-size: min(var(--tw-wide, 90vi));
+    min-inline-size: min(var(--tw), 50vi);
+    max-inline-size: min(var(--tw-wide), 90vi);
     padding: var(--dialog-padding);
     border-style: solid;
     border-width: 1px;
@@ -252,7 +252,5 @@
         }
       }
     }
-
   }
-
 }
