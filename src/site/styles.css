@@ -27,8 +27,6 @@
 :root {
   --ff-sans: "GeneralSans", sans-serif;
   --ff-mono: "MartianMono", monospace;
-  --fs-base: 1.1rem;
-  --lh-body: 1.5;
 
   --accent-strong: light-dark(var(--brand-600), var(--brand-300));
 
