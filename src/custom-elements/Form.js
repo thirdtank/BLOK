@@ -96,8 +96,8 @@ class Form extends BaseCustomElement {
     }
     forms.forEach( (form) => {
       Array.from(form.elements).forEach( (formElement) => {
-        formElement.addEventListener("invalid", this.#squelchBrowserUXAndUpdateValidity)
         formElement.addEventListener("invalid", this.#markFormSubmittedInvalid)
+        formElement.addEventListener("invalid", this.#squelchBrowserUXAndUpdateValidity)
         formElement.addEventListener("input", this.#updateValidity)
       })
       /* XXX: Resinstan once AjaxSubmit is brought back in, if at all
@@ -149,14 +149,25 @@ class Form extends BaseCustomElement {
         })
       }
     })
+    /* Only reflect invalidity to assistive tech (and via the `aria-invalid`
+     * attribute) after an actual submission attempt.  Before then, hold back -
+     * the :user-invalid visual state is similarly gated in CSS by the
+     * `[submitted-invalid]` attribute. */
+    if (this.hasAttribute("submitted-invalid")) {
+      if (anyErrors) {
+        element.setAttribute("aria-invalid","true")
+        element.setAttribute("aria-errormessage",errorLabel.id)
+      }
+      else {
+        element.removeAttribute("aria-invalid")
+        element.removeAttribute("aria-errormessage")
+      }
+    }
+
     if (anyErrors) {
-      element.setAttribute("aria-invalid","true")
-      element.setAttribute("aria-errormessage",errorLabel.id)
       this.#sendInvalid()
     }
     else {
-      element.removeAttribute("aria-invalid")
-      element.removeAttribute("aria-errormessage")
       this.#sendValid()
     }
   }
