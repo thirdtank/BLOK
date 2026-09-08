@@ -11,7 +11,7 @@
  *
  * @property-group:internals
  */
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
 
   /* Color for the directional part of a raised shadow. In light mode this is
    * the shadow that falls down and to the right; in dark mode it fakes an

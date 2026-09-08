@@ -18,20 +18,18 @@
     </header>
 
     <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            <%- include("_nav-list") %>
+          </ul>
+        </nav>
+      </details>
+
       <nav class="sections" aria-label="Documentation">
         <ul>
-          <% nav.sections.forEach((section) => { %>
-          <li>
-            <p><%= section.heading %></p>
-            <ul>
-              <% section.links.forEach((link) => { %>
-              <li>
-                <a href="<%= link.href %>"<%- link.href === currentPath ? ' aria-current="page"' : "" %>><%= link.text %></a>
-              </li>
-              <% }) %>
-            </ul>
-          </li>
-          <% }) %>
+          <%- include("_nav-list") %>
         </ul>
       </nav>
 

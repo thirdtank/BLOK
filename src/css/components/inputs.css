@@ -269,7 +269,7 @@
   );
 }
 
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
   --input-box-shadow:
     /* Main shadow that gives depth - sufficient for light mode */
     inset 2px 2px 3px light-dark(rgb(0 0 0 / 50%),var(--gray-900)),

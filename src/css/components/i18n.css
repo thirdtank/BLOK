@@ -89,7 +89,7 @@
  * </script>
  * ```
  */
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
   blok-i18n-translation {
     display: none;
   }

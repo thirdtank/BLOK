@@ -714,7 +714,7 @@
   --blok-cv-separator: ", ";
 }
 
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
 
   /** The label defines a "field" in BLOK's parlance, as long as it surrounds
    * an input

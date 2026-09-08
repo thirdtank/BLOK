@@ -1299,6 +1299,8 @@ function writeDocPage({ relative, outputPath, title, body, toc, nav, template })
     nav: nav,
     currentPath: currentPath,
     eyebrow: findEyebrow(nav, currentPath),
+  }, {
+    filename: isDocsPage(relative) ? docsTplPath : layoutPath,
   })
 
   fs.writeFileSync(outputPath, html)

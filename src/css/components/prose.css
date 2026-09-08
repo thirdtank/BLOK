@@ -1,6 +1,6 @@
 /*
- * For prose formatting, in addition to including your HTML inside `data-blok`, you can use the class
- * `prose`, which will apply to all text formatting tags. you can turn this off with `prose-off`.
+ * For prose formatting, add the class `prose` to an element inside `.BLOK`; it applies the styles
+ * below to all text formatting tags within it.
  * Unlike {@see:category:text}, prose applies only do elements or their ARIA equivalents.  So, you cannot
  * use the `h1` class on a `<div>` to achieve an `h1`'s styling.
  *
@@ -30,9 +30,9 @@
  * </p>
  * <h2>How it Works</h2>
  * <p>
- *   BLOK establishes a CSS <code>@scope</code> based on the class <code>prose</code>
- *   that will "activate" the prose styles.  What you are reading now is inside
- *   an <code>&lt;article class="prose"&gt</code>.
+ *   BLOK activates the prose styles through the <code>prose</code> class, scoped to
+ *   <code>.BLOK</code>.  What you are reading now is inside an
+ *   <code>&lt;article class="prose"&gt;</code>.
  * </p>
  * <h2>What it Does</h2>
  * <p>
@@ -327,8 +327,8 @@
  * You can also control this behavior globally by setting `--q-quote-before` and `--q-quote-after`.
  *
  */
-@scope ([data-blok]) to ([data-blok-off]) {
-  @scope (.prose)  {
+:where(.BLOK) {
+  .prose {
     --p-margin-block: var(--sp-2);
     --h-margin-block: var(--sp-4) var(--sp-2);
 
@@ -363,7 +363,7 @@
     p, .p, li, dd {
       max-inline-size: var(--tw);
     }
-    ul, ol, :scope:is(ul,ol) {
+    ul, ol, &:is(ul,ol) {
       list-style-position: outside;
       padding-inline-start: 1em;
 
@@ -379,10 +379,10 @@
         margin: revert;
       }
     }
-    ul, :scope:is(ul) {
+    ul, &:is(ul) {
       list-style-type: revert;
     }
-    ol, :scope:is(ol) {
+    ol, &:is(ol) {
       list-style-type: decimal;
       li > ol {
         list-style-type: lower-alpha;
@@ -400,7 +400,7 @@
         }
       }
     }
-    dl, :scope:is(dl) {
+    dl, &:is(dl) {
       display: grid;
       grid-template-columns: max-content 1fr;
       column-gap: var(--sp-2);

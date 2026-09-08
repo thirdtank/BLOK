@@ -230,7 +230,7 @@
   --progress-accent: var(--brand-base);
 }
 
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
   label:has(progress,meter) {
     font-size: var(--field-fs);
     font-weight: var(--field-fw);

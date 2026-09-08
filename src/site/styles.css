@@ -189,7 +189,7 @@ body.docs article.docs {
     list-style-position: outside;
     padding-inline-start: var(--sp-3);
   }
-  a:not([data-blok] *) {
+  a:not(.BLOK *) {
     color: var(--color-link);
     &:visited {
       color: var(--color-link);
@@ -202,18 +202,18 @@ body.docs article.docs {
     }
   }
 
-  h1:not([data-blok] *) {
+  h1:not(.BLOK *) {
     margin: 0 0 var(--sp-3);
   }
 
-  h2:not([data-blok] *) {
+  h2:not(.BLOK *) {
     margin: var(--sp-4) 0 var(--sp-2);
     padding-bottom: var(--sp-2);
     border-bottom: var(--bw-1) solid var(--border);
     scroll-margin-top: calc(var(--header-h) + var(--sp-3));
   }
 
-  h3:not([data-blok] *) {
+  h3:not(.BLOK *) {
     margin: var(--sp-4) 0 var(--sp-2);
     scroll-margin-top: calc(var(--header-h) + var(--sp-3));
   }
@@ -345,9 +345,9 @@ body.docs article.docs {
     margin: 0;
   }
 
-  p:not([data-blok] *),
-  ul:not([data-blok] *),
-  ol:not([data-blok] *) {
+  p:not(.BLOK *),
+  ul:not(.BLOK *),
+  ol:not(.BLOK *) {
     max-width: var(--tw-wide);
     margin: var(--sp-3) 0;
     color: var(--muted);
@@ -392,7 +392,7 @@ body.docs article.docs {
   }
 
   /* Inline code chips */
-  :not(pre) > code:not([data-blok] *) {
+  :not(pre) > code:not(.BLOK *) {
     padding: 0.05em 0.4em;
     border-radius: var(--br-1);
     font-family: var(--ff-mono);
@@ -410,7 +410,7 @@ body.docs article.docs {
     color: var(--ink);
     background: var(--panel);
 
-    code:not([data-blok] *) {
+    code:not(.BLOK *) {
       font-family: var(--ff-mono);
       font-size: var(--fs-1);
       line-height: var(--lh-1);
@@ -501,4 +501,124 @@ body.docs nav.toc p:first-of-type {
   letter-spacing: var(--ls-6);
   line-height: var(--lh-1);
   text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile navigation
+   -------------------------------------------------------------------------- */
+body.docs .sections-mobile {
+  display: none;
+}
+
+/* Below 64rem (1024px) the two fixed 256px sidebar tracks can't share the
+   viewport with the article, so collapse to a single column. */
+@media (max-width: 64rem) {
+  body.docs main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.docs > header {
+    padding: 0 var(--sp-3);
+    gap: var(--sp-2);
+  }
+
+  body.docs > header nav {
+    gap: var(--sp-2);
+  }
+
+  body.docs nav.sections,
+  body.docs nav.toc {
+    display: none;
+  }
+
+  body.docs article.docs {
+    padding: var(--sp-4) var(--sp-3) var(--sp-6);
+  }
+
+  /* The sections nav becomes a disclosure pinned below the sticky header. */
+  body.docs .sections-mobile {
+    display: block;
+    border-bottom: var(--bw-1) solid var(--border);
+    background: var(--bg);
+  }
+
+  body.docs .sections-mobile > summary {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-2) var(--sp-3);
+    background: inherit;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-1);
+    font-weight: 600;
+    letter-spacing: var(--ls-6);
+    line-height: var(--lh-1);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  body.docs .sections-mobile > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  body.docs .sections-mobile > summary::after {
+    content: "+";
+    font-size: var(--fs-3);
+    line-height: 1;
+  }
+
+  body.docs .sections-mobile[open] > summary::after {
+    content: "\2212"; /* minus */
+  }
+
+  body.docs .sections-mobile > nav {
+    padding: var(--sp-1) var(--sp-2) var(--sp-3);
+  }
+
+  body.docs .sections-mobile ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  body.docs .sections-mobile li > p {
+    margin: var(--sp-3) var(--sp-2) var(--sp-1);
+    color: var(--faint);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-1);
+    font-weight: 600;
+    letter-spacing: var(--ls-6);
+    line-height: var(--lh-1);
+    text-transform: uppercase;
+  }
+
+  body.docs .sections-mobile a {
+    display: block;
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--br-2);
+    font-size: var(--fs-1);
+    line-height: var(--lh-0);
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  body.docs .sections-mobile [aria-current] {
+    color: var(--accent-strong);
+    font-weight: 600;
+    background: light-dark(var(--brand-50), var(--brand-950));
+  }
+
+  /* Long selectors and code lines shouldn't force a horizontal page scroll. */
+  body.docs article blok-docs-rule > header h3 {
+    overflow-wrap: anywhere;
+  }
+
+  body.docs article blok-docs-rule-preview-container[overview] {
+    overflow-x: auto;
+  }
 }

@@ -81,8 +81,8 @@ Given what's there now, we'd expect four pages: palette, semantic, spacing, typo
 
 Each .css file should contain at least one block containing custom-property declarations.  The comment that precedes the first
 block is the documentation at the top of each page (interpreted as markdown).  Custom-property declarations are collected in
-order from **all** blocks (`:root`, `@scope`, etc.) and treated identically, so a file may split its properties across `:root` and
-`@scope` without changing the generated docs.
+order from **all** blocks (`:root`, `:where(.BLOK)`, etc.) and treated identically, so a file may split its properties across `:root` and
+`:where(.BLOK)` without changing the generated docs.
 
 Inside each block, custom properties are each preceded by a comment.  These comments should be treated as markdown, but keep in
 mind there are @-rules discussed below.
@@ -207,8 +207,8 @@ because component rules style native elements and nested states rather than a fl
   (`## Sizes`, `## States`) to organize the page; they become the page's "On this Page" TOC.
 * `@example` blocks in the top comment render **in place** (in source order) as live previews of
   *literal* markup (no `{class}` placeholder expansion). Each preview is wrapped in a
-  `<blok-docs-component-example data-blok>` element: the `data-blok` attribute scopes component styles
-  to the markup inside (so example bodies need no `<div data-blok>` wrapper), and the element includes
+  `<blok-docs-component-example>` element whose canvas carries the `BLOK` class, scoping component
+  styles to the markup inside (so example bodies need no `BLOK` wrapper), and the element includes
   an always-on dark/light toggle that flips the preview's own `color-scheme` without affecting the page.
   The component's CSS itself is not rendered into the page.
 * The "extension mechanism" of a component is documented with cross-references to property groups, e.g.

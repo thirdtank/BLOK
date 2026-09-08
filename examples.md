@@ -13,10 +13,10 @@ utility being documented. There are two kinds:
 Component pages (`src/css/components/*.css`) use the same `@example` blocks, but
 **in place**: they render in source order alongside the surrounding Markdown
 (rather than being grouped after it). Markup there is literal (no `{class}`
-placeholder), and each preview is wrapped in a `<blok-docs-component-example data-blok>`
-element that carries an always-on dark/light toggle — so the example body needs no
-`<div data-blok>` wrapper and can be toggled between light and dark without
-affecting the page's own scheme.
+placeholder), and each preview is wrapped in a `<blok-docs-component-example>`
+element (its canvas carries the `BLOK` class) that includes an always-on dark/light
+toggle — so the example body needs no `BLOK` wrapper and can be toggled between light
+and dark without affecting the page's own scheme.
 
 All example/overview blocks are parsed in `src/js/examples.js` and stripped out
 of the comment before the normal doc/`@`-rule parser runs, so they never leak

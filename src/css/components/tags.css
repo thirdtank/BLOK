@@ -246,7 +246,7 @@
   --tag-badge-fw: 700;
 }
 
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
 
   blok-tag {
     border-style: solid;

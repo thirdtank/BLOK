@@ -206,7 +206,7 @@
   --tabpanel-br: var(--br-2);
 }
 
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
 
   blok-tabs:not(.unstyled) {
     display: flex;

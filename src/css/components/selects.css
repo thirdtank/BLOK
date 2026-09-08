@@ -102,7 +102,7 @@
   --select-br: var(--br-2);
 }
 
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
   select {
     box-shadow: var(--shadow-box-shadow);
     border-radius: var(--select-br);

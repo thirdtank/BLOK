@@ -205,7 +205,7 @@
   --notification-padding: var(--sp-3);
 }
 
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
 
   blok-notification[dismissed] {
     display: none;

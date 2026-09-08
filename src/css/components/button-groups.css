@@ -250,7 +250,7 @@
  * </blok-button-group>
  * ```
  */
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
   details.drop-down {
     width: max-content;
     position: relative;

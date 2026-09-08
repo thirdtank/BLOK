@@ -1,26 +1,15 @@
 /*
  * UI Components designed to fit most normal needs.   BLOK is designed to style elements directly so
  * that, for example, just writing `<button>Click</button>` will provide a styled button. To give some
- * flexibility, this means that you must place all your elements inside an element with `data-blok`:
+ * flexibility, this means that you must place all your elements inside an element with the class `BLOK`:
  *
  * ```html
- * <main data-blok>
+ * <main class="BLOK">
  *   <button>Click</button> <!-- styled by BLOK -->
  * </main>
  * <footer>
  *   <button>Click</button> <!-- NOT styled by BLOK -->
  * </footer>
- * ```
- *
- * You can suspend this behavior by using `data-blok-off`:
- *
- * ```html
- * <main data-blok>
- *   <button>Click</button> <!-- styled by BLOK -->
- *   <div data-blok-off>
- *     <button>Click</button> <!-- NOT styled by BLOK -->
- *   </div>
- * </main>
  * ```
  *
  * BLOK is not intended to be particularly flexible, and strives to lean on the web platform where

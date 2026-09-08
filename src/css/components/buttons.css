@@ -8,7 +8,7 @@
  *
  * ## Basic Buttons
  *
- * Inside `data-blok`, any `<button>` will be styled by BLOK.  It will be given styles for normal,
+ * Inside `.BLOK`, any `<button>` will be styled by BLOK.  It will be given styles for normal,
  * active, and disabled states.
  *
  * @example
@@ -227,7 +227,7 @@
   --button-padding-v: var(--sp-2);
 }
 
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
 
   /** Border color for the pressed (active) button state. */
   --button-bc-active: light-dark(

@@ -150,7 +150,7 @@
  * </blok-form>
  * ```
  */
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
   blok-form {
     form {
       blok-cv:not([server-generated]) {

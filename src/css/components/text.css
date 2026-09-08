@@ -252,7 +252,7 @@
   --q-quote-after: close-quote;
 }
 
-@scope ([data-blok]) to ([data-blok-off]) {
+:where(.BLOK) {
 
   h1,
   h2.h1,

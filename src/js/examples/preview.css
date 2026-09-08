@@ -42,8 +42,9 @@ body.docs article blok-docs-rule-preview-container :not(pre) > code {
     overflow: visible;
   }
 
-  /* Component showcase: carries data-blok so component styles apply to the
-     markup inside.  The always-on toggle flips its own color-scheme (JS-free). */
+  /* Component showcase: the canvas carries the BLOK class so component styles
+     apply to the markup inside. The always-on toggle flips its own
+     color-scheme (JS-free). */
   blok-docs-component-example {
     display: flex;
     flex-direction: column;
