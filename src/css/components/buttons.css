@@ -171,8 +171,6 @@
   input[type='submit'],
   input[type='file']::file-selector-button {
 
-    --button-padding-h: var(--sp-3);
-    --button-padding-v: var(--sp-2);
     --button-fs: var(--fs-2);
     --button-lh: var(--lh-2);
     --button-ls: var(--ls-2);

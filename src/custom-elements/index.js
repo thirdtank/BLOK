@@ -6,6 +6,7 @@ import I18nTranslation from "./I18nTranslation"
 import Message from "./Message"
 import Notification from "./Notification"
 import RangeValue from "./RangeValue"
+import Tabs from "./Tabs"
 
 ButtonGroup.define()
 ConstraintViolationMessage.define()
@@ -15,4 +16,5 @@ I18nTranslation.define()
 Message.define()
 Notification.define()
 RangeValue.define()
+Tabs.define()
 

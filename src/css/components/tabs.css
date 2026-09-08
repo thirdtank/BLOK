@@ -1,0 +1,222 @@
+/* Tabs allow switching between panes of information. BLOK's tabs follow from the 
+ * correct use of the various `aria-` and `role` attributes.  While you can use the styling
+ * for tabs without JavaScript, when JavaScript is enabled, the tabs can be switched
+ * without a page reload.
+ *
+ * @category:tabs
+ *
+ * ## Horizontal Tabs
+ *
+ * This is the most common tabbed interface. The list of links that represent
+ * the tabs themselves are wrapped in `<blok-tabs>`.  Each
+ * `<a>` in there is a tab and will be styled accordingly.  Each must:
+ *
+ * * have `role="tab"`
+ * * have `aria-controls` set to the id of the pane this link will show
+ * * have `id`
+ * * have `aria-selected` and `tabindex` set accordingly:
+ *   - If `aria-selected` is true, `tabindex` must be 0
+ *   - If `aria-selected` is false, `tabindex` must be -1
+ *
+ * The tabpanels should be contained in a `<blok-tabpanels>` element.  The child elements
+ * of this are the tabpanels.  Each must:
+ *
+ * * Have `role="tabpanel"`
+ * * Have `tabindex="0"
+ * * Have an `id` (corresponds to the value from the tabs `aria-controls`
+ * * Have an `aria-labeledby` (corresponds to the `id` of the tab that opens this panel)
+ * * Have `hidden` unless it is the selected tab
+ *
+ * The styling is driven off of these attributes, as is the custom element.
+ *
+ * Note that each `<a>` tag has an `href`. You are encouraged to make these links work so that, without
+ * JavaScript, your backend will generate HTML that shows that tab as selected. If you
+ * set the attribute `tab-selection-pushes-and-restores-state`, the control
+ * will use push state to record tab selections both in the URL (so bookmarking works) 
+ * and so that the back button works.
+ *
+ * @example
+ * ```html
+ * <blok-tabs tab-selection-pushes-and-restores-state>
+ *   <a role="tab"
+ *      aria-selected="true"
+ *      tabindex="0"
+ *      aria-controls="dc-panel"
+ *      id="dc-tab"
+ *      href="?tab=dc">Washington, DC</a>
+ *   <a role="tab"
+ *      aria-selected="false"
+ *      tabindex="-1"
+ *      aria-controls="london-panel"
+ *      id="london-tab"
+ *      href="?tab=london">London</a>
+ *   <a role="tab"
+ *      aria-selected="false"
+ *      tabindex="-1"
+ *      aria-controls="other-panel"
+ *      id="other-tab"
+ *      href="?tab=other">Other</a>
+ * </blok-tabs>
+ * <blok-tabpanels>
+ *   <h2 class="h6 fw-normal ttu">Brutalist Buildings</h2>
+ *   <section role="tabpanel"
+ *            tabindex="0"
+ *            id="dc-panel"
+ *            aria-labeledby="dc-tab">
+ *     <h3 class="h4">Washington, DC</h3>
+ *     <ul>
+ *       <li>J. Edgar Hoover Building</li>
+ *       <li>Department of Housing and Urban Development</li>
+ *       <li>First Church Christ, Scientist (RIP)</li>
+ *     </ul>
+ *   </section>
+ *   <section role="tabpanel"
+ *            tabindex="0"
+ *            id="london-panel"
+ *            aria-labeledby="london-tab" hidden>
+ *     <h3 class="h4">London</h3>
+ *     <ul>
+ *       <li>Trellick Tower</li>
+ *       <li>Barbican</li>
+ *       <li>Southbank Centre</li>
+ *     </ul>
+ *   </section>
+ *   <section role="tabpanel"
+ *            tabindex="0"
+ *            id="other-panel"
+ *            aria-labeledby="other-tab" hidden>
+ *     <h3 class="h4">Other</h3>
+ *     <ul>
+ *       <li>City Hall, Hampton, VA</li>
+ *       <li>Johannes XXIII</li>
+ *       <li>Habitat 67</li>
+ *     </ul>
+ *   </section>
+ * </blok-tabpanels>
+ * ```
+ *
+ * ## Unstyled Tabs
+ *
+ * BLOK cannot provide every possible style of tabbed UI.  You can style your own while
+ * re-using the custom element that makes the tabs work.  Set the class `unstyled` on your `<blok-tabs>`
+ * element.  Note that `<blok-tabpanels>`
+ * is optional (though recommended). If you use it, it must also have the `unstyled` class.
+ *
+ * In the example below, utility classes are used to change how the tabs look, but you can use CSS as
+ * well.  For styling selected tabs, you will have to use CSS.
+ *
+ * @example
+ * ```html
+ * <section class="flex items-start gap-3">
+ * <blok-tabs class="unstyled flex flex-column gap-2">
+ *   <a role="tab"
+ *      aria-selected="true"
+ *      tabindex="0"
+ *      aria-controls="unstyled-dc-panel"
+ *      id="dc-tab"
+ *      href="?tab=dc">Washington, DC</a>
+ *   <a role="tab"
+ *      aria-selected="false"
+ *      tabindex="-1"
+ *      aria-controls="unstyled-london-panel"
+ *      id="london-tab"
+ *      href="?tab=london">London</a>
+ *   <a role="tab"
+ *      aria-selected="false"
+ *      tabindex="-1"
+ *      aria-controls="unstyled-other-panel"
+ *      id="other-tab"
+ *      href="?tab=other">Other</a>
+ * </blok-tabs>
+ * <blok-tabpanels class="unstyled">
+ *   <h2 class="h6 fw-normal ttu">Brutalist Buildings</h2>
+ *   <section role="tabpanel"
+ *            tabindex="0"
+ *            id="unstyled-dc-panel"
+ *            aria-labeledby="dc-tab">
+ *     <h3 class="h4">Washington, DC</h3>
+ *     <ul>
+ *       <li>J. Edgar Hoover Building</li>
+ *       <li>Department of Housing and Urban Development</li>
+ *       <li>First Church Christ, Scientist (RIP)</li>
+ *     </ul>
+ *   </section>
+ *   <section role="tabpanel"
+ *            tabindex="0"
+ *            id="unstyled-london-panel"
+ *            aria-labeledby="london-tab" hidden>
+ *     <h3 class="h4">London</h3>
+ *     <ul>
+ *       <li>Trellick Tower</li>
+ *       <li>Barbican</li>
+ *       <li>Southbank Centre</li>
+ *     </ul>
+ *   </section>
+ *   <section role="tabpanel"
+ *            tabindex="0"
+ *            id="unstyled-other-panel"
+ *            aria-labeledby="other-tab" hidden>
+ *     <h3 class="h4">Other</h3>
+ *     <ul>
+ *       <li>City Hall, Hampton, VA</li>
+ *       <li>Johannes XXIII</li>
+ *       <li>Habitat 67</li>
+ *     </ul>
+ *   </section>
+ * </blok-tabpanels>
+ * </section>
+ * ```
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+
+  --tabpanel-bg: var(--color-background);
+  --tabpanel-bc: light-dark(
+    rgb(0 0 0 / 40%),
+    rgb(255 255 255 / 30%)
+  );
+
+  blok-tabs:not(.unstyled) {
+    display: flex;
+    align-items: start;
+    gap: var(--sp-2);
+    a {
+      padding-left: var(--button-padding-h);
+      padding-right: var(--button-padding-h);
+      padding-top: var(--button-padding-v);
+      padding-bottom: var(--button-padding-v);
+      display: flex;
+      justify-content: center;
+      border-style: solid;
+      border-width: 1px;
+      margin-bottom: -1px;
+      border-color: var(--tabpanel-bc);
+      border-bottom-width: 0;
+      border-top-left-radius: var(--br-3);
+      border-top-right-radius: var(--br-3);
+      background-color: light-dark(
+        rgb(0   0   0    / 10%),
+        rgb(255 255 255  / 10%)
+      );
+      &[aria-selected='true'] {
+        background-color: var(--tabpanel-bg);
+        --border-bottom-color: var(--tabpanel-bg);
+      }
+    }
+  }
+
+  blok-tabpanels:not(.unstyled) {
+    border-style: solid;
+    border-width: 1px;
+    border-color: var(--tabpanel-bc);
+    padding: var(--sp-2);
+    display: block;
+    border-bottom-left-radius: var(--br-2);
+    border-bottom-right-radius: var(--br-2);
+    border-top-right-radius: var(--br-2);
+    background-color: var(--tabpanel-bg);
+    > * {
+      background-color: var(--tabpanel-bg);
+    }
+  }
+
+}

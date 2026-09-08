@@ -84,10 +84,14 @@
  * @example
  * ```html
  * <form class="flex flex-column gap-1">
- *   <input type="checkbox">Enabled Checkbox
- *   <input type="checkbox" checked>Checked Checkbox
- *   <input type="checkbox" disabled>Disabled Checkbox
- *   <input type="checkbox" checked disabled>Checked, Disabled Checkbox
+ *   <input type="checkbox" id="enabled">
+ *   <label for="enabled">Enabled Checkbox</label>
+ *   <input type="checkbox" checked id="checked">
+ *   <label for="checked">Checked Checkbox</label>
+ *   <input type="checkbox" disabled id="disabled">
+ *   <label for="disabled">Disabled Checkbox</label>
+ *   <input type="checkbox" checked disabled id="checked-disabled">
+ *   <label for="checked-disabled">Checked, Disabled Checkbox</label>
  * </form>
  * ```
  *
@@ -97,8 +101,10 @@
  * @example
  * ```html
  * <form class="flex flex-column gap-1">
- *   <input class="small" type="checkbox">Small Checkbox
- *   <input class="large" type="checkbox">Large Checkbox
+ *   <input class="small" type="checkbox" id="small-checkbox">
+ *   <label for="small-checkbox">Small Checkbox</label>
+ *   <input class="large" type="checkbox" id="large-checkbox">
+ *   <label for="large-checkbox">Large Checkbox</label>
  * </form>
  * ```
  *
@@ -109,12 +115,22 @@
  * @example
  * ```html
  * <form class="flex flex-column gap-1">
- *   <input type="radio" name="radio">Enabled Radio Button
- *   <input type="radio" checked name="radio">Checked Radio Button
- *   <input type="radio" name="radio">Another Radio Button
+ *   <input type="radio" name="radio" id="enabled-radio">
+ *   <label for="enabled-radio">Enabled Radio Button</label>
+ *
+ *   <input type="radio" checked name="radio" id="checked-radio">
+ *   <label for="checked-radio">Checked Radio Button</label>
+ *
+ *   <input type="radio" name="radio" id="another-radio">
+ *   <label for="another-radio">Another Radio Button</label>
+ *
  *   <hr>
- *   <input type="radio" name="radio2" disabled>Disabled Radio Button
- *   <input type="radio" name="radio2" checked disabled>Checked, Disabled Radio Button
+ *
+ *   <input type="radio" name="radio2" disabled id="disabled-radio">
+ *   <label for="disabled-radio">Disabled Radio Button</label>
+ *
+ *   <input type="radio" name="radio2" checked disabled id="disabled-checked-radio">
+ *   <label for="disabled-checked-radio">Checked, Disabled Radio Button</label>
  * </form>
  * ```
  *
@@ -124,8 +140,11 @@
  * @example
  * ```html
  * <form class="flex flex-column gap-1">
- *   <input class="small" type="radio" name="radio">Small Radio Button
- *   <input class="large" type="radio" name="radio">Large Radio Button
+ *   <input class="small" type="radio" name="radio" id="small-radio">
+ *   <label for="small-radio">Small Radio Button</label>
+ *
+ *   <input class="large" type="radio" name="radio" id="large-radio">
+ *   <label for="large-radio">Large Radio Button</label>
  * </form>
  * ```
  *
@@ -199,8 +218,8 @@
     inset 0 1px 2px 2px light-dark(rgb(0 0 0 / 2%),rgb(255 255 255 / 4%));
 
   --input-bg-color: light-dark(
-    rgb(0 0 0 / 1%),
-    rgb(255 255 255 / 5%)
+    rgb(255 255 255 / 80%),
+    rgb(255 255 255 / 10%)
   );
   --input-br: var(--br-2);
   --input-padding-h: var(--sp-2);
@@ -252,7 +271,7 @@
     &:disabled {
       --input-bg-color: light-dark(
         rgb(0 0 0 / 13%),
-        rgb(255 255 255 / 10%)
+        rgb(255 255 255 / 20%)
       );
       cursor: not-allowed;
       color: oklch(from currentcolor l c h / 30%);

@@ -143,4 +143,6 @@
   /** Transform applied when a button should appear pressed into the background */
   --button-transform-pressed: translate(2px,2px);
 
+  --button-padding-h: var(--sp-3);
+  --button-padding-v: var(--sp-2);
 }
