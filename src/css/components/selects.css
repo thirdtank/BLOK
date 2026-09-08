@@ -74,6 +74,34 @@
  * discover.  A set of checkboxes or a custom control would be better.
  *
  */
+/* Custom properties for select controls.  They inherit the button colors by
+ * default, so reskinning buttons also reskins selects - set these to diverge.
+ *
+ * @property-group:selects
+ */
+:root {
+
+  /** Background color of a select.
+   * @customization:ok
+   */
+  --select-bg-color: var(--button-bg-color);
+
+  /** Text color of a select.
+   * @customization:ok
+   */
+  --select-color: var(--button-color);
+
+  /** Border color of a select.
+   * @customization:ok
+   */
+  --select-bc: var(--button-bc);
+
+  /** Border radius of a select.
+   * @customization:ok
+   */
+  --select-br: var(--br-2);
+}
+
 @scope ([data-blok]) to ([data-blok-off]) {
   select {
     box-shadow: var(--shadow-box-shadow);

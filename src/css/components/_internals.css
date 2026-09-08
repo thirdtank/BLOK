@@ -1,15 +1,15 @@
-/* Internal values that make up BLOK's "look".  These exist so the same visual
- * language can be re-used across components - most importantly the raised 3D
- * shadow that makes anything look pressable, without it needing to be an
- * actual button.
+/* Internal (cross-cutting) values that make up BLOK's "look".  These exist so
+ * the same visual language can be re-used across components - most importantly
+ * the raised 3D shadow that makes anything look pressable, without it needing
+ * to be an actual button.
  *
  * These are private implementation details.  Reference them when you build
  * your own components so they look BLOK-like, but do *not* override them -
- * they are not a customization surface.  To change a component's look, use
- * the paint properties in {@see:property-group:components} (plus the semantic
- * colors in {@see:property-group:semantic}).
+ * they are not a customization surface.  To change a component's look, use the
+ * "Custom Properties" section on that component's page, or the semantic colors
+ * in {@see:property-group:semantic}.
  *
- * @property-group:components-internals
+ * @property-group:internals
  */
 @scope ([data-blok]) to ([data-blok-off]) {
 
@@ -77,4 +77,10 @@
     inset 1px 1px 0 0 var(--shadow-hl-color),
     inset -1px -1px 10px 0 var(--shadow-hl-color)
   ;
+
+  /* Deprecated alias for `--shadow-box-shadow`. Prefer the shared name for
+   * new re-use.
+   * @customization:discouraged
+   */
+  --button-box-shadow: var(--shadow-box-shadow);
 }

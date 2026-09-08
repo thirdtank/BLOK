@@ -145,7 +145,7 @@
  * ### Using CSS
  *
  * To use CSS, override the button-specific properties (as documented in 
- * {@see:property-group:components-buttons}). Notice that the active and disabled
+ * {@see:property-group:buttons}). Notice that the active and disabled
  * states derive from the custom properties so you do not have to style those states if you don't want
  * to.
  *
@@ -164,7 +164,86 @@
  * </div>
  * ```
  */
+/* Custom properties for buttons: colors, borders, and type.  Set them
+ * per-instance (`.my-button { --button-bg-color: green; }`) or globally at
+ * `:root`.  The raised shadow is a shared internal - see
+ * {@see:property-group:internals} - and is meant to be re-used, not changed.
+ *
+ * @property-group:buttons
+ */
+:root {
+
+  /** Background color of a button.  This controls the default/neutral value,
+   * but the real reason to set it is to make your own button style:
+   * `.my-button { --button-bg-color: ...; }`.
+   * @customization:ok
+   */
+  --button-bg-color: light-dark(var(--gray-50), var(--gray-950));
+
+  /** Color of a button.
+   * @customization:ok
+   */
+  --button-color: light-dark(var(--gray-950), var(--gray-50));
+
+  /** Border radius of a button.
+   * @customization:ok
+   */
+  --button-br: var(--br-3);
+
+  /** Border color of a button.  Transparent by default, since the raised
+   * shadow should make the button's boundaries clear.
+   * @customization:ok
+   */
+  --button-bc: transparent;
+
+  /** Font size of a button.
+   * @customization:ok
+   */
+  --button-fs: var(--fs-2);
+
+  /** Font weight of a button.
+   * @customization:ok
+   */
+  --button-fw: 500;
+
+  /** Line height of a button.
+   * @customization:ok
+   */
+  --button-lh: var(--lh-2);
+
+  /** Letter spacing of a button.
+   * @customization:ok
+   */
+  --button-ls: var(--ls-2);
+
+  /** Horizontal padding of a button.
+   * @customization:ok
+   */
+  --button-padding-h: var(--sp-3);
+
+  /** Vertical padding of a button.
+   * @customization:ok
+   */
+  --button-padding-v: var(--sp-2);
+}
+
 @scope ([data-blok]) to ([data-blok-off]) {
+
+  /** Border color for the pressed (active) button state. */
+  --button-bc-active: light-dark(
+    oklch(from var(--gray-700) l c h / 45%),
+    oklch(from var(--gray-300) l c h / 50%)
+  );
+
+  /** Border color for the disabled button state. */
+  --button-bc-disabled: light-dark(
+    rgb(0 0 0 / 20%),
+    rgb(255 255 255 / 20%)
+  );
+
+  /** Transform applied when a button should appear pressed into the background. */
+  --button-transform-pressed: translate(2px, 2px);
+
   button, 
   details.drop-down summary,
   input[type='reset'],

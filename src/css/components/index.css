@@ -56,16 +56,6 @@
  *   re-used (`box-shadow: var(--shadow-box-shadow)`), not overridden.
  */
 @import "_internals.css";
-@import "_properties.css";
-@import "_button-properties.css";
-@import "_input-properties.css";
-@import "_select-properties.css";
-@import "_field-properties.css";
-@import "_notification-properties.css";
-@import "_dialog-properties.css";
-@import "_tag-properties.css";
-@import "_tab-properties.css";
-@import "_progress-properties.css";
 @import "text.css";
 @import "buttons.css";
 @import "button-groups.css";

@@ -217,6 +217,19 @@
  * </script>
  * ```
  */
+/* Custom properties for progress bars and meters.  BLOK keeps the platform
+ * rendering and only sets the accent color, which defaults to the brand color.
+ *
+ * @property-group:progress
+ */
+:root {
+
+  /** Accent color of a progress bar or meter.
+   * @customization:ok
+   */
+  --progress-accent: var(--brand-base);
+}
+
 @scope ([data-blok]) to ([data-blok-off]) {
   label:has(progress,meter) {
     font-size: var(--field-fs);

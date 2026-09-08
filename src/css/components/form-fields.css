@@ -671,6 +671,49 @@
  * </form></blok-form>
  * ```
  */
+/* Custom properties for form fields: the type used by a field's label, helper
+ * text, and constraint-violation messages.
+ *
+ * @property-group:form-fields
+ */
+:root {
+
+  /** Font size of a field's label text.
+   * @customization:ok
+   */
+  --field-fs: var(--fs-2);
+
+  /** Font weight of a field's label text.
+   * @customization:ok
+   */
+  --field-fw: 500;
+
+  /** Font size of a field's helper (`<small>`) text.
+   * @customization:ok
+   */
+  --field-helper-fs: var(--fs-1);
+
+  /** Font weight of a field's helper (`<small>`) text.
+   * @customization:ok
+   */
+  --field-helper-fw: 400;
+
+  /** Font size of validation messages (`<blok-cv>`).
+   * @customization:ok
+   */
+  --blok-cv-fs: var(--fs-1);
+
+  /** Font weight of validation messages (`<blok-cv>`).
+   * @customization:ok
+   */
+  --blok-cv-fw: 500;
+
+  /** Separator inserted between validation messages (`<blok-cv>`).
+   * @customization:ok
+   */
+  --blok-cv-separator: ", ";
+}
+
 @scope ([data-blok]) to ([data-blok-off]) {
 
   /** The label defines a "field" in BLOK's parlance, as long as it surrounds

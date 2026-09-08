@@ -149,6 +149,62 @@
  * @category:notifications
  *
  */
+/* Custom properties for notifications (`[role=status]` and `[role=alert]`):
+ * colors, radius, title weight, and padding.  The shadow geometry is internal;
+ * only its colors are exposed here.
+ *
+ * @property-group:notifications
+ */
+:root {
+
+  /** Color of a notification's outer shadow.
+   * @customization:ok
+   */
+  --notification-shadow-color: light-dark(
+    var(--gray-500),
+    var(--gray-800)
+  );
+
+  /** Color of a notification's inner (border-like) shadow.
+   * @customization:ok
+   */
+  --notification-shadow-border-color: light-dark(
+    transparent,
+    var(--gray-700)
+  );
+
+  /** Background color of a notification.
+   * @customization:ok
+   */
+  --notification-bg-color: light-dark(
+    var(--gray-200),
+    var(--gray-900)
+  );
+
+  /** Text color of a notification.
+   * @customization:ok
+   */
+  --notification-color: light-dark(
+    var(--gray-800),
+    var(--gray-200)
+  );
+
+  /** Border radius of a notification.
+   * @customization:ok
+   */
+  --notification-br: var(--br-4);
+
+  /** Font weight of a notification's title (`<strong>`).
+   * @customization:ok
+   */
+  --notification-title-fw: 600;
+
+  /** Padding of a notification.
+   * @customization:ok
+   */
+  --notification-padding: var(--sp-3);
+}
+
 @scope ([data-blok]) to ([data-blok-off]) {
 
   blok-notification[dismissed] {

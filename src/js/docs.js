@@ -118,6 +118,10 @@ const allowedDocRules = {
     visibility: ["private"],
     "property-group": true,
   },
+  block: {
+    visibility: ["private"],
+    "property-group": true,
+  },
   property: {
     customization: ["recommended", "ok", "discouraged"],
     visibility: ["private"],
@@ -305,6 +309,40 @@ function declaredPropertyGroupName(filePath) {
   if (!comment) return null
   const match = normalizeComment(comment.text).match(/@property-group:([a-z0-9-]+)/)
   return match ? match[1] : null
+}
+
+// Collect "embedded" custom-property sections from a component file: a comment
+// carrying @property-group that immediately precedes a rule (a :root or @scope
+// block) holding custom-property declarations.  Unlike files whose *leading*
+// comment declares @property-group (which become standalone pages), these
+// render at the bottom of the component's own reference page.
+function collectPropertySections(filePath) {
+  const content = fs.readFileSync(filePath, "utf8")
+  const ast = postcss.parse(content, { from: filePath })
+  const sections = []
+
+  ast.nodes.forEach((node, index) => {
+    if (node.type !== "comment") return
+
+    if (!/^@property-group:[a-z0-9-]+\s*$/m.test(normalizeComment(node.text))) return
+
+    const rules = parseDocRules(node.text, "block", node, filePath)
+    if (!rules["property-group"]) return
+
+    const next = ast.nodes[index + 1]
+    if (!next || (next.type !== "rule" && next.type !== "atrule")) {
+      docsError("must be followed by a rule containing custom properties", node, filePath)
+    }
+
+    sections.push({
+      groupName: rules["property-group"],
+      visibility: rules.visibility ?? null,
+      doc: cleanDoc(node.text),
+      properties: collectProperties(next.nodes ?? [], filePath),
+    })
+  })
+
+  return sections
 }
 
 function getPropertiesData(propertiesDir) {
@@ -832,7 +870,7 @@ function buildReferenceIndex(directories) {
 // (a whole page of related properties) and property scales (a single subsection
 // within a page).  Both are targetable via @see:property-group:<name> and
 // @see:property-scale:<name>.
-function buildPropertyReferences(propPages) {
+function buildPropertyReferences(propPages, referenceDirectories = []) {
   const groupMap = new Map()
   const scaleMap = new Map()
 
@@ -849,6 +887,22 @@ function buildPropertyReferences(propPages) {
       scaleMap.set(section.name, {
         title: section.sectionTitle,
         href: section.titleId ? `${href}#${section.titleId}` : href,
+      })
+    })
+  })
+
+  // Embedded sections rendered at the bottom of component reference pages.
+  referenceDirectories.forEach((directory) => {
+    directory.pages.forEach((page) => {
+      const sections = page.propertySections ?? []
+      sections.forEach((section) => {
+        if (groupMap.has(section.groupName)) {
+          docsError(`defines duplicate property group "${section.groupName}"`, null, page.sourcePath)
+        }
+        groupMap.set(section.groupName, {
+          title: page.category.title,
+          href: `${referenceHref(page)}#custom-properties`,
+        })
       })
     })
   })
@@ -974,6 +1028,7 @@ function parseComponentFile(filePath) {
     category: categoryRules[0],
     segments: comment.segments,
     rules: comment.rules,
+    propertySections: collectPropertySections(filePath),
   }
 }
 
@@ -981,6 +1036,57 @@ function parseComponentFile(filePath) {
 // segments and @example previews are rendered in source order; a sentinel per
 // example keeps heading ids and the TOC consistent across a single Markdown
 // render, then the sentinels are replaced with the preview HTML.
+// Render the "recommended"/"discouraged" customization badge for a property, or
+// nothing when the property has no customization guidance.
+function customizationBadge(customization) {
+  if (customization === "recommended") {
+    return ` <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>`
+  }
+  if (customization === "discouraged") {
+    return ` <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>`
+  }
+  return ""
+}
+
+// Render embedded "Custom Properties" sections (collected from marked :root /
+// @scope blocks by collectPropertySections) as HTML plus TOC entries.  Each
+// section keeps the stable id "custom-properties" that buildPropertyReferences
+// links cross-references to.
+function renderEmbeddedProperties(sections, references, sourcePath) {
+  const htmlParts = []
+  const toc = []
+
+  sections.filter((section) => section.visibility !== "private").forEach((section) => {
+    const headingSeen = {}
+    const properties = (section.properties ?? []).map((prop) => ({
+      id: uniqueHeadingId(prop.name, headingSeen),
+      name: prop.name,
+      customization: prop.customization,
+      isColor: prop.isColor,
+      docHtml: renderMarkdownFragment(resolveInlineSee(prop.doc, references, null, sourcePath)),
+      cssHtml: `<pre><code class="language-css">${highlight(prop.definition, "css")}</code></pre>`,
+    }))
+
+    const parts = ["<h2 id=\"custom-properties\">Custom Properties</h2>"]
+    const sectionDoc = renderMarkdownFragment(resolveInlineSee(section.doc, references, null, sourcePath))
+    if (sectionDoc) parts.push(sectionDoc)
+
+    properties.forEach((prop) => {
+      parts.push(`<h3 id="${prop.id}"><code>${prop.name}</code>${customizationBadge(prop.customization)}</h3>`)
+      if (prop.isColor) {
+        parts.push(`<span class="swatch" style="background-color: var(${prop.name})" title="var(${prop.name})" aria-hidden="true"></span>`)
+      }
+      if (prop.docHtml) parts.push(prop.docHtml)
+      parts.push(prop.cssHtml)
+    })
+
+    htmlParts.push(parts.join("\n"))
+    toc.push({ text: "Custom Properties", id: "custom-properties" })
+  })
+
+  return { html: htmlParts.join("\n"), toc: toc }
+}
+
 function renderComponentPage(page, references) {
   const parts = []
   const previews = []
@@ -1012,6 +1118,11 @@ function renderComponentPage(page, references) {
     bodyHtml = bodyHtml.split(`<p>BLOK-EXAMPLE-SLOT-${index}</p>`).join(previewHtml)
   })
 
+  const embedded = renderEmbeddedProperties(page.propertySections ?? [], references, page.sourcePath)
+  if (embedded.html) {
+    bodyHtml = `${bodyHtml}\n${embedded.html}`
+  }
+
   const model = {
     id: uniqueHeadingId(page.category.title, {}),
     title: page.category.title,
@@ -1020,7 +1131,7 @@ function renderComponentPage(page, references) {
 
   const html = ejs.render(fs.readFileSync(componentTplPath, "utf8"), model, { filename: componentTplPath })
 
-  return { html: html, toc: renderedDoc.toc }
+  return { html: html, toc: renderedDoc.toc.concat(embedded.toc) }
 }
 
 // Build a reference page as HTML via reference.ejs (+ _rule.ejs), plus its TOC.
@@ -1280,7 +1391,7 @@ function generate() {
   }))
   const referenceDirectories = getReferenceData(cssDir)
   const references = buildReferenceIndex(referenceDirectories)
-  Object.assign(references, buildPropertyReferences(propPages))
+  Object.assign(references, buildPropertyReferences(propPages, referenceDirectories))
   const referenceSections = referenceDirectories.map((directory) => ({
     heading: directory.title,
     links: [
