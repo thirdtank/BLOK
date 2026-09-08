@@ -43,6 +43,12 @@
 
   --header-h: var(--size-4);
 }
+
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
+}
 body.docs {
 
   --body-font: var(--ff-sans);
