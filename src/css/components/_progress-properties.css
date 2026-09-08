@@ -1,0 +1,13 @@
+/* The public "paint" properties for progress bars and meters.  BLOK keeps the
+ * platform rendering and only sets the accent color, which defaults to the
+ * brand color.
+ *
+ * @property-group:components-progress
+ */
+:root {
+
+  /** Accent color of a progress bar or meter.
+   * @customization:ok
+   */
+  --progress-accent: var(--brand-base);
+}

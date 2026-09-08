@@ -1,0 +1,45 @@
+/* The public "paint" properties for dialogs: border, corner radii, shadow
+ * color, and padding.  The dialog's layout and shadow geometry are internal.
+ *
+ * @property-group:components-dialogs
+ */
+:root {
+
+  /** Border color of a dialog.
+   * @customization:ok
+   */
+  --dialog-bc: transparent;
+
+  /** Top-left corner radius of a dialog.
+   * @customization:ok
+   */
+  --dialog-br-tl: var(--br-4);
+
+  /** Top-right corner radius of a dialog.
+   * @customization:ok
+   */
+  --dialog-br-tr: var(--br-1);
+
+  /** Bottom-left corner radius of a dialog.
+   * @customization:ok
+   */
+  --dialog-br-bl: var(--br-1);
+
+  /** Bottom-right corner radius of a dialog.
+   * @customization:ok
+   */
+  --dialog-br-br: var(--br-4);
+
+  /** Color of a dialog's shadow.
+   * @customization:ok
+   */
+  --dialog-shadow-color: light-dark(
+    var(--gray-600),
+    var(--gray-800)
+  );
+
+  /** Padding of a dialog.
+   * @customization:ok
+   */
+  --dialog-padding: var(--sp-3);
+}

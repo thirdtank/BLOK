@@ -35,8 +35,37 @@
  * properties that you can change.
  * * Use your own CSS via…CSS.
  */
+
+/*
+ * Component custom-property naming conventions (see each component's
+ * `_*-properties.css` file for the full list):
+ *
+ * * Design tokens (`--fs-*`, `--br-*`, `--sp-*`, palette, semantic) are the
+ *   global theme surface - override them at `:root`.
+ * * Component paint knobs use `--<component>-<thing>`:
+ *     -bg-color  background
+ *     -color     text color
+ *     -bc        border color
+ *     -br        border radius
+ *     -fw        font-weight
+ *     -fs / -lh / -ls        font-size / line-height / letter-spacing
+ *     -padding-h / -padding-v  horizontal / vertical padding
+ *   Override them per-instance (`.my-button { --button-bg-color: green; }`)
+ *   or, where declared on `:root`, globally.
+ * * Shared internals (the `--shadow-*` "look" of BLOK) are meant to be
+ *   re-used (`box-shadow: var(--shadow-box-shadow)`), not overridden.
+ */
+@import "_internals.css";
 @import "_properties.css";
 @import "_button-properties.css";
+@import "_input-properties.css";
+@import "_select-properties.css";
+@import "_field-properties.css";
+@import "_notification-properties.css";
+@import "_dialog-properties.css";
+@import "_tag-properties.css";
+@import "_tab-properties.css";
+@import "_progress-properties.css";
 @import "text.css";
 @import "buttons.css";
 @import "button-groups.css";

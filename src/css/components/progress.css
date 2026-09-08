@@ -222,7 +222,7 @@
     font-size: var(--field-fs);
     font-weight: var(--field-fw);
     gap: var(--sp-3);
-    accent-color: var(--brand-base);
+    accent-color: var(--progress-accent);
     display: flex;
     flex-direction: column;
 
@@ -288,93 +288,94 @@
     }
 
     progress {
+      accent-color: var(--progress-accent);
       &.amber {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--amber-500),
           var(--amber-400)
         );
       }
 
       &.blue {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--blue-500),
           var(--blue-400)
         );
       }
       &.brand {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--brand-500),
           var(--brand-400)
         );
       }
       &.brand-secondary {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--brand-secondary-500),
           var(--brand-secondary-400)
         );
       }
       &.cyan {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--cyan-500),
           var(--cyan-400)
         );
       }
       &.gray {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--gray-500),
           var(--gray-400)
         );
       }
       &.green {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--green-500),
           var(--green-400)
         );
       }
       &.indigo {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--indigo-500),
           var(--indigo-400)
         );
       }
       &.lime {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--lime-500),
           var(--lime-400)
         );
       }
       &.orange {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--orange-500),
           var(--orange-400)
         );
       }
       &.pink {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--pink-500),
           var(--pink-400)
         );
       }
       &.purple {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--purple-500),
           var(--purple-400)
         );
       }
       &.red {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--red-500),
           var(--red-400)
         );
       }
       &.teal {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--teal-500),
           var(--teal-400)
         );
       }
       &.yellow {
-        accent-color: light-dark(
+        --progress-accent: light-dark(
           var(--yellow-500),
           var(--yellow-400)
         );

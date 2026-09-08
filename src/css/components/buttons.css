@@ -171,9 +171,6 @@
   input[type='submit'],
   input[type='file']::file-selector-button {
 
-    --button-fs: var(--fs-2);
-    --button-lh: var(--lh-2);
-    --button-ls: var(--ls-2);
     --button-cursor: pointer;
     --button-opacity: 100%;
     --button-gap: var(--sp-1);
@@ -181,10 +178,15 @@
     --button-transform: none;
 
     font-size: var(--button-fs);
-    font-weight: 500;
+    font-weight: var(--button-fw);
     line-height: var(--button-lh);
     letter-spacing: var(--button-ls);
-    box-shadow: var(--button-box-shadow);
+    box-shadow:
+      var(--shadow-dir-depth) var(--shadow-dir-depth) var(--shadow-dir-blur) 0 var(--shadow-dir-color),
+      var(--shadow-amb-depth) var(--shadow-amb-depth) var(--shadow-amb-blur) var(--shadow-amb-spread) var(--shadow-amb-color),
+      inset 1px 1px 0 0 var(--shadow-hl-color),
+      inset -1px -1px 10px 0 var(--shadow-hl-color)
+    ;
     padding-left: var(--button-padding-h);
     padding-right: var(--button-padding-h);
     padding-top: var(--button-padding-v);
@@ -237,9 +239,9 @@
       --button-ls: var(--ls-3);
       --button-padding-h: var(--sp-4);
       --button-padding-v: var(--sp-3);
-      --button-shadow-dir-depth: 4px;
-      --button-shadow-dir-blur: 5px;
-      --button-shadow-amb-spread: 5px;
+      --shadow-dir-depth: 4px;
+      --shadow-dir-blur: 5px;
+      --shadow-amb-spread: 5px;
       &[aria-label] {
         --button-padding-h: 0;
         --button-padding-v: 0;
@@ -254,11 +256,11 @@
       --button-ls: var(--ls-1);
       --button-padding-h: var(--sp-2);
       --button-padding-v: var(--sp-1);
-      --button-shadow-dir-depth: 1px;
-      --button-shadow-dir-blur: 3px;
-      --button-shadow-amb-depth: 0;
-      --button-shadow-amb-blur: 0;
-      --button-shadow-amb-spread: 0;
+      --shadow-dir-depth: 1px;
+      --shadow-dir-blur: 3px;
+      --shadow-amb-depth: 0;
+      --shadow-amb-blur: 0;
+      --shadow-amb-spread: 0;
       &[aria-label] {
         --button-padding-h: 0;
         --button-padding-v: 0;
@@ -282,12 +284,12 @@
     }
     &:not(:disabled):active {
       /* Hand-crafted */
-      --button-box-shadow: 
+      box-shadow: 
         0
         0
-        calc(4 * var(--button-shadow-amb-blur))    /* blur radius */
-        calc(var(--button-shadow-amb-spread) / 2) /* spread radius */
-        var(--button-shadow-amb-color)  /* shadow color */
+        calc(4 * var(--shadow-amb-blur))    /* blur radius */
+        calc(var(--shadow-amb-spread) / 2) /* spread radius */
+        var(--shadow-amb-color)  /* shadow color */
       ;
       --button-cursor: grab;
       --button-bc: var(--button-bc-active);
@@ -297,7 +299,7 @@
     }
 
     &:disabled {
-      --button-box-shadow:  none;
+      box-shadow: none;
       --button-cursor: not-allowed;
       --button-opacity: 70%;
       --button-bc: var(--button-bc-disabled);
@@ -317,11 +319,11 @@
     --button-ls: var(--ls-1);
     --button-padding-h: var(--sp-2);
     --button-padding-v: var(--sp-1);
-    --button-shadow-dir-depth: 1px;
-    --button-shadow-dir-blur: 3px;
-    --button-shadow-amb-depth: 0;
-    --button-shadow-amb-blur: 0;
-    --button-shadow-amb-spread: 0;
+    --shadow-dir-depth: 1px;
+    --shadow-dir-blur: 3px;
+    --shadow-amb-depth: 0;
+    --shadow-amb-blur: 0;
+    --shadow-amb-spread: 0;
   }
 
   input[type='file'].large::file-selector-button {
@@ -330,13 +332,13 @@
     --button-ls: var(--ls-3);
     --button-padding-h: var(--sp-4);
     --button-padding-v: var(--sp-3);
-    --button-shadow-dir-depth: 4px;
-    --button-shadow-dir-blur: 5px;
-    --button-shadow-amb-spread: 5px;
+    --shadow-dir-depth: 4px;
+    --shadow-dir-blur: 5px;
+    --shadow-amb-spread: 5px;
   }
 
   input[type='file']:not(:disabled):active::file-selector-button {
-    --button-box-shadow: none;
+    box-shadow: none;
     --button-cursor: grab;
     --button-bc: var(--button-bc-active);
     --button-opacity: 90%;
@@ -344,14 +346,14 @@
     --button-transform: var(--button-transform-pressed);
   }
   input[type='file']:disabled::file-selector-button {
-    --button-box-shadow: none;
+    box-shadow: none;
     --button-cursor: not-allowed;
     --button-opacity: 70%;
     --button-color: color-mix(in oklab, var(--button-color), white 30%);
     --button-bc: var(--button-bc-disabled);
   }
   input[type='file'][readonly]::file-selector-button {
-    --button-box-shadow: none;
+    box-shadow: none;
     --button-cursor: not-allowed;
     --button-bc: var(--button-bc-active);
   }

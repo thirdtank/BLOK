@@ -1,0 +1,28 @@
+/* The public "paint" properties for `<select>` controls.  By default they
+ * inherit the button colors, so changing the button palette reskins selects
+ * too - set these individually to diverge from the buttons.
+ *
+ * @property-group:components-selects
+ */
+:root {
+
+  /** Background color of a select.
+   * @customization:ok
+   */
+  --select-bg-color: var(--button-bg-color);
+
+  /** Text color of a select.
+   * @customization:ok
+   */
+  --select-color: var(--button-color);
+
+  /** Border color of a select.
+   * @customization:ok
+   */
+  --select-bc: var(--button-bc);
+
+  /** Border radius of a select.
+   * @customization:ok
+   */
+  --select-br: var(--br-2);
+}

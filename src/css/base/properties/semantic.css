@@ -13,6 +13,16 @@
    */
   --header-font: var(--ff-sans);
 
+  /* Font weight used for headings h1-h5.
+   * @customization:ok
+   */
+  --header-fw: 600;
+
+  /* Font weight used for the smallest heading, h6.
+   * @customization:ok
+   */
+  --header-fw-strong: 900;
+
   /* Percentage of the `1em` font size to use for `<code>`, `<kbd>`, `<samp>`, and
    * `<pre>` content. This attempts to make the monospaced font look similiarly-sized
    * to the body font. You should consider tweaking this based on the fonts you have chosen.

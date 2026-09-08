@@ -153,23 +153,20 @@
     inline-size: max-content;
     min-inline-size: min(var(--tw, 50vi));
     max-inline-size: min(var(--tw-wide, 90vi));
-    padding: var(--sp-3);
+    padding: var(--dialog-padding);
     border-style: solid;
     border-width: 1px;
-    border-color: transparent;
-    border-top-left-radius: var(--br-4);
-    border-top-right-radius: var(--br-1);
-    border-bottom-left-radius: var(--br-1);
-    border-bottom-right-radius: var(--br-4);
+    border-color: var(--dialog-bc);
+    border-top-left-radius: var(--dialog-br-tl);
+    border-top-right-radius: var(--dialog-br-tr);
+    border-bottom-left-radius: var(--dialog-br-bl);
+    border-bottom-right-radius: var(--dialog-br-br);
     box-shadow: 
       1px
       1px
       25px
       15px
-      light-dark(
-        var(--gray-600),
-        var(--gray-800)
-      )
+      var(--dialog-shadow-color)
     ;
     &[open] {
       display: flex;

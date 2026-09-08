@@ -673,14 +673,6 @@
  */
 @scope ([data-blok]) to ([data-blok-off]) {
 
-  --field-helper-fw: 400;
-  --blok-cv-fw: 500;
-  --blok-cv-fs: var(--fs-1);
-  --blok-cv-separator: ", ";
-  --field-fw: 500;
-  --field-fs: var(--fs-2);
-  --field-helper-fs: var(--fs-1);
-
   /** The label defines a "field" in BLOK's parlance, as long as it surrounds
    * an input
    */

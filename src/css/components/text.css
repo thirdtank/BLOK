@@ -217,7 +217,7 @@
     font-size: var(--fs-8);
     line-height: var(--lh-8);
     letter-spacing: var(--ls-8);
-    font-weight: 600;
+    font-weight: var(--header-fw);
     font-family: var(--header-font);
     margin-block: var(--h-margin-block);
   }
@@ -232,7 +232,7 @@
     font-size: var(--fs-7);
     line-height: var(--lh-7);
     letter-spacing: var(--ls-7);
-    font-weight: 600;
+    font-weight: var(--header-fw);
     font-family: var(--header-font);
     margin-block: var(--h-margin-block);
   }
@@ -247,7 +247,7 @@
     font-size: var(--fs-6);
     line-height: var(--lh-6);
     letter-spacing: var(--ls-6);
-    font-weight: 600;
+    font-weight: var(--header-fw);
     font-family: var(--header-font);
     margin-block: var(--h-margin-block);
   }
@@ -262,7 +262,7 @@
     font-size: var(--fs-4);
     line-height: var(--lh-4);
     letter-spacing: var(--ls-4);
-    font-weight: 600;
+    font-weight: var(--header-fw);
     font-family: var(--header-font);
     margin-block: var(--h-margin-block);
   }
@@ -277,7 +277,7 @@
     font-size: var(--fs-3);
     line-height: var(--lh-3);
     letter-spacing: var(--ls-3);
-    font-weight: 600;
+    font-weight: var(--header-fw);
     font-family: var(--header-font);
     margin-block: var(--h-margin-block);
   }
@@ -292,7 +292,7 @@
     font-size: var(--fs-2);
     line-height: var(--lh-2);
     letter-spacing: var(--ls-2);
-    font-weight: 900;
+    font-weight: var(--header-fw-strong);
     font-family: var(--header-font);
     margin-block: var(--h-margin-block);
   }

@@ -1,0 +1,80 @@
+/* Internal values that make up BLOK's "look".  These exist so the same visual
+ * language can be re-used across components - most importantly the raised 3D
+ * shadow that makes anything look pressable, without it needing to be an
+ * actual button.
+ *
+ * These are private implementation details.  Reference them when you build
+ * your own components so they look BLOK-like, but do *not* override them -
+ * they are not a customization surface.  To change a component's look, use
+ * the paint properties in {@see:property-group:components} (plus the semantic
+ * colors in {@see:property-group:semantic}).
+ *
+ * @property-group:components-internals
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+
+  /* Color for the directional part of a raised shadow. In light mode this is
+   * the shadow that falls down and to the right; in dark mode it fakes an
+   * ambient light.
+   * @customization:discouraged
+   */
+  --shadow-dir-color: light-dark(
+    oklch(from var(--gray-900) l c h / 60%),
+    oklch(from var(--gray-950) l c h / 70%)
+  );
+
+  /* Offset of the directional shadow.
+   * @customization:discouraged
+   */
+  --shadow-dir-depth: 2px;
+
+  /* Blur radius of the directional shadow.
+   * @customization:discouraged
+   */
+  --shadow-dir-blur: 6px;
+
+  /* Color of the ambient shadow, mostly useful for dark mode.
+   * @customization:discouraged
+   */
+  --shadow-amb-color: light-dark(
+    oklch(from var(--gray-100) l c h / 50%),
+    oklch(from var(--gray-400) l c h / 30%)
+  );
+
+  /* Offset of the ambient shadow.
+   * @customization:discouraged
+   */
+  --shadow-amb-depth: 2px;
+
+  /* Blur radius of the ambient shadow.
+   * @customization:discouraged
+   */
+  --shadow-amb-blur: 24px;
+
+  /* Spread radius of the ambient shadow.
+   * @customization:discouraged
+   */
+  --shadow-amb-spread: 0;
+
+  /* Color used to fake a light coming from above, used as a highlight in the
+   * raised shadow.  Based on the brand color.
+   * @customization:discouraged
+   */
+  --shadow-hl-color: light-dark(
+    oklch(from var(--brand-100) l c h / 15%),
+    oklch(from var(--brand-100) l c h / 25%)
+  );
+
+  /* The raised 3D shadow, composed from the values above.  Reference this
+   * anywhere you need a button-like raised surface.  If you need a *variant*,
+   * compose the parts yourself (see the button rules for the recipe) rather
+   * than overriding this value.
+   * @customization:discouraged
+   */
+  --shadow-box-shadow:
+    var(--shadow-dir-depth) var(--shadow-dir-depth) var(--shadow-dir-blur) 0 var(--shadow-dir-color),
+    var(--shadow-amb-depth) var(--shadow-amb-depth) var(--shadow-amb-blur) var(--shadow-amb-spread) var(--shadow-amb-color),
+    inset 1px 1px 0 0 var(--shadow-hl-color),
+    inset -1px -1px 10px 0 var(--shadow-hl-color)
+  ;
+}

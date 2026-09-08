@@ -133,7 +133,7 @@ The following @-rules are defined and its an error to use any other or to use on
 explanation. Allowed values:
   - `recommended` - means BLOK recommends the user override this value
   - `ok` - means that while BLOK doesn't recommend overriding this, it can be done and is designed to be overridden
-  - `disclosure` - means that while BLOK recommends you *not* override this value
+  - `discouraged` - means that BLOK recommends you *not* override this value; it is an internal value meant to be re-used, not customized
 
 
 ## Phase 4- Parsing CSS docs

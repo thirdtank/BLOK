@@ -119,7 +119,7 @@ const allowedDocRules = {
     "property-group": true,
   },
   property: {
-    customization: ["recommended", "ok", "discouraged", "disclosure"],
+    customization: ["recommended", "ok", "discouraged"],
     visibility: ["private"],
   },
 }

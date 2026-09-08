@@ -169,12 +169,6 @@
  */
 @scope ([data-blok]) to ([data-blok-off]) {
 
-  --tabpanel-bg: var(--color-background);
-  --tabpanel-bc: light-dark(
-    rgb(0 0 0 / 40%),
-    rgb(255 255 255 / 30%)
-  );
-
   blok-tabs:not(.unstyled) {
     display: flex;
     align-items: start;
@@ -189,17 +183,14 @@
       border-style: solid;
       border-width: 1px;
       margin-bottom: -1px;
-      border-color: var(--tabpanel-bc);
+      border-color: var(--tab-bc);
       border-bottom-width: 0;
-      border-top-left-radius: var(--br-3);
-      border-top-right-radius: var(--br-3);
-      background-color: light-dark(
-        rgb(0   0   0    / 10%),
-        rgb(255 255 255  / 10%)
-      );
+      border-top-left-radius: var(--tab-br);
+      border-top-right-radius: var(--tab-br);
+      background-color: var(--tab-bg);
       &[aria-selected='true'] {
-        background-color: var(--tabpanel-bg);
-        --border-bottom-color: var(--tabpanel-bg);
+        background-color: var(--tab-selected-bg);
+        --border-bottom-color: var(--tab-selected-bg);
       }
     }
   }
@@ -207,15 +198,15 @@
   blok-tabpanels:not(.unstyled) {
     border-style: solid;
     border-width: 1px;
-    border-color: var(--tabpanel-bc);
+    border-color: var(--tab-bc);
     padding: var(--sp-2);
     display: block;
-    border-bottom-left-radius: var(--br-2);
-    border-bottom-right-radius: var(--br-2);
-    border-top-right-radius: var(--br-2);
-    background-color: var(--tabpanel-bg);
+    border-bottom-left-radius: var(--tabpanel-br);
+    border-bottom-right-radius: var(--tabpanel-br);
+    border-top-right-radius: var(--tabpanel-br);
+    background-color: var(--tab-selected-bg);
     > * {
-      background-color: var(--tabpanel-bg);
+      background-color: var(--tab-selected-bg);
     }
   }
 

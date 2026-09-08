@@ -1,0 +1,45 @@
+/* The public "paint" properties for text-like inputs and textareas: colors,
+ * radius, and type.  Set them per-instance or at `:root` to reskin fields
+ * while keeping BLOK's sunken look (the sunken shadow itself is an internal
+ * value and is not meant to be overridden).
+ *
+ * @property-group:components-inputs
+ */
+:root {
+
+  /** Background color of a text input or textarea.
+   * @customization:ok
+   */
+  --input-bg-color: light-dark(
+    rgb(255 255 255 / 80%),
+    rgb(255 255 255 / 10%)
+  );
+
+  /** Border color of a text input or textarea.
+   * @customization:ok
+   */
+  --input-bc: light-dark(
+    rgb(0 0 0 / 15%),
+    rgb(255 255 255 / 5%)
+  );
+
+  /** Border radius of a text input or textarea.
+   * @customization:ok
+   */
+  --input-br: var(--br-2);
+
+  /** Horizontal padding of a text input or textarea.
+   * @customization:ok
+   */
+  --input-padding-h: var(--sp-2);
+
+  /** Vertical padding of a text input or textarea.
+   * @customization:ok
+   */
+  --input-padding-v: var(--sp-2);
+
+  /** Font size of a text input or textarea.
+   * @customization:ok
+   */
+  --input-fs: var(--fs-2);
+}

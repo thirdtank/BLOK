@@ -206,26 +206,20 @@
   blok-tag {
     border-style: solid;
     border-width: 1px;
-    color: light-dark(
-      rgb(  0   0   0 / 70%),
-      rgb(255 255 255 / 70%)
-    );
-    border-color: color-mix(in srgb, currentcolor 20%, transparent);
-    background-color: light-dark(
-      rgb(255 255 255 / 50%),
-      rgb(  0   0   0 / 50%)
-    );
+    color: var(--tag-color);
+    border-color: var(--tag-bc);
+    background-color: var(--tag-bg-color);
     display: inline-flex;
     gap: var(--sp-2);
     align-items: center;
-    padding-block-start: var(--sp-1);
-    padding-block-end: var(--sp-1);
-    padding-inline-start: var(--sp-1);
-    padding-inline-end: var(--sp-1);
+    padding-block-start: var(--tag-padding);
+    padding-block-end: var(--tag-padding);
+    padding-inline-start: var(--tag-padding);
+    padding-inline-end: var(--tag-padding);
     white-space: nowrap;
     font-size: calc( 1em / var(--fs-ratio) );
-    border-top-right-radius: var(--br-3);
-    border-bottom-right-radius: var(--br-3);
+    border-top-right-radius: var(--tag-br);
+    border-bottom-right-radius: var(--tag-br);
 
     &[aria-label] {
       padding-inline-start: var(--sp-2);
@@ -238,24 +232,24 @@
       border-radius: 9999px;
       justify-content: center;
       border-color: transparent;
-      font-weight: 700;
+      font-weight: var(--tag-badge-fw);
     }
 
     &[color='amber'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--amber-600),
         var(--amber-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--amber-50),
         var(--amber-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--amber-100),
           var(--amber-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--amber-800),
           var(--amber-50)
         );
@@ -263,280 +257,280 @@
     }
 
     &[color='blue'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--blue-600),
         var(--blue-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--blue-50),
         var(--blue-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--blue-100),
           var(--blue-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--blue-800),
           var(--blue-50)
         );
       }
     }
     &[color='brand'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--brand-600),
         var(--brand-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--brand-50),
         var(--brand-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--brand-100),
           var(--brand-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--brand-800),
           var(--brand-50)
         );
       }
     }
     &[color='brand-secondary'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--brand-secondary-600),
         var(--brand-secondary-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--brand-secondary-50),
         var(--brand-secondary-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--brand-secondary-100),
           var(--brand-secondary-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--brand-secondary-800),
           var(--brand-secondary-50)
         );
       }
     }
     &[color='cyan'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--cyan-600),
         var(--cyan-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--cyan-50),
         var(--cyan-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--cyan-100),
           var(--cyan-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--cyan-800),
           var(--cyan-50)
         );
       }
     }
     &[color='gray'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--gray-600),
         var(--gray-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--gray-50),
         var(--gray-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--gray-100),
           var(--gray-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--gray-800),
           var(--gray-50)
         );
       }
     }
     &[color='green'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--green-600),
         var(--green-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--green-50),
         var(--green-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--green-100),
           var(--green-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--green-800),
           var(--green-50)
         );
       }
     }
     &[color='indigo'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--indigo-600),
         var(--indigo-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--indigo-50),
         var(--indigo-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--indigo-100),
           var(--indigo-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--indigo-800),
           var(--indigo-50)
         );
       }
     }
     &[color='lime'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--lime-600),
         var(--lime-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--lime-50),
         var(--lime-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--lime-100),
           var(--lime-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--lime-800),
           var(--lime-50)
         );
       }
     }
     &[color='orange'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--orange-600),
         var(--orange-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--orange-50),
         var(--orange-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--orange-100),
           var(--orange-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--orange-800),
           var(--orange-50)
         );
       }
     }
     &[color='pink'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--pink-600),
         var(--pink-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--pink-50),
         var(--pink-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--pink-100),
           var(--pink-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--pink-800),
           var(--pink-50)
         );
       }
     }
     &[color='purple'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--purple-600),
         var(--purple-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--purple-50),
         var(--purple-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--purple-100),
           var(--purple-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--purple-800),
           var(--purple-50)
         );
       }
     }
     &[color='red'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--red-600),
         var(--red-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--red-50),
         var(--red-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--red-100),
           var(--red-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--red-800),
           var(--red-50)
         );
       }
     }
     &[color='teal'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--teal-600),
         var(--teal-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--teal-50),
         var(--teal-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--teal-100),
           var(--teal-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--teal-800),
           var(--teal-50)
         );
       }
     }
     &[color='yellow'] {
-      color: light-dark(
+      --tag-color: light-dark(
         var(--yellow-600),
         var(--yellow-100)
       );
-      background-color: light-dark(
+      --tag-bg-color: light-dark(
         var(--yellow-50),
         var(--yellow-800)
       );
       &[type='badge'] {
-        color: light-dark(
+        --tag-color: light-dark(
           var(--yellow-100),
           var(--yellow-600)
         );
-        background-color: light-dark(
+        --tag-bg-color: light-dark(
           var(--yellow-800),
           var(--yellow-50)
         );

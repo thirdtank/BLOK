@@ -1,138 +1,85 @@
-/* Internal values used to construct the look and feel of buttons, primarily
- * the 3D drop shadow.  These are private implementation details: they exist so
- * the same values can be reused across component rules, and you should not
- * override them directly.  Prefer the public properties in
- * {@see:property-group:components} (and the semantic colors those reference).
+/* The public "paint" properties for buttons: the colors, borders, type, and
+ * padding you are meant to change to fit your app, while keeping BLOK's
+ * pressed/3-D behavior intact.
+ *
+ * Set them per-instance (e.g. `.my-button { --button-bg-color: green; }`) or
+ * globally at `:root` to reskin every button at once.  The raised shadow is a
+ * shared internal - see {@see:property-group:components-internals} - and is
+ * meant to be re-used, not changed.
+ *
  * @property-group:components-buttons
  */
-@scope ([data-blok]) to ([data-blok-off]) {
-  /* Background color of a button. The value set here controls the default/neutral
-   * value, but the real reason to set this is if you want to create your own button style.
-   * Rather than set `background-color:`, you can set `--button-bg-color`.
+:root {
+
+  /** Background color of a button. This controls the default/neutral value,
+   * but the real reason to set it is to make your own button style:
+   * `.my-button { --button-bg-color: ...; }`.
    * @customization:ok
    */
-  --button-bg-color: light-dark(var(--gray-50),var(--gray-950));
+  --button-bg-color: light-dark(var(--gray-50), var(--gray-950));
 
-  /* Color of a button. The value set here controls the default/neutral
-   * value, but the real reason to set this is if you want to create your own button style.
-   * Rather than set `color:`, you can set `--button-bg-color`.
+  /** Color of a button.
    * @customization:ok
    */
-  --button-color: light-dark(var(--gray-950),var(--gray-50));
+  --button-color: light-dark(var(--gray-950), var(--gray-50));
 
-  /* Border radius of a button. The value set here controls the default/neutral
-   * value, but the real reason to set this is if you want to create your own button style.
-   * Rather than set `border-radius:`, you can set `--button-border-radius`.
+  /** Border radius of a button.
    * @customization:ok
    */
   --button-br: var(--br-3);
 
-  /* To make a convincing drop-shadow in dark mode,
-   * the shadow is somewhat complex:
-   *
-   * 1 - a directional shadow that, in light mode, would be sufficient on its own
-   * 2 - an ambient light upon which the shadow is cast, only useful for dark mode
-   * 3 - a shadow to act like a highlight coming from a light above, again only needed in dark mode
-   * @customization:discouraged
-   */
-  --button-shadow-dir-color: light-dark(
-    oklch(from var(--gray-900) l c h / 60%),
-    oklch(from var(--gray-950) l c h / 70%)
-  );
-
-
-  /* Depth of the general shadow for buttons.
-   * @customization:discouraged
-   */
-  --button-shadow-dir-depth: 2px;
-
-  /* Blur radius of the general shadow for buttons.
-   * @customization:discouraged
-   */
-  --button-shadow-dir-blur: 6px;
-
-  /* Color of the ambient shadow, mostly useful for dark mode.
-   * @customization:discouraged
-   */
-  --button-shadow-amb-color: light-dark(
-    oklch(from var(--gray-100) l c h / 50%),
-    oklch(from var(--gray-400) l c h / 30%)
-  );
-
-  /* Depth of the ambient shadow.
-   * @customization:discouraged
-   */
-  --button-shadow-amb-depth: 2px;
-
-  /* Blur radius of the ambient shadow.
-   * @customization:discouraged
-   */
-  --button-shadow-amb-blur: 24px;
-
-  /* Spread radius of the ambient shadow.
-   * @customization:discouraged
-   */
-  --button-shadow-amb-spread: 0;
-
-  /* Color of the shadow used as the "highlight" for dark mode. This is based on the brand color.
-   * @customization:discouraged
-   */
-  --button-shadow-hl-color: light-dark(
-    oklch(from var(--brand-100) l c h / 15%),
-    oklch(from var(--brand-100) l c h / 25%)
-  );
-
-  /* Box shadow to use for buttons. This is comprised of the other `--button-` properties, however
-   * these only exist to allow internal re-use and customization.
-   * @customization:discouraged
-   */
-  --button-box-shadow:
-    /* Directional shadow - would be sufficient for light mode */
-    var(--button-shadow-dir-depth)   /* offset X */
-    var(--button-shadow-dir-depth)   /* offset Y */
-    var(--button-shadow-dir-blur)    /* blur radius */
-    0                                /* spread radius */
-    var(--button-shadow-dir-color),  /* shadow color */
-
-    /* Ambient shadow - needed for dark mode to slightly lighten the background */
-    var(--button-shadow-amb-depth)   /* offset X */
-    var(--button-shadow-amb-depth)   /* offset Y */
-    var(--button-shadow-amb-blur)    /* blur radius */
-    var(--button-shadow-amb-spread)  /* spread radius */
-    var(--button-shadow-amb-color),  /* shadow color */
-
-    /* Highlight shadow - fakes a light shining on the button - needed for dark mode */
-    inset
-    1px                              /* offset X */
-    1px                              /* offset Y */
-    0                                /* blur radius */
-    0                                /* spread radius */
-    var(--button-shadow-hl-color),    /* shadow color */
-
-    /* Secondary border/highlight */
-    inset
-    -1px                              /* offset X */
-    -1px                              /* offset Y */
-    10px                                /* blur radius */
-    0                                /* spread radius */
-    var(--button-shadow-hl-color)    /* shadow color */
-    ;
-
-  /* Border color for normal buttons.  Default is transparent, since the box-shadow
-   * should make the button's boundaries clear.
+  /** Border color of a button. Transparent by default, since the raised
+   * shadow should make the button's boundaries clear.
+   * @customization:ok
    */
   --button-bc: transparent;
 
-  /* Border colors for the pressed (active) button states.
-   * Shared so the same value isn't repeated across component rules.
+  /** Font size of a button.
+   * @customization:ok
+   */
+  --button-fs: var(--fs-2);
+
+  /** Font weight of a button.
+   * @customization:ok
+   */
+  --button-fw: 500;
+
+  /** Line height of a button.
+   * @customization:ok
+   */
+  --button-lh: var(--lh-2);
+
+  /** Letter spacing of a button.
+   * @customization:ok
+   */
+  --button-ls: var(--ls-2);
+
+  /** Horizontal padding of a button.
+   * @customization:ok
+   */
+  --button-padding-h: var(--sp-3);
+
+  /** Vertical padding of a button.
+   * @customization:ok
+   */
+  --button-padding-v: var(--sp-2);
+}
+
+/* Internal values shared across button rules. These exist so the same values
+ * can be re-used without repetition; they are not a customization surface -
+ * see {@see:property-group:components-internals}.
+ */
+@scope ([data-blok]) to ([data-blok-off]) {
+
+  /** Border color for the pressed (active) button state.
    * @customization:discouraged
    */
   --button-bc-active: light-dark(
     oklch(from var(--gray-700) l c h / 45%),
     oklch(from var(--gray-300) l c h / 50%)
   );
-  /* Border colors for the disabled button states.
-   * Shared so the same value isn't repeated across component rules.
+
+  /** Border color for the disabled button state.
    * @customization:discouraged
    */
   --button-bc-disabled: light-dark(
@@ -140,9 +87,14 @@
     rgb(255 255 255 / 20%)
   );
 
-  /** Transform applied when a button should appear pressed into the background */
-  --button-transform-pressed: translate(2px,2px);
+  /** Transform applied when a button should appear pressed into the background.
+   * @customization:discouraged
+   */
+  --button-transform-pressed: translate(2px, 2px);
 
-  --button-padding-h: var(--sp-3);
-  --button-padding-v: var(--sp-2);
+  /** Deprecated alias for {@see:property-group:components-internals}'s
+   * `--shadow-box-shadow`.  Prefer the shared name for new re-use.
+   * @customization:discouraged
+   */
+  --button-box-shadow: var(--shadow-box-shadow);
 }

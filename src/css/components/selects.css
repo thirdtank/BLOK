@@ -76,14 +76,13 @@
  */
 @scope ([data-blok]) to ([data-blok-off]) {
   select {
-    --select-border-radius: var(--br-2);
-    box-shadow: var(--button-box-shadow);
-    border-radius: var(--br-2);
-    background-color: var(--button-bg-color);
+    box-shadow: var(--shadow-box-shadow);
+    border-radius: var(--select-br);
+    background-color: var(--select-bg-color);
     border-width: 1px;
     border-style: solid;
-    color: var(--button-color);
-    border-color: var(--button-bc);
+    color: var(--select-color);
+    border-color: var(--select-bc);
     padding-left: var(--input-padding-h);
     padding-right: var(--input-padding-h);
     padding-top: var(--input-padding-v);
@@ -104,26 +103,17 @@
     }
 
     &:disabled {
-      --input-bg-color: light-dark(
-        rgb(0 0 0 / 13%),
-        rgb(255 255 255 / 10%)
-      );
-      --button-bc: var(--button-bc-disabled);
+      --select-bc: var(--button-bc-disabled);
       box-shadow: none;
       cursor: not-allowed;
       color: oklch(from currentcolor l c h / 30%);
     }
     &:active {
-      --input-bg-color: light-dark(
-        rgb(0 0 0 / 13%),
-        rgb(255 255 255 / 10%)
-      );
-      --button-bc: var(--button-bc-disabled);
-      --button-cursor: grab;
+      --select-bc: var(--button-bc-disabled);
       box-shadow: none;
     }
     &[aria-invalid] {
-      --select-border-radius: var(--br-1);
+      --select-br: var(--br-1);
       background-color: var(--input-invalid-bg-color);
       color: var(--input-invalid-color);
     }
@@ -135,7 +125,7 @@
   blok-form[submitted-invalid] {
     select {
       &:user-invalid {
-        --select-border-radius: var(--br-1);
+        --select-br: var(--br-1);
         background-color: var(--input-invalid-bg-color);
         color: var(--input-invalid-color);
       }

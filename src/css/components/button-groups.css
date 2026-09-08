@@ -271,7 +271,7 @@
     &[open] {
       summary {
         --button-bc: var(--button-bc-active);
-        --button-box-shadow: none;
+        box-shadow: none;
         --button-transform: var(--button-transform-pressed);
         border-bottom-left-radius: 0 !important;
         border-bottom-right-radius: 0 !important;
@@ -361,11 +361,11 @@
         --button-ls: var(--ls-1);
         --button-padding-h: var(--sp-2);
         --button-padding-v: var(--sp-1);
-        --button-shadow-dir-depth: 1px;
-        --button-shadow-dir-blur: 3px;
-        --button-shadow-amb-depth: 0;
-        --button-shadow-amb-blur: 0;
-        --button-shadow-amb-spread: 0;
+        --shadow-dir-depth: 1px;
+        --shadow-dir-blur: 3px;
+        --shadow-amb-depth: 0;
+        --shadow-amb-blur: 0;
+        --shadow-amb-spread: 0;
       }
     }
     &[size="large"] {
@@ -377,9 +377,9 @@
         --button-ls: var(--ls-3);
         --button-padding-h: var(--sp-4);
         --button-padding-v: var(--sp-3);
-        --button-shadow-dir-depth: 4px;
-        --button-shadow-dir-blur: 5px;
-        --button-shadow-amb-spread: 5px;
+        --shadow-dir-depth: 4px;
+        --shadow-dir-blur: 5px;
+        --shadow-amb-spread: 5px;
       }
     }
   }
