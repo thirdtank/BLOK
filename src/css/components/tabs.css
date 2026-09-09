@@ -56,6 +56,30 @@
  *      aria-controls="other-panel"
  *      id="other-tab"
  *      href="?tab=other">Other</a>
+ *   <a role="tab"
+ *      aria-selected="false"
+ *      tabindex="-1"
+ *      aria-controls="unstyled-other-other-panel"
+ *      id="other-other-tab"
+ *      href="?tab=other">Other</a>
+ *   <a role="tab"
+ *      aria-selected="false"
+ *      tabindex="-1"
+ *      aria-controls="unstyled-other-other-panel"
+ *      id="other-other-tab"
+ *      href="?tab=other">Other</a>
+ *   <a role="tab"
+ *      aria-selected="false"
+ *      tabindex="-1"
+ *      aria-controls="unstyled-other-other-panel"
+ *      id="other-other-tab"
+ *      href="?tab=other">Other</a>
+ *   <a role="tab"
+ *      aria-selected="false"
+ *      tabindex="-1"
+ *      aria-controls="unstyled-other-other-panel"
+ *      id="other-other-tab"
+ *      href="?tab=other">Other</a>
  * </blok-tabs>
  * <blok-tabpanels>
  *   <h2 class="h6 fw-normal ttu">Brutalist Buildings</h2>
@@ -212,18 +236,20 @@
     display: flex;
     align-items: start;
     gap: var(--sp-2);
+    overflow-x: scroll;
     a {
       padding-left: var(--button-padding-h);
       padding-right: var(--button-padding-h);
       padding-top: var(--button-padding-v);
       padding-bottom: var(--button-padding-v);
       display: flex;
+      white-space: nowrap;
       justify-content: center;
       border-style: solid;
       border-width: 1px;
-      margin-bottom: -1px;
       border-color: var(--tab-bc);
       border-bottom-width: 0;
+      margin-bottom: -1px;
       border-top-left-radius: var(--tab-br);
       border-top-right-radius: var(--tab-br);
       background-color: var(--tab-bg);
