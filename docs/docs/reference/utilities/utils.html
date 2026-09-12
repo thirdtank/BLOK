@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Junk Drawer &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html" aria-current="page">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html" aria-current="page">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Utilities</p>
+        
+        <h1 id="junk-drawer">Junk Drawer</h1>
+<p>Junk drawer of useful classes that don&#39;t fit anywhere else.</p>
+
+
+
+  <header class="section-head">
+    <h2 id="screen-reader">Screen Reader</h2>
+    <div class="section-desc"><p>Screen-reader help.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="sr-only">
+  <header>
+    <h3>.sr-only</h3>
+    <div><p>Indicate something is for screen-readers only. This is different from markup that is hidden or for decoration. This is
+markup that is needed for screen-reader-based visitors to understand something on the page, but that visitors
+using a more conventional browser don&#39;t need to see or can figure out from visual context.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.sr-only</span> <span class="tok-punct">{</span>
+  <span class="tok-property">position</span><span class="tok-punct">:</span> <span class="tok-value">absolute</span><span class="tok-punct">;</span>
+  <span class="tok-property">left</span><span class="tok-punct">:</span> <span class="tok-number">-10000px</span><span class="tok-punct">;</span>
+  <span class="tok-property">top</span><span class="tok-punct">:</span> <span class="tok-value">auto</span><span class="tok-punct">;</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">1px</span><span class="tok-punct">;</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">1px</span><span class="tok-punct">;</span>
+  <span class="tok-property">overflow</span><span class="tok-punct">:</span> <span class="tok-value">hidden</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"ba br-3 bg-blue-200 pa-2"</span><span class="tok-punct">&gt;</span>Fancy Checkbox<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"sr-only"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div>
+  <div class="ba br-3 bg-blue-200 pa-2">Fancy Checkbox</div>
+  <input type="checkbox" class="sr-only">
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="undo-sr-only">
+  <header>
+    <h3>.undo-sr-only</h3>
+    <div><p>Undo something that may have been removed by <code>sr-only</code>.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.undo-sr-only</span> <span class="tok-punct">{</span>
+  <span class="tok-property">position</span><span class="tok-punct">:</span> <span class="tok-value">static</span><span class="tok-punct">;</span>
+  <span class="tok-property">padding</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+  <span class="tok-property">margin</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+  <span class="tok-property">white-space</span><span class="tok-punct">:</span> <span class="tok-value">normal</span><span class="tok-punct">;</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-value">auto</span><span class="tok-punct">;</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-value">auto</span><span class="tok-punct">;</span>
+  <span class="tok-property">overflow</span><span class="tok-punct">:</span> <span class="tok-value">visible</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"ba br-3 bg-blue-200 pa-2"</span><span class="tok-punct">&gt;</span>Fancy Checkbox<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"sr-only undo-sr-only"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div>
+  <div class="ba br-3 bg-blue-200 pa-2">Fancy Checkbox</div>
+  <input type="checkbox" class="sr-only undo-sr-only">
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="debug">Debug</h2>
+    <div class="section-desc"><p>Debug utilities.  These can be useful to show outlines of various elements without having to navigate the browser&#39;s
+devtools.  You can combine <code>debug-red</code>, <code>debug-green</code>, and <code>debug-blue</code> to create outlines at different levels.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="debug-1">
+  <header>
+    <h3>.debug</h3>
+    <div><p>Draw outlines around everything inside.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.debug</span> <span class="tok-selector">*</span> <span class="tok-punct">{</span>
+  <span class="tok-property">outline</span><span class="tok-punct">:</span> <span class="tok-number">1px</span> <span class="tok-value">solid</span> <span class="tok-value">gold</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"debug"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>three-A<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>three-b<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div class="debug">
+  <div>one</div>
+  <div>two</div>
+  <div>
+    <div>three-A</div>
+    <div>three-b</div>
+  </div>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="debug-red">
+  <header>
+    <h3>.debug-red</h3>
+    <div><p>Draw outlines in red around everything inside.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.debug-red</span> <span class="tok-selector">*</span> <span class="tok-punct">{</span>
+  <span class="tok-property">outline</span><span class="tok-punct">:</span> <span class="tok-number">1px</span> <span class="tok-value">solid</span> <span class="tok-value">red</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"debug-red"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>three-A<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>three-b<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div class="debug-red">
+  <div>one</div>
+  <div>two</div>
+  <div>
+    <div>three-A</div>
+    <div>three-b</div>
+  </div>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="debug-green">
+  <header>
+    <h3>.debug-green</h3>
+    <div><p>Draw outlines in green around everything inside.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.debug-green</span> <span class="tok-selector">*</span> <span class="tok-punct">{</span>
+  <span class="tok-property">outline</span><span class="tok-punct">:</span> <span class="tok-number">1px</span> <span class="tok-value">solid</span> <span class="tok-value">green</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"debug-green"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>three-A<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>three-b<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div class="debug-green">
+  <div>one</div>
+  <div>two</div>
+  <div>
+    <div>three-A</div>
+    <div>three-b</div>
+  </div>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="debug-blue">
+  <header>
+    <h3>.debug-blue</h3>
+    <div><p>Draw outlines in blue around everything inside.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.debug-blue</span> <span class="tok-selector">*</span> <span class="tok-punct">{</span>
+  <span class="tok-property">outline</span><span class="tok-punct">:</span> <span class="tok-number">1px</span> <span class="tok-value">solid</span> <span class="tok-value">blue</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"debug-blue"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>three-A<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>three-b<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div class="debug-blue">
+  <div>one</div>
+  <div>two</div>
+  <div>
+    <div>three-A</div>
+    <div>three-b</div>
+  </div>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#screen-reader">Screen Reader</a></li>
+          
+          <li><a href="#debug">Debug</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

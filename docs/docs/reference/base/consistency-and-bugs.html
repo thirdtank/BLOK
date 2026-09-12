@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Consistency And Bugs &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html" aria-current="page">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html" aria-current="page">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Base</p>
+        
+        <h1 id="consistency-and-bugs">Consistency And Bugs</h1>
+<p>This attempts to make all browsers consistent where there are known differences that matter
+or to address bugs in certain browsers.</p>
+
+
+  <blok-docs-rule id="before-after-backdrop">
+  <header>
+    <h3>*, ::before, ::after, ::backdrop</h3>
+    <div><p>Sets <code>box-sizing</code> to a more  reasonable and default with more predictable and desirable behavior</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">*</span><span class="tok-punct">,</span>
+<span class="tok-punct">:</span><span class="tok-punct">:</span><span class="tok-selector">before</span><span class="tok-punct">,</span>
+<span class="tok-punct">:</span><span class="tok-punct">:</span><span class="tok-selector">after</span><span class="tok-punct">,</span>
+<span class="tok-punct">:</span><span class="tok-punct">:</span><span class="tok-selector">backdrop</span> <span class="tok-punct">{</span>
+  <span class="tok-property">box-sizing</span><span class="tok-punct">:</span> <span class="tok-value">border-box</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+  <blok-docs-rule id="html">
+  <header>
+    <h3>html</h3>
+    <div><p>When orientation changes on iOS, font sizing can get messed up. Allegedly.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">html</span> <span class="tok-punct">{</span>
+  <span class="tok-property">-webkit-text-size-adjust</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+  <blok-docs-rule id="b-strong">
+  <header>
+    <h3>b, strong</h3>
+    <div><p>Safari and Chrome do not use the ideal font weight for <code>b</code> or <code>strong</code> elements.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">b</span><span class="tok-punct">,</span> <span class="tok-selector">strong</span> <span class="tok-punct">{</span>
+  <span class="tok-property">font-weight</span><span class="tok-punct">:</span> <span class="tok-value">bolder</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+  <blok-docs-rule id="table">
+  <header>
+    <h3>table</h3>
+    <div><p>Chrome and Safari don&#39;t inherit border-color on tables; this makes them.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">table</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-color</span><span class="tok-punct">:</span> <span class="tok-value">currentcolor</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+  <blok-docs-rule id="summary">
+  <header>
+    <h3>summary</h3>
+    <div><p>Chrome and Safari render summary as inline by default; should be list-item.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">summary</span> <span class="tok-punct">{</span>
+  <span class="tok-property">display</span><span class="tok-punct">:</span> <span class="tok-value">list-item</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+  <blok-docs-rule id="type-search">
+  <header>
+    <h3>[type='search']</h3>
+    <div><p>Safari gives search inputs rounded, non-standard chrome and a wrong outline offset.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">[type=</span><span class="tok-string">'search'</span><span class="tok-selector">]</span> <span class="tok-punct">{</span>
+  <span class="tok-property">-webkit-appearance</span><span class="tok-punct">:</span> <span class="tok-value">textfield</span><span class="tok-punct">;</span>
+  <span class="tok-property">appearance</span><span class="tok-punct">:</span> <span class="tok-value">textfield</span><span class="tok-punct">;</span>
+  <span class="tok-property">outline-offset</span><span class="tok-punct">:</span> <span class="tok-number">-2px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+  <blok-docs-rule id="webkit-search-decoration">
+  <header>
+    <h3>::-webkit-search-decoration</h3>
+    <div><p>Remove the search input decoration for Safari</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-punct">:</span><span class="tok-punct">:</span><span class="tok-selector">-webkit-search-decoration</span> <span class="tok-punct">{</span>
+  <span class="tok-property">-webkit-appearance</span><span class="tok-punct">:</span> <span class="tok-value">none</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+  <blok-docs-rule id="webkit-file-upload-button">
+  <header>
+    <h3>::-webkit-file-upload-button</h3>
+    <div><p>Safari/iOS won&#39;t let you style the file input button without this.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-punct">:</span><span class="tok-punct">:</span><span class="tok-selector">-webkit-file-upload-button</span> <span class="tok-punct">{</span>
+  <span class="tok-property">-webkit-appearance</span><span class="tok-punct">:</span> <span class="tok-value">button</span><span class="tok-punct">;</span>
+  <span class="tok-property">font</span><span class="tok-punct">:</span> <span class="tok-value">inherit</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+  <blok-docs-rule id="button-input-type-button-input-type-reset-input-type-submit">
+  <header>
+    <h3>button, input[type='button'], input[type='reset'], input[type='submit']</h3>
+    <div><p>Attempt to get Mobile Safari to render unstyled buttons in a way that looks
+like a button, despite all efforts by Alan Dye to the contrary.</p>
+<p>Note that this uses &quot;input&quot; explicitly, because this is targeting inputs,
+not just any element using the type attribute.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">button</span><span class="tok-punct">,</span>
+<span class="tok-selector">input[type=</span><span class="tok-string">'button'</span><span class="tok-selector">]</span><span class="tok-punct">,</span>
+<span class="tok-selector">input[type=</span><span class="tok-string">'reset'</span><span class="tok-selector">]</span><span class="tok-punct">,</span>
+<span class="tok-selector">input[type=</span><span class="tok-string">'submit'</span><span class="tok-selector">]</span> <span class="tok-punct">{</span>
+  <span class="tok-property">appearance</span><span class="tok-punct">:</span> <span class="tok-value">auto</span><span class="tok-punct">;</span>
+  <span class="tok-property">-webkit-appearance</span><span class="tok-punct">:</span> <span class="tok-value">button</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+  <blok-docs-rule id="progress">
+  <header>
+    <h3>progress</h3>
+    <div><p>Chrome and Firefox can use the wrong alignment at times. This attempts to fix that.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">progress</span> <span class="tok-punct">{</span>
+  <span class="tok-property">vertical-align</span><span class="tok-punct">:</span> <span class="tok-value">baseline</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+  <blok-docs-rule id="webkit-inner-spin-button-webkit-outer-spin-button">
+  <header>
+    <h3>::-webkit-inner-spin-button, ::-webkit-outer-spin-button</h3>
+    <div><p>Correct the cursor style of increment and decrement buttons in Safari.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-punct">:</span><span class="tok-punct">:</span><span class="tok-selector">-webkit-inner-spin-button</span><span class="tok-punct">,</span>
+<span class="tok-punct">:</span><span class="tok-punct">:</span><span class="tok-selector">-webkit-outer-spin-button</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-value">auto</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+
+
+
+      </article>
+
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

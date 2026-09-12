@@ -1,0 +1,1603 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form Fields &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html" aria-current="page">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html" aria-current="page">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="form-fields">Form Fields</h1>
+<p>A <em>form field</em> or <em>field</em> in BLOK is a higher-level component that contains an input, but als
+includes a label, and other optional components.  In almost every case, a field is
+comprised of up to four elements:</p>
+<ul>
+<li>A label (required)</li>
+<li>Supplemental/helper text (optional)</li>
+<li>The input/field itself (required)</li>
+<li>An error message (optional, but recommended)</li>
+</ul>
+<p>All fields have markup like so:</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>                    <span class="tok-comment">&lt;!-- declares the field --&gt;</span>
+  Label Text               <span class="tok-comment">&lt;!-- can be text content in most cases --&gt;</span>
+  <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>...<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>       <span class="tok-comment">&lt;!-- helper text --&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-punct">...&gt;</span>              <span class="tok-comment">&lt;!-- the actual input --&gt;</span>
+  <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>       <span class="tok-comment">&lt;!-- holds error messages, recommended
+                                even if there are none --&gt;</span>
+    <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>...<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span> <span class="tok-comment">&lt;!-- zero or more error messages --&gt;</span>
+  <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span></code></pre>
+<p>In certain cases, the label&#39;s main text needs to be in a <code>&lt;span&gt;</code>.  The documentation calls this out,
+but it&#39;s always fine to wrap that text in a <code>&lt;span&gt;</code>.</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Label Text<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span> <span class="tok-comment">&lt;!-- sometimes required for layout --&gt;</span>
+  <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>...<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-punct">...&gt;</span>
+  <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>...<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span></code></pre>
+<p>BLOK provides formatting for all of this via the use of standard HTML elements and autonomous custom
+elements.</p>
+<p>Do note the overall lack of flexibilty. BLOK attempts to take plain HTML and format it reasonably
+without the need for classes or <code>data-</code> attributes.  Also note that BLOK assumes the combination of
+the label and the helper text is acceptable for screen readers as the input&#39;s label.  ARIA has no
+notion of supplemental helper text for an input.  If your field&#39;s label + helper text doesn&#39;t work for
+this, you can always use <code>aria-label</code> to override the default behavior.</p>
+<h2 id="text-fields">Text Fields</h2>
+<p>A basic text field as an input and a label.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <label>
+    Name
+    <input type="text" name="name" placeholder="e.g. Pat Smith">
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Name
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">placeholder</span><span class="tok-punct">=</span><span class="tok-string">"e.g. Pat Smith"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Helper text can be provided using <code>&lt;small&gt;</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <label>
+    Name
+    <small>Your full, legal name</small>
+    <input type="text" name="name" placeholder="e.g. Pat Smith">
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Name
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Your full, legal name<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">placeholder</span><span class="tok-punct">=</span><span class="tok-string">"e.g. Pat Smith"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>It&#39;s recommended to include <code>&lt;blok-cv-messages&gt;</code> to hold error messages.
+See <a href="/docs/reference/components/form-validations.html">Form Validations</a> for how this works with client-side validations.</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Your Name
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Your full, legal name<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-punct">required</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">placeholder</span><span class="tok-punct">=</span><span class="tok-string">"e.g. Pat Smith"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+<p>For errors generated from the server, set <code>aria-invalid</code> on the <code>&lt;input&gt;</code>
+and include a <code>&lt;blok-cv-messages&gt;</code> tag that contains one or more <code>&lt;blok-cv&gt;</code> tags, one for each
+message. If you can, set an <code>id</code> on <code>&lt;blok-cv-messages&gt;</code> and use that id for the <code>aria-errormessage</code>
+on the <code>&lt;input&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <label>
+    Your Name
+    <small>Your full, legal name</small>
+    <input aria-invalid aria-errormessage='name-errors' 
+           type="text" name="name" value="Chris">
+    <blok-cv-messages id="name-errors">
+      <blok-cv>This field is required</blok-cv>
+      <blok-cv>This must be 2 or more words</blok-cv>
+    </blok-cv-messages>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Your Name
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Your full, legal name<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-punct">aria-invalid</span> <span class="tok-attr">aria-errormessage</span><span class="tok-punct">=</span><span class="tok-string">'name-errors'</span> 
+           <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Chris"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-cv-messages</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"name-errors"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This field is required<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This must be 2 or more words<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>A smaller version of everything can be accessed via <code>small</code> on the <code>&lt;label&gt;</code> and a larger
+version with <code>large</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <label class="small">
+    Your Name
+    <small>Your full, legal name</small>
+    <input type="text" name="name" required placeholder="e.g. Pat Smith">
+    <blok-cv-messages>
+      <blok-cv>This field is required</blok-cv>
+      <blok-cv>This must be 2 or more words</blok-cv>
+    </blok-cv-messages>
+  </label>
+  <label class="large mt-3">
+    Your Name
+    <small>Your full, legal name</small>
+    <input type="text" name="name" required placeholder="e.g. Pat Smith">
+    <blok-cv-messages>
+      <blok-cv>This field is required</blok-cv>
+      <blok-cv>This must be 2 or more words</blok-cv>
+    </blok-cv-messages>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span><span class="tok-punct">&gt;</span>
+    Your Name
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Your full, legal name<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-punct">required</span> <span class="tok-attr">placeholder</span><span class="tok-punct">=</span><span class="tok-string">"e.g. Pat Smith"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This field is required<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This must be 2 or more words<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large mt-3"</span><span class="tok-punct">&gt;</span>
+    Your Name
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Your full, legal name<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-punct">required</span> <span class="tok-attr">placeholder</span><span class="tok-punct">=</span><span class="tok-string">"e.g. Pat Smith"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This field is required<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This must be 2 or more words<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>This works with <code>&lt;textarea&gt;</code> as well:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <label class="small">
+    Your Name
+    <small>Your full, legal name</small>
+    <textarea name="name" rows="5"></textarea>
+    <blok-cv-messages>
+      <blok-cv>This field is required</blok-cv>
+      <blok-cv>This must be 2 or more words</blok-cv>
+    </blok-cv-messages>
+  </label>
+  <label class="large mt-3">
+    Your Name
+    <small>Your full, legal name</small>
+    <textarea name="name" rows="5"></textarea>
+    <blok-cv-messages>
+      <blok-cv>This field is required</blok-cv>
+      <blok-cv>This must be 2 or more words</blok-cv>
+    </blok-cv-messages>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span><span class="tok-punct">&gt;</span>
+    Your Name
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Your full, legal name<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;textarea</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">rows</span><span class="tok-punct">=</span><span class="tok-string">"5"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/textarea</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This field is required<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This must be 2 or more words<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large mt-3"</span><span class="tok-punct">&gt;</span>
+    Your Name
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Your full, legal name<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;textarea</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">rows</span><span class="tok-punct">=</span><span class="tok-string">"5"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/textarea</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This field is required<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This must be 2 or more words<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="checkboxes">Checkboxes</h2>
+<p>Checkboxes work slightly differently.  With a single label, it&#39;s rendered on one line:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <label>
+    <input type="checkbox">
+    Are you experienced?
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span><span class="tok-punct">&gt;</span>
+    Are you experienced?
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>With helper text, use <code>&lt;small&gt;</code>, but the non-helper text must be wrapped in a <code>&lt;span&gt;</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <label>
+    <input type="checkbox">
+    <span>Are you experienced?</span>
+    <small>Check here if you have the minimum experience level</small>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Are you experienced?<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Check here if you have the minimum experience level<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>With errors, use <code>&lt;blok-cv-messages&gt;</code> with one or more <code>&lt;blok-cv&gt;</code> elements inside:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <label>
+    <input type="checkbox" aria-invalid="true" aria-errormessage="checkbox-error">
+    <span>Are you experienced?</span>
+    <small>Check here if you have the minimum experience level</small>
+    <blok-cv-messages id="checkbox-error">
+      <blok-cv>You must check this</blok-cv>
+    </blok-cv-messages>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">aria-invalid</span><span class="tok-punct">=</span><span class="tok-string">"true"</span> <span class="tok-attr">aria-errormessage</span><span class="tok-punct">=</span><span class="tok-string">"checkbox-error"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Are you experienced?<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Check here if you have the minimum experience level<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-cv-messages</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"checkbox-error"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>You must check this<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p><code>&lt;blok-cv-messages&gt;</code> can be empty, and <code>&lt;small&gt;</code> can be omitted.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <label>
+    <input type="checkbox">
+    <span>Are you experienced?</span>
+    <blok-cv-messages>
+    </blok-cv-messages>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Are you experienced?<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="checkbox-groups">Checkbox Groups</h2>
+<p>Instead of multi-selects, grouped checkboxes can be more useful.  You can create this using a
+<code>&lt;fieldset&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <fieldset>
+    <legend>Which have you visited?
+      <small>Check all that apply</small>
+    </legend>
+    <label>
+      <input type="checkbox" value="1">Boston City Hall
+    </label>
+    <label>
+      <input type="checkbox" value="2">Habitat 67
+    </label>
+    <label>
+      <input type="checkbox" value="3">Metro Center
+      <small>The metro station in Washington, DC</small>
+    </label>
+    <label>
+      <input type="checkbox" value="4">Trellick Tower
+    </label>
+  </fieldset>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;fieldset</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;legend</span><span class="tok-punct">&gt;</span>Which have you visited?
+      <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Check all that apply<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/legend</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"1"</span><span class="tok-punct">&gt;</span>Boston City Hall
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"2"</span><span class="tok-punct">&gt;</span>Habitat 67
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"3"</span><span class="tok-punct">&gt;</span>Metro Center
+      <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>The metro station in Washington, DC<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"4"</span><span class="tok-punct">&gt;</span>Trellick Tower
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/fieldset</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Note that if you need more control over the legend, you can omit <code>&lt;legend&gt;</code> and use anything else you
+like.  Just be sure to use <code>aria-</code> attributes properly. The <code>legend</code> CSS class will apply the same
+typography styles as <code>&lt;legend&gt;</code>, but <strong>only</strong> if you set <code>aria-labeled-by</code> on the <code>&lt;fieldset&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <fieldset aria-labeled-by="building-checkbox-group-legend">
+    <label>
+      <input type="checkbox" value="1">Boston City Hall
+    </label>
+    <label>
+      <input type="checkbox" value="2">Habitat 67
+    </label>
+    <label>
+      <input type="checkbox" value="3">Metro Center
+      <small>The metro station in Washington, DC</small>
+    </label>
+    <label>
+      <input type="checkbox" value="4">Trellick Tower
+    </label>
+    <div class="legend" id="building-checkbox-group-legend">
+      Which have you visited?
+      <small>Check all that apply</small>
+    </div>
+  </fieldset>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;fieldset</span> <span class="tok-attr">aria-labeled-by</span><span class="tok-punct">=</span><span class="tok-string">"building-checkbox-group-legend"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"1"</span><span class="tok-punct">&gt;</span>Boston City Hall
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"2"</span><span class="tok-punct">&gt;</span>Habitat 67
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"3"</span><span class="tok-punct">&gt;</span>Metro Center
+      <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>The metro station in Washington, DC<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"4"</span><span class="tok-punct">&gt;</span>Trellick Tower
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"legend"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"building-checkbox-group-legend"</span><span class="tok-punct">&gt;</span>
+      Which have you visited?
+      <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Check all that apply<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/fieldset</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Finally, note that if you have many checkboxes and want to allow them to scroll in their own
+pane, that works by wrapping the fields in a <code>&lt;div class=&quot;scrollable&quot;&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <fieldset>
+    <legend>
+      Which have you visited?
+      <small>Check all that apply</small>
+    </legend>
+    <div class="scrollable">
+      <label>
+        <input type="checkbox" value="1">Boston City Hall
+      </label>
+      <label>
+        <input type="checkbox" value="5">Gelman Library
+      </label>
+      <label>
+        <input type="checkbox" value="2" >Habitat 67
+      </label>
+      <label>
+        <input type="checkbox" value="6">Hirshhorn Museum
+      </label>
+      <label>
+        <input type="checkbox" value="7">HHS
+      </label>
+      <label>
+        <input type="checkbox" value="8">J. Edgar Hoover Building
+      </label>
+      <label>
+        <input type="checkbox" value="9">James V. Forrestal Building
+      </label>
+      <label>
+        <input type="checkbox" value="10">L'Enfant Plaza
+      </label>
+      <label>
+        <input type="checkbox" value="11">Lauinger Library
+      </label>
+      <label>
+        <input type="checkbox" value="3">Metro Center
+        <small>The metro station in Washington, DC</small>
+      </label>
+      <label>
+        <input type="checkbox" value="12">
+        Robert C. Weaver Federal Building
+      </label>
+      <label>
+        <input type="checkbox" value="13">
+        Third Church of Christ, Scientist (RIP)
+      </label>
+      <label>
+        <input type="checkbox" value="4">Trellick Tower
+      </label>
+      <label>
+        <input type="checkbox" value="14">Washington Hilton
+      </label>
+    </div>
+  </fieldset>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;fieldset</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;legend</span><span class="tok-punct">&gt;</span>
+      Which have you visited?
+      <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Check all that apply<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/legend</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"scrollable"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"1"</span><span class="tok-punct">&gt;</span>Boston City Hall
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"5"</span><span class="tok-punct">&gt;</span>Gelman Library
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"2"</span> <span class="tok-punct">&gt;</span>Habitat 67
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"6"</span><span class="tok-punct">&gt;</span>Hirshhorn Museum
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"7"</span><span class="tok-punct">&gt;</span>HHS
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"8"</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"9"</span><span class="tok-punct">&gt;</span>James V. Forrestal Building
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"10"</span><span class="tok-punct">&gt;</span>L'Enfant Plaza
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"11"</span><span class="tok-punct">&gt;</span>Lauinger Library
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"3"</span><span class="tok-punct">&gt;</span>Metro Center
+        <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>The metro station in Washington, DC<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"12"</span><span class="tok-punct">&gt;</span>
+        Robert C. Weaver Federal Building
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"13"</span><span class="tok-punct">&gt;</span>
+        Third Church of Christ, Scientist (RIP)
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"4"</span><span class="tok-punct">&gt;</span>Trellick Tower
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"14"</span><span class="tok-punct">&gt;</span>Washington Hilton
+      <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/fieldset</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="radio-button-groups">Radio Button Groups</h2>
+<p>While <code>name</code> logically groups radio buttons, you will want to style them together.  To do this
+Use <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <fieldset>
+    <legend>Choose Your Favorite
+    <small>There can be only one</small>
+    </legend>
+    <label>
+      <input name="building" value="metro" type="radio">
+      <span>Metro Center</span>
+    </label>
+    <label>
+      <input name="building" value="hud" type="radio">
+      <span>HUD</span>
+      <small>Robert C. Weaver Federal Building, home of US Department of Housing and Urban Development</small>
+    </label>
+    <label>
+      <input name="building" value="fbi" type="radio">
+      <span>J. Edgar Hoover Building</span>
+    </label>
+  </fieldset>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;fieldset</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;legend</span><span class="tok-punct">&gt;</span>Choose Your Favorite
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>There can be only one<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/legend</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"metro"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"hud"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>HUD<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Robert C. Weaver Federal Building, home of US Department of Housing and Urban Development<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"fbi"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/fieldset</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Note that if you need more control over the legend, you can omit <code>&lt;legend&gt;</code> and use anything else you
+like.  Just be sure to use <code>aria-</code> attributes properly. The <code>legend</code> CSS class will apply the same
+typography styles as <code>&lt;legend&gt;</code>, but <strong>only</strong> if you set <code>aria-labeled-by</code> on the <code>&lt;fieldset&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <fieldset aria-labeled-by="building-radio-group-legend">
+    <label>
+      <input name="building" value="metro" type="radio">
+      <span>Metro Center</span>
+    </label>
+    <label>
+      <input name="building" value="hud" type="radio">
+      <span>HUD</span>
+      <small>Robert C. Weaver Federal Building, home of US Department of Housing and Urban Development</small>
+    </label>
+    <label>
+      <input name="building" value="fbi" type="radio">
+      <span>J. Edgar Hoover Building</span>
+    </label>
+    <div class="legend" id="building-radio-group-legend">Choose Your Favorite</div>
+  </fieldset>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;fieldset</span> <span class="tok-attr">aria-labeled-by</span><span class="tok-punct">=</span><span class="tok-string">"building-radio-group-legend"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"metro"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"hud"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>HUD<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Robert C. Weaver Federal Building, home of US Department of Housing and Urban Development<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"fbi"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"legend"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"building-radio-group-legend"</span><span class="tok-punct">&gt;</span>Choose Your Favorite<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/fieldset</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can also create a more compact inline radio group via the class <code>inline</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <fieldset class="inline">
+    <legend>Choose Your Favorite</legend>
+    <label>
+      <input name="building" value="metro" type="radio">
+      <span>Metro Center</span>
+    </label>
+    <label>
+      <input name="building" value="hud" type="radio">
+      <span>HUD</span>
+    </label>
+    <label>
+      <input name="building" value="fbi" type="radio">
+      <span>J. Edgar Hoover Building</span>
+    </label>
+  </fieldset>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;fieldset</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"inline"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;legend</span><span class="tok-punct">&gt;</span>Choose Your Favorite<span class="tok-tag">&lt;/legend</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"metro"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"hud"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>HUD<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"fbi"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/fieldset</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>And, because the <code>&lt;legend&gt;</code> has limits on layout, use <code>.legend</code> to be even more compact:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <fieldset class="inline" aria-labeled-by="building-radio-group-legend">
+    <div class="legend" id="building-radio-group-legend">
+      Choose Your Favorite
+    </div>
+    <label>
+      <input name="building" value="metro" type="radio">
+      <span>Metro Center</span>
+    </label>
+    <label>
+      <input name="building" value="hud" type="radio">
+      <span>HUD</span>
+    </label>
+    <label>
+      <input name="building" value="fbi" type="radio">
+      <span>J. Edgar Hoover Building</span>
+    </label>
+  </fieldset>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;fieldset</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"inline"</span> <span class="tok-attr">aria-labeled-by</span><span class="tok-punct">=</span><span class="tok-string">"building-radio-group-legend"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"legend"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"building-radio-group-legend"</span><span class="tok-punct">&gt;</span>
+      Choose Your Favorite
+    <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"metro"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"hud"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>HUD<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"building"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"fbi"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/fieldset</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="selects">Selects</h2>
+<p>Select markup works like input fields.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-2">
+  <label>
+   Favorite Brutalism
+    <select>
+      <option>Boston City Hall</option>
+      <option>Habitat 67</option>
+      <option>Metro Center</option>
+      <option>Trellick Tower</option>
+   </select>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+   Favorite Brutalism
+    <span class="tok-tag">&lt;select</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Boston City Hall<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Habitat 67<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Helper text uses <code>&lt;small&gt;</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-2">
+  <label>
+   Favorite Brutalism
+   <small>Of these four, which is the best one?</small>
+    <select>
+      <option>Boston City Hall</option>
+      <option>Habitat 67</option>
+      <option>Metro Center</option>
+      <option>Trellick Tower</option>
+   </select>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+   Favorite Brutalism
+   <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Of these four, which is the best one?<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;select</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Boston City Hall<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Habitat 67<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Errors should be in <code>&lt;blok-cv-messages&gt;</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-2">
+  <label>
+   Favorite Brutalism
+   <small>Of these four, which is the best one?</small>
+    <select aria-invalid>
+      <option>Boston City Hall</option>
+      <option>Habitat 67</option>
+      <option selected>Metro Center</option>
+      <option>Trellick Tower</option>
+   </select>
+   <blok-cv-messages>
+     <blok-cv>You should choose a building actually</blok-cv>
+     <blok-cv>Metro Center is closed for repairs</blok-cv>
+   </blok-cv-messages>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+   Favorite Brutalism
+   <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Of these four, which is the best one?<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;select</span> <span class="tok-punct">aria-invalid&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Boston City Hall<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Habitat 67<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span> <span class="tok-punct">selected&gt;</span>Metro Center<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+     <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>You should choose a building actually<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+     <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>Metro Center is closed for repairs<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Small and large versions are available with the CSS classes <code>small</code> and <code>large</code> on the <code>&lt;label&gt;</code>,
+respectively.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-2">
+  <label class="small">
+   Favorite Brutalism
+   <small>Of these four, which is the best one?</small>
+    <select>
+      <option>Boston City Hall</option>
+      <option>Habitat 67</option>
+      <option selected>Metro Center</option>
+      <option>Trellick Tower</option>
+   </select>
+   <blok-cv-messages>
+   </blok-cv-messages>
+  </label>
+  <label class="large mt-3">
+   Favorite Brutalism
+   <small>Of these four, which is the best one?</small>
+    <select>
+      <option>Boston City Hall</option>
+      <option>Habitat 67</option>
+      <option selected>Metro Center</option>
+      <option>Trellick Tower</option>
+   </select>
+   <blok-cv-messages>
+   </blok-cv-messages>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span><span class="tok-punct">&gt;</span>
+   Favorite Brutalism
+   <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Of these four, which is the best one?<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;select</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Boston City Hall<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Habitat 67<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span> <span class="tok-punct">selected&gt;</span>Metro Center<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large mt-3"</span><span class="tok-punct">&gt;</span>
+   Favorite Brutalism
+   <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Of these four, which is the best one?<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;select</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Boston City Hall<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Habitat 67<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span> <span class="tok-punct">selected&gt;</span>Metro Center<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+   <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="range">Range</h2>
+<p>By default, a range will format like text fields.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <label>
+  Experience
+  <small>An estimate of your experience level</small>
+  <input min="0" max="50" value="10" type="range" name="experience">
+</label>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+  Experience
+  <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>An estimate of your experience level<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">min</span><span class="tok-punct">=</span><span class="tok-string">"0"</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"10"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"range"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"experience"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>If you want min/max labels, use <code>&lt;blok-range-min&gt;</code> and <code>&lt;blok-range-max&gt;</code> elements.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <label>
+  <span>Experience</span>
+  <small>
+    An estimate of your experience level
+  </small>
+  <blok-range-min>0</blok-range-min>
+  <input min="0"
+         max="50"
+         value="10"
+         type="range"
+         name="experience">
+  <blok-range-max>50</blok-range-max>
+  <blok-cv-messages>
+    <blok-cv>Must be at least 30</blok-cv>
+  </blok-cv-messages>
+</label>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Experience<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>
+    An estimate of your experience level
+  <span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-range-min</span><span class="tok-punct">&gt;</span>0<span class="tok-tag">&lt;/blok-range-min</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">min</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+         <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"50"</span>
+         <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"10"</span>
+         <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"range"</span>
+         <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"experience"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-range-max</span><span class="tok-punct">&gt;</span>50<span class="tok-tag">&lt;/blok-range-max</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>Must be at least 30<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>If your browser has JS enabled, you can use the custom element <code>&lt;blok-range-value&gt;</code> which will show
+the current value of the range, dynamically updated.  It will locate the range input by finding its
+parent <code>&lt;label&gt;</code>, then finding the range from there. If you surround <code>&lt;blok-range-value&gt;</code> with a
+<code>&lt;span&gt;</code>, then it will be hidden until JS is availble and the custom element is defined.  This will
+allow you to add static content around the value if the value is being displayed.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <label>
+  <span>
+    Experience
+    <span>(<blok-range-value>24</blok-range-value>)</span>
+  </span>
+  <small>
+    An estimate of your experience level
+  </small>
+  <blok-range-min>0</blok-range-min>
+  <input min="0"
+         max="50"
+         value="10"
+         type="range"
+         name="experience">
+  <blok-range-max>50</blok-range-max>
+  <blok-cv-messages>
+  </blok-cv-messages>
+</label>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>
+    Experience
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>(<span class="tok-tag">&lt;blok-range-value</span><span class="tok-punct">&gt;</span>24<span class="tok-tag">&lt;/blok-range-value</span><span class="tok-punct">&gt;</span>)<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>
+    An estimate of your experience level
+  <span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-range-min</span><span class="tok-punct">&gt;</span>0<span class="tok-tag">&lt;/blok-range-min</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">min</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+         <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"50"</span>
+         <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"10"</span>
+         <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"range"</span>
+         <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"experience"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-range-max</span><span class="tok-punct">&gt;</span>50<span class="tok-tag">&lt;/blok-range-max</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="putting-it-all-together">Putting it All Together</h2>
+<p>With just BLOK&#39;s styles, you can make a form that works well without any customization.  It&#39;s
+recommended to wrap it in <code>&lt;blok-form&gt;</code> as this enables <a href="/docs/reference/components/form-validations.html">Form Validations</a>, plus it will
+apply a basic layout to the contents. The very last <code>&lt;div&gt;</code> of the <code>&lt;form&gt;</code> inside <code>&lt;blok-form&gt;</code> that
+contains a button will be assumed to be the form buttons and right-aligned, plus spaced out.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-form><form>
+  <label>
+    Email
+    <small>This email address will be your username, and it can't be changed later</small>
+    <input type="email" name="email">
+  </label>
+  <label>
+    Password
+    <small>Must be at least 8 characters.</small>
+    <input type="password" name="password" minlength=8>
+  </label>
+  <label>
+    Repeat Password
+    <input type="password" name="password-repeat" minlength=8>
+  </label>
+  <label>
+    <input type="checkbox" name="admin">
+    Request Admin?
+    <small>Admin privileges are not guaranteed</small>
+  </label>
+  <label>
+    <span>
+      Experience
+      <span>(<blok-range-value></blok-range-value>)</span>
+    </span>
+    <blok-range-min>0</blok-range-min>
+    <input min="0" max="50" value="10" type="range" name="experience">
+    <blok-range-max>50</blok-range-max>
+  </label>
+
+  <fieldset class="inline">
+    <legend>Department</legend>
+    <label>
+      <input type="radio" name="department" value="cx">Customer Service
+    </label>
+    <label>
+      <input type="radio" name="department" value="hr">HR
+    </label>
+    <label>
+      <input type="radio" name="department" value="it">IT
+    </label>
+    <label>
+      <input type="radio" name="department" value="ops">Ops
+    </label>
+  </fieldset>
+
+  <label>
+    Start Day?
+    <select required>
+      <option value="">-- Choose --</option>
+      <option value="mon">Monday</option>
+      <option value="tue">Tuesday</option>
+      <option value="wed">Wednesday</option>
+      <option value="thu">Thursday</option>
+      <option value="fri">Friday</option>
+    </select>
+  </label>
+
+  <div>
+    <input class="small" type="reset">
+    <input type="submit" value="Save">
+  </div>
+</form></blok-form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-form</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Email
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>This email address will be your username, and it can't be changed later<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"email"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"email"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Password
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Must be at least 8 characters.<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"password"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"password"</span> <span class="tok-attr">minlength</span><span class="tok-punct">=</span><span class="tok-punct">8&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Repeat Password
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"password"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"password-repeat"</span> <span class="tok-attr">minlength</span><span class="tok-punct">=</span><span class="tok-punct">8&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"admin"</span><span class="tok-punct">&gt;</span>
+    Request Admin?
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Admin privileges are not guaranteed<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>
+      Experience
+      <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>(<span class="tok-tag">&lt;blok-range-value</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/blok-range-value</span><span class="tok-punct">&gt;</span>)<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-min</span><span class="tok-punct">&gt;</span>0<span class="tok-tag">&lt;/blok-range-min</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">min</span><span class="tok-punct">=</span><span class="tok-string">"0"</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"10"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"range"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"experience"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-max</span><span class="tok-punct">&gt;</span>50<span class="tok-tag">&lt;/blok-range-max</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;fieldset</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"inline"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;legend</span><span class="tok-punct">&gt;</span>Department<span class="tok-tag">&lt;/legend</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"department"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"cx"</span><span class="tok-punct">&gt;</span>Customer Service
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"department"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"hr"</span><span class="tok-punct">&gt;</span>HR
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"department"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"it"</span><span class="tok-punct">&gt;</span>IT
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"department"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"ops"</span><span class="tok-punct">&gt;</span>Ops
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/fieldset</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Start Day?
+    <span class="tok-tag">&lt;select</span> <span class="tok-punct">required&gt;</span>
+      <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">""</span><span class="tok-punct">&gt;</span>-- Choose --<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"mon"</span><span class="tok-punct">&gt;</span>Monday<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"tue"</span><span class="tok-punct">&gt;</span>Tuesday<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"wed"</span><span class="tok-punct">&gt;</span>Wednesday<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"thu"</span><span class="tok-punct">&gt;</span>Thursday<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"fri"</span><span class="tok-punct">&gt;</span>Friday<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"reset"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"submit"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Save"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/blok-form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+<h2 id="custom-properties">Custom Properties</h2>
+<p>Custom properties for form fields: the type used by a field&#39;s label, helper
+text, and constraint-violation messages.</p>
+
+<h3 id="field-fs"><code>--field-fs</code></h3>
+<p>Font size of a field&#39;s label text.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--field-fs</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="field-fw"><code>--field-fw</code></h3>
+<p>Font weight of a field&#39;s label text.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--field-fw</span><span class="tok-punct">:</span> <span class="tok-selector">500</span><span class="tok-punct">;</span></code></pre>
+<h3 id="field-helper-fs"><code>--field-helper-fs</code></h3>
+<p>Font size of a field&#39;s helper (<code>&lt;small&gt;</code>) text.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--field-helper-fs</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="field-helper-fw"><code>--field-helper-fw</code></h3>
+<p>Font weight of a field&#39;s helper (<code>&lt;small&gt;</code>) text.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--field-helper-fw</span><span class="tok-punct">:</span> <span class="tok-selector">400</span><span class="tok-punct">;</span></code></pre>
+<h3 id="blok-cv-fs"><code>--blok-cv-fs</code></h3>
+<p>Font size of validation messages (<code>&lt;blok-cv&gt;</code>).</p>
+
+<pre><code class="language-css"><span class="tok-selector">--blok-cv-fs</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="blok-cv-fw"><code>--blok-cv-fw</code></h3>
+<p>Font weight of validation messages (<code>&lt;blok-cv&gt;</code>).</p>
+
+<pre><code class="language-css"><span class="tok-selector">--blok-cv-fw</span><span class="tok-punct">:</span> <span class="tok-selector">500</span><span class="tok-punct">;</span></code></pre>
+<h3 id="blok-cv-separator"><code>--blok-cv-separator</code></h3>
+<p>Separator inserted between validation messages (<code>&lt;blok-cv&gt;</code>).</p>
+
+<pre><code class="language-css"><span class="tok-selector">--blok-cv-separator</span><span class="tok-punct">:</span> <span class="tok-string">", "</span><span class="tok-punct">;</span></code></pre>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#text-fields">Text Fields</a></li>
+          
+          <li><a href="#checkboxes">Checkboxes</a></li>
+          
+          <li><a href="#checkbox-groups">Checkbox Groups</a></li>
+          
+          <li><a href="#radio-button-groups">Radio Button Groups</a></li>
+          
+          <li><a href="#selects">Selects</a></li>
+          
+          <li><a href="#range">Range</a></li>
+          
+          <li><a href="#putting-it-all-together">Putting it All Together</a></li>
+          
+          <li><a href="#custom-properties">Custom Properties</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

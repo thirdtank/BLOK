@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buttons &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html" aria-current="page">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html" aria-current="page">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="buttons">Buttons</h1>
+<p>Buttons. BLOK will only style <code>&lt;button&gt;</code>, <code>&lt;input type=&quot;submit&quot;&gt;</code>, <code>&lt;input type=&quot;reset&quot;&gt;</code>, and the
+button of an <code>&lt;input type=&quot;file&quot;&gt;</code>.  Styling a link as a button is not recommended and BLOK makes no
+affordance for doing that. Buttons are not for navigation, but for submitting information from the
+visitor to the website.</p>
+<h2 id="basic-buttons">Basic Buttons</h2>
+<p>Inside <code>.BLOK</code>, any <code>&lt;button&gt;</code> will be styled by BLOK.  It will be given styles for normal,
+active, and disabled states.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex gap-2">
+  <button>Click Me</button>
+  <button disabled>I'm Disabled</button>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Click Me<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-punct">disabled&gt;</span>I'm Disabled<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>If a button has an <code>aria-label</code>, it&#39;s assumed that it&#39;s text content is minimal—one character or an
+icon—and the button will be sized to appear square.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex gap-2">
+  <button aria-label="Click Me">👇</button>
+  <button aria-label="Close">&times;</button>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"Click Me"</span><span class="tok-punct">&gt;</span>👇<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"Close"</span><span class="tok-punct">&gt;</span>&amp;times;<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="buttons-with-images">Buttons with Images</h2>
+<p>Buttons use flexbox, so you can place images or emojis in them and they will render properly.  You
+don&#39;t have to put the main label in an element, but it can help with predictable layout.</p>
+<p>Note that <code>&lt;svg&gt;</code> elements will be scaled down to <code>1em</code> in height, and have their path&#39;s color set to
+<code>currentcolor</code>.  For monochrome icon-style SVGs, this will generally do the right thing. If you set
+the class <code>natural</code> on the <code>&lt;svg&gt;</code> the path color won&#39;t be touched.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex gap-2">
+  <button><span role="img" aria-label="finger pointing down">👇</span> Click Me</button>
+  <button><span role="img" aria-label="times sign">&times;</span><span>Close</span></button>
+  <button>
+    <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+      <path d="M1196.1,600.9c-0.3,324.7-262.4,590.1-590.3,589.9c-325.7-0.2-589.6-263.1-589.5-590.2C16.4,273.1,281.4,11.1,606.3,11
+               C931.9,10.9,1196.1,275.3,1196.1,600.9z M708.1,730.1c0-72.7-0.1-145.3,0.1-218c0.1-27.5-9.7-50.8-30-68.9
+               c-32-28.6-69.2-34.6-109.1-20.5c-38.1,13.5-63.6,50.1-63.4,91.5c0.8,144.8,0.4,289.6,0.2,434.4c0,81.8,70.1,95.6,103.6,95.5
+               c50.4-0.2,99.9-40.8,98.9-99.1C707.1,873.4,708.1,801.7,708.1,730.1z M715,265.5c-0.1-60.4-48.3-108.5-108.8-108.5
+               c-60.6,0-109,48.5-108.9,109.1c0.1,59.9,49,108.7,109,108.7C666.7,374.8,715,326.2,715,265.5z"/>
+    </svg>
+    <span>Get Info</span>
+  </button>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"img"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"finger pointing down"</span><span class="tok-punct">&gt;</span>👇<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span> Click Me<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"img"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"times sign"</span><span class="tok-punct">&gt;</span>&amp;times;<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Close<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;svg</span> <span class="tok-attr">version</span><span class="tok-punct">=</span><span class="tok-string">"1.1"</span> <span class="tok-attr">xmlns</span><span class="tok-punct">=</span><span class="tok-string">"http://www.w3.org/2000/svg"</span> <span class="tok-attr">viewBox</span><span class="tok-punct">=</span><span class="tok-string">"0 0 1200 1200"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;path</span> <span class="tok-attr">d</span><span class="tok-punct">=</span><span class="tok-string">"M1196.1,600.9c-0.3,324.7-262.4,590.1-590.3,589.9c-325.7-0.2-589.6-263.1-589.5-590.2C16.4,273.1,281.4,11.1,606.3,11
+               C931.9,10.9,1196.1,275.3,1196.1,600.9z M708.1,730.1c0-72.7-0.1-145.3,0.1-218c0.1-27.5-9.7-50.8-30-68.9
+               c-32-28.6-69.2-34.6-109.1-20.5c-38.1,13.5-63.6,50.1-63.4,91.5c0.8,144.8,0.4,289.6,0.2,434.4c0,81.8,70.1,95.6,103.6,95.5
+               c50.4-0.2,99.9-40.8,98.9-99.1C707.1,873.4,708.1,801.7,708.1,730.1z M715,265.5c-0.1-60.4-48.3-108.5-108.8-108.5
+               c-60.6,0-109,48.5-108.9,109.1c0.1,59.9,49,108.7,109,108.7C666.7,374.8,715,326.2,715,265.5z"</span><span class="tok-punct">/&gt;</span>
+    <span class="tok-tag">&lt;/svg</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Get Info<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="button-sizes">Button Sizes</h2>
+<p>Buttons come in three sizes: normal, small, and large.  Small and large are triggered by the class
+<code>small</code> or <code>large</code>, respectively.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex items-baseline gap-2">
+  <button class="small">Small</button>
+  <button>Normal</button>
+  <button class="large">Large</button>
+</div>
+<div class="flex items-baseline gap-2 mt-3">
+  <button class="small" aria-label="Small">&times;</button>
+  <button aria-label="Normal Size">&middot;</button>
+  <button class="large" aria-label="Click Me">👇</button>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-baseline gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span><span class="tok-punct">&gt;</span>Small<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Normal<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large"</span><span class="tok-punct">&gt;</span>Large<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-baseline gap-2 mt-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"Small"</span><span class="tok-punct">&gt;</span>&amp;times;<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"Normal Size"</span><span class="tok-punct">&gt;</span>&amp;middot;<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"Click Me"</span><span class="tok-punct">&gt;</span>👇<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="button-purpose">Button Purpose</h2>
+<p>Buttons can have one of four purposes:</p>
+<ul>
+<li>Neutral (default)</li>
+<li>Primary, based on <code>--color-primary</code>/<code>--bg-color-primary</code>, triggered by the class <code>primary</code>.</li>
+<li>Secondary, based on <code>--color-secondary</code>/<code>--bg-color-primary</code>, triggered by the class <code>secondary</code>.</li>
+<li>Danger, based on the reds from the palette, triggered by the class <code>danger</code>.</li>
+</ul>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex items-baseline gap-2">
+  <button>Neutral</button>
+  <button class="primary">Primary</button>
+  <button class="secondary">Secondary</button>
+  <button class="danger">Danger</button>
+</div>
+<div class="flex items-baseline gap-2 mt-2">
+  <button disabled>Neutral</button>
+  <button disabled class="primary">Primary</button>
+  <button disabled class="secondary">Secondary</button>
+  <button disabled class="danger">Danger</button>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-baseline gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Neutral<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>Primary<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"secondary"</span><span class="tok-punct">&gt;</span>Secondary<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"danger"</span><span class="tok-punct">&gt;</span>Danger<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-baseline gap-2 mt-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-punct">disabled&gt;</span>Neutral<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-punct">disabled</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>Primary<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-punct">disabled</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"secondary"</span><span class="tok-punct">&gt;</span>Secondary<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-punct">disabled</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"danger"</span><span class="tok-punct">&gt;</span>Danger<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>By default, the <code>&lt;input type=&quot;submit&quot;&gt;</code> inside a form will be styled as primary, and an <code>&lt;input type=&quot;reset&quot;&gt;</code> will be styled as danger.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex items-center align-end gap-3">
+  <input type="search">
+  <input type="reset">
+  <input type="submit">
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-center align-end gap-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"search"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"reset"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"submit"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="combinations">Combinations</h2>
+<p>Attributes can be combined.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex items-baseline gap-2">
+  <button class="small primary">Small, Primary</button>
+  <button class="large danger">Large, Danger</button>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-baseline gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small primary"</span><span class="tok-punct">&gt;</span>Small, Primary<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large danger"</span><span class="tok-punct">&gt;</span>Large, Danger<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="customization">Customization</h2>
+<p>Buttons can be customized with utility classes or CSS.</p>
+<h3 id="utility-classes">Utility Classes</h3>
+<p>Add them to <code>class=</code> as per usual, and they should override the component properties.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex flex-column gap-3 align-start items-start">
+  <button class="danger br-pill">Danger, not pointy</button>
+  <button class="bg-blue-400 blue-800">Blue Buttton</button>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-3 align-start items-start"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"danger br-pill"</span><span class="tok-punct">&gt;</span>Danger, not pointy<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bg-blue-400 blue-800"</span><span class="tok-punct">&gt;</span>Blue Buttton<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h3 id="using-css">Using CSS</h3>
+<p>To use CSS, override the button-specific properties (as documented in 
+<a href="/docs/reference/components/buttons.html#custom-properties">Buttons</a>). Notice that the active and disabled
+states derive from the custom properties so you do not have to style those states if you don&#39;t want
+to.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <style>
+  .success-button {
+    --button-color: var(--green-100);
+    --button-bg-color: var(--green-700);
+    --button-br: 999px;
+  }
+</style>
+<div class="flex flex-column gap-3 align-start items-start">
+  <button class="success-button">Success!</button>
+  <button class="success-button" disabled>Success Disabled</button>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;style</span><span class="tok-punct">&gt;</span>
+  .success-button {
+    --button-color: var(--green-100);
+    --button-bg-color: var(--green-700);
+    --button-br: 999px;
+  }
+<span class="tok-tag">&lt;/style</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-3 align-start items-start"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"success-button"</span><span class="tok-punct">&gt;</span>Success!<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"success-button"</span> <span class="tok-punct">disabled&gt;</span>Success Disabled<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+<h2 id="custom-properties">Custom Properties</h2>
+<p>Custom properties for buttons: colors, borders, and type.  Set them
+per-instance (<code>.my-button { --button-bg-color: green; }</code>) or globally at
+<code>:root</code>.  The raised shadow is a shared internal - see
+<a href="/docs/properties/internals.html">Internals</a> - and is meant to be re-used, not changed.</p>
+
+<h3 id="button-bg-color"><code>--button-bg-color</code></h3>
+<p>Background color of a button.  This controls the default/neutral value,
+but the real reason to set it is to make your own button style:
+<code>.my-button { --button-bg-color: ...; }</code>.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--button-bg-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-50</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-950</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="button-color"><code>--button-color</code></h3>
+<p>Color of a button.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--button-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-950</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-50</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="button-br"><code>--button-br</code></h3>
+<p>Border radius of a button.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--button-br</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="button-bc"><code>--button-bc</code></h3>
+<p>Border color of a button.  Transparent by default, since the raised
+shadow should make the button&#39;s boundaries clear.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--button-bc</span><span class="tok-punct">:</span> <span class="tok-selector">transparent</span><span class="tok-punct">;</span></code></pre>
+<h3 id="button-fs"><code>--button-fs</code></h3>
+<p>Font size of a button.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--button-fs</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="button-fw"><code>--button-fw</code></h3>
+<p>Font weight of a button.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--button-fw</span><span class="tok-punct">:</span> <span class="tok-selector">500</span><span class="tok-punct">;</span></code></pre>
+<h3 id="button-lh"><code>--button-lh</code></h3>
+<p>Line height of a button.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--button-lh</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="button-ls"><code>--button-ls</code></h3>
+<p>Letter spacing of a button.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--button-ls</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="button-padding-h"><code>--button-padding-h</code></h3>
+<p>Horizontal padding of a button.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--button-padding-h</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="button-padding-v"><code>--button-padding-v</code></h3>
+<p>Vertical padding of a button.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--button-padding-v</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#basic-buttons">Basic Buttons</a></li>
+          
+          <li><a href="#buttons-with-images">Buttons with Images</a></li>
+          
+          <li><a href="#button-sizes">Button Sizes</a></li>
+          
+          <li><a href="#button-purpose">Button Purpose</a></li>
+          
+          <li><a href="#combinations">Combinations</a></li>
+          
+          <li><a href="#customization">Customization</a></li>
+          
+          <li><a href="#custom-properties">Custom Properties</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

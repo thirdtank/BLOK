@@ -1,18 +1,43 @@
 {
-  "name": "blok",
-  "version": "1.0.0",
-  "description": "BLOK is the UI system based on Brut RB's ethos - web standards, brutalist web design, minimal configuration and choices, and obviousness over minimalism.",
-  "main": "index.js",
+  "name": "@brutrb/blok",
+  "version": "0.2.0",
+  "description": "BLOK is a UI component framework and CSS library to create simple, usable, and accessible web apps following a brutalist/minimalist web design",
   "type": "module",
-  "dependencies": {
-    "chokidar": "^5.0.0",
-    "ejs": "^6.0.1",
-    "marked": "^18.0.5",
-    "postcss": "^8.5.16",
-    "postcss-import": "^16.1.1"
+  "main": "./dist/blok.js",
+  "exports": {
+    ".": "./dist/blok.js",
+    "./blok.css": "./dist/blok.css",
+    "./blok.js": "./dist/blok.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "css",
+    "ui",
+    "design-system",
+    "brutalist",
+    "accessibility",
+    "progressive-enhancement",
+    "custom-elements",
+    "web-components"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/thirdtank/BLOK.git"
+  },
+  "homepage": "https://thirdtank.github.io/BLOK/",
+  "bugs": "https://github.com/thirdtank/BLOK/issues",
+  "publishConfig": {
+    "access": "public"
   },
   "devDependencies": {
+    "chokidar": "^5.0.0",
+    "ejs": "^6.0.1",
     "esbuild": "^0.28.2",
+    "marked": "^18.0.5",
+    "postcss": "^8.5.16",
+    "postcss-import": "^16.1.1",
     "stylelint": "^17.14.0",
     "stylelint-config-standard": "^40.0.0"
   }

@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Typography &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html" aria-current="page">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html" aria-current="page">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Utilities</p>
+        
+        <h1 id="typography">Typography</h1>
+<p>Typography classes.  These allow you to control how text is displayed and rendered.  In particular, 
+this contains the modular scale of font sizes, but also contains many other text rendering options.</p>
+<p>See also: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Web_fonts">Web Fonts</a></p>
+
+
+
+  <header class="section-head">
+    <h2 id="font-family">Font Family</h2>
+    <div class="section-desc"><p>Font families for sans, serif, monospace, cursive, and fantasy.<br>The idea is that your design would not have more than one
+font of each type, so you&#39;d set  custom properties with the fonts you like, then use e.g. <code>.ff-sans</code> 
+anywhere you wanted Sans Serif and <code>ff-serif</code> anywhere you wanted yourt Serif font. For example:</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;h1</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"ff-sans"</span><span class="tok-punct">&gt;</span>Heading<span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"ff-serif"</span><span class="tok-punct">&gt;</span>Body text<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</div>
+  </header>
+  
+    <div class="section-overview">
+      <blok-docs-rule-preview-container overview>
+<blok-docs-rule-preview layout="stack"><div class="ff-sans f-3"><code>.ff-sans</code> - A Truth to materials!</div>
+<div class="ff-serif f-3"><code>.ff-serif</code> - A Truth to materials!</div>
+<div class="ff-mono f-3"><code>.ff-mono</code> - A Truth to materials!</div>
+<div class="ff-cursive f-3"><code>.ff-cursive</code> - A Truth to materials!</div>
+<div class="ff-fantasy f-3"><code>.ff-fantasy</code> - A Truth to materials!</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+  
+
+  <header class="section-head">
+    <h2 id="font-size">Font Size</h2>
+    <div class="section-desc"><p>The modular scale of font sizes.  This provides 10 total steps, which should give you enough font sizes for any needed. 0 is the smallest and 9 is the largest.  0 is quite small, so use sparingly.</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;h1</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"f-1"</span><span class="tok-punct">&gt;</span>A small header<span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"f-3"</span><span class="tok-punct">&gt;</span>Pronounced body text<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</div>
+  </header>
+  
+    <div class="section-overview">
+      <blok-docs-rule-preview-container overview>
+<blok-docs-rule-preview layout="stack"><div class="f-0"><code>.f-0</code> - truth to materials</div>
+<div class="f-1"><code>.f-1</code> - truth to materials</div>
+<div class="f-2"><code>.f-2</code> - truth to materials</div>
+<div class="f-3"><code>.f-3</code> - truth to materials</div>
+<div class="f-4"><code>.f-4</code> - truth to materials</div>
+<div class="f-5"><code>.f-5</code> - truth to materials</div>
+<div class="f-6"><code>.f-6</code> - truth to materials</div>
+<div class="f-7"><code>.f-7</code> - truth to materials</div>
+<div class="f-8"><code>.f-8</code> - truth to materials</div>
+<div class="f-9"><code>.f-9</code> - truth to materials</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+  
+
+  <header class="section-head">
+    <h2 id="font-weights">Font Weights</h2>
+    <div class="section-desc"><p>Font Weights.  These go from 1 to 9, representing 100&#39;s, along with a normal class to undo any font weight.
+Note that, depending on your font, not every weight will look distinct.</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  This is a <span class="tok-tag">&lt;strong</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"fw-6"</span><span class="tok-punct">&gt;</span>less strong<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span> bit of text
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</div>
+  </header>
+  
+    <div class="section-overview">
+      <blok-docs-rule-preview-container overview>
+<blok-docs-rule-preview layout="stack"><div class="fw-normal"><code>.fw-normal</code> - truth to materials</div>
+<div class="fw-bold"><code>.fw-bold</code> - truth to materials</div>
+<div class="fw-1"><code>.fw-1</code> - truth to materials</div>
+<div class="fw-2"><code>.fw-2</code> - truth to materials</div>
+<div class="fw-3"><code>.fw-3</code> - truth to materials</div>
+<div class="fw-4"><code>.fw-4</code> - truth to materials</div>
+<div class="fw-5"><code>.fw-5</code> - truth to materials</div>
+<div class="fw-6"><code>.fw-6</code> - truth to materials</div>
+<div class="fw-7"><code>.fw-7</code> - truth to materials</div>
+<div class="fw-8"><code>.fw-8</code> - truth to materials</div>
+<div class="fw-9"><code>.fw-9</code> - truth to materials</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+  
+
+  <header class="section-head">
+    <h2 id="font-styles">Font Styles</h2>
+    <div class="section-desc"><p>Font styles.</p>
+</div>
+  </header>
+  
+    <div class="section-overview">
+      <blok-docs-rule-preview-container overview>
+<blok-docs-rule-preview layout="stack"><div><code>.fs-normal</code> <span class="fs-normal">- A truth to materials</span></div>
+<div><code>.fs-italic</code> <span class="fs-italic">- A truth to materials</span></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+  
+
+  <header class="section-head">
+    <h2 id="font-variants">Font Variants</h2>
+    <div class="section-desc"><p>Font variants.</p>
+</div>
+  </header>
+  
+    <div class="section-overview">
+      <blok-docs-rule-preview-container overview>
+<blok-docs-rule-preview layout="stack"><div><code>.fv-sc</code> <span class="fv-sc">- A truth to materials</span></div>
+<div><code>.fv-normal</code> <span class="fv-normal">- A truth to materials</span></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+  
+
+  <header class="section-head">
+    <h2 id="text-align">Text Align</h2>
+    <div class="section-desc"><p>Text alignment.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="tr">
+  <header>
+    <h3>.tr</h3>
+    <div><p>Right alignment</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.tr</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-align</span><span class="tok-punct">:</span> <span class="tok-value">right</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"tr"</span><span class="tok-punct">&gt;</span>Hello!<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="container"><p class="tr">Hello!</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="tc">
+  <header>
+    <h3>.tc</h3>
+    <div><p>Center-aligned text.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.tc</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-align</span><span class="tok-punct">:</span> <span class="tok-value">center</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"tc"</span><span class="tok-punct">&gt;</span>Hello!<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="container"><p class="tc">Hello!</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="tl">
+  <header>
+    <h3>.tl</h3>
+    <div><p>Left-aligned text.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.tl</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-align</span><span class="tok-punct">:</span> <span class="tok-value">left</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"tl"</span><span class="tok-punct">&gt;</span>Hello!<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="container"><p class="tl">Hello!</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="text-transform">Text Transform</h2>
+    <div class="section-desc"><p>Text transformations.</p>
+</div>
+  </header>
+  
+    <div class="section-overview">
+      <blok-docs-rule-preview-container overview>
+<blok-docs-rule-preview layout="stack"><div><code>.ttn</code> <span class="ttn">- A truth to materials</span></div>
+<div><code>.ttu</code> <span class="ttu">- A truth to materials</span></div>
+<div><code>.ttl</code> <span class="ttl">- A truth to materials</span></div>
+<div><code>.ttc</code> <span class="ttc">- A truth to materials</span></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+  
+
+  <header class="section-head">
+    <h2 id="text-decoration">Text Decoration</h2>
+    <div class="section-desc"><p>Text decoration.</p>
+</div>
+  </header>
+  
+    <div class="section-overview">
+      <blok-docs-rule-preview-container overview>
+<blok-docs-rule-preview layout="stack"><div><code>.tdn</code> - <span class="tdn">A Truth to materials!</span></div>
+<div><code>.tdu</code> - <span class="tdu">A Truth to materials!</span></div>
+<div><code>.tds</code> - <span class="tds">A Truth to materials!</span></div>
+<div><code>.tdo</code> - <span class="tdo">A Truth to materials!</span></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+  
+
+  <header class="section-head">
+    <h2 id="indent">Indent</h2>
+    <div class="section-desc"><p>Text indents. This is a seven-step scale with -3 to positive 3.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="indent-3">
+  <header>
+    <h3>.indent--3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.indent--3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-indent</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span> <span class="tok-number">-1</span> <span class="tok-value">*</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--sp-4</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"indent--3"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="container"><p class="indent--3">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="indent-2">
+  <header>
+    <h3>.indent--2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.indent--2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-indent</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span> <span class="tok-number">-1</span> <span class="tok-value">*</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--sp-3</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"indent--2"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="container"><p class="indent--2">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="indent-1">
+  <header>
+    <h3>.indent--1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.indent--1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-indent</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span> <span class="tok-number">-1</span> <span class="tok-value">*</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--sp-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"indent--1"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="container"><p class="indent--1">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="indent-0">
+  <header>
+    <h3>.indent-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.indent-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-indent</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"indent-0"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="container"><p class="indent-0">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="indent-1-1">
+  <header>
+    <h3>.indent-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.indent-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-indent</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--sp-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"indent-1"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="container"><p class="indent-1">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="indent-2-1">
+  <header>
+    <h3>.indent-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.indent-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-indent</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--sp-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"indent-2"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="container"><p class="indent-2">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="indent-3-1">
+  <header>
+    <h3>.indent-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.indent-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-indent</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--sp-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"indent-3"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="container"><p class="indent-3">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="text-overflow">Text Overflow</h2>
+    <div class="section-desc"><p>Text overflow</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="truncate">
+  <header>
+    <h3>.truncate</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.truncate</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-overflow</span><span class="tok-punct">:</span> <span class="tok-value">ellipsis</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"overflow-hidden truncate"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="ellipsis"><p class="overflow-hidden truncate">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="clip">
+  <header>
+    <h3>.clip</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.clip</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-overflow</span><span class="tok-punct">:</span> <span class="tok-value">clip</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"overflow-hidden clip"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="ellipsis"><p class="overflow-hidden clip">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="whitespace">Whitespace</h2>
+    <div class="section-desc"><p>Whitespace</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="ws-normal">
+  <header>
+    <h3>.ws-normal</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.ws-normal</span> <span class="tok-punct">{</span>
+  <span class="tok-property">white-space</span><span class="tok-punct">:</span> <span class="tok-value">normal</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"overflow-scroll ws-normal"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto
+and all buildings which attempted to conceal the true nature of their construction,
+or to disguise the materials in which they were carried out,
+stood convicted of acting a
+lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="prose"><p class="overflow-scroll ws-normal">
+Structural truth at all costs was their motto
+and all buildings which attempted to conceal the true nature of their construction,
+or to disguise the materials in which they were carried out,
+stood convicted of acting a
+lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="ws-nowrap">
+  <header>
+    <h3>.ws-nowrap</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.ws-nowrap</span> <span class="tok-punct">{</span>
+  <span class="tok-property">white-space</span><span class="tok-punct">:</span> <span class="tok-value">nowrap</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"overflow-scroll ws-nowrap"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto
+and all buildings which attempted to conceal the true nature of their construction,
+or to disguise the materials in which they were carried out,
+stood convicted of acting a
+lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="prose"><p class="overflow-scroll ws-nowrap">
+Structural truth at all costs was their motto
+and all buildings which attempted to conceal the true nature of their construction,
+or to disguise the materials in which they were carried out,
+stood convicted of acting a
+lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="ws-pre">
+  <header>
+    <h3>.ws-pre</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.ws-pre</span> <span class="tok-punct">{</span>
+  <span class="tok-property">white-space</span><span class="tok-punct">:</span> <span class="tok-value">pre</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"overflow-scroll ws-pre"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto
+and all buildings which attempted to conceal the true nature of their construction,
+or to disguise the materials in which they were carried out,
+stood convicted of acting a
+lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="prose"><p class="overflow-scroll ws-pre">
+Structural truth at all costs was their motto
+and all buildings which attempted to conceal the true nature of their construction,
+or to disguise the materials in which they were carried out,
+stood convicted of acting a
+lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="measure-text-width">Measure/Text Width</h2>
+    <div class="section-desc"><p>Maximum widths useful for text blocks.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="measure">
+  <header>
+    <h3>.measure</h3>
+    <div><p>A standard text width useful for any occassion. This should provide a comfortable reading experience for any font and
+size.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.measure</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-inline-size</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--tw</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"measure"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="measure"><p class="measure">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="measure-wide">
+  <header>
+    <h3>.measure-wide</h3>
+    <div><p>A slighter wider, but still readable width.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.measure-wide</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-inline-size</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--tw-wide</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"measure-wide"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="measure"><p class="measure-wide">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="measure-narrow">
+  <header>
+    <h3>.measure-narrow</h3>
+    <div><p>A slighter narrower, but still readable width.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.measure-narrow</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-inline-size</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--tw-narrow</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"measure-narrow"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="measure"><p class="measure-narrow">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="typography-aliases">Typography Aliases</h2>
+    <div class="section-desc"><p>Aliases to save precious keystrokes.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="u">
+  <header>
+    <h3>.u</h3>
+    <div><p>Shorthand for underlining text.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.u</span> <span class="tok-punct">{</span>
+  <span class="tok-property">text-decoration</span><span class="tok-punct">:</span> <span class="tok-value">underline</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"u"</span><span class="tok-punct">&gt;</span>A truth to materials<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="prose"><p class="u">A truth to materials</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="b">
+  <header>
+    <h3>.b</h3>
+    <div><p>Shorthand for a bold font.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.b</span> <span class="tok-punct">{</span>
+  <span class="tok-property">font-weight</span><span class="tok-punct">:</span> <span class="tok-value">bold</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"b"</span><span class="tok-punct">&gt;</span>A truth to materials<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="prose"><p class="b">A truth to materials</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="sc">
+  <header>
+    <h3>.sc</h3>
+    <div><p>Shorthand for small-caps</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.sc</span> <span class="tok-punct">{</span>
+  <span class="tok-property">font-variant</span><span class="tok-punct">:</span> <span class="tok-value">small-caps</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"sc"</span><span class="tok-punct">&gt;</span>A truth to materials<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="prose"><p class="sc">A truth to materials</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="i">
+  <header>
+    <h3>.i</h3>
+    <div><p>Shorthand for italic</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.i</span> <span class="tok-punct">{</span>
+  <span class="tok-property">font-style</span><span class="tok-punct">:</span> <span class="tok-value">italic</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"i"</span><span class="tok-punct">&gt;</span>A truth to materials<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="prose"><p class="i">A truth to materials</p></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#font-family">Font Family</a></li>
+          
+          <li><a href="#font-size">Font Size</a></li>
+          
+          <li><a href="#font-weights">Font Weights</a></li>
+          
+          <li><a href="#font-styles">Font Styles</a></li>
+          
+          <li><a href="#font-variants">Font Variants</a></li>
+          
+          <li><a href="#text-align">Text Align</a></li>
+          
+          <li><a href="#text-transform">Text Transform</a></li>
+          
+          <li><a href="#text-decoration">Text Decoration</a></li>
+          
+          <li><a href="#indent">Indent</a></li>
+          
+          <li><a href="#text-overflow">Text Overflow</a></li>
+          
+          <li><a href="#whitespace">Whitespace</a></li>
+          
+          <li><a href="#measure-text-width">Measure/Text Width</a></li>
+          
+          <li><a href="#typography-aliases">Typography Aliases</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

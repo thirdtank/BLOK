@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dialogs &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html" aria-current="page">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html" aria-current="page">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="dialogs">Dialogs</h1>
+<p>Dialogs are used to display modal/immediate information
+to the visitor.</p>
+<h2 id="basic-alert-dialog">Basic Alert Dialog</h2>
+<p>A basic dialog to alert the user of information they must dismiss or acknowledge can be created using
+<code>&lt;dialog&gt;</code>.  The dialog&#39;s markup is assumed to:</p>
+<ul>
+<li>Have <code>aria-labeledby</code> set on <code>&lt;dialog&gt;</code>. This <em>must</em> be present since your dialog
+should have a name, and it&#39;s <em>recommended</em> that this refer to the id of your dialog&#39;s <code>&lt;h2&gt;</code>.</li>
+<li><code>&lt;h2&gt;</code> with a title/summary (required)</li>
+<li><code>&lt;p&gt;</code> with more details (optional, conflicts with <code>&lt;section&gt;</code>)</li>
+<li><code>&lt;section&gt;</code> that contains anything needed to provide complex details (optional, conflicts with <code>&lt;p&gt;</code>)</li>
+<li><code>&lt;button command=&#39;request-close&quot;&gt;</code> or <code>&lt;button command=&quot;close&quot;&gt;</code>.</li>
+</ul>
+<p>For basic alerting, you can use the Invoker API.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex gap-3">
+  <button commandfor="dialog-basic-alert" command="show-modal">
+    Show Dialog
+  </button>
+</div>
+<dialog id="dialog-basic-alert"
+        closedby="any"
+        aria-labeledby="dialog-basic-alert-title">
+  <h2 id="dialog-basic-alert-title">This is a Dialog</h2>
+  <p>
+    There are many like it, but this one is yours.
+    Do not put your dialog into bed with you, that's not recommended.
+    Also, do not over-obsess on your dialog, even if you have the right
+    to do so. It's just not healthy.
+  </p>
+  <button commandfor="dialog-basic-alert"
+          command="request-close">
+    Got It
+  </button>
+</dialog>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex gap-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"dialog-basic-alert"</span> <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"show-modal"</span><span class="tok-punct">&gt;</span>
+    Show Dialog
+  <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;dialog</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-basic-alert"</span>
+        <span class="tok-attr">closedby</span><span class="tok-punct">=</span><span class="tok-string">"any"</span>
+        <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"dialog-basic-alert-title"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;h2</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-basic-alert-title"</span><span class="tok-punct">&gt;</span>This is a Dialog<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    There are many like it, but this one is yours.
+    Do not put your dialog into bed with you, that's not recommended.
+    Also, do not over-obsess on your dialog, even if you have the right
+    to do so. It's just not healthy.
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"dialog-basic-alert"</span>
+          <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"request-close"</span><span class="tok-punct">&gt;</span>
+    Got It
+  <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/dialog</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="confirm-form-submission">Confirm Form Submission</h2>
+<p>Instead of using <code>confirm(...)</code> and JavaScript, the simplest way to confirm a form
+submission is to replace your form&#39;s submit button wiht the button used to 
+open the dialog. Then move your form&#39;s submit button into the dialog itself.</p>
+<p>You can also place a <code>&lt;button type=&quot;button&quot;&gt;</code> inside the dialog to act as a
+&quot;Cancel&quot; or &quot;Nevermind&quot; button.  To ensure formatting works, place both buttons
+in a <code>&lt;div&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-form>
+  <form method="GET" id="sample-form">
+    <input type="hidden" name="hidden-value" value="form was submitted">
+    <label>
+      Sample Value
+      <input type="text" name="sample">
+    </label>
+  <div>
+    <button type="button" commandfor="dialog-form-confirm" command="show-modal" class="primary">
+      Submit
+    </button>
+  </div>
+  </form>
+</blok-form>
+<dialog id="dialog-form-confirm" aria-labeledby="dialog-form-confirm-title">
+  <h2 id="dialog-form-confirm-title">Submit this?</h2>
+  <p>
+    Once you submit your sample, it can't be undone.
+  </p>
+  <div>
+    <button class="small"
+            commandfor="dialog-form-confirm"
+            command="request-close">
+      Nevermind
+    </button>
+    <button form="sample-form" class="primary">
+      Submit Sample
+    </button>
+  </div>
+</dialog>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;form</span> <span class="tok-attr">method</span><span class="tok-punct">=</span><span class="tok-string">"GET"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"sample-form"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"hidden"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"hidden-value"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"form was submitted"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      Sample Value
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"sample"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"button"</span> <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-confirm"</span> <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"show-modal"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>
+      Submit
+    <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;dialog</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-confirm"</span> <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-confirm-title"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;h2</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-confirm-title"</span><span class="tok-punct">&gt;</span>Submit this?<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    Once you submit your sample, it can't be undone.
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span>
+            <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-confirm"</span>
+            <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"request-close"</span><span class="tok-punct">&gt;</span>
+      Nevermind
+    <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">form</span><span class="tok-punct">=</span><span class="tok-string">"sample-form"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>
+      Submit Sample
+    <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/dialog</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Note that this technique is broadly applicable to a lot of user actions, as long as all user *actions
+are ultimately submitting a form.  This is how the web is designed, so this should cover most of your
+needs and should not require the use of e.g. <code>confirm(...)</code>.</p>
+<h2 id="dialogs-with-forms">Dialogs with Forms</h2>
+<p>A dialog can be used to collect information beyond just confirming an action or informing the user of
+something. If your <code>&lt;dialog&gt;</code> contains a <code>&lt;blok-form&gt;&lt;form&gt;...</code>, all is well, but if your dialog&#39;s
+markup is part of another form, you can simulate the <code>&lt;blok-form&gt;&lt;form&gt;</code> styling by placing the
+<code>blok-form</code> class on a container like <code>&lt;section&gt;</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-form>
+  <form method="GET" id="sample-form">
+    <input type="hidden" name="hidden-value" value="form was submitted">
+    <label>
+      Sample Value
+      <input type="text" name="sample">
+    </label>
+    <button type="button" commandfor="dialog-form-data" command="show-modal" class="small self-start">
+      Add Details…
+    </button>
+    <dialog id="dialog-form-data" aria-labeledby="dialog-form-data-title">
+      <h2 id="dialog-form-data-title">Sample Details</h2>
+      <section class="blok-form">
+        <label>
+          Min
+          <input type="number" name="min">
+        </label>
+        <label>
+          Max
+          <input type="number" name="max">
+        </label>
+        <label>
+          Notes
+          <textarea name="notes"></textarea>
+        </label>
+      </section> <!-- NOTE: form styling ends here -->
+      <div>
+        <button class="secondary"
+                type="button"
+                commandfor="dialog-form-data"
+                command="request-close">
+          Save Details
+        </button>
+      </div>
+    </dialog>
+    <div>
+      <input type="submit" value="Save">
+    </div>
+  </form>
+</blok-form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;form</span> <span class="tok-attr">method</span><span class="tok-punct">=</span><span class="tok-string">"GET"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"sample-form"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"hidden"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"hidden-value"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"form was submitted"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      Sample Value
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"sample"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"button"</span> <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data"</span> <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"show-modal"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small self-start"</span><span class="tok-punct">&gt;</span>
+      Add Details…
+    <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;dialog</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data"</span> <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data-title"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;h2</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data-title"</span><span class="tok-punct">&gt;</span>Sample Details<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;section</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"blok-form"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+          Min
+          <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"number"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"min"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+          Max
+          <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"number"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"max"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+          Notes
+          <span class="tok-tag">&lt;textarea</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"notes"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/textarea</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/section</span><span class="tok-punct">&gt;</span> <span class="tok-comment">&lt;!-- NOTE: form styling ends here --&gt;</span>
+      <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"secondary"</span>
+                <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"button"</span>
+                <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data"</span>
+                <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"request-close"</span><span class="tok-punct">&gt;</span>
+          Save Details
+        <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/dialog</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"submit"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Save"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p><em>What</em> you do with the data depends on your needs.  There are three primary options:</p>
+<ul>
+<li>Include the <code>&lt;dialog&gt;</code> as part of the form (this is what the example above does).  The values in the
+inputs shown to the user will be submitted when the form is submitted.</li>
+<li>Set <code>form=</code> on the inputs inside the <code>&lt;dialog&gt;</code>.</li>
+<li>Use a <code>&lt;form method=&quot;dialog&quot;&gt;</code> and write JavaScript to access the form fields after its been closed.</li>
+</ul>
+
+<h2 id="custom-properties">Custom Properties</h2>
+<p>Custom properties for dialogs: border, corner radii, shadow color, and
+padding.  The dialog&#39;s layout and shadow geometry are internal.</p>
+
+<h3 id="dialog-bc"><code>--dialog-bc</code></h3>
+<p>Border color of a dialog.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--dialog-bc</span><span class="tok-punct">:</span> <span class="tok-selector">transparent</span><span class="tok-punct">;</span></code></pre>
+<h3 id="dialog-br-tl"><code>--dialog-br-tl</code></h3>
+<p>Top-left corner radius of a dialog.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--dialog-br-tl</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="dialog-br-tr"><code>--dialog-br-tr</code></h3>
+<p>Top-right corner radius of a dialog.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--dialog-br-tr</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="dialog-br-bl"><code>--dialog-br-bl</code></h3>
+<p>Bottom-left corner radius of a dialog.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--dialog-br-bl</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="dialog-br-br"><code>--dialog-br-br</code></h3>
+<p>Bottom-right corner radius of a dialog.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--dialog-br-br</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="dialog-shadow-color"><code>--dialog-shadow-color</code></h3>
+<p>Color of a dialog&#39;s shadow.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--dialog-shadow-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-600</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-800</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="dialog-padding"><code>--dialog-padding</code></h3>
+<p>Padding of a dialog.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--dialog-padding</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#basic-alert-dialog">Basic Alert Dialog</a></li>
+          
+          <li><a href="#confirm-form-submission">Confirm Form Submission</a></li>
+          
+          <li><a href="#dialogs-with-forms">Dialogs with Forms</a></li>
+          
+          <li><a href="#custom-properties">Custom Properties</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

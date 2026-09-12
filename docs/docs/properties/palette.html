@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Palette &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html" aria-current="page">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html" aria-current="page">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Custom Properties</p>
+        
+        <h1 id="palette">Palette</h1>
+
+  <p>Color palette of 14 colors: a brand/main color, a neutral, and then 12 standard colors.
+The palette is not hand-crafted, but heavily algorithmic.</p>
+<p>Each of the 12 standards
+colors has a curated base color. The brand color has a default, but is intended to be overridden.  THe
+neutral/gray is derived from the brand color.</p>
+<p>Each of the 14 base colors has derived light/dark shades that are then used to create a set of 11
+shades for each color.  The darkest is intended to be near black, the lightest near-white.</p>
+<p>The simplest way to customize the palette is to modify the base colors and allow the derived custom
+properties to work.</p>
+
+
+
+  
+  
+    <p>The core colors available to the app.  The palette consists of a brand color, which can be anything, a
+neutral/gray based on that color, and then 12 colors across the spectrum.  All 14 of these colors are
+used to generate a full palette of 11 shades of each color.</p>
+
+  
+  
+    <h3 id="brand-base">
+      <code>--brand-base</code>
+      
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--brand-base)" title="var(--brand-base)" aria-hidden="true"></span>
+    
+    
+      <p>The main color of the app, lives outside the palette, can be anything.  This value
+will be the 500 value for a set of shades <em>and</em> be used to set the gray/neutral color</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--brand-base</span><span class="tok-punct">:</span>  <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">58%</span> <span class="tok-selector">0.16</span> <span class="tok-selector">255</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="brand-secondary-base">
+      <code>--brand-secondary-base</code>
+      
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--brand-secondary-base)" title="var(--brand-secondary-base)" aria-hidden="true"></span>
+    
+    
+      <p>A secondary brand color, if needed. By default, this is calculated
+as a compliment to the brand-base.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--brand-secondary-base</span><span class="tok-punct">:</span> <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">from</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-base</span><span class="tok-punct">)</span> <span class="tok-selector">l</span> <span class="tok-selector">c</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">h</span> <span class="tok-selector">+</span> <span class="tok-selector">180</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="neutral-chroma">
+      <code>--neutral-chroma</code>
+      
+    </h3>
+    
+    
+      <p>The percentage (as a number from 0-1) to apply to the --brand-base&#39;s chroma value
+to determine the chroma of the neutral/gray.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--neutral-chroma</span><span class="tok-punct">:</span> <span class="tok-selector">0.10</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="gray-base">
+      <code>--gray-base</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--gray-base)" title="var(--gray-base)" aria-hidden="true"></span>
+    
+    
+      <p>The gray/neutral for this palette based on <code>--brand-base</code></p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--gray-base</span><span class="tok-punct">:</span>   <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">from</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-base</span><span class="tok-punct">)</span> <span class="tok-selector">l</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">c</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--neutral-chroma</span><span class="tok-punct">)</span> <span class="tok-punct">)</span> <span class="tok-selector">h</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="red-base">
+      <code>--red-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--red-base)" title="var(--red-base)" aria-hidden="true"></span>
+    
+    
+      <p>The red base.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--red-base</span><span class="tok-punct">:</span>    <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.2</span> <span class="tok-selector">20</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="orange-base">
+      <code>--orange-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--orange-base)" title="var(--orange-base)" aria-hidden="true"></span>
+    
+    
+      <p>The orange base.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--orange-base</span><span class="tok-punct">:</span> <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.21</span> <span class="tok-selector">50</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="amber-base">
+      <code>--amber-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--amber-base)" title="var(--amber-base)" aria-hidden="true"></span>
+    
+    
+      <p>The amber base, intended to be between orange and yellow in tone.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--amber-base</span><span class="tok-punct">:</span>  <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.18</span> <span class="tok-selector">75</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="yellow-base">
+      <code>--yellow-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--yellow-base)" title="var(--yellow-base)" aria-hidden="true"></span>
+    
+    
+      <p>The yellow base.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--yellow-base</span><span class="tok-punct">:</span> <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.27</span> <span class="tok-selector">100</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lime-base">
+      <code>--lime-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--lime-base)" title="var(--lime-base)" aria-hidden="true"></span>
+    
+    
+      <p>The lime base, intended to be a &#39;louder&#39; green, closer to yellow.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lime-base</span><span class="tok-punct">:</span>   <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.15</span> <span class="tok-selector">135</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="green-base">
+      <code>--green-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--green-base)" title="var(--green-base)" aria-hidden="true"></span>
+    
+    
+      <p>The green base.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--green-base</span><span class="tok-punct">:</span>  <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.17</span> <span class="tok-selector">160</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="teal-base">
+      <code>--teal-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--teal-base)" title="var(--teal-base)" aria-hidden="true"></span>
+    
+    
+      <p>The teal base, intended to sit between green and blue.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--teal-base</span><span class="tok-punct">:</span>   <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.13</span> <span class="tok-selector">190</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="cyan-base">
+      <code>--cyan-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--cyan-base)" title="var(--cyan-base)" aria-hidden="true"></span>
+    
+    
+      <p>The cyan base, intended to be a &#39;louder&#39; blue, but not as much green as teal.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--cyan-base</span><span class="tok-punct">:</span>   <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.18</span> <span class="tok-selector">215</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="blue-base">
+      <code>--blue-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--blue-base)" title="var(--blue-base)" aria-hidden="true"></span>
+    
+    
+      <p>The blue base.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--blue-base</span><span class="tok-punct">:</span>   <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.19</span> <span class="tok-selector">255</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="indigo-base">
+      <code>--indigo-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--indigo-base)" title="var(--indigo-base)" aria-hidden="true"></span>
+    
+    
+      <p>The indigo base, a &#39;darker&#39; purple, with plenty of blue in it.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--indigo-base</span><span class="tok-punct">:</span> <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.12</span> <span class="tok-selector">280</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="purple-base">
+      <code>--purple-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--purple-base)" title="var(--purple-base)" aria-hidden="true"></span>
+    
+    
+      <p>The purple base.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--purple-base</span><span class="tok-punct">:</span> <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.19</span> <span class="tok-selector">305</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="pink-base">
+      <code>--pink-base</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--pink-base)" title="var(--pink-base)" aria-hidden="true"></span>
+    
+    
+      <p>The pink base, intended to be a &#39;louder&#39; purple that&#39;s moving toward red.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--pink-base</span><span class="tok-punct">:</span>   <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">0.6</span> <span class="tok-selector">0.2</span> <span class="tok-selector">340</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+
+
+      </article>
+
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

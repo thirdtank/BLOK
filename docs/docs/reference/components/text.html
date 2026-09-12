@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Text &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html" aria-current="page">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html" aria-current="page">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="text">Text</h1>
+<p>BLOK sets up typography in a basic and hopefully usable way, geared toward a web <em>app</em> and not a 
+web <em>page</em>.  As such, font sizes and typography should be usable for most screens that require
+text, but the styles are not sufficient for text-heavy pages like blog posts or FAQs.  For those
+sorts of needs, see <a href="/docs/reference/components/prose.html">Prose</a>.</p>
+<h2 id="basic-text">Basic Text</h2>
+<p>A <code>&lt;p&gt;</code> tag will create readable text with a reasonable line height and measure using the default
+body font and font size. If you want vertical margins around your <code>&lt;p&gt;</code>, you can set <code>--p-margin-block</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <p>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can also apply this style to any element via the <code>p</code> class,
+though you should just use <code>&lt;p&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="p">
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"p"</span><span class="tok-punct">&gt;</span>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="inline-styles">Inline Styles</h2>
+<p><code>&lt;b&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code>, and <code>&lt;small&gt;</code> all will be styled reasonably.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <p>
+You can <strong>use the strong tag</strong>, or the more
+expedient <b>b tag</b>.  Simiarly, the <em>em tag
+for emphasis</em> works just like the old school
+<i>i tag does</i>.  Of course, <code>code_works()</code>
+as does talking about <kbd>Ctrl-C</kbd>.
+And <samp>sample output can be used</samp>. Lastly, you
+can <small>make small text</small>.
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+You can <span class="tok-tag">&lt;strong</span><span class="tok-punct">&gt;</span>use the strong tag<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span>, or the more
+expedient <span class="tok-tag">&lt;b</span><span class="tok-punct">&gt;</span>b tag<span class="tok-tag">&lt;/b</span><span class="tok-punct">&gt;</span>.  Simiarly, the <span class="tok-tag">&lt;em</span><span class="tok-punct">&gt;</span>em tag
+for emphasis<span class="tok-tag">&lt;/em</span><span class="tok-punct">&gt;</span> works just like the old school
+<span class="tok-tag">&lt;i</span><span class="tok-punct">&gt;</span>i tag does<span class="tok-tag">&lt;/i</span><span class="tok-punct">&gt;</span>.  Of course, <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>code_works()<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+as does talking about <span class="tok-tag">&lt;kbd</span><span class="tok-punct">&gt;</span>Ctrl-C<span class="tok-tag">&lt;/kbd</span><span class="tok-punct">&gt;</span>.
+And <span class="tok-tag">&lt;samp</span><span class="tok-punct">&gt;</span>sample output can be used<span class="tok-tag">&lt;/samp</span><span class="tok-punct">&gt;</span>. Lastly, you
+can <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>make small text<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Note that <code>&lt;small&gt;</code> should do its best to use the font size one lower in the scale:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="f-5">
+  Text at <code>.f-5</code> and <small>small text</small>
+</div>
+<div class="f-3">
+  Text at <code>.f-3</code> and <small>small text</small>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"f-5"</span><span class="tok-punct">&gt;</span>
+  Text at <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.f-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> and <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>small text<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"f-3"</span><span class="tok-punct">&gt;</span>
+  Text at <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.f-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> and <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>small text<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="links">Links</h2>
+<p>Hyperlinks are underlined using <code>--color-link</code> (which is based on the 
+brand color). Visited links are styled the same way. Activated links are 
+styled use <code>--color-link-active</code> (based on the red from the palette).
+There is no class to make something that is not a hyperlink appear as a one—that&#39;s just mean, man.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <p>
+  The tenets of <a href="https://brutalist-web.design">Brutalist
+  Web Design</a> result in a readable website.
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  The tenets of <span class="tok-tag">&lt;a</span> <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"https://brutalist-web.design"</span><span class="tok-punct">&gt;</span>Brutalist
+  Web Design<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span> result in a readable website.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="headings">Headings</h2>
+<p>Headings <code>&lt;h1&gt;</code>–<code>&lt;/h6&gt;</code> are styled appropriately. There are not innate margins.
+For formatting heavy text content, see <a href="/docs/reference/components/prose.html">Prose</a>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <h1>Heading Level 1</h1>
+<h2>Heading Level 2</h2>
+<h3>Heading Level 3</h3>
+<h4>Heading Level 4</h4>
+<h5>Heading Level 5</h5>
+<h6>Heading Level 6</h6>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;h1</span><span class="tok-punct">&gt;</span>Heading Level 1<span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h2</span><span class="tok-punct">&gt;</span>Heading Level 2<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h3</span><span class="tok-punct">&gt;</span>Heading Level 3<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h4</span><span class="tok-punct">&gt;</span>Heading Level 4<span class="tok-tag">&lt;/h4</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h5</span><span class="tok-punct">&gt;</span>Heading Level 5<span class="tok-tag">&lt;/h5</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h6</span><span class="tok-punct">&gt;</span>Heading Level 6<span class="tok-tag">&lt;/h6</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>If you have elements that behave as headings but are not <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, the styles will be applied if
+you use the correct <code>role</code> and <code>aria-level</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div role="heading" aria-level="1">Heading Level 1</div>
+<div role="heading" aria-level="2">Heading Level 2</div>
+<div role="heading" aria-level="3">Heading Level 3</div>
+<div role="heading" aria-level="4">Heading Level 4</div>
+<div role="heading" aria-level="5">Heading Level 5</div>
+<div role="heading" aria-level="6">Heading Level 6</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"1"</span><span class="tok-punct">&gt;</span>Heading Level 1<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"2"</span><span class="tok-punct">&gt;</span>Heading Level 2<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"3"</span><span class="tok-punct">&gt;</span>Heading Level 3<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"4"</span><span class="tok-punct">&gt;</span>Heading Level 4<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"5"</span><span class="tok-punct">&gt;</span>Heading Level 5<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"6"</span><span class="tok-punct">&gt;</span>Heading Level 6<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can also apply the styles via CSS classes <code>.h1</code>–<code>.h6</code>.  These classes only work
+on <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code>, or any element role <code>role=&quot;heading&quot;</code>, to discourage styling non-headings as if they
+are headings.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <h2 class="h1">H2 styled as a H1</h2>
+<h1 class="h2">H1 styled as an H2</h1>
+<h1 class="h3">H1 styled as an H3</h1>
+<h1 class="h4">H1 styled as an H4</h1>
+<h1 class="h5">H1 styled as an H5</h1>
+<h1 class="h6">H1 styled as an H6</h1>
+
+<div class="h1" role="heading" aria-level="2">
+  DIV styled as a H1
+</div>
+<div class="h2" role="heading" aria-level="1">
+  DIV styled as an H2
+</div>
+<div class="h3" role="heading" aria-level="2">
+  DIV styled as an H3
+</div>
+<div class="h4" role="heading" aria-level="2">
+  DIV styled as an H4
+</div>
+<div class="h5" role="heading" aria-level="2">
+  DIV styled as an H5
+</div>
+<div class="h6" role="heading" aria-level="2">
+  DIV styled as an H6
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;h2</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h1"</span><span class="tok-punct">&gt;</span>H2 styled as a H1<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h1</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h2"</span><span class="tok-punct">&gt;</span>H1 styled as an H2<span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h1</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h3"</span><span class="tok-punct">&gt;</span>H1 styled as an H3<span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h1</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>H1 styled as an H4<span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h1</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h5"</span><span class="tok-punct">&gt;</span>H1 styled as an H5<span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h1</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h6"</span><span class="tok-punct">&gt;</span>H1 styled as an H6<span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span>
+
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h1"</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"2"</span><span class="tok-punct">&gt;</span>
+  DIV styled as a H1
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h2"</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"1"</span><span class="tok-punct">&gt;</span>
+  DIV styled as an H2
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h3"</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"2"</span><span class="tok-punct">&gt;</span>
+  DIV styled as an H3
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"2"</span><span class="tok-punct">&gt;</span>
+  DIV styled as an H4
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h5"</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"2"</span><span class="tok-punct">&gt;</span>
+  DIV styled as an H5
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h6"</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"heading"</span> <span class="tok-attr">aria-level</span><span class="tok-punct">=</span><span class="tok-string">"2"</span><span class="tok-punct">&gt;</span>
+  DIV styled as an H6
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="highlighted-text">Highlighted Text</h2>
+<p>Highlighted text using <code>&lt;mark&gt;</code> uses the amber colors from the palette.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <p>
+  Brutalist architecture was <mark>Modernism's angry underside</mark>, and was never,
+  much as some would rather it were, a mere aesthetic style</q>.  Indeed.
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Brutalist architecture was <span class="tok-tag">&lt;mark</span><span class="tok-punct">&gt;</span>Modernism's angry underside<span class="tok-tag">&lt;/mark</span><span class="tok-punct">&gt;</span>, and was never,
+  much as some would rather it were, a mere aesthetic style<span class="tok-tag">&lt;/q</span><span class="tok-punct">&gt;</span>.  Indeed.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="deleted-inserted-text">Deleted/Inserted Text</h2>
+<p>Deleted and inserted text looks mostly like what the browser does, but
+with subtle changes to avoid confusion with hyperlinks.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <p>
+  Brutalist architecture was Modernism's <del>blocky</del><ins>angry</ins> underside, and was never,
+  much as some would rather it were, a mere aesthetic style</q>.  Indeed.
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Brutalist architecture was Modernism's <span class="tok-tag">&lt;del</span><span class="tok-punct">&gt;</span>blocky<span class="tok-tag">&lt;/del</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;ins</span><span class="tok-punct">&gt;</span>angry<span class="tok-tag">&lt;/ins</span><span class="tok-punct">&gt;</span> underside, and was never,
+  much as some would rather it were, a mere aesthetic style<span class="tok-tag">&lt;/q</span><span class="tok-punct">&gt;</span>.  Indeed.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="junk-drawer">Junk Drawer</h2>
+<p>BLOK generally leaves <code>&lt;abbr&gt;</code>, <code>&lt;dfn&gt;</code>, <code>&lt;var&gt;</code>, <code>&lt;time&gt;</code>, <code>&lt;address&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;q&gt;</code>, 
+<code>&lt;blockquote&gt;</code> and <code>&lt;hr&gt;</code> alone, or has a very light touch.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <p class="mb-2">
+  <abbr>HUD</abbr> (Housing and Urban Development) is in a brutalist masterpiece and
+  opens to the public around <time>9am</time>.<sup>&dagger;</sup> It can be found in DC:
+</p>
+<address>451 Seventh Street, SW Washington, DC 20410</address>
+<hr>
+<p>
+  <dfn>Brutalism</dfn> is the style of modernism exemplified
+  by large concrete forms.  The
+  compressive strength of concrete, <var>f<sub>c</sub></var>
+  is <var>P</var>÷<var>A</var>, where <var>P</var> is the maximum load
+  at failure with <var>A</var> being the 
+  cross-sectional area of the specimen.
+</p>
+<p>
+As to Brutalism's relationship to modernism, it's considered an <q>angry underside</q>:
+</p>
+<blockquote
+   cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+   architecture was Modernism's angry underside, and was never, much as some would
+   rather it were, a mere aesthetic style.</blockquote>
+<cite>
+  Owen Hatherley, A Guide to the New Ruins of
+  Great Britain
+</cite>
+<hr>
+<p class="f-1">
+  <sup>&dagger;</sup> Not really. You probably need an appointment or something.
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mb-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;abbr</span><span class="tok-punct">&gt;</span>HUD<span class="tok-tag">&lt;/abbr</span><span class="tok-punct">&gt;</span> (Housing and Urban Development) is in a brutalist masterpiece and
+  opens to the public around <span class="tok-tag">&lt;time</span><span class="tok-punct">&gt;</span>9am<span class="tok-tag">&lt;/time</span><span class="tok-punct">&gt;</span>.<span class="tok-tag">&lt;sup</span><span class="tok-punct">&gt;</span>&amp;dagger;<span class="tok-tag">&lt;/sup</span><span class="tok-punct">&gt;</span> It can be found in DC:
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;address</span><span class="tok-punct">&gt;</span>451 Seventh Street, SW Washington, DC 20410<span class="tok-tag">&lt;/address</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;hr</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dfn</span><span class="tok-punct">&gt;</span>Brutalism<span class="tok-tag">&lt;/dfn</span><span class="tok-punct">&gt;</span> is the style of modernism exemplified
+  by large concrete forms.  The
+  compressive strength of concrete, <span class="tok-tag">&lt;var</span><span class="tok-punct">&gt;</span>f<span class="tok-tag">&lt;sub</span><span class="tok-punct">&gt;</span>c<span class="tok-tag">&lt;/sub</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/var</span><span class="tok-punct">&gt;</span>
+  is <span class="tok-tag">&lt;var</span><span class="tok-punct">&gt;</span>P<span class="tok-tag">&lt;/var</span><span class="tok-punct">&gt;</span>÷<span class="tok-tag">&lt;var</span><span class="tok-punct">&gt;</span>A<span class="tok-tag">&lt;/var</span><span class="tok-punct">&gt;</span>, where <span class="tok-tag">&lt;var</span><span class="tok-punct">&gt;</span>P<span class="tok-tag">&lt;/var</span><span class="tok-punct">&gt;</span> is the maximum load
+  at failure with <span class="tok-tag">&lt;var</span><span class="tok-punct">&gt;</span>A<span class="tok-tag">&lt;/var</span><span class="tok-punct">&gt;</span> being the 
+  cross-sectional area of the specimen.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+As to Brutalism's relationship to modernism, it's considered an <span class="tok-tag">&lt;q</span><span class="tok-punct">&gt;</span>angry underside<span class="tok-tag">&lt;/q</span><span class="tok-punct">&gt;</span>:
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blockquote</span>
+   <span class="tok-attr">cite</span><span class="tok-punct">=</span><span class="tok-string">"https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain"</span><span class="tok-punct">&gt;</span>Brutalist
+   architecture was Modernism's angry underside, and was never, much as some would
+   rather it were, a mere aesthetic style.<span class="tok-tag">&lt;/blockquote</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;cite</span><span class="tok-punct">&gt;</span>
+  Owen Hatherley, A Guide to the New Ruins of
+  Great Britain
+<span class="tok-tag">&lt;/cite</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;hr</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"f-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;sup</span><span class="tok-punct">&gt;</span>&amp;dagger;<span class="tok-tag">&lt;/sup</span><span class="tok-punct">&gt;</span> Not really. You probably need an appointment or something.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+<h2 id="custom-properties">Custom Properties</h2>
+<p>Custom properties for text: paragraph and heading block margins, plus the
+quotation characters used by <code>&lt;blockquote&gt;</code>, <code>&lt;cite&gt;</code>, and <code>&lt;q&gt;</code>.</p>
+
+<h3 id="p-margin-block"><code>--p-margin-block</code></h3>
+<p>Block margin for paragraphs.  By default, there is none, however if you
+have heavy text but don&#39;t want to adopt <code>class=&quot;prose&quot;</code>, you may want to
+set this.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--p-margin-block</span><span class="tok-punct">:</span> <span class="tok-selector">0</span><span class="tok-punct">;</span></code></pre>
+<h3 id="h-margin-block"><code>--h-margin-block</code></h3>
+<p>Block margin for headers.  By default, there is none, however if you have
+heavy text but don&#39;t want to adopt <code>class=&quot;prose&quot;</code>, you may want to set
+this.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--h-margin-block</span><span class="tok-punct">:</span> <span class="tok-selector">0</span><span class="tok-punct">;</span></code></pre>
+<h3 id="cite-dash"><code>--cite-dash</code></h3>
+<p>When a <code>&lt;cite&gt;</code> follows a <code>&lt;blockquote&gt;</code>, this is the value to use before
+its content as a dash.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--cite-dash</span><span class="tok-punct">:</span> <span class="tok-string">"—"</span><span class="tok-punct">;</span></code></pre>
+<h3 id="blockquote-quote-before"><code>--blockquote-quote-before</code></h3>
+<p>Value to put before a <code>&lt;blockquote&gt;</code>. Default is nothing.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--blockquote-quote-before</span><span class="tok-punct">:</span> <span class="tok-string">""</span><span class="tok-punct">;</span></code></pre>
+<h3 id="blockquote-quote-after"><code>--blockquote-quote-after</code></h3>
+<p>Value to put after a <code>&lt;blockquote&gt;</code>. Default is nothing.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--blockquote-quote-after</span><span class="tok-punct">:</span> <span class="tok-string">""</span><span class="tok-punct">;</span></code></pre>
+<h3 id="q-quote-before"><code>--q-quote-before</code></h3>
+<p>Value to put before a <code>&lt;q&gt;</code>. Default is <code>open-quote</code>.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--q-quote-before</span><span class="tok-punct">:</span> <span class="tok-selector">open-quote</span><span class="tok-punct">;</span></code></pre>
+<h3 id="q-quote-after"><code>--q-quote-after</code></h3>
+<p>Value to put after a <code>&lt;q&gt;</code>. Default is <code>close-quote</code>.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--q-quote-after</span><span class="tok-punct">:</span> <span class="tok-selector">close-quote</span><span class="tok-punct">;</span></code></pre>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#basic-text">Basic Text</a></li>
+          
+          <li><a href="#inline-styles">Inline Styles</a></li>
+          
+          <li><a href="#links">Links</a></li>
+          
+          <li><a href="#headings">Headings</a></li>
+          
+          <li><a href="#highlighted-text">Highlighted Text</a></li>
+          
+          <li><a href="#deleted-inserted-text">Deleted/Inserted Text</a></li>
+          
+          <li><a href="#junk-drawer">Junk Drawer</a></li>
+          
+          <li><a href="#custom-properties">Custom Properties</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

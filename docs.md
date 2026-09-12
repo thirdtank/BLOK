@@ -11,16 +11,16 @@ We'll use EJS to produce HTML files.
 
 * EJS files will live in `tools/ejs`
 * Static content authored by me will life in `site`
-* Output will live `blok.brutrb.com`
+* Output will live `docs`
 * Static content will be Markdown by default. The path to the file will be the path to 
-  the generated HTML. For example, `site/about.md` will generate `blok.brutrb.com/about.html`.
-* All HTML files will reference `blok.css`, eg `blok.brutrb.com/blok.css` should be udpated with the
+  the generated HTML. For example, `site/about.md` will generate `docs/about.html`.
+* All HTML files will reference `blok.css`, eg `docs/blok.css` should be udpated with the
 latest source
 
 To drive all this, `bin/docs` will call a new CLI app in `tools/js/docs.js`.  `tools/js/docs.js` should
 follow existing JS conventions.  `bin/build` must succeed before `docs.js` is called.  `docs.js` will
 then examine `site` and convert any markdown files to html as described above. Any other files found
-should just be copied to `blok.brutrb.com`
+should just be copied to `docs`
 
 ## Phase 2 - Outline of the actual site
 

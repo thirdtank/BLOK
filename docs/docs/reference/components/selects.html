@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Selects &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html" aria-current="page">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html" aria-current="page">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="selects">Selects</h1>
+<p>Select controls.</p>
+<h2 id="single-selects-pop-up-menus">Single-Selects/Pop-up Menus</h2>
+<p>These are lightly styled, relying mostly on the system as the system select boxes are unobtrusive,
+usable, and work well with most styles.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column items-start gap-3">
+  <select>
+    <option>Boston City Hall</option>
+    <option>Habitat 67</option>
+    <option>Metro Center</option>
+    <option>Trellick Tower</option>
+  </select>
+  <select disabled>
+    <option>Independance Hall</option>
+    <option>Mount Vernon</option>
+    <option>Old State House</option>
+    <option>Paul Revere House</option>
+  </select>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column items-start gap-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;select</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Boston City Hall<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Habitat 67<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;select</span> <span class="tok-punct">disabled&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Independance Hall<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Mount Vernon<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Old State House<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span><span class="tok-punct">&gt;</span>Paul Revere House<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Error states are shown when <code>aria-invalid</code> is set on the <code>&lt;select&gt;</code> (see
+<a href="/docs/reference/components/form-validations.html">Form Validations</a> for how to use client-side validations).</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column items-start gap-3">
+  <select aria-invalid>
+    <option value="">Choose a Brutalist Masterpiece</option>
+    <option value="1">Boston City Hall</option>
+    <option value="2">Habitat 67</option>
+    <option value="3">Metro Center</option>
+    <option value="4">Trellick Tower</option>
+  </select>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column items-start gap-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;select</span> <span class="tok-punct">aria-invalid&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">""</span><span class="tok-punct">&gt;</span>Choose a Brutalist Masterpiece<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"1"</span><span class="tok-punct">&gt;</span>Boston City Hall<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"2"</span><span class="tok-punct">&gt;</span>Habitat 67<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"3"</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"4"</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>If you are not using BLOK&#39;s <a href="/docs/reference/components/form-fields.html">Form Fields</a>, you can create small or large selects
+via <code>small</code> or <code>large</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <select class="small">
+    <option value="">Choose a Small Brutalist Masterpiece</option>
+    <option value="1">Boston City Hall</option>
+    <option value="2" selected>Habitat 67</option>
+    <option value="3">Metro Center</option>
+    <option value="4">Trellick Tower</option>
+  </select>
+</form>
+<form>
+  <select class="large">
+    <option value="">Choose a Large Brutalist Masterpiece</option>
+    <option value="1">Boston City Hall</option>
+    <option value="2" selected>Habitat 67</option>
+    <option value="3">Metro Center</option>
+    <option value="4">Trellick Tower</option>
+  </select>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;select</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">""</span><span class="tok-punct">&gt;</span>Choose a Small Brutalist Masterpiece<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"1"</span><span class="tok-punct">&gt;</span>Boston City Hall<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"2"</span> <span class="tok-punct">selected&gt;</span>Habitat 67<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"3"</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"4"</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;select</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">""</span><span class="tok-punct">&gt;</span>Choose a Large Brutalist Masterpiece<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"1"</span><span class="tok-punct">&gt;</span>Boston City Hall<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"2"</span> <span class="tok-punct">selected&gt;</span>Habitat 67<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"3"</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"4"</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="multi-selects">Multi-selects</h2>
+<p>You are discouraged from using <code>&lt;select multiple&gt;</code> as they are inherently difficult to use and
+discover.  A set of checkboxes or a custom control would be better.</p>
+
+<h2 id="custom-properties">Custom Properties</h2>
+<p>Custom properties for select controls.  They inherit the button colors by
+default, so reskinning buttons also reskins selects - set these to diverge.</p>
+
+<h3 id="select-bg-color"><code>--select-bg-color</code></h3>
+<p>Background color of a select.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--select-bg-color</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--button-bg-color</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="select-color"><code>--select-color</code></h3>
+<p>Text color of a select.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--select-color</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--button-color</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="select-bc"><code>--select-bc</code></h3>
+<p>Border color of a select.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--select-bc</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--button-bc</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="select-br"><code>--select-br</code></h3>
+<p>Border radius of a select.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--select-br</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#single-selects-pop-up-menus">Single-Selects/Pop-up Menus</a></li>
+          
+          <li><a href="#multi-selects">Multi-selects</a></li>
+          
+          <li><a href="#custom-properties">Custom Properties</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

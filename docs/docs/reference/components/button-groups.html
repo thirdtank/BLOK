@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Button Groups &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html" aria-current="page">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html" aria-current="page">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="button-groups">Button Groups</h1>
+<p>Button groups are ways to group buttons together to conserve space. To create
+a button group surround your buttons with <code>&lt;blok-button-group&gt;</code></p>
+<h2 id="horizontal-group">Horizontal Group</h2>
+<p>The standard way to compact buttons.  BLOK will style the buttons on the ends differently to show the
+entire thing as a cohesive control.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-button-group>
+  <button>Left</button>
+  <button>Middle</button>
+  <button>Right</button>
+</blok-button-group>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Left<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Middle<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Right<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>By using single-character values and <code>aria-label</code>, you can make toolbars.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex gap-5 items center">
+  <blok-button-group>
+    <button aria-label="bold selected text">🅱️</button>
+    <button aria-label="strike selected text">S̶</button>
+    <button aria-label="underline selected text">U̲</button>
+  </blok-button-group>
+  <blok-button-group>
+    <button aria-label="create link">⛓️‍💥</button>
+    <button aria-label="create bullet list">•☰</button>
+    <button aria-label="create numbered list">🔢</button>
+    <button aria-label="quote text">❝</button>
+  </blok-button-group>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex gap-5 items center"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-button-group</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"bold selected text"</span><span class="tok-punct">&gt;</span>🅱️<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"strike selected text"</span><span class="tok-punct">&gt;</span>S̶<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"underline selected text"</span><span class="tok-punct">&gt;</span>U̲<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-button-group</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"create link"</span><span class="tok-punct">&gt;</span>⛓️‍💥<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"create bullet list"</span><span class="tok-punct">&gt;</span>•☰<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"create numbered list"</span><span class="tok-punct">&gt;</span>🔢<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"quote text"</span><span class="tok-punct">&gt;</span>❝<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can use a size class on the <code>&lt;button&gt;</code> elements, however <code>size=&quot;small&quot;</code> or <code>size=&quot;large&quot;</code> on the
+group itself is easier. Note that you can mix sizes if you like, but it won&#39;t look great.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-button-group size="small">
+  <button>Left</button>
+  <button>Middle</button>
+  <button>Right</button>
+</blok-button-group>
+<blok-button-group size="large" class="mt-3">
+  <button>Left</button>
+  <button>Middle</button>
+  <button>Right</button>
+</blok-button-group>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">size</span><span class="tok-punct">=</span><span class="tok-string">"small"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Left<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Middle<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Right<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">size</span><span class="tok-punct">=</span><span class="tok-string">"large"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mt-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Left<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Middle<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Right<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Each button can also use the different purposes.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-button-group>
+  <button class="primary">Left</button>
+  <button class="secondary">Left-ish</button>
+  <button class="danger">Right-ish</button>
+  <button>Right</button>
+</blok-button-group>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>Left<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"secondary"</span><span class="tok-punct">&gt;</span>Left-ish<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"danger"</span><span class="tok-punct">&gt;</span>Right-ish<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Right<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Buttons can be disabled, too.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-button-group>
+  <button>Left</button>
+  <button>Left-ish</button>
+  <button disabled>Right-ish</button>
+  <button>Right</button>
+</blok-button-group>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Left<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Left-ish<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-punct">disabled&gt;</span>Right-ish<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Right<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="vertical-group">Vertical Group</h2>
+<p>A button group can be vertically organized via <code>orientation=&quot;vertical&quot;</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-button-group orientation="vertical">
+  <button>Left</button>
+  <button>Left-ish</button>
+  <button >Right-ish</button>
+  <button>Right</button>
+</blok-button-group>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">orientation</span><span class="tok-punct">=</span><span class="tok-string">"vertical"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Left<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Left-ish<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-punct">&gt;</span>Right-ish<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Right<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="drop-down-menu">Drop-down Menu</h2>
+<p>Drop-down menus can be created using a combination of <code>&lt;details&gt;</code> and <code>&lt;blok-button-group&gt;</code>.  For a
+traditional drop-down menu, be sure to set <code>orientation=&quot;vertical&quot;</code>.  If JS is enabled, clicking any
+button in the group will close the <code>&lt;details&gt;</code>.  You can attach listeners as needed to the buttons or
+allow them to submit forms.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <details class="drop-down">
+  <summary>Edit</summary>
+  <blok-button-group orientation="vertical">
+    <button>Cut</button>
+    <button>Copy</button>
+    <button>Paste</button>
+    <button>Paste Special…</button>
+  </blok-button-group>
+</details>
+</details>
+<p>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;details</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"drop-down"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;summary</span><span class="tok-punct">&gt;</span>Edit<span class="tok-tag">&lt;/summary</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">orientation</span><span class="tok-punct">=</span><span class="tok-string">"vertical"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Cut<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Copy<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste Special…<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>The buttons can be modified as per usual. Note that mixing up sizes may not look very good.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <details class="drop-down">
+  <summary>Edit</summary>
+  <blok-button-group size="small" orientation="vertical">
+    <button class="danger">Cut</button>
+    <button>Copy</button>
+    <button class="primary">Paste</button>
+    <button class="secondary">Paste Special…</button>
+  </blok-button-group>
+</details>
+</details>
+<p>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;details</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"drop-down"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;summary</span><span class="tok-punct">&gt;</span>Edit<span class="tok-tag">&lt;/summary</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">size</span><span class="tok-punct">=</span><span class="tok-string">"small"</span> <span class="tok-attr">orientation</span><span class="tok-punct">=</span><span class="tok-string">"vertical"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"danger"</span><span class="tok-punct">&gt;</span>Cut<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Copy<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>Paste<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"secondary"</span><span class="tok-punct">&gt;</span>Paste Special…<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>A horizontal group does work as well:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <details class="drop-down">
+  <summary>Edit</summary>
+  <blok-button-group>
+    <button>Cut</button>
+    <button>Copy</button>
+    <button>Paste</button>
+    <button>Paste Special…</button>
+  </blok-button-group>
+</details>
+<p>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;details</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"drop-down"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;summary</span><span class="tok-punct">&gt;</span>Edit<span class="tok-tag">&lt;/summary</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-button-group</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Cut<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Copy<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste Special…<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="button-group-with-drop-down-menu">Button Group with Drop-Down Menu</h2>
+<p>To create a complex button group with a drop-down menu inside, you can put the <code>&lt;details&gt;</code> inside the
+<code>&lt;blok-button-group&gt;</code>.  Note that clicking any button in the button group will close any and all of
+the <code>&lt;details class=&quot;drop-down&quot;&gt;</code> elements, to attempt to mimic a real menubar.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-button-group>
+  <button>Start</button>
+  <details class="drop-down">
+    <summary>Edit</summary>
+    <blok-button-group orientation="vertical">
+      <button>Cut</button>
+      <button>Copy</button>
+      <button>Paste</button>
+      <button>Paste Special…</button>
+    </blok-button-group>
+  </details>
+  <button>Exit</button>
+</blok-button-group>
+<p>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Start<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;details</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"drop-down"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;summary</span><span class="tok-punct">&gt;</span>Edit<span class="tok-tag">&lt;/summary</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">orientation</span><span class="tok-punct">=</span><span class="tok-string">"vertical"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Cut<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Copy<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste Special…<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Exit<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can mix and match for the most part and things work as expected.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-button-group>
+  <details class="drop-down">
+    <summary>Edit</summary>
+    <blok-button-group show-warnings orientation="vertical">
+      <button class="danger">Cut</button>
+      <button>Copy</button>
+      <button>Paste</button>
+      <button>Paste Special…</button>
+    </blok-button-group>
+  </details>
+  <button>Start</button>
+  <button>Exit</button>
+  <details class="drop-down">
+    <summary>View</summary>
+    <blok-button-group size="large">
+      <button>Decrease</button>
+      <button>Increast</button>
+      <button>Max</button>
+      <button>100%</button>
+    </blok-button-group>
+  </details>
+</blok-button-group>
+<p>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;details</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"drop-down"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;summary</span><span class="tok-punct">&gt;</span>Edit<span class="tok-tag">&lt;/summary</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-button-group</span> <span class="tok-punct">show-warnings</span> <span class="tok-attr">orientation</span><span class="tok-punct">=</span><span class="tok-string">"vertical"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"danger"</span><span class="tok-punct">&gt;</span>Cut<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Copy<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste Special…<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Start<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Exit<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;details</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"drop-down"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;summary</span><span class="tok-punct">&gt;</span>View<span class="tok-tag">&lt;/summary</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">size</span><span class="tok-punct">=</span><span class="tok-string">"large"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Decrease<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Increast<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Max<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>100%<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="split-buttons">Split Buttons</h2>
+<p>You can mimic a split button using a button group and drop-down menu, as well as the 
+<code>align=&quot;right&quot;</code> attribute on <code>blok-button-group</code></p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-button-group size="small">
+  <button>Start</button>
+  <details class="drop-down">
+    <summary><span class="sr-only">More Actions</span></summary>
+    <blok-button-group orientation="vertical" align="right">
+      <button>Start Later</button>
+      <button>Save Only</button>
+      <button>Dry Run</button>
+    </blok-button-group>
+  </details>
+</blok-button-group>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">size</span><span class="tok-punct">=</span><span class="tok-string">"small"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Start<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;details</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"drop-down"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;summary</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"sr-only"</span><span class="tok-punct">&gt;</span>More Actions<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/summary</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">orientation</span><span class="tok-punct">=</span><span class="tok-string">"vertical"</span> <span class="tok-attr">align</span><span class="tok-punct">=</span><span class="tok-string">"right"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Start Later<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Save Only<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Dry Run<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#horizontal-group">Horizontal Group</a></li>
+          
+          <li><a href="#vertical-group">Vertical Group</a></li>
+          
+          <li><a href="#drop-down-menu">Drop-down Menu</a></li>
+          
+          <li><a href="#button-group-with-drop-down-menu">Button Group with Drop-Down Menu</a></li>
+          
+          <li><a href="#split-buttons">Split Buttons</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

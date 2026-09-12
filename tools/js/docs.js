@@ -17,7 +17,7 @@ const cssPath     = path.join(__dirname, "../../dist/blok.css")
 const jsPath      = path.join(__dirname, "../../dist/blok.js")
 const propsDir    = path.join(__dirname, "../../src/css/base/properties")
 const cssDir      = path.join(__dirname, "../../src/css")
-const outputDir   = path.join(__dirname, "../../blok.brutrb.com")
+const outputDir   = path.join(__dirname, "../../docs")
 const layoutPath  = path.join(ejsDir, "layout.ejs")
 const docsTplPath = path.join(ejsDir, "docs.ejs")
 const referenceTplPath = path.join(ejsDir, "reference.ejs")
@@ -44,6 +44,10 @@ function collectFiles(dir) {
 
   return entries.reduce((files, entry) => {
     const fullPath = path.join(dir, entry.name)
+
+    if (entry.name === ".DS_Store") {
+      return files
+    }
 
     if (entry.isDirectory()) {
       return files.concat(collectFiles(fullPath))
@@ -1371,6 +1375,10 @@ function generate() {
   }
 
   ensureDir(outputDir)
+
+  // GitHub Pages runs Jekyll by default; .nojekyll disables it so every
+  // generated file is served as-is.
+  fs.writeFileSync(path.join(outputDir, ".nojekyll"), "")
 
   // Always ship the freshly built stylesheet and custom elements alongside the docs.
   copyAsset(cssPath, "blok.css")

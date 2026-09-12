@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notifications &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html" aria-current="page">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html" aria-current="page">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="notifications">Notifications</h1>
+<p>Notifilcations are used to present time-sensitive information, such
+as the confirmation of an action or the indicator of a general error.</p>
+<p>BLOK alerts are based on a <code>role</code> attribute of <code>status</code> or <code>alert</code>.</p>
+<h2 id="notifications">Notifications</h2>
+<p>Notifications have either a <code>role=&quot;status&quot;</code> or <code>role=&quot;alert&quot;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div role="status">
+  Your data was saved.
+</div>
+<div role="alert" class="mt-4">
+  Couldn't save your data, see errors below.
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"status"</span><span class="tok-punct">&gt;</span>
+  Your data was saved.
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"alert"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mt-4"</span><span class="tok-punct">&gt;</span>
+  Couldn't save your data, see errors below.
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can also have a title and text by using <code>&lt;strong&gt;</code> for the title and <code>&lt;p&gt;</code> for the text.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div role="status">
+  <strong>Your data was saved.</strong>
+  <p>
+    You will see the update in your dashboard in a
+    few minutes after everything propagates
+   </p>
+</div>
+<div role="alert" class="mt-4">
+  <strong>Couldn't save your data.</strong>
+  <p>
+    There are one or more errors in the data you provided,
+    please see the fields below for more information on each issue.
+  </p>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"status"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;strong</span><span class="tok-punct">&gt;</span>Your data was saved.<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    You will see the update in your dashboard in a
+    few minutes after everything propagates
+   <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"alert"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mt-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;strong</span><span class="tok-punct">&gt;</span>Couldn't save your data.<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    There are one or more errors in the data you provided,
+    please see the fields below for more information on each issue.
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="notifications-with-images">Notifications with Images</h2>
+<p>You can also include an image by adding an element with <code>role=&quot;img&quot;</code>.  Note that if you want
+and image but do not have supplemental text, your title should be in a <code>&lt;strong&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div role="status">
+  <span role="img" aria-label="light bulb">💡</span>
+  <strong>Your data was saved.</strong>
+  <p>
+    You will see the update in your dashboard in a
+    few minutes after everything propagates
+  </p>
+</div>
+<div role="status" class="mt-3">
+  <span role="img" aria-label="light bulb">💡</span>
+  <strong>Your data was saved.</strong>
+</div>
+<div role="alert" class="mt-4">
+  <span role="img" aria-label="stop sign">🛑</span>
+  <strong>Couldn't save your data.</strong>
+  <p>
+    There are one or more errors in the data you provided,
+    please see the fields below for more information on each issue.
+  </p>
+</div>
+<div role="alert" class="mt-3">
+  <span role="img" aria-label="stop sign">🛑</span>
+  <strong>Couldn't save your data.</strong>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"status"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"img"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"light bulb"</span><span class="tok-punct">&gt;</span>💡<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;strong</span><span class="tok-punct">&gt;</span>Your data was saved.<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    You will see the update in your dashboard in a
+    few minutes after everything propagates
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"status"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mt-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"img"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"light bulb"</span><span class="tok-punct">&gt;</span>💡<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;strong</span><span class="tok-punct">&gt;</span>Your data was saved.<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"alert"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mt-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"img"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"stop sign"</span><span class="tok-punct">&gt;</span>🛑<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;strong</span><span class="tok-punct">&gt;</span>Couldn't save your data.<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    There are one or more errors in the data you provided,
+    please see the fields below for more information on each issue.
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"alert"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mt-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"img"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"stop sign"</span><span class="tok-punct">&gt;</span>🛑<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;strong</span><span class="tok-punct">&gt;</span>Couldn't save your data.<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="customized-notifications">Customized Notifications</h2>
+<p>You can customize notifications using custom properties:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <style>
+  .success {
+    --notification-shadow-color: light-dark(
+      var(--gray-500),
+      var(--green-800)
+    );
+    --notification-shadow-border-color: light-dark(
+      transparent,
+      var(--green-700)
+    );
+    --notification-bg-color: light-dark(
+      var(--green-200),
+      var(--green-900)
+    );
+    --notification-color: light-dark(
+      var(--green-800),
+      var(--green-200)
+    );
+  }
+</style>
+<div role="status" class="success">
+  <span role="img" aria-label="checkmark">✅️</span>
+  <strong>The transaction went through!</strong>
+  <p>
+    Look out for an email with tracking info.
+  </p>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;style</span><span class="tok-punct">&gt;</span>
+  .success {
+    --notification-shadow-color: light-dark(
+      var(--gray-500),
+      var(--green-800)
+    );
+    --notification-shadow-border-color: light-dark(
+      transparent,
+      var(--green-700)
+    );
+    --notification-bg-color: light-dark(
+      var(--green-200),
+      var(--green-900)
+    );
+    --notification-color: light-dark(
+      var(--green-800),
+      var(--green-200)
+    );
+  }
+<span class="tok-tag">&lt;/style</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"status"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"success"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"img"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"checkmark"</span><span class="tok-punct">&gt;</span>✅️<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;strong</span><span class="tok-punct">&gt;</span>The transaction went through!<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    Look out for an email with tracking info.
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="dismissable-notifications">Dismissable Notifications</h2>
+<p>By using <code>&lt;blok-notification&gt;</code> instead of <code>&lt;div&gt;</code>, your notification can become dismissable. Any
+<code>&lt;button type=&quot;button&quot;&gt;</code> found inside will be assumed to trigger dismissal. This button will not
+be visible by default, only becoming visible if JS is enabled and the custom element
+goes through its lifecycle.</p>
+<p>The button will be styled in one of two ways:</p>
+<ul>
+<li>If it has an <code>aria-label</code> on it, the element&#39;s text content is assumed to be a single character and
+the button will be styled as a square.</li>
+<li>Otherwise, the button is styled as a <code>small</code> button.</li>
+</ul>
+<p>When the button is clicked, it will set the attribute <code>dismissed</code> on the custom element.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-notification role="status">
+  <span role="img" aria-label="light bulb">💡</span>
+  <strong>Your data was saved.</strong>
+  <p>
+    You will see the update in your dashboard in a
+    few minutes after everything propagates
+  </p>
+  <button type="button" aria-label="Dismiss">&times;</button>
+</blok-notification>
+<blok-notification role="alert" class="mt-3">
+  <span role="img" aria-label="stop sign">🛑</span>
+  <strong>Couldn't save your data.</strong>
+  <p>
+    There are one or more errors in the data you provided,
+    please see the fields below for more information on each issue.
+  </p>
+  <button type="button">Dismiss</button>
+</blok-notification>
+<blok-notification role="alert" dismissed>
+  This has been dismissed
+</blok-notification>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-notification</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"status"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"img"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"light bulb"</span><span class="tok-punct">&gt;</span>💡<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;strong</span><span class="tok-punct">&gt;</span>Your data was saved.<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    You will see the update in your dashboard in a
+    few minutes after everything propagates
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"button"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"Dismiss"</span><span class="tok-punct">&gt;</span>&amp;times;<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-notification</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-notification</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"alert"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mt-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"img"</span> <span class="tok-attr">aria-label</span><span class="tok-punct">=</span><span class="tok-string">"stop sign"</span><span class="tok-punct">&gt;</span>🛑<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;strong</span><span class="tok-punct">&gt;</span>Couldn't save your data.<span class="tok-tag">&lt;/strong</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    There are one or more errors in the data you provided,
+    please see the fields below for more information on each issue.
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"button"</span><span class="tok-punct">&gt;</span>Dismiss<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-notification</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-notification</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"alert"</span> <span class="tok-punct">dismissed&gt;</span>
+  This has been dismissed
+<span class="tok-tag">&lt;/blok-notification</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+<h2 id="custom-properties">Custom Properties</h2>
+<p>Custom properties for notifications (<code>[role=status]</code> and <code>[role=alert]</code>):
+colors, radius, title weight, and padding.  The shadow geometry is internal;
+only its colors are exposed here.</p>
+
+<h3 id="notification-shadow-color"><code>--notification-shadow-color</code></h3>
+<p>Color of a notification&#39;s outer shadow.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--notification-shadow-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-500</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-800</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="notification-shadow-border-color"><code>--notification-shadow-border-color</code></h3>
+<p>Color of a notification&#39;s inner (border-like) shadow.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--notification-shadow-border-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">transparent</span><span class="tok-punct">,</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-700</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="notification-bg-color"><code>--notification-bg-color</code></h3>
+<p>Background color of a notification.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--notification-bg-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-200</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-900</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="notification-color"><code>--notification-color</code></h3>
+<p>Text color of a notification.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--notification-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-800</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-200</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="notification-br"><code>--notification-br</code></h3>
+<p>Border radius of a notification.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--notification-br</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="notification-title-fw"><code>--notification-title-fw</code></h3>
+<p>Font weight of a notification&#39;s title (<code>&lt;strong&gt;</code>).</p>
+
+<pre><code class="language-css"><span class="tok-selector">--notification-title-fw</span><span class="tok-punct">:</span> <span class="tok-selector">600</span><span class="tok-punct">;</span></code></pre>
+<h3 id="notification-padding"><code>--notification-padding</code></h3>
+<p>Padding of a notification.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--notification-padding</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#notifications">Notifications</a></li>
+          
+          <li><a href="#notifications-with-images">Notifications with Images</a></li>
+          
+          <li><a href="#customized-notifications">Customized Notifications</a></li>
+          
+          <li><a href="#dismissable-notifications">Dismissable Notifications</a></li>
+          
+          <li><a href="#custom-properties">Custom Properties</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

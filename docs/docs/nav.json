@@ -1,0 +1,13 @@
+{
+  "sections": [
+    {
+      "heading": "Getting Started",
+      "links": [
+        { "text": "Introduction", "href": "/docs/index.html" },
+        { "text": "Values", "href": "/docs/values.html" },
+        { "text": "Accessibility", "href": "/docs/accessibility.html" },
+        { "text": "Customizing", "href": "/docs/customizing.html" }
+      ]
+    }
+  ]
+}

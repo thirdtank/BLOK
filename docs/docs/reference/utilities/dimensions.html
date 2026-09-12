@@ -1,0 +1,3319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dimensions &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html" aria-current="page">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html" aria-current="page">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Utilities</p>
+        
+        <h1 id="dimensions">Dimensions</h1>
+<p>Dimensions, namely width and height. These are all using an 8-step scale with 1 being
+the smallest width and 8 the largest.  These scales use the <a href="/docs/properties/spacing.html#sizes">Sizes</a> scale, which, by default, is
+double the respective value from <a href="/docs/properties/spacing.html#spacing-1">Spacing</a>.  This should result in harmonious designs that align on a
+grid.</p>
+<p>There are also percentage-based scales where the value in the class is the percentage, with the addition of <code>third</code> and
+<code>two-thirds</code>.</p>
+
+
+
+  <header class="section-head">
+    <h2 id="widths">Widths</h2>
+    <div class="section-desc"><p>Scale of widths, for example:</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"w-4"</span><span class="tok-punct">&gt;</span>Fourth width<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</div>
+  </header>
+  
+    <div class="section-overview">
+      <blok-docs-rule-preview-container overview>
+<blok-docs-rule-preview layout="ramp"><div><span class="w-1"></span><code>.w-1</code></div>
+<div><span class="w-2"></span><code>.w-2</code></div>
+<div><span class="w-3"></span><code>.w-3</code></div>
+<div><span class="w-4"></span><code>.w-4</code></div>
+<div><span class="w-5"></span><code>.w-5</code></div>
+<div><span class="w-6"></span><code>.w-6</code></div>
+<div><span class="w-7"></span><code>.w-7</code></div>
+<div><span class="w-8"></span><code>.w-8</code></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+  
+
+  <header class="section-head">
+    <h2 id="width-percent">Width Percent</h2>
+    <div class="section-desc"><p>Percentage widths.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="w-10">
+  <header>
+    <h3>.w-10</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-10</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">10%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-20">
+  <header>
+    <h3>.w-20</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-20</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">20%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-25">
+  <header>
+    <h3>.w-25</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-25</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">25%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-30">
+  <header>
+    <h3>.w-30</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-30</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">30%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-40">
+  <header>
+    <h3>.w-40</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-40</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">40%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-50">
+  <header>
+    <h3>.w-50</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-50</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">50%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-60">
+  <header>
+    <h3>.w-60</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-60</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">60%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-70">
+  <header>
+    <h3>.w-70</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-70</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">70%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-75">
+  <header>
+    <h3>.w-75</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-75</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">75%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-80">
+  <header>
+    <h3>.w-80</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-80</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">80%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-90">
+  <header>
+    <h3>.w-90</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-90</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">90%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-100">
+  <header>
+    <h3>.w-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-third">
+  <header>
+    <h3>.w-third</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-third</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span><span class="tok-number">100%</span> <span class="tok-value">/</span> <span class="tok-number">3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-two-thirds">
+  <header>
+    <h3>.w-two-thirds</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-two-thirds</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span><span class="tok-number">100%</span> <span class="tok-value">/</span> <span class="tok-number">1.5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="width-view-width">Width View Width</h2>
+    <div class="section-desc"><p>View-width percentage widths</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="w-10vw">
+  <header>
+    <h3>.w-10vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-10vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">10vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-20vw">
+  <header>
+    <h3>.w-20vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-20vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">20vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-30vw">
+  <header>
+    <h3>.w-30vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-30vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">30vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-40vw">
+  <header>
+    <h3>.w-40vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-40vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">40vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-50vw">
+  <header>
+    <h3>.w-50vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-50vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">50vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-60vw">
+  <header>
+    <h3>.w-60vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-60vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">60vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-70vw">
+  <header>
+    <h3>.w-70vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-70vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">70vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-80vw">
+  <header>
+    <h3>.w-80vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-80vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">80vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-90vw">
+  <header>
+    <h3>.w-90vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-90vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">90vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-100vw">
+  <header>
+    <h3>.w-100vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-100vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-number">100vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="w-auto">
+  <header>
+    <h3>.w-auto</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.w-auto</span> <span class="tok-punct">{</span>
+  <span class="tok-property">width</span><span class="tok-punct">:</span> <span class="tok-value">auto</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="max-width">Max Width</h2>
+    <div class="section-desc"><p>Scale of maximum widths.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="mw-1">
+  <header>
+    <h3>.mw-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mw-1"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing"><div class="mw-1">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-2">
+  <header>
+    <h3>.mw-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mw-2"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing"><div class="mw-2">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-3">
+  <header>
+    <h3>.mw-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mw-3"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing"><div class="mw-3">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-4">
+  <header>
+    <h3>.mw-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mw-4"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing"><div class="mw-4">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-5">
+  <header>
+    <h3>.mw-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mw-5"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing"><div class="mw-5">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-6">
+  <header>
+    <h3>.mw-6</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-6</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-6</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mw-6"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing"><div class="mw-6">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-7">
+  <header>
+    <h3>.mw-7</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-7</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-7</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mw-7"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing"><div class="mw-7">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-8">
+  <header>
+    <h3>.mw-8</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-8</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-8</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mw-8"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing"><div class="mw-8">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="max-width-percent">Max Width Percent</h2>
+    <div class="section-desc"><p>Percentage-based maximum widths.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="mw-10">
+  <header>
+    <h3>.mw-10</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-10</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">10%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-20">
+  <header>
+    <h3>.mw-20</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-20</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">20%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-25">
+  <header>
+    <h3>.mw-25</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-25</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">25%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-30">
+  <header>
+    <h3>.mw-30</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-30</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">30%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-40">
+  <header>
+    <h3>.mw-40</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-40</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">40%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-50">
+  <header>
+    <h3>.mw-50</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-50</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">50%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-60">
+  <header>
+    <h3>.mw-60</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-60</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">60%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-70">
+  <header>
+    <h3>.mw-70</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-70</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">70%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-75">
+  <header>
+    <h3>.mw-75</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-75</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">75%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-80">
+  <header>
+    <h3>.mw-80</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-80</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">80%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-90">
+  <header>
+    <h3>.mw-90</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-90</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">90%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-100">
+  <header>
+    <h3>.mw-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-third">
+  <header>
+    <h3>.mw-third</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-third</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span><span class="tok-number">100%</span> <span class="tok-value">/</span> <span class="tok-number">3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-two-thirds">
+  <header>
+    <h3>.mw-two-thirds</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-two-thirds</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span><span class="tok-number">100%</span> <span class="tok-value">/</span> <span class="tok-number">1.5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="width-view-max-width">Width View Max Width</h2>
+    <div class="section-desc"><p>View-width percentage maximum widths</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="mw-10vw">
+  <header>
+    <h3>.mw-10vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-10vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">10vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-20vw">
+  <header>
+    <h3>.mw-20vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-20vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">20vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-30vw">
+  <header>
+    <h3>.mw-30vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-30vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">30vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-40vw">
+  <header>
+    <h3>.mw-40vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-40vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">40vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-50vw">
+  <header>
+    <h3>.mw-50vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-50vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">50vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-60vw">
+  <header>
+    <h3>.mw-60vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-60vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">60vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-70vw">
+  <header>
+    <h3>.mw-70vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-70vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">70vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-80vw">
+  <header>
+    <h3>.mw-80vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-80vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">80vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-90vw">
+  <header>
+    <h3>.mw-90vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-90vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">90vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="mw-100vw">
+  <header>
+    <h3>.mw-100vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.mw-100vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-width</span><span class="tok-punct">:</span> <span class="tok-number">100vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="min-width">Min Width</h2>
+    <div class="section-desc"><p>Scale of minimum widths.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="minw-0">
+  <header>
+    <h3>.minw-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"minw-0"</span><span class="tok-punct">&gt;</span>X<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing" setup="inline"><div class="minw-0">X</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-1">
+  <header>
+    <h3>.minw-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"minw-1"</span><span class="tok-punct">&gt;</span>X<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing" setup="inline"><div class="minw-1">X</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-2">
+  <header>
+    <h3>.minw-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"minw-2"</span><span class="tok-punct">&gt;</span>X<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing" setup="inline"><div class="minw-2">X</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-3">
+  <header>
+    <h3>.minw-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"minw-3"</span><span class="tok-punct">&gt;</span>X<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing" setup="inline"><div class="minw-3">X</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-4">
+  <header>
+    <h3>.minw-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"minw-4"</span><span class="tok-punct">&gt;</span>X<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing" setup="inline"><div class="minw-4">X</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-5">
+  <header>
+    <h3>.minw-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"minw-5"</span><span class="tok-punct">&gt;</span>X<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing" setup="inline"><div class="minw-5">X</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-6">
+  <header>
+    <h3>.minw-6</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-6</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-6</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"minw-6"</span><span class="tok-punct">&gt;</span>X<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing" setup="inline"><div class="minw-6">X</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-7">
+  <header>
+    <h3>.minw-7</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-7</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-7</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"minw-7"</span><span class="tok-punct">&gt;</span>X<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing" setup="inline"><div class="minw-7">X</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-8">
+  <header>
+    <h3>.minw-8</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-8</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-8</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"minw-8"</span><span class="tok-punct">&gt;</span>X<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="sizing" setup="inline"><div class="minw-8">X</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="min-width-percent">Min Width Percent</h2>
+    <div class="section-desc"><p>Percentage-based minimum widths</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="minw-10">
+  <header>
+    <h3>.minw-10</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-10</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">10%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-20">
+  <header>
+    <h3>.minw-20</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-20</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">20%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-25">
+  <header>
+    <h3>.minw-25</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-25</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">25%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-30">
+  <header>
+    <h3>.minw-30</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-30</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">30%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-40">
+  <header>
+    <h3>.minw-40</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-40</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">40%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-50">
+  <header>
+    <h3>.minw-50</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-50</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">50%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-60">
+  <header>
+    <h3>.minw-60</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-60</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">60%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-70">
+  <header>
+    <h3>.minw-70</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-70</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">70%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-75">
+  <header>
+    <h3>.minw-75</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-75</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">75%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-80">
+  <header>
+    <h3>.minw-80</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-80</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">80%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-90">
+  <header>
+    <h3>.minw-90</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-90</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">90%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-100">
+  <header>
+    <h3>.minw-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-third">
+  <header>
+    <h3>.minw-third</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-third</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span><span class="tok-number">100%</span> <span class="tok-value">/</span> <span class="tok-number">3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-two-thirds">
+  <header>
+    <h3>.minw-two-thirds</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-two-thirds</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span><span class="tok-number">100%</span> <span class="tok-value">/</span> <span class="tok-number">1.5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="min-width-view-width">Min Width View Width</h2>
+    <div class="section-desc"><p>View-width-based minimum widths</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="minw-10vw">
+  <header>
+    <h3>.minw-10vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-10vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">10vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-20vw">
+  <header>
+    <h3>.minw-20vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-20vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">20vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-30vw">
+  <header>
+    <h3>.minw-30vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-30vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">30vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-40vw">
+  <header>
+    <h3>.minw-40vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-40vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">40vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-50vw">
+  <header>
+    <h3>.minw-50vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-50vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">50vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-60vw">
+  <header>
+    <h3>.minw-60vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-60vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">60vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-70vw">
+  <header>
+    <h3>.minw-70vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-70vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">70vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-80vw">
+  <header>
+    <h3>.minw-80vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-80vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">80vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-90vw">
+  <header>
+    <h3>.minw-90vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-90vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">90vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-100vw">
+  <header>
+    <h3>.minw-100vw</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-100vw</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-number">100vw</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="minw-auto">
+  <header>
+    <h3>.minw-auto</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.minw-auto</span> <span class="tok-punct">{</span>
+  <span class="tok-property">min-width</span><span class="tok-punct">:</span> <span class="tok-value">auto</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="heights">Heights</h2>
+    <div class="section-desc"><p>Scale of heights.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="h-1">
+  <header>
+    <h3>.h-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h-1"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="h-1"></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-2">
+  <header>
+    <h3>.h-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h-2"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="h-2"></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-3">
+  <header>
+    <h3>.h-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h-3"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="h-3"></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-4">
+  <header>
+    <h3>.h-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h-4"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="h-4"></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-5">
+  <header>
+    <h3>.h-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h-5"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="h-5"></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-6">
+  <header>
+    <h3>.h-6</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-6</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-6</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h-6"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="h-6"></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-7">
+  <header>
+    <h3>.h-7</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-7</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-7</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h-7"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="h-7"></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-8">
+  <header>
+    <h3>.h-8</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-8</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-8</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h-8"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="h-8"></div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="height-percent">Height Percent</h2>
+    <div class="section-desc"><p>Percentage heights.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="h-10">
+  <header>
+    <h3>.h-10</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-10</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">10%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-20">
+  <header>
+    <h3>.h-20</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-20</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">20%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-25">
+  <header>
+    <h3>.h-25</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-25</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">25%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-30">
+  <header>
+    <h3>.h-30</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-30</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">30%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-40">
+  <header>
+    <h3>.h-40</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-40</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">40%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-50">
+  <header>
+    <h3>.h-50</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-50</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">50%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-60">
+  <header>
+    <h3>.h-60</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-60</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">60%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-70">
+  <header>
+    <h3>.h-70</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-70</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">70%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-75">
+  <header>
+    <h3>.h-75</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-75</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">75%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-80">
+  <header>
+    <h3>.h-80</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-80</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">80%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-90">
+  <header>
+    <h3>.h-90</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-90</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">90%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-100">
+  <header>
+    <h3>.h-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-third">
+  <header>
+    <h3>.h-third</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-third</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span><span class="tok-number">100%</span> <span class="tok-value">/</span> <span class="tok-number">3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-two-thirds">
+  <header>
+    <h3>.h-two-thirds</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-two-thirds</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span><span class="tok-number">100%</span> <span class="tok-value">/</span> <span class="tok-number">1.5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="height-view-height">Height View Height</h2>
+    <div class="section-desc"><p>View-height percentage heights</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="h-10vh">
+  <header>
+    <h3>.h-10vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-10vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">10vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-20vh">
+  <header>
+    <h3>.h-20vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-20vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">20vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-30vh">
+  <header>
+    <h3>.h-30vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-30vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">30vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-40vh">
+  <header>
+    <h3>.h-40vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-40vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">40vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-50vh">
+  <header>
+    <h3>.h-50vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-50vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">50vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-60vh">
+  <header>
+    <h3>.h-60vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-60vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">60vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-70vh">
+  <header>
+    <h3>.h-70vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-70vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">70vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-80vh">
+  <header>
+    <h3>.h-80vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-80vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">80vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-90vh">
+  <header>
+    <h3>.h-90vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-90vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">90vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-100vh">
+  <header>
+    <h3>.h-100vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-100vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-number">100vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="h-auto">
+  <header>
+    <h3>.h-auto</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.h-auto</span> <span class="tok-punct">{</span>
+  <span class="tok-property">height</span><span class="tok-punct">:</span> <span class="tok-value">auto</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="max-height">Max Height</h2>
+    <div class="section-desc"><p>Scale of maximum heights.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="max-height-1">
+  <header>
+    <h3>.max-height-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"max-height-1"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="max-height-1">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-2">
+  <header>
+    <h3>.max-height-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"max-height-2"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="max-height-2">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-3">
+  <header>
+    <h3>.max-height-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"max-height-3"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="max-height-3">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-4">
+  <header>
+    <h3>.max-height-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"max-height-4"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="max-height-4">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-5">
+  <header>
+    <h3>.max-height-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"max-height-5"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="max-height-5">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-6">
+  <header>
+    <h3>.max-height-6</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-6</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-6</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"max-height-6"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="max-height-6">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-7">
+  <header>
+    <h3>.max-height-7</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-7</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-7</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"max-height-7"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="max-height-7">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-8">
+  <header>
+    <h3>.max-height-8</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-8</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--size-8</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"max-height-8"</span><span class="tok-punct">&gt;</span>
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="block-size"><div class="max-height-8">
+Structural truth at all costs was their motto and all buildings which attempted to conceal the true
+nature of their construction, or to disguise the materials in which they were carried out, stood
+convicted of acting a lie. 
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="max-height-percent">Max Height Percent</h2>
+    <div class="section-desc"><p>Percentage-based maximum heights.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="max-height-10">
+  <header>
+    <h3>.max-height-10</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-10</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">10%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-20">
+  <header>
+    <h3>.max-height-20</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-20</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">20%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-25">
+  <header>
+    <h3>.max-height-25</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-25</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">25%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-30">
+  <header>
+    <h3>.max-height-30</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-30</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">30%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-40">
+  <header>
+    <h3>.max-height-40</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-40</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">40%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-50">
+  <header>
+    <h3>.max-height-50</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-50</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">50%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-60">
+  <header>
+    <h3>.max-height-60</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-60</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">60%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-70">
+  <header>
+    <h3>.max-height-70</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-70</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">70%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-75">
+  <header>
+    <h3>.max-height-75</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-75</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">75%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-80">
+  <header>
+    <h3>.max-height-80</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-80</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">80%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-90">
+  <header>
+    <h3>.max-height-90</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-90</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">90%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-100">
+  <header>
+    <h3>.max-height-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-third">
+  <header>
+    <h3>.max-height-third</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-third</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span><span class="tok-number">100%</span> <span class="tok-value">/</span> <span class="tok-number">3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-two-thirds">
+  <header>
+    <h3>.max-height-two-thirds</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-two-thirds</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-function">calc</span><span class="tok-punct">(</span><span class="tok-number">100%</span> <span class="tok-value">/</span> <span class="tok-number">1.5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="height-view-max-height">Height View Max Height</h2>
+    <div class="section-desc"><p>View-height percentage maximum heights</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="max-height-10vh">
+  <header>
+    <h3>.max-height-10vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-10vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">10vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-20vh">
+  <header>
+    <h3>.max-height-20vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-20vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">20vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-30vh">
+  <header>
+    <h3>.max-height-30vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-30vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">30vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-40vh">
+  <header>
+    <h3>.max-height-40vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-40vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">40vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-50vh">
+  <header>
+    <h3>.max-height-50vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-50vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">50vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-60vh">
+  <header>
+    <h3>.max-height-60vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-60vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">60vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-70vh">
+  <header>
+    <h3>.max-height-70vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-70vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">70vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-80vh">
+  <header>
+    <h3>.max-height-80vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-80vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">80vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-90vh">
+  <header>
+    <h3>.max-height-90vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-90vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">90vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="max-height-100vh">
+  <header>
+    <h3>.max-height-100vh</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.max-height-100vh</span> <span class="tok-punct">{</span>
+  <span class="tok-property">max-height</span><span class="tok-punct">:</span> <span class="tok-number">100vh</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#widths">Widths</a></li>
+          
+          <li><a href="#width-percent">Width Percent</a></li>
+          
+          <li><a href="#width-view-width">Width View Width</a></li>
+          
+          <li><a href="#max-width">Max Width</a></li>
+          
+          <li><a href="#max-width-percent">Max Width Percent</a></li>
+          
+          <li><a href="#width-view-max-width">Width View Max Width</a></li>
+          
+          <li><a href="#min-width">Min Width</a></li>
+          
+          <li><a href="#min-width-percent">Min Width Percent</a></li>
+          
+          <li><a href="#min-width-view-width">Min Width View Width</a></li>
+          
+          <li><a href="#heights">Heights</a></li>
+          
+          <li><a href="#height-percent">Height Percent</a></li>
+          
+          <li><a href="#height-view-height">Height View Height</a></li>
+          
+          <li><a href="#max-height">Max Height</a></li>
+          
+          <li><a href="#max-height-percent">Max Height Percent</a></li>
+          
+          <li><a href="#height-view-max-height">Height View Max Height</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

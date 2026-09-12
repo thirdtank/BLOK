@@ -9,7 +9,7 @@ import chokidar from "chokidar"
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-const siteDir = path.join(__dirname, "../../blok.brutrb.com")
+const siteDir = path.join(__dirname, "../../docs")
 const watchDirs = [
   path.join(__dirname, "../../src"),
   path.join(__dirname, "../../tools"),

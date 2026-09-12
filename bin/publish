@@ -1,0 +1,35 @@
+#!/bin/bash
+set -e
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$DIR/.." && pwd)"
+cd "$ROOT"
+
+usage() {
+  echo "Usage: $0 [--dry-run | --publish]" >&2
+  exit 1
+}
+
+DRY_RUN=1
+
+if [ "$#" -eq 0 ]; then
+  DRY_RUN=1
+elif [ "$#" -eq 1 ]; then
+  case "$1" in
+    --dry-run) DRY_RUN=1 ;;
+    --publish) DRY_RUN=0 ;;
+    *) usage ;;
+  esac
+else
+  usage
+fi
+
+# Build first so publish always ships the current sources.
+"$DIR/build"
+
+if [ "$DRY_RUN" -eq 1 ]; then
+  echo "Dry run: npm publish --dry-run"
+  npm publish --dry-run
+else
+  npm publish
+fi

@@ -35,6 +35,10 @@
  * will use push state to record tab selections both in the URL (so bookmarking works) 
  * and so that the back button works.
  *
+ * Lastly, the tabs will scroll horizontally.  While this is unpleasant, stacked/wrapped tabs can be
+ * weird and confusing as well. If you have so many tabs that they cannot fit on the screen, you should
+ * consider using another method of organization.
+ *
  * @example
  * ```html
  * <blok-tabs tab-selection-pushes-and-restores-state>

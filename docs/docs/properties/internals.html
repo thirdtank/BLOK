@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Internals &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html" aria-current="page">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html" aria-current="page">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Custom Properties</p>
+        
+        <h1 id="internals">Internals</h1>
+
+
+  
+  
+    <p>Internal (cross-cutting) values that make up BLOK&#39;s &quot;look&quot;.  These exist so
+the same visual language can be re-used across components - most importantly
+the raised 3D shadow that makes anything look pressable, without it needing
+to be an actual button.</p>
+<p>These are private implementation details.  Reference them when you build
+your own components so they look BLOK-like, but do <em>not</em> override them -
+they are not a customization surface.  To change a component&#39;s look, use the
+&quot;Custom Properties&quot; section on that component&#39;s page, or the semantic colors
+in <a href="/docs/properties/semantic.html">Semantic</a>.</p>
+
+  
+  
+    <h3 id="shadow-dir-color">
+      <code>--shadow-dir-color</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Color for the directional part of a raised shadow. In light mode this is
+the shadow that falls down and to the right; in dark mode it fakes an
+ambient light.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--shadow-dir-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">from</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-900</span><span class="tok-punct">)</span> <span class="tok-selector">l</span> <span class="tok-selector">c</span> <span class="tok-selector">h</span> <span class="tok-selector">/</span> <span class="tok-selector">60%</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">from</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-950</span><span class="tok-punct">)</span> <span class="tok-selector">l</span> <span class="tok-selector">c</span> <span class="tok-selector">h</span> <span class="tok-selector">/</span> <span class="tok-selector">70%</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="shadow-dir-depth">
+      <code>--shadow-dir-depth</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Offset of the directional shadow.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--shadow-dir-depth</span><span class="tok-punct">:</span> <span class="tok-selector">2px</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="shadow-dir-blur">
+      <code>--shadow-dir-blur</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Blur radius of the directional shadow.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--shadow-dir-blur</span><span class="tok-punct">:</span> <span class="tok-selector">6px</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="shadow-amb-color">
+      <code>--shadow-amb-color</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Color of the ambient shadow, mostly useful for dark mode.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--shadow-amb-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">from</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-100</span><span class="tok-punct">)</span> <span class="tok-selector">l</span> <span class="tok-selector">c</span> <span class="tok-selector">h</span> <span class="tok-selector">/</span> <span class="tok-selector">50%</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">from</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-400</span><span class="tok-punct">)</span> <span class="tok-selector">l</span> <span class="tok-selector">c</span> <span class="tok-selector">h</span> <span class="tok-selector">/</span> <span class="tok-selector">30%</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="shadow-amb-depth">
+      <code>--shadow-amb-depth</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Offset of the ambient shadow.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--shadow-amb-depth</span><span class="tok-punct">:</span> <span class="tok-selector">2px</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="shadow-amb-blur">
+      <code>--shadow-amb-blur</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Blur radius of the ambient shadow.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--shadow-amb-blur</span><span class="tok-punct">:</span> <span class="tok-selector">24px</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="shadow-amb-spread">
+      <code>--shadow-amb-spread</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Spread radius of the ambient shadow.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--shadow-amb-spread</span><span class="tok-punct">:</span> <span class="tok-selector">0</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="shadow-hl-color">
+      <code>--shadow-hl-color</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Color used to fake a light coming from above, used as a highlight in the
+raised shadow.  Based on the brand color.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--shadow-hl-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">from</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-100</span><span class="tok-punct">)</span> <span class="tok-selector">l</span> <span class="tok-selector">c</span> <span class="tok-selector">h</span> <span class="tok-selector">/</span> <span class="tok-selector">15%</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">oklch</span><span class="tok-punct">(</span><span class="tok-selector">from</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-100</span><span class="tok-punct">)</span> <span class="tok-selector">l</span> <span class="tok-selector">c</span> <span class="tok-selector">h</span> <span class="tok-selector">/</span> <span class="tok-selector">25%</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="shadow-box-shadow">
+      <code>--shadow-box-shadow</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>The raised 3D shadow, composed from the values above.  Reference this
+anywhere you need a button-like raised surface.  If you need a <em>variant</em>,
+compose the parts yourself (see the button rules for the recipe) rather
+than overriding this value.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--shadow-box-shadow</span><span class="tok-punct">:</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-dir-depth</span><span class="tok-punct">)</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-dir-depth</span><span class="tok-punct">)</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-dir-blur</span><span class="tok-punct">)</span> <span class="tok-selector">0</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-dir-color</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-amb-depth</span><span class="tok-punct">)</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-amb-depth</span><span class="tok-punct">)</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-amb-blur</span><span class="tok-punct">)</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-amb-spread</span><span class="tok-punct">)</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-amb-color</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">inset</span> <span class="tok-selector">1px</span> <span class="tok-selector">1px</span> <span class="tok-selector">0</span> <span class="tok-selector">0</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-hl-color</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">inset</span> <span class="tok-selector">-1px</span> <span class="tok-selector">-1px</span> <span class="tok-selector">10px</span> <span class="tok-selector">0</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-hl-color</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="button-box-shadow">
+      <code>--button-box-shadow</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Deprecated alias for <code>--shadow-box-shadow</code>. Prefer the shared name for
+new re-use.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--button-box-shadow</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--shadow-box-shadow</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+
+
+      </article>
+
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Typography &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html" aria-current="page">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html" aria-current="page">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Custom Properties</p>
+        
+        <h1 id="typography">Typography</h1>
+
+  <p>Typography properties to manage fonts, sizes, leading, tracking, text width and more.
+The type scale is algorithmically derived and provides a wide variety of sizes for you to use.
+There are also line heights and tracking derived from this font scale to ensure that text at any size
+is readable.</p>
+
+
+
+  
+    <h2 id="font-families">Font Families</h2>
+  
+  
+    <p>Font families</p>
+
+  
+  
+    <h3 id="ff-sans">
+      <code>--ff-sans</code>
+      
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      
+    </h3>
+    
+    
+      <p>Sans-serif font.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ff-sans</span><span class="tok-punct">:</span> <span class="tok-string">'Helvetica Neue'</span><span class="tok-punct">,</span> <span class="tok-string">'Inter'</span><span class="tok-punct">,</span> <span class="tok-string">'Roboto'</span><span class="tok-punct">,</span> <span class="tok-string">'Helvetica Neue'</span><span class="tok-punct">,</span> <span class="tok-string">'Nimbus Sans'</span><span class="tok-punct">,</span> <span class="tok-selector">sans-serif</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ff-serif">
+      <code>--ff-serif</code>
+      
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      
+    </h3>
+    
+    
+      <p>Serif font.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ff-serif</span><span class="tok-punct">:</span> <span class="tok-string">'Charter'</span><span class="tok-punct">,</span> <span class="tok-string">'Bitstream Charter'</span><span class="tok-punct">,</span> <span class="tok-string">'Sitka Text'</span><span class="tok-punct">,</span> <span class="tok-string">'Cambria'</span><span class="tok-punct">,</span> <span class="tok-selector">serif</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ff-mono">
+      <code>--ff-mono</code>
+      
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      
+    </h3>
+    
+    
+      <p>Monospaced font.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ff-mono</span><span class="tok-punct">:</span> <span class="tok-string">'Nimbus Mono PS'</span><span class="tok-punct">,</span> <span class="tok-string">'Courier New'</span><span class="tok-punct">,</span> <span class="tok-selector">monospace</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ff-cursive">
+      <code>--ff-cursive</code>
+      
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      
+    </h3>
+    
+    
+      <p>Cursive font.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ff-cursive</span><span class="tok-punct">:</span> <span class="tok-string">'Segoe Print'</span><span class="tok-punct">,</span> <span class="tok-string">'Bradley Hand'</span><span class="tok-punct">,</span> <span class="tok-string">'Chilanka'</span><span class="tok-punct">,</span> <span class="tok-string">'TSCu_Comic'</span><span class="tok-punct">,</span> <span class="tok-string">'casual'</span><span class="tok-punct">,</span> <span class="tok-selector">cursive</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ff-fantasy">
+      <code>--ff-fantasy</code>
+      
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      
+    </h3>
+    
+    
+      <p>Fantasy font.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ff-fantasy</span><span class="tok-punct">:</span> <span class="tok-string">'Party Let'</span><span class="tok-punct">,</span> <span class="tok-selector">fantasy</span><span class="tok-punct">;</span></code></pre>
+  
+
+  
+    <h2 id="font-size">Font Size</h2>
+  
+  
+    <p>Font sizes</p>
+
+  
+  
+    <h3 id="fs-base">
+      <code>--fs-base</code>
+      
+    </h3>
+    
+    
+      <p>Base font size from which all others are derived.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-base</span><span class="tok-punct">:</span> <span class="tok-selector">1rem</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-ratio">
+      <code>--fs-ratio</code>
+      
+    </h3>
+    
+    
+      <p>Font ratio to compute the modular scale</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-ratio</span><span class="tok-punct">:</span> <span class="tok-selector">1.3</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-0">
+      <code>--fs-0</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Very small, for text that needs to exist but maybe doesn&#39;t have to be read :)</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-0</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-base</span><span class="tok-punct">)</span> <span class="tok-selector">/</span> <span class="tok-selector">pow</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-ratio</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">2</span> <span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-1">
+      <code>--fs-1</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Small text below the normal body size</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-1</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-base</span><span class="tok-punct">)</span> <span class="tok-selector">/</span> <span class="tok-selector">pow</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-ratio</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">1</span> <span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-2">
+      <code>--fs-2</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Body font, used by default for all text</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-2</span><span class="tok-punct">:</span>       <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-base</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-3">
+      <code>--fs-3</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-3</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-base</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">pow</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-ratio</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">1</span> <span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-4">
+      <code>--fs-4</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-4</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-base</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">pow</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-ratio</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">2</span> <span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-5">
+      <code>--fs-5</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-5</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-base</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">pow</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-ratio</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">3</span> <span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-6">
+      <code>--fs-6</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-6</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-base</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">pow</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-ratio</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">4</span> <span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-7">
+      <code>--fs-7</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-7</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-base</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">pow</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-ratio</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">5</span> <span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-8">
+      <code>--fs-8</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-8</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-base</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">pow</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-ratio</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">6</span> <span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-9">
+      <code>--fs-9</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Largest font size</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-9</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-base</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">pow</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-ratio</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">7</span> <span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+
+  
+    <h2 id="leading">Leading</h2>
+  
+  
+    <p>Line heights/leading.  BLOK sets a differnet default leading for each font-size, and
+this is calculated here.</p>
+
+  
+  
+    <h3 id="lh-rate">
+      <code>--lh-rate</code>
+      
+    </h3>
+    
+    
+      <p>The rate by which the line-height changes per font-step.
+This rate results in lower line-height for larger fonts, and larger line-height
+for smaller fonts.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-rate</span><span class="tok-punct">:</span> <span class="tok-selector">-0.06</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-body">
+      <code>--lh-body</code>
+      
+    </h3>
+    
+    
+      <p>line-height for body font. All other line-heights are based off of this.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-body</span><span class="tok-punct">:</span> <span class="tok-selector">1.4</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-0">
+      <code>--lh-0</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>line-height for --fs-0.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-0</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-1</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-rate</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-1">
+      <code>--lh-1</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>line-height for --fs-1.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-1</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-2</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-rate</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-2">
+      <code>--lh-2</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>line-height for --fs-2.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-2</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-body</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-3">
+      <code>--lh-3</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>line-height for --fs-3.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-3</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-2</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-rate</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-4">
+      <code>--lh-4</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>line-height for --fs-4.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-4</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-3</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-rate</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-5">
+      <code>--lh-5</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>line-height for --fs-5.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-5</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-4</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-rate</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-6">
+      <code>--lh-6</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>line-height for --fs-6.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-6</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-5</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-rate</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-7">
+      <code>--lh-7</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>line-height for --fs-7.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-7</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-6</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-rate</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-8">
+      <code>--lh-8</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>line-height for --fs-8.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-8</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-7</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-rate</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="lh-9">
+      <code>--lh-9</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>line-height for --fs-9.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--lh-9</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-8</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--lh-rate</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+
+  
+    <h2 id="letter-spacing">Letter Spacing</h2>
+  
+  
+    <p>Letter spacing. BLOK sets letter-spacing different for each font size.</p>
+
+  
+  
+    <h3 id="ls-rate">
+      <code>--ls-rate</code>
+      
+    </h3>
+    
+    
+      <p>Rate at which letter spacing changes per font-step.
+This rate results in lower letter-spacing for larger fonts and higher
+letter spacing for larger fonts</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-rate</span><span class="tok-punct">:</span> <span class="tok-selector">-0.02</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-base">
+      <code>--ls-base</code>
+      
+    </h3>
+    
+    
+      <p>Letter spacing base. This is the letter spacing for the body font, upon which all other
+letter-spacings are based</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-base</span><span class="tok-punct">:</span> <span class="tok-selector">0rem</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-0">
+      <code>--ls-0</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Letter spacing for <code>--fs-0</code>.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-0</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-base</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-0</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-rate</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-1">
+      <code>--ls-1</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Letter spacing for <code>--fs-1</code>.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-1</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-base</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-1</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-rate</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-2">
+      <code>--ls-2</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Letter spacing for <code>--fs-2</code>.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-2</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-base</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-rate</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-3">
+      <code>--ls-3</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Letter spacing for <code>--fs-3</code>.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-3</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-base</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-3</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-rate</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-4">
+      <code>--ls-4</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Letter spacing for <code>--fs-4</code>.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-4</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-base</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-4</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-rate</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-5">
+      <code>--ls-5</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Letter spacing for <code>--fs-5</code>.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-5</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-base</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-5</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-rate</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-6">
+      <code>--ls-6</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Letter spacing for <code>--fs-6</code>.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-6</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-base</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-6</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-rate</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-7">
+      <code>--ls-7</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Letter spacing for <code>--fs-7</code>.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-7</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-base</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-7</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-rate</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-8">
+      <code>--ls-8</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Letter spacing for <code>--fs-8</code>.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-8</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-base</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-8</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-rate</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ls-9">
+      <code>--ls-9</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Letter spacing for <code>--fs-9</code>.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ls-9</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-base</span><span class="tok-punct">)</span> <span class="tok-selector">+</span> <span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-9</span><span class="tok-punct">)</span> <span class="tok-selector">-</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ls-rate</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+
+  
+    <h2 id="text-width">Text Width</h2>
+  
+  
+    <p>Text width scale.</p>
+
+  
+  
+    <h3 id="tw">
+      <code>--tw</code>
+      
+    </h3>
+    
+    
+      <p>A normal text width for comfortable reading.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--tw</span><span class="tok-punct">:</span> <span class="tok-selector">60ch</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="tw-wide">
+      <code>--tw-wide</code>
+      
+    </h3>
+    
+    
+      <p>Slightly wider text width that is still comfortable but allows for
+more vertical conservation</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--tw-wide</span><span class="tok-punct">:</span> <span class="tok-selector">75ch</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="tw-narrow">
+      <code>--tw-narrow</code>
+      
+    </h3>
+    
+    
+      <p>Narrow, but still comfortable, text width</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--tw-narrow</span><span class="tok-punct">:</span> <span class="tok-selector">50ch</span><span class="tok-punct">;</span></code></pre>
+  
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#font-families">Font Families</a></li>
+          
+          <li><a href="#font-size">Font Size</a></li>
+          
+          <li><a href="#leading">Leading</a></li>
+          
+          <li><a href="#letter-spacing">Letter Spacing</a></li>
+          
+          <li><a href="#text-width">Text Width</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

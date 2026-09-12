@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prose &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html" aria-current="page">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html" aria-current="page">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="prose">Prose</h1>
+<p>For prose formatting, add the class <code>prose</code> to an element inside <code>.BLOK</code>; it applies the styles
+below to all text formatting tags within it.
+Unlike <a href="/docs/reference/components/text.html">Text</a>, prose applies only do elements or their ARIA equivalents.  So, you cannot
+use the <code>h1</code> class on a <code>&lt;div&gt;</code> to achieve an <code>h1</code>&#39;s styling.</p>
+<h2 id="basic-text-styles">Basic Text Styles</h2>
+<p>Inside <code>class=&quot;prose&quot;</code>, BLOK will add margins and set other typography features more appropriate for
+long form writing.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <article class="prose">
+<h1>On BLOK's Prose Style</h1>
+<p>
+  You probably don't want to create a blog using BLOK, but
+  you could!  If your app also has a blog or help text
+  or FAQs, you can just set the <code>prose</code> class
+  on, say, an <code>article</code>, you'll get styling more appropriate
+  for text.
+</p>
+<p>
+  This means you can use <code>p</code> and friends in your app
+  without all the annoying margins, but still have them on occasion.
+  And, since it's activated with a class, you can use them
+  on any page of your app as needed.
+</p>
+<h2>How it Works</h2>
+<p>
+  BLOK activates the prose styles through the <code>prose</code> class, scoped to
+  <code>.BLOK</code>.  What you are reading now is inside an
+  <code>&lt;article class="prose"&gt;</code>.
+</p>
+<h2>What it Does</h2>
+<p>
+  BLOK's prose style does a few things:
+</p>
+<ul>
+  <li>Set margins and text-width around paragraphs and list items.</li>
+  <li>Set margins around headers:
+    <ul>
+      <li><code>&lt;h1&gt;</code> has no margin before it, but a small margin after.</li>
+      <li>All other headers have a large margin before and a small after.</li>
+    </ul>
+  </li>
+  <li>Set headers to use the <code>balanced</code> text wrapping.</li>
+  <li>Style lists and nested lists appropriately.</li>
+</ul>
+<h3>Paragraphs</h3>
+<p>
+Paragraphs will have a solid text width set on them for readability.  They also will
+get block margins so each is separated.
+</p>
+<p>
+  This also applies to <code>li</code> elements, since
+  they often function as paragraphs.
+</p>
+<h3>Headers</h3>
+<p>
+Headers get a larger top margin to give space before a new section.  They get the same margin after
+that paragraphs get, as this is a reasonable default.
+</p>
+<p>
+The <code>h1</code>, however, gets no margin before it, since it is presumably the first thing on a
+page or article, and you don't want a bunch of space at the top.
+</p>
+<h3>Lists</h3>
+<p>
+Lists are detailed below, but essentially, lists get indents for nesting, alternating bullets,
+and reasonable alternating numeric styles for ordered lists.
+</p>
+<p>
+Definition lists are also formatted much more reasonably.  Note that their <code>dd</code> elements
+get the same treatments as paragraphs.
+</p>
+<h4>Unordered Lists</h4>
+<p>Unordered lists are formatted as an outside list, but indented so that the bullet appears
+inside.</p>
+<h4>Ordered Lists</h4>
+<p>Ordered lists are formatted as an outside list, but indented so that the bullet appears
+inside. Additionally, up to five nested layers get different numbering schemes.</p>
+<h4>Description Lists</h4>
+<p>Description lists are notoriously ugly and hard to manage. BLOK's prose style for them
+is a tabular format that has the first column showing the terms and the second showing
+the descriptions.
+</p>
+<h5>Term Formatting</h5>
+<p>
+Terms can be formatted as right-aligned or left-aligned.
+</p>
+<h6>Left Aligned</h6>
+<p>Left-aligning the terms is best when each term is of a similar width. This preserves the space
+betwen the term and its description.
+</p>
+<h6>Right Aligned</h6>
+<p>Left-aligning the terms is best when the width of terms is varied. This results in the terms being
+placed physically closer to their descriptions.
+</p>
+<h5>Description Formatting</h5>
+<p>
+Descriptions are formatted slightly narrower than normal paragraphs, but generally treated the same
+way.
+</p>
+</article>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;article</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h1</span><span class="tok-punct">&gt;</span>On BLOK's Prose Style<span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  You probably don't want to create a blog using BLOK, but
+  you could!  If your app also has a blog or help text
+  or FAQs, you can just set the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>prose<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> class
+  on, say, an <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>article<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>, you'll get styling more appropriate
+  for text.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  This means you can use <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>p<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> and friends in your app
+  without all the annoying margins, but still have them on occasion.
+  And, since it's activated with a class, you can use them
+  on any page of your app as needed.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h2</span><span class="tok-punct">&gt;</span>How it Works<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  BLOK activates the prose styles through the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>prose<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> class, scoped to
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.BLOK<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>.  What you are reading now is inside an
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>&amp;lt;article class="prose"&amp;gt;<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h2</span><span class="tok-punct">&gt;</span>What it Does<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  BLOK's prose style does a few things:
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Set margins and text-width around paragraphs and list items.<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Set margins around headers:
+    <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>&amp;lt;h1&amp;gt;<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> has no margin before it, but a small margin after.<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>All other headers have a large margin before and a small after.<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Set headers to use the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>balanced<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> text wrapping.<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Style lists and nested lists appropriately.<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h3</span><span class="tok-punct">&gt;</span>Paragraphs<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+Paragraphs will have a solid text width set on them for readability.  They also will
+get block margins so each is separated.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  This also applies to <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>li<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> elements, since
+  they often function as paragraphs.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h3</span><span class="tok-punct">&gt;</span>Headers<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+Headers get a larger top margin to give space before a new section.  They get the same margin after
+that paragraphs get, as this is a reasonable default.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+The <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>h1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>, however, gets no margin before it, since it is presumably the first thing on a
+page or article, and you don't want a bunch of space at the top.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h3</span><span class="tok-punct">&gt;</span>Lists<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+Lists are detailed below, but essentially, lists get indents for nesting, alternating bullets,
+and reasonable alternating numeric styles for ordered lists.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+Definition lists are also formatted much more reasonably.  Note that their <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>dd<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> elements
+get the same treatments as paragraphs.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h4</span><span class="tok-punct">&gt;</span>Unordered Lists<span class="tok-tag">&lt;/h4</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>Unordered lists are formatted as an outside list, but indented so that the bullet appears
+inside.<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h4</span><span class="tok-punct">&gt;</span>Ordered Lists<span class="tok-tag">&lt;/h4</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>Ordered lists are formatted as an outside list, but indented so that the bullet appears
+inside. Additionally, up to five nested layers get different numbering schemes.<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h4</span><span class="tok-punct">&gt;</span>Description Lists<span class="tok-tag">&lt;/h4</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>Description lists are notoriously ugly and hard to manage. BLOK's prose style for them
+is a tabular format that has the first column showing the terms and the second showing
+the descriptions.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h5</span><span class="tok-punct">&gt;</span>Term Formatting<span class="tok-tag">&lt;/h5</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+Terms can be formatted as right-aligned or left-aligned.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h6</span><span class="tok-punct">&gt;</span>Left Aligned<span class="tok-tag">&lt;/h6</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>Left-aligning the terms is best when each term is of a similar width. This preserves the space
+betwen the term and its description.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h6</span><span class="tok-punct">&gt;</span>Right Aligned<span class="tok-tag">&lt;/h6</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>Left-aligning the terms is best when the width of terms is varied. This results in the terms being
+placed physically closer to their descriptions.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h5</span><span class="tok-punct">&gt;</span>Description Formatting<span class="tok-tag">&lt;/h5</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+Descriptions are formatted slightly narrower than normal paragraphs, but generally treated the same
+way.
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/article</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="unordered-lists">Unordered Lists</h2>
+<p><code>&lt;ul class=&quot;prose&quot;&gt;</code> will look mostly how the browser&#39;s default renders, including alternating bullet
+types in nested lists.  BLOK uses an outside-style typography, but positioned where inside-style would
+position the bullets.  Each <code>&lt;li&gt;</code> is given the same styles as <code>&lt;p&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <p>
+  Here are some brutalist buildings by city:
+</p>
+<ul class="prose">
+  <li>Washington, DC:
+    <ul>
+    <li class="measure-narrow">
+      Hubert H. Humphrey Building,
+      HHS (Department of Health and Human Services)
+    </li>
+    <li>Metro
+      <ul>
+        <li>Metro Center</li>
+        <li>Federal Triangle</li>
+        <li>Eastern Market</li>
+      </ul>
+    </li>
+    <li>J. Edgar Hoover Building</li>
+    </ul>
+  </li>
+  <li>London:
+    <ul>
+    <li>Barbican</li>
+    <li>Southbank Center</li>
+    <li>Trellick Tower</li>
+    </ul>
+  </li>
+</ul>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Here are some brutalist buildings by city:
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;ul</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Washington, DC:
+    <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"measure-narrow"</span><span class="tok-punct">&gt;</span>
+      Hubert H. Humphrey Building,
+      HHS (Department of Health and Human Services)
+    <span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Metro
+      <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Federal Triangle<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Eastern Market<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>London:
+    <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Barbican<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Southbank Center<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="ordered-lists">Ordered Lists</h2>
+<p><code>&lt;ol class=&quot;prose&quot;&gt;</code> will look mostly how the browser&#39;s default renders, however nested lists will
+use alternating numeric systems. BLOK uses an outside-style typography, but positioned 
+where inside-style would position the bullets.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <p>
+  Here are some brutalist buildings to see in order:
+</p>
+<ol class="prose">
+  <li>Washington, DC:
+    <ol>
+    <li class="measure-narrow">
+      Hubert H. Humphrey Building,
+      HHS (Department of Health and Human Services)
+    </li>
+    <li>Metro
+      <ol>
+        <li>Metro Center</li>
+        <li>Federal Triangle</li>
+        <li>Eastern Market</li>
+      </ol>
+    </li>
+    <li>J. Edgar Hoover Building</li>
+    </ol>
+  </li>
+  <li>London:
+    <ol>
+    <li>Barbican</li>
+    <li>Southbank Center</li>
+    <li>Trellick Tower</li>
+    </ol>
+  </li>
+</ol>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Here are some brutalist buildings to see in order:
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;ol</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Washington, DC:
+    <span class="tok-tag">&lt;ol</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"measure-narrow"</span><span class="tok-punct">&gt;</span>
+      Hubert H. Humphrey Building,
+      HHS (Department of Health and Human Services)
+    <span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Metro
+      <span class="tok-tag">&lt;ol</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Federal Triangle<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Eastern Market<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/ol</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ol</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>London:
+    <span class="tok-tag">&lt;ol</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Barbican<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Southbank Center<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ol</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/ol</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="description-lists">Description Lists</h2>
+<p><code>&lt;dl class=&quot;prose&quot;&gt;</code> will attempt to format the contents in a more useful way without requiring extra
+markup.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <dl class="prose">
+  <dt>Metro Center</dt>
+  <dd>Located in downtown Washington, DC</dd>
+  <dt>HHS</dt>
+  <dd>The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services</dd>
+  <dt>Hirshhorn</dt>
+  <dd>A cylindrical museum of modern art that is more brutalist-adjacent.</dd>
+</dl>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;dl</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span><span class="tok-punct">&gt;</span>Located in downtown Washington, DC<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span><span class="tok-punct">&gt;</span>HHS<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span><span class="tok-punct">&gt;</span>The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span><span class="tok-punct">&gt;</span>Hirshhorn<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span><span class="tok-punct">&gt;</span>A cylindrical museum of modern art that is more brutalist-adjacent.<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/dl</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>The <code>&lt;dt&gt;</code> can be right-aligned with <code>dt-right-align</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <dl class="prose dt-right-align">
+  <dt>Metro Center</dt>
+  <dd>Located in downtown Washington, DC</dd>
+  <dt>HHS</dt>
+  <dd>The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services</dd>
+  <dt>Hirshhorn</dt>
+  <dd>A cylindrical museum of modern art that is more brutalist-adjacent.</dd>
+</dl>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;dl</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose dt-right-align"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span><span class="tok-punct">&gt;</span>Located in downtown Washington, DC<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span><span class="tok-punct">&gt;</span>HHS<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span><span class="tok-punct">&gt;</span>The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span><span class="tok-punct">&gt;</span>Hirshhorn<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span><span class="tok-punct">&gt;</span>A cylindrical museum of modern art that is more brutalist-adjacent.<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/dl</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can treat the <code>&lt;dt&gt;</code>/<code>&lt;dd&gt;</code> pair as a paragraph with the term being inlined:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <dl class="prose inline">
+  <dt>Metro Center</dt>
+  <dd>It's located in downtown Washington, DC, connecting several metro lines.</dd>
+  <dt>HHS</dt>
+  <dd>Also known as the Hubert H. Humphrey Building, it houses the US Department of Health and Human Services.</dd>
+  <dt>Hirshhorn</dt>
+  <dd>A cylindrical museum of modern art that is more brutalist-adjacent. Rotating art accompanies a
+  permanent collection.</dd>
+</dl>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;dl</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose inline"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span><span class="tok-punct">&gt;</span>It's located in downtown Washington, DC, connecting several metro lines.<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span><span class="tok-punct">&gt;</span>HHS<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span><span class="tok-punct">&gt;</span>Also known as the Hubert H. Humphrey Building, it houses the US Department of Health and Human Services.<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span><span class="tok-punct">&gt;</span>Hirshhorn<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span><span class="tok-punct">&gt;</span>A cylindrical museum of modern art that is more brutalist-adjacent. Rotating art accompanies a
+  permanent collection.<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/dl</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can, of course, add additional styling as needed.  The example below uses the utility classes, but
+you can use CSS just as easily:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <dl class="prose">
+  <dt class="fw-normal self-center">Metro Center</dt>
+  <dd class="f-1 self-center measure-narrow">Located in downtown Washington, DC</dd>
+  <dt class="fw-normal self-center">HHS</dt>
+  <dd class="f-1 self-center measure-narrow">The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services</dd>
+  <dt class="fw-normal self-center">Hirshhorn</dt>
+  <dd class="f-1 self-center measure-narrow">A cylindrical museum of modern art that is more brutalist-adjacent.</dd>
+</dl>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;dl</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"fw-normal self-center"</span><span class="tok-punct">&gt;</span>Metro Center<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"f-1 self-center measure-narrow"</span><span class="tok-punct">&gt;</span>Located in downtown Washington, DC<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"fw-normal self-center"</span><span class="tok-punct">&gt;</span>HHS<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"f-1 self-center measure-narrow"</span><span class="tok-punct">&gt;</span>The Hubert H. Humphrey Building, which houses the US Department of Health and Human Services<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dt</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"fw-normal self-center"</span><span class="tok-punct">&gt;</span>Hirshhorn<span class="tok-tag">&lt;/dt</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;dd</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"f-1 self-center measure-narrow"</span><span class="tok-punct">&gt;</span>A cylindrical museum of modern art that is more brutalist-adjacent.<span class="tok-tag">&lt;/dd</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/dl</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="quotes">Quotes</h2>
+<p>By default, blockquotes are lightly styled with italics and a reduced font size.</p>
+<p>By default, blockquotes will not have quotes around them, and a sibling <code>&lt;cite&gt;</code> will be prefixed with
+an emdash:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <article class="prose">
+  <p>
+    In our survey of Brutalist architecture, we find Hatherley to be enlightening:
+  </p>
+  <blockquote
+     cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+     architecture was Modernism's angry underside, and was never, much as some would
+     rather it were, a mere aesthetic style.</blockquote>
+  <cite>
+    Owen Hatherley, A Guide to the New Ruins of
+    Great Britain
+  </cite>
+</article>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;article</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    In our survey of Brutalist architecture, we find Hatherley to be enlightening:
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blockquote</span>
+     <span class="tok-attr">cite</span><span class="tok-punct">=</span><span class="tok-string">"https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain"</span><span class="tok-punct">&gt;</span>Brutalist
+     architecture was Modernism's angry underside, and was never, much as some would
+     rather it were, a mere aesthetic style.<span class="tok-tag">&lt;/blockquote</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;cite</span><span class="tok-punct">&gt;</span>
+    Owen Hatherley, A Guide to the New Ruins of
+    Great Britain
+  <span class="tok-tag">&lt;/cite</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/article</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>To add quotes to a single <code>&lt;blockquote&gt;</code> use the <code>.with-quotes</code> class.  Similarly, to remove the dash
+from a single <code>&lt;cite&gt;</code>, use the <code>.no-dash</code> class.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <article class="prose">
+  <p>
+    In our survey of Brutalist architecture, we find Hatherley to be enlightening:
+  </p>
+  <blockquote
+     class="with-quotes"
+     cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+     architecture was Modernism's angry underside, and was never, much as some would
+     rather it were, a mere aesthetic style.</blockquote>
+  <cite class="no-dash">
+    Owen Hatherley, A Guide to the New Ruins of
+    Great Britain
+  </cite>
+</article>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;article</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    In our survey of Brutalist architecture, we find Hatherley to be enlightening:
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blockquote</span>
+     <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"with-quotes"</span>
+     <span class="tok-attr">cite</span><span class="tok-punct">=</span><span class="tok-string">"https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain"</span><span class="tok-punct">&gt;</span>Brutalist
+     architecture was Modernism's angry underside, and was never, much as some would
+     rather it were, a mere aesthetic style.<span class="tok-tag">&lt;/blockquote</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;cite</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"no-dash"</span><span class="tok-punct">&gt;</span>
+    Owen Hatherley, A Guide to the New Ruins of
+    Great Britain
+  <span class="tok-tag">&lt;/cite</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/article</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>To control this behavior globally, change <code>--blockquote-quote-before</code>, <code>--blockquote-quote-after</code>, or
+<code>--cite-dash</code>.</p>
+<p>The <code>&lt;q&gt;</code> element has a similar style, but maintains the font size of its container, since it&#39;s
+intended to be used inline.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <article class="prose">
+  <p>
+    In our survey of Brutalist architecture, we find Hatherley to be enlightening, where 
+    he says that 
+    <q cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+    architecture was Modernism's angry underside, and was never,
+    much as some would rather it were, a mere aesthetic style</q>.  Indeed.
+  </p>
+</article>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;article</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    In our survey of Brutalist architecture, we find Hatherley to be enlightening, where 
+    he says that 
+    <span class="tok-tag">&lt;q</span> <span class="tok-attr">cite</span><span class="tok-punct">=</span><span class="tok-string">"https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain"</span><span class="tok-punct">&gt;</span>Brutalist
+    architecture was Modernism's angry underside, and was never,
+    much as some would rather it were, a mere aesthetic style<span class="tok-tag">&lt;/q</span><span class="tok-punct">&gt;</span>.  Indeed.
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/article</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>The browser&#39;s automatically-added quotes can be removed with <code>.no-quotes</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <article class="prose">
+  <p>
+    In our survey of Brutalist architecture, we find Hatherley to be enlightening, where 
+    he says that 
+    <q class="no-quotes"
+       cite="https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain">Brutalist
+    architecture was Modernism's angry underside, and was never,
+    much as some would rather it were, a mere aesthetic style</q>.  Indeed.
+  </p>
+</article>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;article</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"prose"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    In our survey of Brutalist architecture, we find Hatherley to be enlightening, where 
+    he says that 
+    <span class="tok-tag">&lt;q</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"no-quotes"</span>
+       <span class="tok-attr">cite</span><span class="tok-punct">=</span><span class="tok-string">"https://en.wikipedia.org/wiki/A_Guide_to_the_New_Ruins_of_Great_Britain"</span><span class="tok-punct">&gt;</span>Brutalist
+    architecture was Modernism's angry underside, and was never,
+    much as some would rather it were, a mere aesthetic style<span class="tok-tag">&lt;/q</span><span class="tok-punct">&gt;</span>.  Indeed.
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/article</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can also control this behavior globally by setting <code>--q-quote-before</code> and <code>--q-quote-after</code>.</p>
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#basic-text-styles">Basic Text Styles</a></li>
+          
+          <li><a href="#unordered-lists">Unordered Lists</a></li>
+          
+          <li><a href="#ordered-lists">Ordered Lists</a></li>
+          
+          <li><a href="#description-lists">Description Lists</a></li>
+          
+          <li><a href="#quotes">Quotes</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

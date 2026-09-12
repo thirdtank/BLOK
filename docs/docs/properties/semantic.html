@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Semantic &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html" aria-current="page">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html" aria-current="page">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Custom Properties</p>
+        
+        <h1 id="semantic">Semantic</h1>
+
+
+  
+  
+    <p>Semantic values that allow mapping from the raw values.</p>
+
+  
+  
+    <h3 id="body-font">
+      <code>--body-font</code>
+      
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      
+    </h3>
+    
+    
+      <p>Font used for body text, basically anything that&#39;s not an h1-h6, code, kbd, samp, pre.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--body-font</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ff-serif</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="header-font">
+      <code>--header-font</code>
+      
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      
+    </h3>
+    
+    
+      <p>Font used for headers, basically h1-h6.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--header-font</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--ff-sans</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="header-fw">
+      <code>--header-fw</code>
+      
+    </h3>
+    
+    
+      <p>Font weight used for headings h1-h5.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--header-fw</span><span class="tok-punct">:</span> <span class="tok-selector">600</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="header-fw-strong">
+      <code>--header-fw-strong</code>
+      
+    </h3>
+    
+    
+      <p>Font weight used for the smallest heading, h6.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--header-fw-strong</span><span class="tok-punct">:</span> <span class="tok-selector">900</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="fs-monospace-tweak">
+      <code>--fs-monospace-tweak</code>
+      
+        <span class="customization-recommendation customization-recommended" title="You are encouraged to override this property as part of customizing the framework to your design needs">Recommend override</span>
+      
+    </h3>
+    
+    
+      <p>Percentage of the <code>1em</code> font size to use for <code>&lt;code&gt;</code>, <code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code>, and
+<code>&lt;pre&gt;</code> content. This attempts to make the monospaced font look similiarly-sized
+to the body font. You should consider tweaking this based on the fonts you have chosen.
+Set it to 100% to have no effect.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--fs-monospace-tweak</span><span class="tok-punct">:</span>  <span class="tok-selector">85%</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="color-text">
+      <code>--color-text</code>
+      
+    </h3>
+    
+    
+      <p>The default color of text.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--color-text</span><span class="tok-punct">:</span>        <span class="tok-selector">light-dark</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-900</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-100</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="color-background">
+      <code>--color-background</code>
+      
+    </h3>
+    
+    
+      <p>The default color of the background</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--color-background</span><span class="tok-punct">:</span>  <span class="tok-selector">light-dark</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-100</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--gray-900</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="color-link">
+      <code>--color-link</code>
+      
+    </h3>
+    
+    
+      <p>The default color of links</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--color-link</span><span class="tok-punct">:</span>        <span class="tok-selector">light-dark</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-700</span><span class="tok-punct">)</span><span class="tok-punct">,</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-300</span><span class="tok-punct">)</span> <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="color-link-active">
+      <code>--color-link-active</code>
+      
+    </h3>
+    
+    
+      <p>The default color of active links</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--color-link-active</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--red-700</span><span class="tok-punct">)</span><span class="tok-punct">,</span>  <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--red-300</span><span class="tok-punct">)</span>  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="color-hr">
+      <code>--color-hr</code>
+      
+    </h3>
+    
+    
+      <p>The default color <code>&lt;hr&gt;</code></p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--color-hr</span><span class="tok-punct">:</span>          <span class="tok-selector">currentcolor</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="color-primary">
+      <code>--color-primary</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--color-primary)" title="var(--color-primary)" aria-hidden="true"></span>
+    
+    
+      <p>A color used whenever a primary color is needed for text, defaulting to the brand color.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--color-primary</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-100</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="bg-color-primary">
+      <code>--bg-color-primary</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--bg-color-primary)" title="var(--bg-color-primary)" aria-hidden="true"></span>
+    
+    
+      <p>A background color used whenever a primary color is needed for a background, defaulting to the brand color.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--bg-color-primary</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-600</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="color-secondary">
+      <code>--color-secondary</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--color-secondary)" title="var(--color-secondary)" aria-hidden="true"></span>
+    
+    
+      <p>A color used whenever a secondary color is needed for text, defaulting to the brand color.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--color-secondary</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-secondary-100</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="bg-color-secondary">
+      <code>--bg-color-secondary</code>
+      
+    </h3>
+    
+      <span class="swatch" style="background-color: var(--bg-color-secondary)" title="var(--bg-color-secondary)" aria-hidden="true"></span>
+    
+    
+      <p>A background color used whenever a secondary color is needed for a background, defaulting to the brand color.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--bg-color-secondary</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-secondary-600</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="border-width-hr">
+      <code>--border-width-hr</code>
+      
+    </h3>
+    
+    
+      <p>The default border width of an <code>&lt;hr&gt;</code>, which ends up defining its
+overall height.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--border-width-hr</span><span class="tok-punct">:</span> <span class="tok-selector">1px</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="ph-td">
+      <code>--ph-td</code>
+      
+    </h3>
+    
+    
+      <p>The default horizontal padding inside table cells</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--ph-td</span><span class="tok-punct">:</span>             <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="pv-td">
+      <code>--pv-td</code>
+      
+    </h3>
+    
+    
+      <p>The default veritical padding inside table cells</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--pv-td</span><span class="tok-punct">:</span>             <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+
+
+      </article>
+
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

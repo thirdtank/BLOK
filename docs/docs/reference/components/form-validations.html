@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form Validations &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html" aria-current="page">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html" aria-current="page">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="form-validations">Form Validations</h1>
+<p>Constraint violations (AKA form validations) can be managed with custom elements.
+This can allow you to  provide your own UX for constraints evaluated in the browser and
+to unify them to constriant violations you may generate from the server.</p>
+<h2 id="basic-validations">Basic Validations</h2>
+<p>Given a form with a required field, you can include <code>&lt;blok-i18n-translation&gt;</code> elements
+to control the messaging used. The keys you should use are prefixed with 
+<code>cv.cs.</code> (for &quot;constraint violation&quot;, &quot;client-side&quot;). The remainder of the key should be a value
+from a <code>ValidityState</code>.</p>
+<p>To make this behavior work, you must surround your <code>&lt;form&gt;</code> with <code>&lt;blok-form&gt;</code>.  The error messages
+will not be triggered until the form is submitted.</p>
+<p>When an error occurs, a <code>&lt;blok-cv-messages&gt;</code> will be located and filled with <code>&lt;blok-cv&gt;</code> elements
+whose keys match the keys from the field&#39;s validity state.  This will trigger a lookup of the correct
+<code>&lt;blok-i18n-translation&gt;</code> element to provide the actual error message.</p>
+<p>The Browser&#39;s native UX will not be shown - the &quot;invalid&quot; event will be blocked under the covers.  To
+ensure accessibility of errors, <code>aria-invalid</code> will be set on all fields with invalid data and
+<code>aria-errormessage</code> will be set to the id of the <code>&lt;blok-cv-messages&gt;</code> element.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-i18n-translation key="cv.cs.tooShort"
+                       value="Value too short">
+</blok-i18n-translation>
+<blok-i18n-translation key="cv.cs.valueMissing"
+                       value="Value is required">
+</blok-i18n-translation>
+<blok-i18n-translation key="cv.cs.patternMismatch" 
+                       value="Value doesn't match the correct pattern">
+</blok-i18n-translation>
+<blok-form show-warnings>
+  <form>
+    <label>
+      Identifier
+      <input type="text" name="identifier" required minlength="2" pattern="\d+">
+      <blok-cv-messages>
+      </blok-cv-messages>
+    </label>
+    <label>
+      Do you?
+      <select required name="doyou">
+        <option value="">Choose</option>
+        <option value="yes">Yes</option>
+        <option value="yes">No</option>
+        <option value="yes">Maybe</option>
+      </select>
+      <blok-cv-messages>
+      </blok-cv-messages>
+    </label>
+    <div>
+      <input type="submit" value="Save">
+    </div>
+  </form>
+</blok-form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"cv.cs.tooShort"</span>
+                       <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Value too short"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"cv.cs.valueMissing"</span>
+                       <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Value is required"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"cv.cs.patternMismatch"</span> 
+                       <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Value doesn't match the correct pattern"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-form</span> <span class="tok-punct">show-warnings&gt;</span>
+  <span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      Identifier
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"identifier"</span> <span class="tok-punct">required</span> <span class="tok-attr">minlength</span><span class="tok-punct">=</span><span class="tok-string">"2"</span> <span class="tok-attr">pattern</span><span class="tok-punct">=</span><span class="tok-string">"\d+"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      Do you?
+      <span class="tok-tag">&lt;select</span> <span class="tok-punct">required</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"doyou"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">""</span><span class="tok-punct">&gt;</span>Choose<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"yes"</span><span class="tok-punct">&gt;</span>Yes<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"yes"</span><span class="tok-punct">&gt;</span>No<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;option</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"yes"</span><span class="tok-punct">&gt;</span>Maybe<span class="tok-tag">&lt;/option</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/select</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"submit"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Save"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>The field name can be included in the error if you wish.  By default, the field&#39;s name will be &quot;this
+field&quot; (in English).  You can override this by inserting a <code>&lt;blok-i18n-translation&gt;</code> with the key
+<code>cv.cs.fieldNames.«input name»</code>, or <code>cv.this_field</code> to contain a generic field name (another
+language&#39;s equivalent of &quot;this field&quot;.</p>
+<p>The error messages can contain <code>%{field}</code> in the <code>value</code>.  Submit the form below using invalid emails
+to see the difference.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-i18n-translation key="cv.cs.typeMismatch"
+                       value="%{field} isn't the right type">
+</blok-i18n-translation>
+<blok-i18n-translation key="cv.this_field"
+                       value="The field">
+</blok-i18n-translation>
+<blok-i18n-translation key="cv.cs.fieldNames.email"
+                       value="Primary Email">
+</blok-i18n-translation>
+<blok-form show-warnings>
+  <form>
+    <label>
+      Email
+      <input type="email" name="email">
+      <blok-cv-messages>
+      </blok-cv-messages>
+    </label>
+    <label>
+      Backup Email
+      <small>Used in case we can't reach you at your primary email</small>
+      <input type="email" name="backup-email">
+      <blok-cv-messages>
+      </blok-cv-messages>
+    </label>
+    <div>
+      <input type="submit" value="Save">
+    </div>
+  </form>
+</blok-form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"cv.cs.typeMismatch"</span>
+                       <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"%{field} isn't the right type"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"cv.this_field"</span>
+                       <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"The field"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"cv.cs.fieldNames.email"</span>
+                       <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Primary Email"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-form</span> <span class="tok-punct">show-warnings&gt;</span>
+  <span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      Email
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"email"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"email"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      Backup Email
+      <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Used in case we can't reach you at your primary email<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"email"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"backup-email"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv-messages</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"submit"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Save"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="mixing-server-and-client-validations">Mixing Server and Client Validations</h2>
+<p>Some constraints can&#39;t be evaluated on the client, so the server will need to generate
+messages.  As discussed, it should set <code>aria-invalid</code> on the form elements that have errors.</p>
+<p>For each <code>&lt;blok-cv&gt;</code> you generate on the server, be sure to set <code>server-generated</code>.  This 
+tells BLOK to display this error message by default.</p>
+<p>If the constraint violation is something only the server can check, set <code>server-side</code> as well. This
+prevents BLOK from removing the message when the form is re-validated.  Otherwise set <code>client-side</code>
+(which would happen if you were re-checking client-side constraints on the server).  These will be
+removed when re-validating the form, replaced by whatever the current set of violations are.</p>
+<p>In the form below, provide an invalid email for &quot;Backup Email&quot; and submit the form.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-i18n-translation key="cv.cs.tooShort"
+                       value="Value too short">
+</blok-i18n-translation>
+<blok-i18n-translation key="cv.cs.valueMissing"
+                       value="Value is required">
+</blok-i18n-translation>
+<blok-i18n-translation key="cv.cs.patternMismatch"
+                       value="Value doesn't match the correct pattern">
+</blok-i18n-translation>
+<blok-form show-warnings>
+  <form>
+    <label>
+      Email
+      <input aria-invalid aria-errormessage="email-errors"
+             type="email" name="email" value="pat@example.com">
+      <blok-cv-messages id="email-errors">
+        <blok-cv server-generated server-side>That email is already taken</blok-cv>
+      </blok-cv-messages>
+    </label>
+    <label>
+      Backup Email
+      <small>Used in case we can't reach you at your primary email</small>
+      <input aria-invalid aria-errormessage="backup-email-errors"
+             type="email" name="backup-email">
+      <blok-cv-messages id="backup-email-errors">
+        <blok-cv server-generated client-side>Backup Email is required</blok-cv>
+      </blok-cv-messages>
+    </label>
+    <input type="submit" value="Save">
+  </form>
+</blok-form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"cv.cs.tooShort"</span>
+                       <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Value too short"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"cv.cs.valueMissing"</span>
+                       <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Value is required"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"cv.cs.patternMismatch"</span>
+                       <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Value doesn't match the correct pattern"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-form</span> <span class="tok-punct">show-warnings&gt;</span>
+  <span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      Email
+      <span class="tok-tag">&lt;input</span> <span class="tok-punct">aria-invalid</span> <span class="tok-attr">aria-errormessage</span><span class="tok-punct">=</span><span class="tok-string">"email-errors"</span>
+             <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"email"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"email"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"pat@example.com"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv-messages</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"email-errors"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;blok-cv</span> <span class="tok-punct">server-generated</span> <span class="tok-punct">server-side&gt;</span>That email is already taken<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      Backup Email
+      <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>Used in case we can't reach you at your primary email<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-punct">aria-invalid</span> <span class="tok-attr">aria-errormessage</span><span class="tok-punct">=</span><span class="tok-string">"backup-email-errors"</span>
+             <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"email"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"backup-email"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv-messages</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"backup-email-errors"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;blok-cv</span> <span class="tok-punct">server-generated</span> <span class="tok-punct">client-side&gt;</span>Backup Email is required<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"submit"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Save"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#basic-validations">Basic Validations</a></li>
+          
+          <li><a href="#mixing-server-and-client-validations">Mixing Server and Client Validations</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

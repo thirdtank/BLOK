@@ -1,0 +1,406 @@
+:root {
+  --highlighted-bg: light-dark(var(--brand-700), var(--brand-300));
+  --ink-on-highlighted-bg: light-dark(white, black);
+  --more-pronounced-background: light-dark(var(--gray-100), var(--gray-900));
+}
+
+/* Undo the article's inline-code "chip" (bg/rounded/padding) inside previews.
+   Scoped under `body.docs article` so it out-specifies that chip rule. */
+body.docs article blok-docs-rule-preview-container :not(pre) > code {
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--ff-mono);
+  font-size: inherit;
+  color: inherit;
+  background: transparent;
+  font-weight: 700;
+}
+
+@layer pre-blok {
+  blok-docs-rule-preview-container {
+    display: block;
+    contain: paint;
+    max-block-size: var(--size-7);
+    overflow: auto;
+    --example-grid-size: calc(1.5 * var(--sp-2));
+    --example-grid-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-color: var(--more-pronounced-background);
+    background-image: var(--example-grid-image);
+    background-size: var(--example-grid-size) var(--example-grid-size);
+    padding: var(--sp-2);
+  }
+
+  blok-docs-rule-preview-container[height="sm"] { max-block-size: var(--size-5); }
+  blok-docs-rule-preview-container[height="md"] { max-block-size: var(--size-7); }
+  blok-docs-rule-preview-container[height="lg"] { max-block-size: var(--size-8); }
+
+  blok-docs-rule-preview-container[overview] {
+    contain: none;
+    max-block-size: none;
+    overflow: visible;
+  }
+
+  /* Component showcase: the canvas carries the BLOK class so component styles
+     apply to the markup inside. The always-on toggle flips its own
+     color-scheme (JS-free). */
+  blok-docs-component-example {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding: var(--sp-3);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--gray-500);
+    border-radius: var(--br-3);
+  }
+
+  blok-docs-component-example > .component-canvas {
+    color-scheme: light;
+    padding: var(--sp-3);
+    border-radius: var(--br-3);
+    color: light-dark(
+      var(--gray-900),
+      var(--gray-100)
+    );
+    background-color: light-dark(
+      var(--gray-100),
+    var(--gray-900)
+  );
+}
+
+  blok-docs-component-example:has(.theme-toggle input:checked) > .component-canvas{
+    color-scheme: dark;
+  }
+
+
+  blok-docs-component-example > details {
+    margin-block-start: var(--sp-2);
+  }
+
+  blok-docs-rule-preview-container:has(> blok-docs-rule-preview[layout="swatches"]) {
+    background-color: var(--bg);
+    background-image: none;
+    color-scheme: light;
+  }
+
+  blok-docs-rule-preview-container:has(> blok-docs-rule-preview[layout="swatches"] .theme-toggle input:checked) {
+    color-scheme: dark;
+  }
+
+  .theme-toggle {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    margin-block-end: var(--sp-1);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-0);
+    color: var(--color-text);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  blok-docs-rule-preview {
+    display: block;
+    --example-object-block-size: var(--size-3);
+    --example-object-inline-size: var(--size-4);
+    --example-surface-block-size: var(--size-5);
+  }
+
+  blok-docs-rule-preview[layout="flex-items"] > * > *,
+  blok-docs-rule-preview[layout="sizing"] > *,
+  blok-docs-rule-preview[layout="block-size"] > * {
+    color: var(--ink-on-highlighted-bg);
+    background-color: var(--highlighted-bg);
+  }
+
+  blok-docs-rule-preview[layout="box"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    align-items: flex-start;
+  }
+
+  blok-docs-rule-preview[layout="box"] > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--size-4);
+    min-inline-size: var(--size-5);
+    padding: var(--sp-3);
+    background-color: var(--panel);
+  }
+
+  blok-docs-rule-preview[layout="box"][setup~="prose"] > * {
+    display: block;
+  }
+
+  blok-docs-rule-preview[layout="box"][setup~="outlined"] > * {
+    border-style: solid;
+    border-width: var(--bw-1);
+    border-color: currentcolor;
+    color: var(--ink-on-highlighted-bg);
+    background-color: var(--highlighted-bg);
+  }
+
+  blok-docs-rule-preview[layout="box"][setup~="bordered"] > * {
+    border-style: solid;
+    border-width: var(--bw-2);
+    border-color: var(--highlighted-bg);
+    background-color: var(--panel);
+  }
+
+  blok-docs-rule-preview[layout="container"] > * {
+    display: block;
+  }
+
+  blok-docs-rule-preview[layout="flex-items"] > * {
+    inline-size: 100%;
+    min-block-size: var(--example-surface-block-size);
+  }
+
+  blok-docs-rule-preview[layout="flex-items"] > * > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--example-object-inline-size);
+    min-block-size: var(--example-object-block-size);
+    margin: var(--size-2);
+    border-style: solid;
+    border-width: var(--bw-1);
+    border-color: currentcolor;
+  }
+
+  blok-docs-rule-preview[layout="flex-items"][setup~="tall"] {
+    --example-surface-block-size: var(--size-6);
+  }
+
+  blok-docs-rule-preview[layout="flex-items"][setup~="narrow"] > * {
+    inline-size: var(--size-6);
+  }
+
+  blok-docs-rule-preview[layout="flex-items"][setup~="flow"] > * {
+    inline-size: auto;
+    min-block-size: 0;
+    vertical-align: middle;
+  }
+
+  blok-docs-rule-preview[layout="flex-items"][setup~="flow"] > * > * {
+    margin: var(--size-1);
+  }
+
+  blok-docs-rule-preview[layout="flex-items"][setup~="gap"] {
+    --example-surface-block-size: var(--size-5);
+  }
+
+  blok-docs-rule-preview[layout="flex-items"][setup~="gap"] > * > * {
+    margin: 0;
+  }
+
+  blok-docs-rule-preview[layout="sizing"][setup~="dimension"] > * {
+    min-block-size: var(--size-4);
+  }
+
+  blok-docs-rule-preview[layout="sizing"][setup~="inline"] > * {
+    display: inline-block;
+    min-block-size: var(--size-4);
+  }
+
+  blok-docs-rule-preview[layout="sizing"][setup~="spacing"] {
+    display: flow-root;
+  }
+
+  blok-docs-rule-preview[layout="sizing"][setup~="spacing"] > * {
+    display: inline-block;
+  }
+
+  blok-docs-rule-preview[layout="block-size"] {
+    block-size: var(--size-6);
+    padding: var(--sp-3);
+    border: var(--bw-1) solid var(--border);
+  }
+
+  blok-docs-rule-preview[layout="block-size"] > * {
+    inline-size: var(--size-5);
+    padding-inline: var(--sp-3);
+    overflow: auto;
+  }
+
+  blok-docs-rule-preview[layout="stack"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+  }
+
+  blok-docs-rule-preview[layout="stack"] > * > code {
+    margin-inline-end: var(--sp-2);
+  }
+
+  blok-docs-rule-preview[layout="swatches"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-1);
+  }
+
+  blok-docs-rule-preview[layout="swatches"] .overview-row {
+    display: grid;
+    grid-template-columns: var(--size-4) 1fr;
+    gap: var(--sp-2);
+  }
+
+  blok-docs-rule-preview[layout="swatches"] .overview-row-label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-0);
+    white-space: nowrap;
+    color: var(--color-text);
+  }
+
+  blok-docs-rule-preview[layout="swatches"] .overview-row-items,
+  blok-docs-rule-preview[layout="swatches"] .overview-row-headers {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: var(--sp-1);
+  }
+
+  blok-docs-rule-preview[layout="swatches"] .overview-row-items > *,
+  blok-docs-rule-preview[layout="swatches"] .overview-row-headers > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--br-1);
+  }
+  blok-docs-rule-preview[layout="swatches"] .overview-row-items > * {
+    font-size: var(--fs-3);
+    font-weight: 700;
+    min-block-size: var(--size-4);
+  }
+  blok-docs-rule-preview[layout="swatches"] .overview-row-headers > * {
+    font-size: var(--fs-0);
+    font-family: var(--ff-mono);
+    color: var(--color-text);
+  }
+
+  blok-docs-rule-preview[layout="swatches"] .overview-head .overview-row-items > * {
+    min-block-size: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  blok-docs-rule-preview[layout="swatches"][setup~="text"] .overview-row:not(.overview-head) .overview-row-items > * {
+    background-color: var(--panel);
+  }
+
+  blok-docs-rule-preview[layout="swatches"][setup~="outline"] .overview-row:not(.overview-head) .overview-row-items > * {
+    border-style: solid;
+    border-width: var(--bw-3);
+    background-color: var(--panel);
+  }
+
+  blok-docs-rule-preview[layout="ramp"] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  blok-docs-rule-preview[layout="ramp"] > * {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+
+  blok-docs-rule-preview[layout="ramp"] > * > :first-child {
+    flex: none;
+    min-block-size: var(--size-3);
+    color: var(--ink-on-highlighted-bg);
+    background-color: var(--highlighted-bg);
+  }
+
+  blok-docs-rule-preview[layout="inline-flow"] {
+    inline-size: var(--size-6);
+  }
+
+  blok-docs-rule-preview[layout="inline-flow"] > * > * {
+    border: var(--bw-1) solid light-dark(var(--gray-300), var(--gray-700));
+  }
+
+  blok-docs-rule-preview[layout="overflow"] > *,
+  blok-docs-rule-preview[layout="ellipsis"] > * {
+    color: var(--color-text);
+    border: var(--bw-1) solid light-dark(var(--gray-300), var(--gray-700));
+    background-color: var(--panel);
+    background-image: var(--example-grid-image);
+    background-size: var(--example-grid-size) var(--example-grid-size);
+  }
+
+  blok-docs-rule-preview[layout="overflow"] > * {
+    inline-size: var(--size-4);
+    block-size: var(--size-4);
+  }
+
+  blok-docs-rule-preview[layout="overflow"][setup~="inline"] > * {
+    inline-size: 30ch;
+    block-size: 1lh;
+    white-space: nowrap;
+  }
+
+  blok-docs-rule-preview[layout="overflow"][setup~="block"] > * {
+    inline-size: 30ch;
+    block-size: 1lh;
+  }
+
+  blok-docs-rule-preview[layout="ellipsis"] > * {
+    inline-size: 30ch;
+    white-space: nowrap;
+  }
+
+  /* measure paints its own graph paper: its 90ch content scrolls past the
+     container's painted (viewport-only) background. */
+  blok-docs-rule-preview[layout="measure"] {
+    display: block;
+    inline-size: 90ch;
+    background-color: var(--more-pronounced-background);
+    background-image: var(--example-grid-image);
+    background-size: var(--example-grid-size) var(--example-grid-size);
+  }
+
+  blok-docs-rule-preview[layout="measure"] > * {
+    background: var(--panel);
+    outline: var(--bw-1) dashed var(--border);
+  }
+
+  /* Auto-margin demos: a definite-size flex box (row by default, column with
+     setup=column) so `auto` margins have free space to absorb and visibly move
+     the labelled child boxes. */
+  blok-docs-rule-preview[layout="margin-auto"] {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    block-size: var(--size-6);
+  }
+
+  blok-docs-rule-preview[layout="margin-auto"][setup~="column"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  blok-docs-rule-preview[layout="margin-auto"] > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-inline-size: var(--size-5);
+    block-size: var(--size-4);
+    padding-inline: var(--sp-2);
+    color: var(--ink-on-highlighted-bg);
+    background-color: var(--highlighted-bg);
+  }
+}

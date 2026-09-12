@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>I18n Translations &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html" aria-current="page">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html" aria-current="page">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="i18n-translations">I18n Translations</h1>
+<p>BLOK provides custom elements to help manage dynamic locale-aware messaging.
+This is most useful with <a href="/docs/reference/components/form-validations.html">Form Validations</a> but can be used in a variety of ways.
+The basic idea is that your server will generate <code>&lt;blok-i18n-translation&gt;</code> elements that map keys to
+messages in the current locale.  Other elements can then use them when dynamic information is
+required.</p>
+<h2 id="basic-messages">Basic Messages</h2>
+<p><code>&lt;blok-message&gt;</code> accepts a <code>key</code> that will locate the <code>&lt;blok-i18n-translation&gt;</code> element with that key
+and replace the <code>&lt;blok-message&gt;</code>&#39;s text content with the <code>&lt;blok-i18n-translation&gt;</code>&#39;s <code>value</code>
+attribute.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-i18n-translation key="greeting" value="Hello there!">
+</blok-i18n-translation>
+<h1><blok-message key="greeting"></blok-message></h1>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"greeting"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Hello there!"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h1</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;blok-message</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"greeting"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/blok-message</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>This isn&#39;t particularly useful on its own, but provides the building blocks for more sophisticated
+interactions. Below you can see that dynamically inserting a <code>&lt;blok-message&gt;</code> with just a key will do
+the lookup automatically. This means your server could send <code>&lt;blok-message&gt;</code> elements to control
+client-side messaging instead of plain text.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-i18n-translation key="save-successful" value="Data was saved.">
+</blok-i18n-translation>
+<blok-i18n-translation key="save-failed" value="Data could not be saved.">
+</blok-i18n-translation>
+<div id="status">
+</div>
+<div class="flex gap-3 mt-3">
+  <button id="trigger-save" class="primary">Trigger Save</button>
+  <button id="trigger-fail" class="danger">Trigger Fail</button>
+</div>
+<script>
+  const status = document.getElementById("status")
+  document.getElementById("trigger-save").
+           addEventListener("click", () => {
+    const message = document.createElement("blok-message")
+    message.setAttribute("key","save-successful")
+    status.textContent = ""
+    status.setAttribute("role","status")
+    status.appendChild(message)
+  })
+  document.getElementById("trigger-fail").
+           addEventListener("click", () => {
+    const message = document.createElement("blok-message")
+    message.setAttribute("key","save-failed")
+    status.textContent = ""
+    status.setAttribute("role","alert")
+    status.appendChild(message)
+  })
+</script>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"save-successful"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Data was saved."</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"save-failed"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Data could not be saved."</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"status"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex gap-3 mt-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"trigger-save"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>Trigger Save<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"trigger-fail"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"danger"</span><span class="tok-punct">&gt;</span>Trigger Fail<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;script</span><span class="tok-punct">&gt;</span>
+  const status = document.getElementById("status")
+  document.getElementById("trigger-save").
+           addEventListener("click", () =&gt; {
+    const message = document.createElement("blok-message")
+    message.setAttribute("key","save-successful")
+    status.textContent = ""
+    status.setAttribute("role","status")
+    status.appendChild(message)
+  })
+  document.getElementById("trigger-fail").
+           addEventListener("click", () =&gt; {
+    const message = document.createElement("blok-message")
+    message.setAttribute("key","save-failed")
+    status.textContent = ""
+    status.setAttribute("role","alert")
+    status.appendChild(message)
+  })
+<span class="tok-tag">&lt;/script</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="interpolation-in-messages">Interpolation in Messages</h2>
+<p>The messages can have interpolations in them.  Using this requires calling the <code>translation</code> method of
+the underlying <code>&lt;blok-i18-translation&gt;</code> element, but can allow for more sophisticated messages.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-i18n-translation key="greeting-with-name" value="Greetings, %{name}!">
+</blok-i18n-translation>
+<h1 id="greeting-h1"></h1>
+<div class="flex gap-3 mt-3">
+  <button id="trigger-greeting-pat"   class="primary">
+    Trigger Greeting for Pat
+  </button>
+  <button id="trigger-greeting-chris" class="secondary">
+    Trigger Greeting for Chris
+  </button>
+</div>
+<script>
+  const h1 = document.getElementById("greeting-h1")
+  const i18n = document.querySelector("[key='greeting-with-name']")
+  document.getElementById("trigger-greeting-pat").
+           addEventListener("click", () => {
+    h1.textContent  = i18n.translation({ name: "Pat" })
+  })
+  document.getElementById("trigger-greeting-chris").
+           addEventListener("click", () => {
+    h1.textContent  = i18n.translation({ name: "Chris" })
+  })
+</script>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"greeting-with-name"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Greetings, %{name}!"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;h1</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"greeting-h1"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex gap-3 mt-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"trigger-greeting-pat"</span>   <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>
+    Trigger Greeting for Pat
+  <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"trigger-greeting-chris"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"secondary"</span><span class="tok-punct">&gt;</span>
+    Trigger Greeting for Chris
+  <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;script</span><span class="tok-punct">&gt;</span>
+  const h1 = document.getElementById("greeting-h1")
+  const i18n = document.querySelector("[key='greeting-with-name']")
+  document.getElementById("trigger-greeting-pat").
+           addEventListener("click", () =&gt; {
+    h1.textContent  = i18n.translation({ name: "Pat" })
+  })
+  document.getElementById("trigger-greeting-chris").
+           addEventListener("click", () =&gt; {
+    h1.textContent  = i18n.translation({ name: "Chris" })
+  })
+<span class="tok-tag">&lt;/script</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#basic-messages">Basic Messages</a></li>
+          
+          <li><a href="#interpolation-in-messages">Interpolation in Messages</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

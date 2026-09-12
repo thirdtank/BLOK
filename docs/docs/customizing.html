@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customizing BLOK (TODO: REWRITE) &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html" aria-current="page">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html" aria-current="page">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Getting Started</p>
+        
+        <h1 id="customizing-blok-todo-rewrite">Customizing BLOK (TODO: REWRITE)</h1>
+<p>BLOK is intentionally not a theme engine. It does not try to let you reimagine
+buttons, inputs, or dialogs into arbitrary shapes. What it does provide is
+three clean, escalating ways to make BLOK fit your app, each with a different
+reach.</p>
+<h2 id="1-global-theme-the-design-tokens">1. Global theme: the design tokens</h2>
+<p>The foundation of BLOK is its design tokens - the palette, typography, and
+spacing scales declared in the base layer. These are the values you are meant
+to change <em>globally</em>, at <code>:root</code>. Components consume them, so changing a token
+flows through every component.</p>
+<pre><code class="language-css"><span class="tok-punct">:</span><span class="tok-selector">root</span> <span class="tok-punct">{</span>
+  <span class="tok-custom-prop">--brand-base</span><span class="tok-punct">:</span> <span class="tok-number">#15a5c0</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--brand-secondary-base</span><span class="tok-punct">:</span> <span class="tok-number">#c03a15</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--ff-sans</span><span class="tok-punct">:</span> <span class="tok-string">"GeneralSans"</span><span class="tok-punct">,</span> <span class="tok-value">sans-serif</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--body-font</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--ff-sans</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--header-font</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--ff-sans</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--header-fw</span><span class="tok-punct">:</span> <span class="tok-number">600</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--header-fw-strong</span><span class="tok-punct">:</span> <span class="tok-number">800</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--fs-base</span><span class="tok-punct">:</span> <span class="tok-number">1rem</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--fs-ratio</span><span class="tok-punct">:</span> <span class="tok-number">1.25</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+<p>Because BLOK&#39;s palette and typography scales are <em>derived</em> from these few
+roots, this is the bulk of what most apps need: pick a brand color, pick your
+fonts, and BLOK re-skins itself in both light and dark mode.</p>
+<h2 id="2-reskinning-a-component-the-paint-properties">2. Reskinning a component: the paint properties</h2>
+<p>Each component also exposes a small set of <em>paint</em> properties - its colors,
+border, radius, and type. These keep BLOK&#39;s structure and behavior (a button
+still looks pressable, an input still looks sunken) while letting you change
+its surface.</p>
+<p>Set them per-instance to make a variant:</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"warn-button"</span><span class="tok-punct">&gt;</span>Delete thing<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span></code></pre>
+<pre><code class="language-css"><span class="tok-selector">.warn-button</span> <span class="tok-punct">{</span>
+  <span class="tok-custom-prop">--button-bg-color</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--amber-600</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--button-color</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--amber-50</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--button-bc</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--amber-800</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--button-br</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--button-fs</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--fs-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+<p>The active and disabled states derive from these same values, so the variant
+behaves correctly without any extra work. See the &quot;Custom Properties&quot; section
+for the per-component lists (buttons, inputs, selects, fields, notifications,
+dialogs, tags, tabs, and progress each have their own group).</p>
+<h3 id="or-build-your-own-blok-like-component">Or build your own, BLOK-like component</h3>
+<p>If a built-in component truly doesn&#39;t fit, you can build a sibling that merely
+<em>matches</em> BLOK by consuming its tokens - no component paint properties needed:</p>
+<pre><code class="language-css"><span class="tok-selector">.my-control</span> <span class="tok-punct">{</span>
+  <span class="tok-property">background-color</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--gray-50</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">color</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--gray-950</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border</span><span class="tok-punct">:</span> <span class="tok-number">1px</span> <span class="tok-value">solid</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--gray-950</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">font-size</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">font-weight</span><span class="tok-punct">:</span> <span class="tok-number">500</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+<p>This is the same recipe the utility classes use, and it keeps your custom
+component consistent with BLOK&#39;s look without leaning on any internal value.</p>
+<h2 id="3-reusing-blok-s-look-the-shared-internals">3. Reusing BLOK&#39;s look: the shared internals</h2>
+<p>Some of BLOK&#39;s visual identity - most importantly the raised 3-D shadow that
+makes things look pressable - is shared across components and available for you
+to reference when you build your own:</p>
+<pre><code class="language-css"><span class="tok-selector">.my-card</span> <span class="tok-punct">{</span>
+  <span class="tok-property">box-shadow</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--shadow-box-shadow</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+<p>These shared internals are <em>reuse</em>, not customization: reference them, but do
+not override them. If you need a different shadow, build your own from the
+semantic colors rather than redefining BLOK&#39;s.</p>
+<h2 id="what-blok-deliberately-does-not-configure">What BLOK deliberately does not configure</h2>
+<p>BLOK&#39;s identity is not a configuration surface. There is no
+<code>--button-engine: flat</code>, and you cannot swap the pressed 3-D button for a
+2-D hover one. Buttons are raised and pressable; inputs are sunken; links are
+underlined. Those choices are BLOK, so an app styled with BLOK is still
+recognizably BLOK - which is the point.</p>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#1-global-theme-the-design-tokens">1. Global theme: the design tokens</a></li>
+          
+          <li><a href="#2-reskinning-a-component-the-paint-properties">2. Reskinning a component: the paint properties</a></li>
+          
+          <li><a href="#3-reusing-blok-s-look-the-shared-internals">3. Reusing BLOK&#39;s look: the shared internals</a></li>
+          
+          <li><a href="#what-blok-deliberately-does-not-configure">What BLOK deliberately does not configure</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

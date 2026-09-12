@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tabs &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html" aria-current="page">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html" aria-current="page">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="tabs">Tabs</h1>
+<p>Tabs allow switching between panes of information. BLOK&#39;s tabs follow from the 
+correct use of the various <code>aria-</code> and <code>role</code> attributes.  While you can use the styling
+for tabs without JavaScript, when JavaScript is enabled, the tabs can be switched
+without a page reload.</p>
+<h2 id="horizontal-tabs">Horizontal Tabs</h2>
+<p>This is the most common tabbed interface. The list of links that represent
+the tabs themselves are wrapped in <code>&lt;blok-tabs&gt;</code>.  Each
+<code>&lt;a&gt;</code> in there is a tab and will be styled accordingly.  Each must:</p>
+<ul>
+<li>have <code>role=&quot;tab&quot;</code></li>
+<li>have <code>aria-controls</code> set to the id of the pane this link will show</li>
+<li>have <code>id</code></li>
+<li>have <code>aria-selected</code> and <code>tabindex</code> set accordingly:<ul>
+<li>If <code>aria-selected</code> is true, <code>tabindex</code> must be 0</li>
+<li>If <code>aria-selected</code> is false, <code>tabindex</code> must be -1</li>
+</ul>
+</li>
+</ul>
+<p>The tabpanels should be contained in a <code>&lt;blok-tabpanels&gt;</code> element.  The child elements
+of this are the tabpanels.  Each must:</p>
+<ul>
+<li>Have <code>role=&quot;tabpanel&quot;</code></li>
+<li>Have `tabindex=&quot;0&quot;</li>
+<li>Have an <code>id</code> (corresponds to the value from the tabs <code>aria-controls</code></li>
+<li>Have an <code>aria-labeledby</code> (corresponds to the <code>id</code> of the tab that opens this panel)</li>
+<li>Have <code>hidden</code> unless it is the selected tab</li>
+</ul>
+<p>The styling is driven off of these attributes, as is the custom element.</p>
+<p>Note that each <code>&lt;a&gt;</code> tag has an <code>href</code>. You are encouraged to make these links work so that, without
+JavaScript, your backend will generate HTML that shows that tab as selected. If you
+set the attribute <code>tab-selection-pushes-and-restores-state</code>, the control
+will use push state to record tab selections both in the URL (so bookmarking works) 
+and so that the back button works.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-tabs tab-selection-pushes-and-restores-state>
+  <a role="tab"
+     aria-selected="true"
+     tabindex="0"
+     aria-controls="dc-panel"
+     id="dc-tab"
+     href="?tab=dc">Washington, DC</a>
+  <a role="tab"
+     aria-selected="false"
+     tabindex="-1"
+     aria-controls="london-panel"
+     id="london-tab"
+     href="?tab=london">London</a>
+  <a role="tab"
+     aria-selected="false"
+     tabindex="-1"
+     aria-controls="other-panel"
+     id="other-tab"
+     href="?tab=other">Other</a>
+  <a role="tab"
+     aria-selected="false"
+     tabindex="-1"
+     aria-controls="unstyled-other-other-panel"
+     id="other-other-tab"
+     href="?tab=other">Other</a>
+  <a role="tab"
+     aria-selected="false"
+     tabindex="-1"
+     aria-controls="unstyled-other-other-panel"
+     id="other-other-tab"
+     href="?tab=other">Other</a>
+  <a role="tab"
+     aria-selected="false"
+     tabindex="-1"
+     aria-controls="unstyled-other-other-panel"
+     id="other-other-tab"
+     href="?tab=other">Other</a>
+  <a role="tab"
+     aria-selected="false"
+     tabindex="-1"
+     aria-controls="unstyled-other-other-panel"
+     id="other-other-tab"
+     href="?tab=other">Other</a>
+</blok-tabs>
+<blok-tabpanels>
+  <h2 class="h6 fw-normal ttu">Brutalist Buildings</h2>
+  <section role="tabpanel"
+           tabindex="0"
+           id="dc-panel"
+           aria-labeledby="dc-tab">
+    <h3 class="h4">Washington, DC</h3>
+    <ul>
+      <li>J. Edgar Hoover Building</li>
+      <li>Department of Housing and Urban Development</li>
+      <li>First Church Christ, Scientist (RIP)</li>
+    </ul>
+  </section>
+  <section role="tabpanel"
+           tabindex="0"
+           id="london-panel"
+           aria-labeledby="london-tab" hidden>
+    <h3 class="h4">London</h3>
+    <ul>
+      <li>Trellick Tower</li>
+      <li>Barbican</li>
+      <li>Southbank Centre</li>
+    </ul>
+  </section>
+  <section role="tabpanel"
+           tabindex="0"
+           id="other-panel"
+           aria-labeledby="other-tab" hidden>
+    <h3 class="h4">Other</h3>
+    <ul>
+      <li>City Hall, Hampton, VA</li>
+      <li>Johannes XXIII</li>
+      <li>Habitat 67</li>
+    </ul>
+  </section>
+</blok-tabpanels>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-tabs</span> <span class="tok-punct">tab-selection-pushes-and-restores-state&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tab"</span>
+     <span class="tok-attr">aria-selected</span><span class="tok-punct">=</span><span class="tok-string">"true"</span>
+     <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+     <span class="tok-attr">aria-controls</span><span class="tok-punct">=</span><span class="tok-string">"dc-panel"</span>
+     <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dc-tab"</span>
+     <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"?tab=dc"</span><span class="tok-punct">&gt;</span>Washington, DC<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tab"</span>
+     <span class="tok-attr">aria-selected</span><span class="tok-punct">=</span><span class="tok-string">"false"</span>
+     <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"-1"</span>
+     <span class="tok-attr">aria-controls</span><span class="tok-punct">=</span><span class="tok-string">"london-panel"</span>
+     <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"london-tab"</span>
+     <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"?tab=london"</span><span class="tok-punct">&gt;</span>London<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tab"</span>
+     <span class="tok-attr">aria-selected</span><span class="tok-punct">=</span><span class="tok-string">"false"</span>
+     <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"-1"</span>
+     <span class="tok-attr">aria-controls</span><span class="tok-punct">=</span><span class="tok-string">"other-panel"</span>
+     <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"other-tab"</span>
+     <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"?tab=other"</span><span class="tok-punct">&gt;</span>Other<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tab"</span>
+     <span class="tok-attr">aria-selected</span><span class="tok-punct">=</span><span class="tok-string">"false"</span>
+     <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"-1"</span>
+     <span class="tok-attr">aria-controls</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-other-other-panel"</span>
+     <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"other-other-tab"</span>
+     <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"?tab=other"</span><span class="tok-punct">&gt;</span>Other<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tab"</span>
+     <span class="tok-attr">aria-selected</span><span class="tok-punct">=</span><span class="tok-string">"false"</span>
+     <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"-1"</span>
+     <span class="tok-attr">aria-controls</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-other-other-panel"</span>
+     <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"other-other-tab"</span>
+     <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"?tab=other"</span><span class="tok-punct">&gt;</span>Other<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tab"</span>
+     <span class="tok-attr">aria-selected</span><span class="tok-punct">=</span><span class="tok-string">"false"</span>
+     <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"-1"</span>
+     <span class="tok-attr">aria-controls</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-other-other-panel"</span>
+     <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"other-other-tab"</span>
+     <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"?tab=other"</span><span class="tok-punct">&gt;</span>Other<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tab"</span>
+     <span class="tok-attr">aria-selected</span><span class="tok-punct">=</span><span class="tok-string">"false"</span>
+     <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"-1"</span>
+     <span class="tok-attr">aria-controls</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-other-other-panel"</span>
+     <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"other-other-tab"</span>
+     <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"?tab=other"</span><span class="tok-punct">&gt;</span>Other<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-tabs</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-tabpanels</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;h2</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h6 fw-normal ttu"</span><span class="tok-punct">&gt;</span>Brutalist Buildings<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
+           <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+           <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dc-panel"</span>
+           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"dc-tab"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>Washington, DC<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Department of Housing and Urban Development<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>First Church Christ, Scientist (RIP)<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/section</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
+           <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+           <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"london-panel"</span>
+           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"london-tab"</span> <span class="tok-punct">hidden&gt;</span>
+    <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>London<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Barbican<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Southbank Centre<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/section</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
+           <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+           <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"other-panel"</span>
+           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"other-tab"</span> <span class="tok-punct">hidden&gt;</span>
+    <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>Other<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>City Hall, Hampton, VA<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Johannes XXIII<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Habitat 67<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/section</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-tabpanels</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="unstyled-tabs">Unstyled Tabs</h2>
+<p>BLOK cannot provide every possible style of tabbed UI.  You can style your own while
+re-using the custom element that makes the tabs work.  Set the class <code>unstyled</code> on your <code>&lt;blok-tabs&gt;</code>
+element.  Note that <code>&lt;blok-tabpanels&gt;</code>
+is optional (though recommended). If you use it, it must also have the <code>unstyled</code> class.</p>
+<p>In the example below, utility classes are used to change how the tabs look, but you can use CSS as
+well.  For styling selected tabs, you will have to use CSS.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <section class="flex items-start gap-3">
+<blok-tabs class="unstyled flex flex-column gap-2">
+  <a role="tab"
+     aria-selected="true"
+     tabindex="0"
+     aria-controls="unstyled-dc-panel"
+     id="dc-tab"
+     href="?tab=dc">Washington, DC</a>
+  <a role="tab"
+     aria-selected="false"
+     tabindex="-1"
+     aria-controls="unstyled-london-panel"
+     id="london-tab"
+     href="?tab=london">London</a>
+  <a role="tab"
+     aria-selected="false"
+     tabindex="-1"
+     aria-controls="unstyled-other-panel"
+     id="other-tab"
+     href="?tab=other">Other</a>
+</blok-tabs>
+<blok-tabpanels class="unstyled">
+  <h2 class="h6 fw-normal ttu">Brutalist Buildings</h2>
+  <section role="tabpanel"
+           tabindex="0"
+           id="unstyled-dc-panel"
+           aria-labeledby="dc-tab">
+    <h3 class="h4">Washington, DC</h3>
+    <ul>
+      <li>J. Edgar Hoover Building</li>
+      <li>Department of Housing and Urban Development</li>
+      <li>First Church Christ, Scientist (RIP)</li>
+    </ul>
+  </section>
+  <section role="tabpanel"
+           tabindex="0"
+           id="unstyled-london-panel"
+           aria-labeledby="london-tab" hidden>
+    <h3 class="h4">London</h3>
+    <ul>
+      <li>Trellick Tower</li>
+      <li>Barbican</li>
+      <li>Southbank Centre</li>
+    </ul>
+  </section>
+  <section role="tabpanel"
+           tabindex="0"
+           id="unstyled-other-panel"
+           aria-labeledby="other-tab" hidden>
+    <h3 class="h4">Other</h3>
+    <ul>
+      <li>City Hall, Hampton, VA</li>
+      <li>Johannes XXIII</li>
+      <li>Habitat 67</li>
+    </ul>
+  </section>
+</blok-tabpanels>
+</section>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;section</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-start gap-3"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-tabs</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"unstyled flex flex-column gap-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tab"</span>
+     <span class="tok-attr">aria-selected</span><span class="tok-punct">=</span><span class="tok-string">"true"</span>
+     <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+     <span class="tok-attr">aria-controls</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-dc-panel"</span>
+     <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dc-tab"</span>
+     <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"?tab=dc"</span><span class="tok-punct">&gt;</span>Washington, DC<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tab"</span>
+     <span class="tok-attr">aria-selected</span><span class="tok-punct">=</span><span class="tok-string">"false"</span>
+     <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"-1"</span>
+     <span class="tok-attr">aria-controls</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-london-panel"</span>
+     <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"london-tab"</span>
+     <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"?tab=london"</span><span class="tok-punct">&gt;</span>London<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;a</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tab"</span>
+     <span class="tok-attr">aria-selected</span><span class="tok-punct">=</span><span class="tok-string">"false"</span>
+     <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"-1"</span>
+     <span class="tok-attr">aria-controls</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-other-panel"</span>
+     <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"other-tab"</span>
+     <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"?tab=other"</span><span class="tok-punct">&gt;</span>Other<span class="tok-tag">&lt;/a</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-tabs</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-tabpanels</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"unstyled"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;h2</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h6 fw-normal ttu"</span><span class="tok-punct">&gt;</span>Brutalist Buildings<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
+           <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+           <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-dc-panel"</span>
+           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"dc-tab"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>Washington, DC<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Department of Housing and Urban Development<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>First Church Christ, Scientist (RIP)<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/section</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
+           <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+           <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-london-panel"</span>
+           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"london-tab"</span> <span class="tok-punct">hidden&gt;</span>
+    <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>London<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Barbican<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Southbank Centre<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/section</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
+           <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+           <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-other-panel"</span>
+           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"other-tab"</span> <span class="tok-punct">hidden&gt;</span>
+    <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>Other<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>City Hall, Hampton, VA<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Johannes XXIII<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Habitat 67<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/ul</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/section</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-tabpanels</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/section</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+<h2 id="custom-properties">Custom Properties</h2>
+<p>Custom properties for tabs: the unselected and selected tab backgrounds, the
+border color, and the corner radii.</p>
+
+<h3 id="tab-bg"><code>--tab-bg</code></h3>
+<p>Background color of an unselected tab.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--tab-bg</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">rgb</span><span class="tok-punct">(</span><span class="tok-selector">0</span> <span class="tok-selector">0</span> <span class="tok-selector">0</span> <span class="tok-selector">/</span> <span class="tok-selector">10%</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">rgb</span><span class="tok-punct">(</span><span class="tok-selector">255</span> <span class="tok-selector">255</span> <span class="tok-selector">255</span> <span class="tok-selector">/</span> <span class="tok-selector">10%</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="tab-selected-bg"><code>--tab-selected-bg</code></h3>
+<p>Background color of the selected tab and its panel.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--tab-selected-bg</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--color-background</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="tab-bc"><code>--tab-bc</code></h3>
+<p>Border color of tabs and tab panels.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--tab-bc</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">rgb</span><span class="tok-punct">(</span><span class="tok-selector">0</span> <span class="tok-selector">0</span> <span class="tok-selector">0</span> <span class="tok-selector">/</span> <span class="tok-selector">40%</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">rgb</span><span class="tok-punct">(</span><span class="tok-selector">255</span> <span class="tok-selector">255</span> <span class="tok-selector">255</span> <span class="tok-selector">/</span> <span class="tok-selector">30%</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="tab-br"><code>--tab-br</code></h3>
+<p>Border radius of a tab&#39;s top corners.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--tab-br</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="tabpanel-br"><code>--tabpanel-br</code></h3>
+<p>Border radius of a tab panel.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--tabpanel-br</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#horizontal-tabs">Horizontal Tabs</a></li>
+          
+          <li><a href="#unstyled-tabs">Unstyled Tabs</a></li>
+          
+          <li><a href="#custom-properties">Custom Properties</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

@@ -1,0 +1,628 @@
+@font-face {
+  font-family: "GeneralSans";
+  src: url("fonts/GeneralSans-Variable.woff2") format("woff2"),
+       url("fonts/GeneralSans-Variable.woff") format("woff"),
+       url("fonts/GeneralSans-Variable.ttf") format("truetype");
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+@font-face {
+  font-family: "GeneralSans";
+  src: url("fonts/GeneralSans-VariableItalic.woff2") format("woff2"),
+       url("fonts/GeneralSans-VariableItalic.woff") format("woff"),
+       url("fonts/GeneralSans-VariableItalic.ttf") format("truetype");
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: italic;
+}
+@font-face {
+  font-family: "MartianMono";
+  src: url("fonts/MartianMono-VariableFont.ttf") format("truetype");
+  font-weight: 100 800;
+  font-display: swap;
+  font-style: normal;
+}
+
+:root {
+  --ff-sans: "GeneralSans", sans-serif;
+  --ff-mono: "MartianMono", monospace;
+
+  --accent-strong: light-dark(var(--brand-600), var(--brand-300));
+
+  --ink: light-dark(var(--gray-900), var(--gray-100));
+  --muted: light-dark(var(--gray-600), var(--gray-400));
+  --faint: light-dark(var(--gray-500), var(--gray-500));
+  --border: light-dark(var(--gray-200), var(--gray-800));
+  --bg: light-dark(var(--gray-50), var(--gray-950));
+  --panel: light-dark(var(--gray-100), var(--gray-900));
+  --success: light-dark(var(--green-700), var(--green-400));
+  --success-bg: light-dark(var(--green-100), var(--green-900));
+  --danger: light-dark(var(--red-700), var(--red-400));
+  --danger-bg: light-dark(var(--red-100), var(--red-900));
+
+  --header-h: var(--size-4);
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
+}
+body.docs {
+
+  --body-font: var(--ff-sans);
+  --color-text: var(--ink);
+  --color-background: var(--bg);
+  --color-link: var(--accent-strong);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  main {
+    display: grid;
+    grid-template-columns: var(--size-6) minmax(0, 1fr) var(--size-6);
+    align-items: start;
+    width: 100%;
+    max-width: 92.5rem;
+    margin: 0 auto;
+  }
+}
+
+body.docs > header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  height: var(--header-h);
+  padding: 0 var(--sp-4);
+  border-bottom: var(--bw-1) solid var(--border);
+  background: color-mix(in oklch, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(10px);
+
+  a[rel="home"] {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+    font-weight: 700;
+    font-size: var(--fs-2);
+    letter-spacing: var(--ls-1);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+
+    a {
+      font-size: var(--fs-1);
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--ink);
+      }
+
+      &[aria-current="page"] {
+        font-weight: 600;
+        color: var(--accent-strong);
+      }
+    }
+  }
+}
+
+body.docs nav.sections {
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+  padding: var(--sp-4) var(--sp-2) var(--sp-6);
+  border-right: var(--bw-1) solid var(--border);
+
+  > ul > li {
+    margin-bottom: var(--sp-3);
+  }
+  
+
+  /* Section heading */
+  li > p {
+    margin: var(--sp-4) var(--sp-2) var(--sp-1);
+    color: var(--faint);
+  }
+  li:has([aria-current]) > p {
+    color: var(--accent-strong);
+  }
+
+  > ul > li:first-child > p {
+    margin-top: 0;
+  }
+
+  a {
+    display: block;
+    padding: 0 var(--sp-2);
+    border-radius: var(--br-2);
+    font-size: var(--fs-1);
+    line-height: var(--lh-0);
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ink);
+      background: var(--panel);
+    }
+  }
+
+  [aria-current] {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-1);
+    font-weight: 600;
+    color: var(--accent-strong);
+    background: light-dark(var(--brand-50), var(--brand-950));
+
+    &::before {
+      content: "";
+      width: var(--sp-1);
+      height: var(--size-2);
+      border-radius: var(--br-1);
+      background: var(--brand-500);
+    }
+  }
+}
+
+body.docs article.docs {
+  min-width: 0;
+  padding: var(--sp-5) var(--sp-6) var(--sp-8);
+
+  .eyebrow {
+    max-width: none;
+    margin: 0 0 var(--sp-2);
+    color: light-dark(var(--brand-500), var(--brand-300));
+  }
+
+  ul, ol {
+    color: var(--muted);
+    list-style-position: outside;
+    padding-inline-start: var(--sp-3);
+  }
+  a:not(.BLOK *) {
+    color: var(--color-link);
+    &:visited {
+      color: var(--color-link);
+    }
+  }
+  section.overview-pages {
+    ul, ol {
+      padding-inline-start: 0;
+      list-style-type: none;
+    }
+  }
+
+  h1:not(.BLOK *) {
+    margin: 0 0 var(--sp-3);
+  }
+
+  h2:not(.BLOK *) {
+    margin: var(--sp-4) 0 var(--sp-2);
+    padding-bottom: var(--sp-2);
+    border-bottom: var(--bw-1) solid var(--border);
+    scroll-margin-top: calc(var(--header-h) + var(--sp-3));
+  }
+
+  h3:not(.BLOK *) {
+    margin: var(--sp-4) 0 var(--sp-2);
+    scroll-margin-top: calc(var(--header-h) + var(--sp-3));
+  }
+
+  .section-head {
+    margin-top: var(--sp-3);
+    padding-bottom: var(--sp-2);
+  }
+
+  .section-head h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .section-desc {
+    color: var(--muted);
+  }
+
+  .section-overview {
+    margin: var(--sp-4) 0 var(--sp-5);
+  }
+
+  .section-overview details {
+    margin: var(--sp-2) 0 0;
+  }
+
+  .section-desc p {
+    display: inline;
+    margin: 0;
+  }
+
+  .section-count {
+    font-family: var(--ff-mono);
+    font-size: var(--fs-1);
+    color: var(--faint);
+    white-space: nowrap;
+  }
+
+  /* One card per class: header, a CSS disclosure, then the example (source above
+     preview). Single column on purpose — no grid/overflow trickery. */
+  blok-docs-rule {
+    display: block;
+    margin: var(--sp-3) 0;
+    border: var(--bw-1) solid var(--border);
+    border-radius: var(--br-3);
+    overflow: hidden;
+    scroll-margin-top: calc(var(--header-h) + var(--sp-4));
+  }
+
+  blok-docs-rule > header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-1) var(--sp-3);
+    padding: var(--sp-3);
+    background: var(--panel);
+    border-bottom: var(--bw-1) solid var(--border);
+  }
+
+  blok-docs-rule > header h3 {
+    margin: 0;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-2);
+    font-weight: 700;
+    line-height: var(--lh-2);
+    color: var(--ink);
+  }
+
+  blok-docs-rule > header > div {
+    color: var(--muted);
+  }
+
+  blok-docs-rule > header > div p {
+    display: inline;
+    margin: 0;
+  }
+
+  /* CSS disclosure: a summary row; the plain (un-themed) CSS reveals below it.
+     The border-bottom is shared with the @overview "Markup" disclosure; the
+     box margins are set per-context (see .section-overview details above). */
+  blok-docs-rule > details {
+    margin: 0;
+  }
+
+  blok-docs-rule > details,
+  .section-overview details {
+    border-bottom: var(--bw-1) solid var(--border);
+  }
+
+  blok-docs-rule > details summary,
+  .section-overview details summary {
+    cursor: pointer;
+    padding: var(--sp-2) var(--sp-3);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-1);
+    color: var(--muted);
+  }
+
+  blok-docs-rule > details summary::-webkit-details-marker,
+  .section-overview details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  blok-docs-rule > details pre,
+  .section-overview details pre {
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    border-top: var(--bw-1) solid var(--border);
+    color: var(--ink);
+    background: var(--bg);
+  }
+
+  blok-docs-rule > details [class^="tok-"],
+  .section-overview details [class^="tok-"] {
+    color: inherit;
+    font-style: normal;
+  }
+
+  blok-docs-rule-source {
+    display: block;
+    padding: var(--sp-3);
+    border-bottom: var(--bw-1) solid var(--border);
+  }
+
+  blok-docs-rule-source pre {
+    max-width: none;
+    margin: 0;
+  }
+
+  p:not(.BLOK *),
+  ul:not(.BLOK *),
+  ol:not(.BLOK *) {
+    max-width: var(--tw-wide);
+    margin: var(--sp-3) 0;
+    color: var(--muted);
+  }
+
+  blok-docs-rule-preview p {
+    max-width: none;
+    margin: 0;
+    color: inherit;
+  }
+
+  .customization-recommendation {
+    font-size: var(--fs-0);
+    font-weight: normal;
+    text-transform: uppercase;
+    display: inline-block;
+    white-space: nowrap;
+    padding: var(--sp-2);
+    border-radius: var(--br-3);
+    letter-spacing: var(--ls-2);
+  }
+  .customization-recommended {
+    border: var(--bw-1) solid var(--success);
+    color: var(--success);
+    background: var(--success-bg);
+  }
+  .customization-discouraged {
+    border: var(--bw-1) solid var(--danger);
+    color: var(--danger);
+    background: var(--danger-bg);
+  }
+
+  /* Color swatches in the properties docs */
+  .swatch {
+    display: inline-block;
+    vertical-align: middle;
+    width: var(--sp-6);
+    height: var(--sp-6);
+    border-radius: var(--br-2);
+    border: var(--bw-1) solid light-dark(var(--gray-300), var(--gray-700));
+    box-shadow: inset 0 0 0 var(--sp-1) light-dark(var(--gray-0), var(--gray-900));
+  }
+
+  /* Inline code chips */
+  :not(pre) > code:not(.BLOK *) {
+    padding: 0.05em 0.4em;
+    border-radius: var(--br-1);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-1);
+    color: var(--accent-strong);
+    background: light-dark(var(--brand-50), var(--brand-950));
+  }
+
+  /* Code blocks */
+  pre {
+    max-width: var(--tw-wide);
+    margin: var(--sp-3) 0;
+    padding: var(--sp-2) var(--sp-3);
+    border-radius: var(--br-3);
+    color: var(--ink);
+    background: var(--panel);
+
+    code:not(.BLOK *) {
+      font-family: var(--ff-mono);
+      font-size: var(--fs-1);
+      line-height: var(--lh-1);
+    }
+
+    /* Build-time syntax highlighting tokens */
+    .tok-comment {
+      color: light-dark(var(--gray-600), var(--gray-500));
+      font-style: italic;
+    }
+
+    .tok-selector,
+    .tok-atrule,
+    .tok-function,
+    .tok-tag {
+      color: light-dark(var(--purple-700), var(--purple-200));
+    }
+
+    .tok-property {
+      color: light-dark(var(--cyan-700), var(--cyan-300));
+    }
+
+    .tok-custom-prop,
+    .tok-attr {
+      color: light-dark(var(--blue-700), var(--blue-300));
+    }
+
+    .tok-string {
+      color: light-dark(var(--green-700), var(--green-300));
+    }
+
+    .tok-number {
+      color: light-dark(var(--amber-700), var(--amber-300));
+    }
+
+    .tok-punct,
+    .tok-value {
+      color: inherit;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   On-this-page (table of contents)
+   -------------------------------------------------------------------------- */
+body.docs nav.toc {
+
+  ul, ol {
+    list-style-type: none;
+  }
+
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  overflow-y: auto;
+  padding: var(--sp-5) var(--sp-3);
+
+  p:first-of-type {
+    margin: 0 0 var(--sp-2);
+    color: var(--faint);
+  }
+
+  li {
+    font-size: var(--fs-1);
+  }
+
+  a {
+    display: block;
+    padding: var(--sp-1) 0 var(--sp-1) var(--sp-2);
+    border-left: var(--bw-1) solid transparent;
+    color: var(--muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+}
+
+/* Shared "section label" typography: uppercase mono eyebrows used by the
+   sections sidebar, the page eyebrow, and the on-this-page heading. */
+body.docs nav.sections li > p,
+body.docs article .eyebrow,
+body.docs nav.toc p:first-of-type {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  letter-spacing: var(--ls-6);
+  line-height: var(--lh-1);
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile navigation
+   -------------------------------------------------------------------------- */
+body.docs .sections-mobile {
+  display: none;
+}
+
+/* Below 64rem (1024px) the two fixed 256px sidebar tracks can't share the
+   viewport with the article, so collapse to a single column. */
+@media (max-width: 64rem) {
+  body.docs main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.docs > header {
+    padding: 0 var(--sp-3);
+    gap: var(--sp-2);
+  }
+
+  body.docs > header nav {
+    gap: var(--sp-2);
+  }
+
+  body.docs nav.sections,
+  body.docs nav.toc {
+    display: none;
+  }
+
+  body.docs article.docs {
+    padding: var(--sp-4) var(--sp-3) var(--sp-6);
+  }
+
+  /* The sections nav becomes a disclosure pinned below the sticky header. */
+  body.docs .sections-mobile {
+    display: block;
+    border-bottom: var(--bw-1) solid var(--border);
+    background: var(--bg);
+  }
+
+  body.docs .sections-mobile > summary {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-2) var(--sp-3);
+    background: inherit;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--ff-mono);
+    font-size: var(--fs-1);
+    font-weight: 600;
+    letter-spacing: var(--ls-6);
+    line-height: var(--lh-1);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  body.docs .sections-mobile > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  body.docs .sections-mobile > summary::after {
+    content: "+";
+    font-size: var(--fs-3);
+    line-height: 1;
+  }
+
+  body.docs .sections-mobile[open] > summary::after {
+    content: "\2212"; /* minus */
+  }
+
+  body.docs .sections-mobile > nav {
+    padding: var(--sp-1) var(--sp-2) var(--sp-3);
+  }
+
+  body.docs .sections-mobile ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  body.docs .sections-mobile li > p {
+    margin: var(--sp-3) var(--sp-2) var(--sp-1);
+    color: var(--faint);
+    font-family: var(--ff-mono);
+    font-size: var(--fs-1);
+    font-weight: 600;
+    letter-spacing: var(--ls-6);
+    line-height: var(--lh-1);
+    text-transform: uppercase;
+  }
+
+  body.docs .sections-mobile a {
+    display: block;
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--br-2);
+    font-size: var(--fs-1);
+    line-height: var(--lh-0);
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  body.docs .sections-mobile [aria-current] {
+    color: var(--accent-strong);
+    font-weight: 600;
+    background: light-dark(var(--brand-50), var(--brand-950));
+  }
+
+  /* Long selectors and code lines shouldn't force a horizontal page scroll. */
+  body.docs article blok-docs-rule > header h3 {
+    overflow-wrap: anywhere;
+  }
+
+  body.docs article blok-docs-rule-preview-container[overview] {
+    overflow-x: auto;
+  }
+}

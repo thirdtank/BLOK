@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Progress And Meter &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html" aria-current="page">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html" aria-current="page">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="progress-and-meter">Progress And Meter</h1>
+<p>Progress bars show the status of an operation in progress, meters show a visualization of the amount
+of something. BLOK doesn&#39;t provide a custom look for either control, but can provide nice formatting
+for explicit min/max values, along with live updating of the value.</p>
+<h2 id="basic-progress-bar">Basic Progress Bar</h2>
+<p>Progress bars can be formatted like form fields by placing them inside a <code>&lt;label&gt;</code>.  <code>&lt;small&gt;</code> can be
+used for supplemental/help text. BLOK retains the system UX as it is sufficient.  BLOK will set the
+<code>accent-color</code> to the brand color.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex flex-column gap-4">
+  <label>
+    Concrete Curing
+    <progress max=100 value=50>
+  </label>
+  <label>
+    Aggregate Delivery on its Way
+    <small>
+    A truck with more gravel is en route to you now
+    </small>
+    <progress max=100 value=50>
+  </label>
+  <label>
+    New Batch Mixing
+    <progress>
+  </label>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Concrete Curing
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-punct">100</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-punct">50&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Aggregate Delivery on its Way
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>
+    A truck with more gravel is en route to you now
+    <span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-punct">100</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-punct">50&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    New Batch Mixing
+    <span class="tok-tag">&lt;progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h1 id="colored-progress-bars">Colored Progress Bars</h1>
+<p>Progress bars&#39; accent colors can be set by using the names of colors from the palette.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex flex-column gap-4">
+  <label>
+    amber
+    <progress max="100" value="50" class="amber"></progress>
+  </label>
+  <label>
+    blue
+    <progress max="100" value="50" class="blue"></progress>
+  </label>
+  <label>
+    brand
+    <progress max="100" value="50" class="brand"></progress>
+  </label>
+  <label>
+    brand-secondary
+    <progress max="100" value="50" class="brand-secondary"></progress>
+  </label>
+  <label>
+    cyan
+    <progress max="100" value="50" class="cyan"></progress>
+  </label>
+  <label>
+    gray
+    <progress max="100" value="50" class="gray"></progress>
+  </label>
+  <label>
+    green
+    <progress max="100" value="50" class="green"></progress>
+  </label>
+  <label>
+    indigo
+    <progress max="100" value="50" class="indigo"></progress>
+  </label>
+  <label>
+    lime
+    <progress max="100" value="50" class="lime"></progress>
+  </label>
+  <label>
+    orange
+    <progress max="100" value="50" class="orange"></progress>
+  </label>
+  <label>
+    pink
+    <progress max="100" value="50" class="pink"></progress>
+  </label>
+  <label>
+    purple
+    <progress max="100" value="50" class="purple"></progress>
+  </label>
+  <label>
+    red
+    <progress max="100" value="50" class="red"></progress>
+  </label>
+  <label>
+    teal
+    <progress max="100" value="50" class="teal"></progress>
+  </label>
+  <label>
+    yellow
+    <progress max="100" value="50" class="yellow"></progress>
+  </label>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    amber
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"amber"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    blue
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"blue"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    brand
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brand"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    brand-secondary
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brand-secondary"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    cyan
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"cyan"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    gray
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"gray"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    green
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"green"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    indigo
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"indigo"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    lime
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"lime"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    orange
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"orange"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    pink
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"pink"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    purple
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"purple"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    red
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"red"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    teal
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"teal"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    yellow
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"yellow"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="meters">Meters</h2>
+<p>Meters can be formatted like form fields by placing them inside a <code>&lt;label&gt;</code>.  <code>&lt;small&gt;</code> can be
+used for supplemental/help text. BLOK retains the system UX as it is sufficient.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex flex-column gap-4">
+  <label>
+    Concrete Hardness
+    <small>It must be hard enough for its purpose, but not so much that it cracks.</small>
+    <meter min="0" max="100" low="40" high="60" optimum="50" value="49"></meter>
+  </label>
+  <label>
+    Too Low
+    <meter min="0" max="100" low="40" high="60" optimum="50" value="39"></meter>
+  </label>
+  <label>
+    Too High
+    <meter min="0" max="100" low="40" high="60" optimum="50" value="61"></meter>
+  </label>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Concrete Hardness
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>It must be hard enough for its purpose, but not so much that it cracks.<span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;meter</span> <span class="tok-attr">min</span><span class="tok-punct">=</span><span class="tok-string">"0"</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">low</span><span class="tok-punct">=</span><span class="tok-string">"40"</span> <span class="tok-attr">high</span><span class="tok-punct">=</span><span class="tok-string">"60"</span> <span class="tok-attr">optimum</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"49"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/meter</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Too Low
+    <span class="tok-tag">&lt;meter</span> <span class="tok-attr">min</span><span class="tok-punct">=</span><span class="tok-string">"0"</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">low</span><span class="tok-punct">=</span><span class="tok-string">"40"</span> <span class="tok-attr">high</span><span class="tok-punct">=</span><span class="tok-string">"60"</span> <span class="tok-attr">optimum</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"39"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/meter</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    Too High
+    <span class="tok-tag">&lt;meter</span> <span class="tok-attr">min</span><span class="tok-punct">=</span><span class="tok-string">"0"</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span> <span class="tok-attr">low</span><span class="tok-punct">=</span><span class="tok-string">"40"</span> <span class="tok-attr">high</span><span class="tok-punct">=</span><span class="tok-string">"60"</span> <span class="tok-attr">optimum</span><span class="tok-punct">=</span><span class="tok-string">"50"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"61"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/meter</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="including-actual-values">Including Actual Values</h2>
+<p>When the specific values a <code>&lt;progress&gt;</code> or <code>&lt;meter&gt;</code> are showing matter, you can include them via
+custom elements.  It&#39;s strongly recommended that you set <code>aria-hidden=true</code> on them as they are not
+part of the label (and screen readers should already have access to the values via the markup).
+Note that a <code>&lt;progress&gt;</code> has no explicit minimum value, so a <code>&lt;blok-range-min&gt;</code> will not be shown.
+Also note that you must put your main text label in a <code>&lt;span&gt;</code> to make the layout work.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex flex-column gap-4">
+  <label>
+    <span>Concrete Curing</span>
+    <progress max=100 value=75></progress>
+    <blok-range-max aria-hidden="true">100</blok-range-max>
+    <blok-range-value aria-hidden="true">75</blok-range-value>
+  </label>
+  <label>
+    <span>Concrete Hardness</span>
+    <small>
+      It must be hard enough for its purpose,
+      but not so much that it cracks.
+    </small>
+    <meter min="0"
+           max="100"
+           low="40"
+           high="60"
+           optimum="50"
+           value="23"></meter>
+    <blok-range-min aria-hidden="true">0</blok-range-min>
+    <blok-range-max aria-hidden="true">100</blok-range-max>
+    <blok-range-value aria-hidden="true">23</blok-range-value>
+  </label>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Concrete Curing<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-punct">100</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-punct">75&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-max</span> <span class="tok-attr">aria-hidden</span><span class="tok-punct">=</span><span class="tok-string">"true"</span><span class="tok-punct">&gt;</span>100<span class="tok-tag">&lt;/blok-range-max</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-value</span> <span class="tok-attr">aria-hidden</span><span class="tok-punct">=</span><span class="tok-string">"true"</span><span class="tok-punct">&gt;</span>75<span class="tok-tag">&lt;/blok-range-value</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Concrete Hardness<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;small</span><span class="tok-punct">&gt;</span>
+      It must be hard enough for its purpose,
+      but not so much that it cracks.
+    <span class="tok-tag">&lt;/small</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;meter</span> <span class="tok-attr">min</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+           <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span>
+           <span class="tok-attr">low</span><span class="tok-punct">=</span><span class="tok-string">"40"</span>
+           <span class="tok-attr">high</span><span class="tok-punct">=</span><span class="tok-string">"60"</span>
+           <span class="tok-attr">optimum</span><span class="tok-punct">=</span><span class="tok-string">"50"</span>
+           <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"23"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/meter</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-min</span> <span class="tok-attr">aria-hidden</span><span class="tok-punct">=</span><span class="tok-string">"true"</span><span class="tok-punct">&gt;</span>0<span class="tok-tag">&lt;/blok-range-min</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-max</span> <span class="tok-attr">aria-hidden</span><span class="tok-punct">=</span><span class="tok-string">"true"</span><span class="tok-punct">&gt;</span>100<span class="tok-tag">&lt;/blok-range-max</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-value</span> <span class="tok-attr">aria-hidden</span><span class="tok-punct">=</span><span class="tok-string">"true"</span><span class="tok-punct">&gt;</span>23<span class="tok-tag">&lt;/blok-range-value</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="dynamic-updating">Dynamic Updating</h2>
+<p>If you have other client-side code that updates the value of your <code>&lt;progress&gt;</code> or <code>&lt;meter&gt;</code>, simply
+updating the value of the element will update the contents of <code>&lt;blok-range-value&gt;</code>. For
+a <code>&lt;progress&gt;</code>, if there is no value, a <code>&lt;span&gt;</code> surrounding <code>&lt;blok-range-value&gt;</code> will
+be hidden, which allows you to format a value only if present.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div class="flex flex-column gap-4">
+  <label>
+    <span>Concrete Curing</span>
+    <progress id="progress" max=100></progress>
+    <span>
+      <blok-range-value aria-hidden="true">75</blok-range-value>% Complete
+    </span>
+    <blok-range-max aria-hidden="true">100</blok-range-max>
+  </label>
+  <label>
+    <span>Concrete Hardness</span>
+    <blok-range-min aria-hidden="true">0</blok-range-min>
+    <blok-range-max aria-hidden="true">100</blok-range-max>
+    <blok-range-value aria-hidden="true">23</blok-range-value>
+    <meter id="meter"
+           min="0"
+           max="100"
+           low="40"
+           high="60"
+           optimum="50"
+           value="23"></meter>
+  </label>
+</div>
+<blok-button-group class="mt-3">
+  <button id="set-progress">Set Progress Value</button>
+  <button id="clear-progress">Clear Progress Value</button>
+  <button id="set-meter">Change Meter Value</button>
+</blok-button-group>
+<script>
+document.getElementById("set-progress").addEventListener("click", (e) => {
+  const progress = document.getElementById("progress")
+  progress.value = progress.value + 1
+})
+document.getElementById("clear-progress").addEventListener("click", (e) => {
+  const progress = document.getElementById("progress")
+  progress.removeAttribute("value")
+})
+document.getElementById("set-meter").addEventListener("click", (e) => {
+  const meter = document.getElementById("meter")
+  meter.value = meter.value + 1
+})
+</script>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Concrete Curing<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;progress</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"progress"</span> <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-punct">100&gt;</span><span class="tok-tag">&lt;/progress</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-range-value</span> <span class="tok-attr">aria-hidden</span><span class="tok-punct">=</span><span class="tok-string">"true"</span><span class="tok-punct">&gt;</span>75<span class="tok-tag">&lt;/blok-range-value</span><span class="tok-punct">&gt;</span>% Complete
+    <span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-max</span> <span class="tok-attr">aria-hidden</span><span class="tok-punct">=</span><span class="tok-string">"true"</span><span class="tok-punct">&gt;</span>100<span class="tok-tag">&lt;/blok-range-max</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>Concrete Hardness<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-min</span> <span class="tok-attr">aria-hidden</span><span class="tok-punct">=</span><span class="tok-string">"true"</span><span class="tok-punct">&gt;</span>0<span class="tok-tag">&lt;/blok-range-min</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-max</span> <span class="tok-attr">aria-hidden</span><span class="tok-punct">=</span><span class="tok-string">"true"</span><span class="tok-punct">&gt;</span>100<span class="tok-tag">&lt;/blok-range-max</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-range-value</span> <span class="tok-attr">aria-hidden</span><span class="tok-punct">=</span><span class="tok-string">"true"</span><span class="tok-punct">&gt;</span>23<span class="tok-tag">&lt;/blok-range-value</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;meter</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"meter"</span>
+           <span class="tok-attr">min</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
+           <span class="tok-attr">max</span><span class="tok-punct">=</span><span class="tok-string">"100"</span>
+           <span class="tok-attr">low</span><span class="tok-punct">=</span><span class="tok-string">"40"</span>
+           <span class="tok-attr">high</span><span class="tok-punct">=</span><span class="tok-string">"60"</span>
+           <span class="tok-attr">optimum</span><span class="tok-punct">=</span><span class="tok-string">"50"</span>
+           <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"23"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/meter</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mt-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"set-progress"</span><span class="tok-punct">&gt;</span>Set Progress Value<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"clear-progress"</span><span class="tok-punct">&gt;</span>Clear Progress Value<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"set-meter"</span><span class="tok-punct">&gt;</span>Change Meter Value<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;script</span><span class="tok-punct">&gt;</span>
+document.getElementById("set-progress").addEventListener("click", (e) =&gt; {
+  const progress = document.getElementById("progress")
+  progress.value = progress.value + 1
+})
+document.getElementById("clear-progress").addEventListener("click", (e) =&gt; {
+  const progress = document.getElementById("progress")
+  progress.removeAttribute("value")
+})
+document.getElementById("set-meter").addEventListener("click", (e) =&gt; {
+  const meter = document.getElementById("meter")
+  meter.value = meter.value + 1
+})
+<span class="tok-tag">&lt;/script</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+<h2 id="custom-properties">Custom Properties</h2>
+<p>Custom properties for progress bars and meters.  BLOK keeps the platform
+rendering and only sets the accent color, which defaults to the brand color.</p>
+
+<h3 id="progress-accent"><code>--progress-accent</code></h3>
+<span class="swatch" style="background-color: var(--progress-accent)" title="var(--progress-accent)" aria-hidden="true"></span>
+<p>Accent color of a progress bar or meter.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--progress-accent</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--brand-base</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#basic-progress-bar">Basic Progress Bar</a></li>
+          
+          <li><a href="#meters">Meters</a></li>
+          
+          <li><a href="#including-actual-values">Including Actual Values</a></li>
+          
+          <li><a href="#dynamic-updating">Dynamic Updating</a></li>
+          
+          <li><a href="#custom-properties">Custom Properties</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

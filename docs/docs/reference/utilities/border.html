@@ -1,0 +1,4040 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Borders &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html" aria-current="page">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html" aria-current="page">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Utilities</p>
+        
+        <h1 id="borders">Borders</h1>
+<p>Borders.</p>
+
+
+
+  <header class="section-head">
+    <h2 id="borders-1">Borders</h2>
+    <div class="section-desc"><p>Styles to add borders in various locations.  By default, these will add borders that are 1px in width, but you can use the <a href="/docs/reference/utilities/border.html#border-widths">Border Widths</a> styles to adjust.  Note that <code>bl</code>, <code>bb</code>, <code>bt</code>, and <code>br</code> can be combined to control which borders you want.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="ba">
+  <header>
+    <h3>.ba</h3>
+    <div><p>Set borders on all four sides.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.ba</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-style</span><span class="tok-punct">:</span> <span class="tok-value">solid</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-width</span><span class="tok-punct">:</span> <span class="tok-number">1px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"ba"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.ba<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div class="ba">
+  <code>.ba</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bl">
+  <header>
+    <h3>.bl</h3>
+    <div><p>Set borders on left side. Can be combined with others to
+selectively set specific borders.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bl</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-style</span><span class="tok-punct">:</span> <span class="tok-value">solid</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-left-width</span><span class="tok-punct">:</span> <span class="tok-number">1px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bl"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bl<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div class="bl">
+  <code>.bl</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br">
+  <header>
+    <h3>.br</h3>
+    <div><p>Set borders on right side. Can be combined with others to
+selectively set specific borders.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-style</span><span class="tok-punct">:</span> <span class="tok-value">solid</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-right-width</span><span class="tok-punct">:</span> <span class="tok-number">1px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div class="br">
+  <code>.br</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bt">
+  <header>
+    <h3>.bt</h3>
+    <div><p>Set borders on top. Can be combined with others to
+selectively set specific borders.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bt</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-style</span><span class="tok-punct">:</span> <span class="tok-value">solid</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-width</span><span class="tok-punct">:</span> <span class="tok-number">1px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bt"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bt<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div class="bt">
+  <code>.bt</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bb">
+  <header>
+    <h3>.bb</h3>
+    <div><p>Set borders on bottom. Can be combined with others to
+selectively set specific borders.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bb</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-style</span><span class="tok-punct">:</span> <span class="tok-value">solid</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-bottom-width</span><span class="tok-punct">:</span> <span class="tok-number">1px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bb"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bb<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div class="bb">
+  <code>.bb</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bn">
+  <header>
+    <h3>.bn</h3>
+    <div><p>Remove borders.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bn</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-style</span><span class="tok-punct">:</span> <span class="tok-value">none</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-width</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bn"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bn<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box"><div class="bn">
+  <code>.bn</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-radius">Border Radius</h2>
+    <div class="section-desc"><p>Border radius.  Provides a six-step scale, along with a 100% class
+and a &quot;pill&quot; class to create a lozenge-type border.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="br-0">
+  <header>
+    <h3>.br-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-0">
+  <code>.br-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-1">
+  <header>
+    <h3>.br-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-1">
+  <code>.br-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-2">
+  <header>
+    <h3>.br-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-2">
+  <code>.br-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-3">
+  <header>
+    <h3>.br-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-3">
+  <code>.br-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-4">
+  <header>
+    <h3>.br-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-4">
+  <code>.br-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-5">
+  <header>
+    <h3>.br-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-5">
+  <code>.br-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-100">
+  <header>
+    <h3>.br-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-100"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-100<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-100">
+  <code>.br-100</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-pill">
+  <header>
+    <h3>.br-pill</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-pill</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-pill"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-pill<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-pill">
+  <code>.br-pill</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-bottom-radius">Border Bottom Radius</h2>
+    <div class="section-desc"><p>Border bottom radius.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-radius">Border Radius</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="br-bottom-0">
+  <header>
+    <h3>.br-bottom-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bottom-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bottom-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bottom-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bottom-0">
+  <code>.br-bottom-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bottom-1">
+  <header>
+    <h3>.br-bottom-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bottom-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bottom-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bottom-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bottom-1">
+  <code>.br-bottom-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bottom-2">
+  <header>
+    <h3>.br-bottom-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bottom-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bottom-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bottom-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bottom-2">
+  <code>.br-bottom-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bottom-3">
+  <header>
+    <h3>.br-bottom-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bottom-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bottom-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bottom-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bottom-3">
+  <code>.br-bottom-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bottom-4">
+  <header>
+    <h3>.br-bottom-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bottom-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bottom-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bottom-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bottom-4">
+  <code>.br-bottom-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bottom-5">
+  <header>
+    <h3>.br-bottom-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bottom-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bottom-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bottom-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bottom-5">
+  <code>.br-bottom-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bottom-100">
+  <header>
+    <h3>.br-bottom-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bottom-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bottom-100"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bottom-100<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bottom-100">
+  <code>.br-bottom-100</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bottom-pill">
+  <header>
+    <h3>.br-bottom-pill</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bottom-pill</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bottom-pill"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bottom-pill<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bottom-pill">
+  <code>.br-bottom-pill</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-top-radius">Border Top Radius</h2>
+    <div class="section-desc"><p>Border top radius.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-radius">Border Radius</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="br-top-0">
+  <header>
+    <h3>.br-top-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-top-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-top-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-top-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-top-0">
+  <code>.br-top-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-top-1">
+  <header>
+    <h3>.br-top-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-top-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-top-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-top-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-top-1">
+  <code>.br-top-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-top-2">
+  <header>
+    <h3>.br-top-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-top-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-top-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-top-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-top-2">
+  <code>.br-top-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-top-3">
+  <header>
+    <h3>.br-top-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-top-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-top-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-top-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-top-3">
+  <code>.br-top-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-top-4">
+  <header>
+    <h3>.br-top-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-top-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-top-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-top-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-top-4">
+  <code>.br-top-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-top-5">
+  <header>
+    <h3>.br-top-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-top-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-top-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-top-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-top-5">
+  <code>.br-top-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-top-100">
+  <header>
+    <h3>.br-top-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-top-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-top-100"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-top-100<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-top-100">
+  <code>.br-top-100</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-top-pill">
+  <header>
+    <h3>.br-top-pill</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-top-pill</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-top-pill"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-top-pill<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-top-pill">
+  <code>.br-top-pill</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-left-radius">Border Left Radius</h2>
+    <div class="section-desc"><p>Border left radius.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-radius">Border Radius</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="br-left-0">
+  <header>
+    <h3>.br-left-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-left-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-left-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-left-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-left-0">
+  <code>.br-left-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-left-1">
+  <header>
+    <h3>.br-left-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-left-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-left-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-left-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-left-1">
+  <code>.br-left-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-left-2">
+  <header>
+    <h3>.br-left-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-left-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-left-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-left-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-left-2">
+  <code>.br-left-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-left-3">
+  <header>
+    <h3>.br-left-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-left-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-left-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-left-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-left-3">
+  <code>.br-left-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-left-4">
+  <header>
+    <h3>.br-left-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-left-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-left-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-left-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-left-4">
+  <code>.br-left-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-left-5">
+  <header>
+    <h3>.br-left-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-left-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-left-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-left-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-left-5">
+  <code>.br-left-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-left-100">
+  <header>
+    <h3>.br-left-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-left-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-left-100"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-left-100<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-left-100">
+  <code>.br-left-100</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-left-pill">
+  <header>
+    <h3>.br-left-pill</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-left-pill</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-left-pill"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-left-pill<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-left-pill">
+  <code>.br-left-pill</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-right-radius">Border Right Radius</h2>
+    <div class="section-desc"><p>Border right radius.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-radius">Border Radius</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="br-right-0">
+  <header>
+    <h3>.br-right-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-right-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-right-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-right-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-right-0">
+  <code>.br-right-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-right-1">
+  <header>
+    <h3>.br-right-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-right-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-right-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-right-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-right-1">
+  <code>.br-right-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-right-2">
+  <header>
+    <h3>.br-right-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-right-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-right-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-right-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-right-2">
+  <code>.br-right-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-right-3">
+  <header>
+    <h3>.br-right-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-right-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-right-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-right-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-right-3">
+  <code>.br-right-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-right-4">
+  <header>
+    <h3>.br-right-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-right-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-right-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-right-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-right-4">
+  <code>.br-right-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-right-5">
+  <header>
+    <h3>.br-right-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-right-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-right-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-right-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-right-5">
+  <code>.br-right-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-right-100">
+  <header>
+    <h3>.br-right-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-right-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-right-100"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-right-100<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-right-100">
+  <code>.br-right-100</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-right-pill">
+  <header>
+    <h3>.br-right-pill</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-right-pill</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-right-pill"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-right-pill<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-right-pill">
+  <code>.br-right-pill</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-top-right-radius">Border Top Right Radius</h2>
+    <div class="section-desc"><p>Border top-right radius.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-radius">Border Radius</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="br-tr-0">
+  <header>
+    <h3>.br-tr-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tr-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tr-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tr-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tr-0">
+  <code>.br-tr-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tr-1">
+  <header>
+    <h3>.br-tr-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tr-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tr-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tr-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tr-1">
+  <code>.br-tr-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tr-2">
+  <header>
+    <h3>.br-tr-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tr-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tr-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tr-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tr-2">
+  <code>.br-tr-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tr-3">
+  <header>
+    <h3>.br-tr-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tr-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tr-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tr-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tr-3">
+  <code>.br-tr-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tr-4">
+  <header>
+    <h3>.br-tr-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tr-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tr-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tr-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tr-4">
+  <code>.br-tr-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tr-5">
+  <header>
+    <h3>.br-tr-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tr-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tr-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tr-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tr-5">
+  <code>.br-tr-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tr-100">
+  <header>
+    <h3>.br-tr-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tr-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tr-100"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tr-100<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tr-100">
+  <code>.br-tr-100</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tr-pill">
+  <header>
+    <h3>.br-tr-pill</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tr-pill</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tr-pill"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tr-pill<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tr-pill">
+  <code>.br-tr-pill</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-bottom-right-radius">Border Bottom Right Radius</h2>
+    <div class="section-desc"><p>Border bottom-right radius.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-radius">Border Radius</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="br-br-0">
+  <header>
+    <h3>.br-br-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-br-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-br-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-br-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-br-0">
+  <code>.br-br-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-br-1">
+  <header>
+    <h3>.br-br-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-br-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-br-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-br-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-br-1">
+  <code>.br-br-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-br-2">
+  <header>
+    <h3>.br-br-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-br-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-br-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-br-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-br-2">
+  <code>.br-br-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-br-3">
+  <header>
+    <h3>.br-br-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-br-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-br-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-br-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-br-3">
+  <code>.br-br-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-br-4">
+  <header>
+    <h3>.br-br-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-br-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-br-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-br-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-br-4">
+  <code>.br-br-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-br-5">
+  <header>
+    <h3>.br-br-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-br-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-br-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-br-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-br-5">
+  <code>.br-br-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-br-100">
+  <header>
+    <h3>.br-br-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-br-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-br-100"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-br-100<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-br-100">
+  <code>.br-br-100</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-br-pill">
+  <header>
+    <h3>.br-br-pill</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-br-pill</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-right-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-br-pill"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-br-pill<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-br-pill">
+  <code>.br-br-pill</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-top-left-radius">Border Top Left Radius</h2>
+    <div class="section-desc"><p>Border top-left radius.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-radius">Border Radius</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="br-tl-0">
+  <header>
+    <h3>.br-tl-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tl-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tl-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tl-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tl-0">
+  <code>.br-tl-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tl-1">
+  <header>
+    <h3>.br-tl-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tl-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tl-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tl-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tl-1">
+  <code>.br-tl-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tl-2">
+  <header>
+    <h3>.br-tl-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tl-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tl-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tl-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tl-2">
+  <code>.br-tl-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tl-3">
+  <header>
+    <h3>.br-tl-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tl-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tl-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tl-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tl-3">
+  <code>.br-tl-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tl-4">
+  <header>
+    <h3>.br-tl-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tl-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tl-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tl-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tl-4">
+  <code>.br-tl-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tl-5">
+  <header>
+    <h3>.br-tl-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tl-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tl-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tl-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tl-5">
+  <code>.br-tl-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tl-100">
+  <header>
+    <h3>.br-tl-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tl-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tl-100"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tl-100<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tl-100">
+  <code>.br-tl-100</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-tl-pill">
+  <header>
+    <h3>.br-tl-pill</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-tl-pill</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-tl-pill"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-tl-pill<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-tl-pill">
+  <code>.br-tl-pill</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-bottom-left-radius">Border Bottom Left Radius</h2>
+    <div class="section-desc"><p>Border bottom-left radius.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-radius">Border Radius</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="br-bl-0">
+  <header>
+    <h3>.br-bl-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bl-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bl-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bl-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bl-0">
+  <code>.br-bl-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bl-1">
+  <header>
+    <h3>.br-bl-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bl-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bl-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bl-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bl-1">
+  <code>.br-bl-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bl-2">
+  <header>
+    <h3>.br-bl-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bl-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bl-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bl-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bl-2">
+  <code>.br-bl-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bl-3">
+  <header>
+    <h3>.br-bl-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bl-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bl-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bl-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bl-3">
+  <code>.br-bl-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bl-4">
+  <header>
+    <h3>.br-bl-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bl-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bl-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bl-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bl-4">
+  <code>.br-bl-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bl-5">
+  <header>
+    <h3>.br-bl-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bl-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bl-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bl-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bl-5">
+  <code>.br-bl-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bl-100">
+  <header>
+    <h3>.br-bl-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bl-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bl-100"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bl-100<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bl-100">
+  <code>.br-bl-100</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="br-bl-pill">
+  <header>
+    <h3>.br-bl-pill</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.br-bl-pill</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-left-radius</span><span class="tok-punct">:</span> <span class="tok-number">999px</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"br-bl-pill"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.br-bl-pill<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="br-bl-pill">
+  <code>.br-bl-pill</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-styles">Border Styles</h2>
+    <div class="section-desc"><p>Border styles.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="bs-dotted">
+  <header>
+    <h3>.bs-dotted</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bs-dotted</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-style</span><span class="tok-punct">:</span> <span class="tok-value">dotted</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bs-dotted"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bs-dotted<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bs-dotted">
+  <code>.bs-dotted</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bs-dashed">
+  <header>
+    <h3>.bs-dashed</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bs-dashed</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-style</span><span class="tok-punct">:</span> <span class="tok-value">dashed</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bs-dashed"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bs-dashed<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bs-dashed">
+  <code>.bs-dashed</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bs-solid">
+  <header>
+    <h3>.bs-solid</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bs-solid</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-style</span><span class="tok-punct">:</span> <span class="tok-value">solid</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bs-solid"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bs-solid<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bs-solid">
+  <code>.bs-solid</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bs-none">
+  <header>
+    <h3>.bs-none</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bs-none</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-style</span><span class="tok-punct">:</span> <span class="tok-value">none</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bs-none"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bs-none<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bs-none">
+  <code>.bs-none</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="left-border-styles">Left Border Styles</h2>
+    <div class="section-desc"><p>Left border styles. These can be combined with other sides&#39; border styles.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="bls-dotted">
+  <header>
+    <h3>.bls-dotted</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bls-dotted</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-style</span><span class="tok-punct">:</span> <span class="tok-value">dotted</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bls-dotted"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bls-dotted<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bls-dotted">
+  <code>.bls-dotted</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bls-dashed">
+  <header>
+    <h3>.bls-dashed</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bls-dashed</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-style</span><span class="tok-punct">:</span> <span class="tok-value">dashed</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bls-dashed"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bls-dashed<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bls-dashed">
+  <code>.bls-dashed</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bls-solid">
+  <header>
+    <h3>.bls-solid</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bls-solid</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-style</span><span class="tok-punct">:</span> <span class="tok-value">solid</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bls-solid"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bls-solid<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bls-solid">
+  <code>.bls-solid</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bls-none">
+  <header>
+    <h3>.bls-none</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bls-none</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-style</span><span class="tok-punct">:</span> <span class="tok-value">none</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bls-none"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bls-none<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bls-none">
+  <code>.bls-none</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="right-border-styles">Right Border Styles</h2>
+    <div class="section-desc"><p>Right border styles. These can be combined with other sides&#39; border styles.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="brs-dotted">
+  <header>
+    <h3>.brs-dotted</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.brs-dotted</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-style</span><span class="tok-punct">:</span> <span class="tok-value">dotted</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brs-dotted"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.brs-dotted<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="brs-dotted">
+  <code>.brs-dotted</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="brs-dashed">
+  <header>
+    <h3>.brs-dashed</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.brs-dashed</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-style</span><span class="tok-punct">:</span> <span class="tok-value">dashed</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brs-dashed"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.brs-dashed<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="brs-dashed">
+  <code>.brs-dashed</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="brs-solid">
+  <header>
+    <h3>.brs-solid</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.brs-solid</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-style</span><span class="tok-punct">:</span> <span class="tok-value">solid</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brs-solid"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.brs-solid<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="brs-solid">
+  <code>.brs-solid</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="brs-none">
+  <header>
+    <h3>.brs-none</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.brs-none</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-style</span><span class="tok-punct">:</span> <span class="tok-value">none</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brs-none"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.brs-none<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="brs-none">
+  <code>.brs-none</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="top-border-styles">Top Border Styles</h2>
+    <div class="section-desc"><p>Top border styles. These can be combined with other sides&#39; border styles.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="bts-dotted">
+  <header>
+    <h3>.bts-dotted</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bts-dotted</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-style</span><span class="tok-punct">:</span> <span class="tok-value">dotted</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bts-dotted"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bts-dotted<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bts-dotted">
+  <code>.bts-dotted</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bts-dashed">
+  <header>
+    <h3>.bts-dashed</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bts-dashed</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-style</span><span class="tok-punct">:</span> <span class="tok-value">dashed</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bts-dashed"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bts-dashed<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bts-dashed">
+  <code>.bts-dashed</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bts-solid">
+  <header>
+    <h3>.bts-solid</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bts-solid</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-style</span><span class="tok-punct">:</span> <span class="tok-value">solid</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bts-solid"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bts-solid<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bts-solid">
+  <code>.bts-solid</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bts-none">
+  <header>
+    <h3>.bts-none</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bts-none</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-style</span><span class="tok-punct">:</span> <span class="tok-value">none</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bts-none"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bts-none<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bts-none">
+  <code>.bts-none</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="bottom-border-styles">Bottom Border Styles</h2>
+    <div class="section-desc"><p>Bottom border styles. These can be combined with other sides&#39; border styles.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="bbs-dotted">
+  <header>
+    <h3>.bbs-dotted</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bbs-dotted</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-style</span><span class="tok-punct">:</span> <span class="tok-value">dotted</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bbs-dotted"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bbs-dotted<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bbs-dotted">
+  <code>.bbs-dotted</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bbs-dashed">
+  <header>
+    <h3>.bbs-dashed</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bbs-dashed</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-style</span><span class="tok-punct">:</span> <span class="tok-value">dashed</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bbs-dashed"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bbs-dashed<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bbs-dashed">
+  <code>.bbs-dashed</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bbs-solid">
+  <header>
+    <h3>.bbs-solid</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bbs-solid</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-style</span><span class="tok-punct">:</span> <span class="tok-value">solid</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bbs-solid"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bbs-solid<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bbs-solid">
+  <code>.bbs-solid</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bbs-none">
+  <header>
+    <h3>.bbs-none</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bbs-none</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-style</span><span class="tok-punct">:</span> <span class="tok-value">none</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bbs-none"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bbs-none<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bbs-none">
+  <code>.bbs-none</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-widths">Border Widths</h2>
+    <div class="section-desc"><p>Border widths. This provides a six-step scale.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="bw-0">
+  <header>
+    <h3>.bw-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bw-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-width</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bw-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bw-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bw-0">
+  <code>.bw-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bw-1">
+  <header>
+    <h3>.bw-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bw-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bw-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bw-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bw-1">
+  <code>.bw-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bw-2">
+  <header>
+    <h3>.bw-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bw-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bw-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bw-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bw-2">
+  <code>.bw-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bw-3">
+  <header>
+    <h3>.bw-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bw-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bw-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bw-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bw-3">
+  <code>.bw-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bw-4">
+  <header>
+    <h3>.bw-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bw-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bw-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bw-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bw-4">
+  <code>.bw-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bw-5">
+  <header>
+    <h3>.bw-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bw-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bw-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bw-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bw-5">
+  <code>.bw-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-left-width">Border Left Width</h2>
+    <div class="section-desc"><p>Border left width.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-widths">Border Widths</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="blw-0">
+  <header>
+    <h3>.blw-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.blw-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-width</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"blw-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.blw-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="blw-0">
+  <code>.blw-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="blw-1">
+  <header>
+    <h3>.blw-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.blw-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"blw-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.blw-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="blw-1">
+  <code>.blw-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="blw-2">
+  <header>
+    <h3>.blw-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.blw-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"blw-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.blw-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="blw-2">
+  <code>.blw-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="blw-3">
+  <header>
+    <h3>.blw-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.blw-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"blw-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.blw-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="blw-3">
+  <code>.blw-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="blw-4">
+  <header>
+    <h3>.blw-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.blw-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"blw-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.blw-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="blw-4">
+  <code>.blw-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="blw-5">
+  <header>
+    <h3>.blw-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.blw-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-left-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"blw-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.blw-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="blw-5">
+  <code>.blw-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-right-width">Border Right Width</h2>
+    <div class="section-desc"><p>Border right width.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-widths">Border Widths</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="brw-0">
+  <header>
+    <h3>.brw-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.brw-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-width</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brw-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.brw-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="brw-0">
+  <code>.brw-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="brw-1">
+  <header>
+    <h3>.brw-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.brw-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brw-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.brw-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="brw-1">
+  <code>.brw-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="brw-2">
+  <header>
+    <h3>.brw-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.brw-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brw-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.brw-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="brw-2">
+  <code>.brw-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="brw-3">
+  <header>
+    <h3>.brw-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.brw-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brw-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.brw-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="brw-3">
+  <code>.brw-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="brw-4">
+  <header>
+    <h3>.brw-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.brw-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brw-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.brw-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="brw-4">
+  <code>.brw-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="brw-5">
+  <header>
+    <h3>.brw-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.brw-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-right-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"brw-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.brw-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="brw-5">
+  <code>.brw-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-top-width">Border Top Width</h2>
+    <div class="section-desc"><p>Border top width.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-widths">Border Widths</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="btw-0">
+  <header>
+    <h3>.btw-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.btw-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-width</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"btw-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.btw-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="btw-0">
+  <code>.btw-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="btw-1">
+  <header>
+    <h3>.btw-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.btw-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"btw-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.btw-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="btw-1">
+  <code>.btw-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="btw-2">
+  <header>
+    <h3>.btw-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.btw-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"btw-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.btw-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="btw-2">
+  <code>.btw-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="btw-3">
+  <header>
+    <h3>.btw-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.btw-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"btw-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.btw-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="btw-3">
+  <code>.btw-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="btw-4">
+  <header>
+    <h3>.btw-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.btw-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"btw-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.btw-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="btw-4">
+  <code>.btw-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="btw-5">
+  <header>
+    <h3>.btw-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.btw-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-top-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"btw-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.btw-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="btw-5">
+  <code>.btw-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="border-bottom-width">Border Bottom Width</h2>
+    <div class="section-desc"><p>Border bottom width.</p>
+<p>See also: <a href="/docs/reference/utilities/border.html#border-widths">Border Widths</a></p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="bbw-0">
+  <header>
+    <h3>.bbw-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bbw-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-width</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bbw-0"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bbw-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bbw-0">
+  <code>.bbw-0</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bbw-1">
+  <header>
+    <h3>.bbw-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bbw-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bbw-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bbw-1<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bbw-1">
+  <code>.bbw-1</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bbw-2">
+  <header>
+    <h3>.bbw-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bbw-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bbw-2"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bbw-2<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bbw-2">
+  <code>.bbw-2</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bbw-3">
+  <header>
+    <h3>.bbw-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bbw-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bbw-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bbw-3<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bbw-3">
+  <code>.bbw-3</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bbw-4">
+  <header>
+    <h3>.bbw-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bbw-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bbw-4"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bbw-4<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bbw-4">
+  <code>.bbw-4</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="bbw-5">
+  <header>
+    <h3>.bbw-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.bbw-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">border-bottom-width</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--bw-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"bbw-5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.bbw-5<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="box" setup="bordered"><div class="bbw-5">
+  <code>.bbw-5</code>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#borders-1">Borders</a></li>
+          
+          <li><a href="#border-radius">Border Radius</a></li>
+          
+          <li><a href="#border-bottom-radius">Border Bottom Radius</a></li>
+          
+          <li><a href="#border-top-radius">Border Top Radius</a></li>
+          
+          <li><a href="#border-left-radius">Border Left Radius</a></li>
+          
+          <li><a href="#border-right-radius">Border Right Radius</a></li>
+          
+          <li><a href="#border-top-right-radius">Border Top Right Radius</a></li>
+          
+          <li><a href="#border-bottom-right-radius">Border Bottom Right Radius</a></li>
+          
+          <li><a href="#border-top-left-radius">Border Top Left Radius</a></li>
+          
+          <li><a href="#border-bottom-left-radius">Border Bottom Left Radius</a></li>
+          
+          <li><a href="#border-styles">Border Styles</a></li>
+          
+          <li><a href="#left-border-styles">Left Border Styles</a></li>
+          
+          <li><a href="#right-border-styles">Right Border Styles</a></li>
+          
+          <li><a href="#top-border-styles">Top Border Styles</a></li>
+          
+          <li><a href="#bottom-border-styles">Bottom Border Styles</a></li>
+          
+          <li><a href="#border-widths">Border Widths</a></li>
+          
+          <li><a href="#border-left-width">Border Left Width</a></li>
+          
+          <li><a href="#border-right-width">Border Right Width</a></li>
+          
+          <li><a href="#border-top-width">Border Top Width</a></li>
+          
+          <li><a href="#border-bottom-width">Border Bottom Width</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

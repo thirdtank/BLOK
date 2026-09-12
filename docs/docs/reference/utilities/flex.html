@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flex &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html" aria-current="page">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html" aria-current="page">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Utilities</p>
+        
+        <h1 id="flex">Flex</h1>
+<p>Flexbox utilities.  These should allow most Flex layouts without having to write CSS.</p>
+<p>See also: <a href="/docs/reference/utilities/layout.html#display">Display</a></p>
+
+
+
+  <header class="section-head">
+    <h2 id="flex-general">Flex General</h2>
+    <div class="section-desc"><p>Flexbox</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="flex-1">
+  <header>
+    <h3>.flex</h3>
+    <div><p>A block-level flex container: it fills its line, so the text after it wraps
+to the next line.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex</span> <span class="tok-punct">{</span>
+  <span class="tok-property">display</span><span class="tok-punct">:</span> <span class="tok-value">flex</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html">Before
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+After</code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items" setup="flow">Before
+<div class="flex">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div>
+After</blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="inline-flex">
+  <header>
+    <h3>.inline-flex</h3>
+    <div><p>An inline-level flex container: it shrinks to its content and sits inline with
+the surrounding text.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.inline-flex</span> <span class="tok-punct">{</span>
+  <span class="tok-property">display</span><span class="tok-punct">:</span> <span class="tok-value">inline-flex</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html">Before
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"inline-flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+After</code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items" setup="flow">Before
+<div class="inline-flex">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div>
+After</blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-column">
+  <header>
+    <h3>.flex-column</h3>
+    <div><p>Flex columns</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-column</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-direction</span><span class="tok-punct">:</span> <span class="tok-value">column</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex flex-column">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-row">
+  <header>
+    <h3>.flex-row</h3>
+    <div><p>Flex rows.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-row</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-direction</span><span class="tok-punct">:</span> <span class="tok-value">row</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-row"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex flex-row">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-column-reverse">
+  <header>
+    <h3>.flex-column-reverse</h3>
+    <div><p>Flex column, reversed.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-column-reverse</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-direction</span><span class="tok-punct">:</span> <span class="tok-value">column-reverse</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column-reverse"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex flex-column-reverse">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-row-reverse">
+  <header>
+    <h3>.flex-row-reverse</h3>
+    <div><p>Flex row, reversed.</p>
+</div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-row-reverse</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-direction</span><span class="tok-punct">:</span> <span class="tok-value">row-reverse</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-row-reverse"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex flex-row-reverse">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-wrap">
+  <header>
+    <h3>.flex-wrap</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-wrap</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-wrap</span><span class="tok-punct">:</span> <span class="tok-value">wrap</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-wrap"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>four<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>five<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>six<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items" setup="narrow"><div class="flex flex-wrap">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+  <span>four</span>
+  <span>five</span>
+  <span>six</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-nowrap">
+  <header>
+    <h3>.flex-nowrap</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-nowrap</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-wrap</span><span class="tok-punct">:</span> <span class="tok-value">nowrap</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-nowrap"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>four<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>five<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>six<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items" setup="narrow"><div class="flex flex-nowrap">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+  <span>four</span>
+  <span>five</span>
+  <span>six</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="item-alignment">Item Alignment</h2>
+    <div class="section-desc"><p>Item alignment, most useful with flexbox</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="items-start">
+  <header>
+    <h3>.items-start</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.items-start</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-items</span><span class="tok-punct">:</span> <span class="tok-value">flex-start</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-start"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex items-start">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="items-end">
+  <header>
+    <h3>.items-end</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.items-end</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-items</span><span class="tok-punct">:</span> <span class="tok-value">flex-end</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-end"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex items-end">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="items-center">
+  <header>
+    <h3>.items-center</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.items-center</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-items</span><span class="tok-punct">:</span> <span class="tok-value">center</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-center"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex items-center">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="items-baseline">
+  <header>
+    <h3>.items-baseline</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.items-baseline</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-items</span><span class="tok-punct">:</span> <span class="tok-value">baseline</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-baseline"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex items-baseline">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="items-stretch">
+  <header>
+    <h3>.items-stretch</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.items-stretch</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-items</span><span class="tok-punct">:</span> <span class="tok-value">stretch</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-stretch"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex items-stretch">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="self-alignment">Self Alignment</h2>
+    <div class="section-desc"><p>Self alignment, most useful with flexbox</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="self-start">
+  <header>
+    <h3>.self-start</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.self-start</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-self</span><span class="tok-punct">:</span> <span class="tok-value">flex-start</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"self-start"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex">
+  <span>one</span>
+  <span class="self-start">two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="self-end">
+  <header>
+    <h3>.self-end</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.self-end</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-self</span><span class="tok-punct">:</span> <span class="tok-value">flex-end</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"self-end"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex">
+  <span>one</span>
+  <span class="self-end">two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="self-center">
+  <header>
+    <h3>.self-center</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.self-center</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-self</span><span class="tok-punct">:</span> <span class="tok-value">center</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"self-center"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex">
+  <span>one</span>
+  <span class="self-center">two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="self-baseline">
+  <header>
+    <h3>.self-baseline</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.self-baseline</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-self</span><span class="tok-punct">:</span> <span class="tok-value">baseline</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"self-baseline"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex">
+  <span>one</span>
+  <span class="self-baseline">two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="self-stretch">
+  <header>
+    <h3>.self-stretch</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.self-stretch</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-self</span><span class="tok-punct">:</span> <span class="tok-value">stretch</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex items-start"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"self-stretch"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex items-start">
+  <span>one</span>
+  <span class="self-stretch">two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="justify-content">Justify Content</h2>
+    <div class="section-desc"><p>Justify content, most useful with flexbox</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="justify-start">
+  <header>
+    <h3>.justify-start</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.justify-start</span> <span class="tok-punct">{</span>
+  <span class="tok-property">justify-content</span><span class="tok-punct">:</span> <span class="tok-value">start</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex justify-start"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex justify-start">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="justify-end">
+  <header>
+    <h3>.justify-end</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.justify-end</span> <span class="tok-punct">{</span>
+  <span class="tok-property">justify-content</span><span class="tok-punct">:</span> <span class="tok-value">end</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex justify-end"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex justify-end">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="justify-center">
+  <header>
+    <h3>.justify-center</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.justify-center</span> <span class="tok-punct">{</span>
+  <span class="tok-property">justify-content</span><span class="tok-punct">:</span> <span class="tok-value">center</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex justify-center"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex justify-center">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="justify-between">
+  <header>
+    <h3>.justify-between</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.justify-between</span> <span class="tok-punct">{</span>
+  <span class="tok-property">justify-content</span><span class="tok-punct">:</span> <span class="tok-value">space-between</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex justify-between"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex justify-between">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="justify-around">
+  <header>
+    <h3>.justify-around</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.justify-around</span> <span class="tok-punct">{</span>
+  <span class="tok-property">justify-content</span><span class="tok-punct">:</span> <span class="tok-value">space-around</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex justify-around"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex justify-around">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="justify-stretch">
+  <header>
+    <h3>.justify-stretch</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.justify-stretch</span> <span class="tok-punct">{</span>
+  <span class="tok-property">justify-content</span><span class="tok-punct">:</span> <span class="tok-value">stretch</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex justify-stretch"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex justify-stretch">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="align-content">Align Content</h2>
+    <div class="section-desc"><p>Align content, most useful with flexbox</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="content-start">
+  <header>
+    <h3>.content-start</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.content-start</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-content</span><span class="tok-punct">:</span> <span class="tok-value">start</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-wrap content-start"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>four<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>five<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>six<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>seven<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>eight<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>nine<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items" setup="tall"><div class="flex flex-wrap content-start">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+  <span>four</span>
+  <span>five</span>
+  <span>six</span>
+  <span>seven</span>
+  <span>eight</span>
+  <span>nine</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="content-end">
+  <header>
+    <h3>.content-end</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.content-end</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-content</span><span class="tok-punct">:</span> <span class="tok-value">end</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-wrap content-end"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>four<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>five<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>six<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>seven<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>eight<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>nine<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items" setup="tall"><div class="flex flex-wrap content-end">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+  <span>four</span>
+  <span>five</span>
+  <span>six</span>
+  <span>seven</span>
+  <span>eight</span>
+  <span>nine</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="content-center">
+  <header>
+    <h3>.content-center</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.content-center</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-content</span><span class="tok-punct">:</span> <span class="tok-value">center</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-wrap content-center"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>four<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>five<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>six<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>seven<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>eight<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>nine<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items" setup="tall"><div class="flex flex-wrap content-center">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+  <span>four</span>
+  <span>five</span>
+  <span>six</span>
+  <span>seven</span>
+  <span>eight</span>
+  <span>nine</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="content-between">
+  <header>
+    <h3>.content-between</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.content-between</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-content</span><span class="tok-punct">:</span> <span class="tok-value">space-between</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-wrap content-between"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>four<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>five<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>six<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>seven<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>eight<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>nine<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items" setup="tall"><div class="flex flex-wrap content-between">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+  <span>four</span>
+  <span>five</span>
+  <span>six</span>
+  <span>seven</span>
+  <span>eight</span>
+  <span>nine</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="content-around">
+  <header>
+    <h3>.content-around</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.content-around</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-content</span><span class="tok-punct">:</span> <span class="tok-value">space-around</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-wrap content-around"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>four<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>five<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>six<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>seven<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>eight<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>nine<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items" setup="tall"><div class="flex flex-wrap content-around">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+  <span>four</span>
+  <span>five</span>
+  <span>six</span>
+  <span>seven</span>
+  <span>eight</span>
+  <span>nine</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="content-stretch">
+  <header>
+    <h3>.content-stretch</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.content-stretch</span> <span class="tok-punct">{</span>
+  <span class="tok-property">align-content</span><span class="tok-punct">:</span> <span class="tok-value">stretch</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-wrap content-stretch"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>one<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>four<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>five<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>six<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>seven<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>eight<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>nine<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items" setup="tall"><div class="flex flex-wrap content-stretch">
+  <span>one</span>
+  <span>two</span>
+  <span>three</span>
+  <span>four</span>
+  <span>five</span>
+  <span>six</span>
+  <span>seven</span>
+  <span>eight</span>
+  <span>nine</span>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="flex-grow">Flex Grow</h2>
+    <div class="section-desc"><p>Flex grow, using a six-step scale.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="flex-grow-0">
+  <header>
+    <h3>.flex-grow-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-grow-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-grow</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-grow-1">
+  <header>
+    <h3>.flex-grow-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-grow-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-grow</span><span class="tok-punct">:</span> <span class="tok-number">1</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-grow-2">
+  <header>
+    <h3>.flex-grow-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-grow-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-grow</span><span class="tok-punct">:</span> <span class="tok-number">2</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-grow-3">
+  <header>
+    <h3>.flex-grow-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-grow-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-grow</span><span class="tok-punct">:</span> <span class="tok-number">3</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-grow-4">
+  <header>
+    <h3>.flex-grow-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-grow-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-grow</span><span class="tok-punct">:</span> <span class="tok-number">4</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-grow-5">
+  <header>
+    <h3>.flex-grow-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-grow-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-grow</span><span class="tok-punct">:</span> <span class="tok-number">5</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="flex-shrink">Flex Shrink</h2>
+    <div class="section-desc"><p>Flex shrink, using a six-step scale.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="flex-shrink-0">
+  <header>
+    <h3>.flex-shrink-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-shrink-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-shrink</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-shrink-1">
+  <header>
+    <h3>.flex-shrink-1</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-shrink-1</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-shrink</span><span class="tok-punct">:</span> <span class="tok-number">1</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-shrink-2">
+  <header>
+    <h3>.flex-shrink-2</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-shrink-2</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-shrink</span><span class="tok-punct">:</span> <span class="tok-number">2</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-shrink-3">
+  <header>
+    <h3>.flex-shrink-3</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-shrink-3</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-shrink</span><span class="tok-punct">:</span> <span class="tok-number">3</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-shrink-4">
+  <header>
+    <h3>.flex-shrink-4</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-shrink-4</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-shrink</span><span class="tok-punct">:</span> <span class="tok-number">4</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-shrink-5">
+  <header>
+    <h3>.flex-shrink-5</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-shrink-5</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-shrink</span><span class="tok-punct">:</span> <span class="tok-number">5</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+</blok-docs-rule>
+
+  
+
+  <header class="section-head">
+    <h2 id="flex-basis">Flex Basis</h2>
+    <div class="section-desc"><p>Flex basis.</p>
+</div>
+  </header>
+  
+  
+    <blok-docs-rule id="flex-basis-0">
+  <header>
+    <h3>.flex-basis-0</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-basis-0</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-basis</span><span class="tok-punct">:</span> <span class="tok-number">0</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1 flex-basis-0"</span><span class="tok-punct">&gt;</span>A demonstration of the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>flex-basis-0<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> class.<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex">
+  <div class="flex-grow-1 flex-shrink-1 flex-basis-0">A demonstration of the <code>flex-basis-0</code> class.</div>
+  <div class="flex-grow-1 flex-shrink-1">two</div>
+  <div class="flex-grow-1 flex-shrink-1">three</div>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-basis-100">
+  <header>
+    <h3>.flex-basis-100</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-basis-100</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-basis</span><span class="tok-punct">:</span> <span class="tok-number">100%</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1 flex-basis-100"</span><span class="tok-punct">&gt;</span>A demonstration of the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>flex-basis-100<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> class.<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex">
+  <div class="flex-grow-1 flex-shrink-1 flex-basis-100">A demonstration of the <code>flex-basis-100</code> class.</div>
+  <div class="flex-grow-1 flex-shrink-1">two</div>
+  <div class="flex-grow-1 flex-shrink-1">three</div>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-basis-auto">
+  <header>
+    <h3>.flex-basis-auto</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-basis-auto</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-basis</span><span class="tok-punct">:</span> <span class="tok-value">auto</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1 flex-basis-auto"</span><span class="tok-punct">&gt;</span>A demonstration of the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>flex-basis-auto<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> class.<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex">
+  <div class="flex-grow-1 flex-shrink-1 flex-basis-auto">A demonstration of the <code>flex-basis-auto</code> class.</div>
+  <div class="flex-grow-1 flex-shrink-1">two</div>
+  <div class="flex-grow-1 flex-shrink-1">three</div>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-basis-max">
+  <header>
+    <h3>.flex-basis-max</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-basis-max</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-basis</span><span class="tok-punct">:</span> <span class="tok-value">max-content</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1 flex-basis-max"</span><span class="tok-punct">&gt;</span>A demonstration of the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>flex-basis-max<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> class.<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex">
+  <div class="flex-grow-1 flex-shrink-1 flex-basis-max">A demonstration of the <code>flex-basis-max</code> class.</div>
+  <div class="flex-grow-1 flex-shrink-1">two</div>
+  <div class="flex-grow-1 flex-shrink-1">three</div>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-basis-min">
+  <header>
+    <h3>.flex-basis-min</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-basis-min</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-basis</span><span class="tok-punct">:</span> <span class="tok-value">min-content</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1 flex-basis-min"</span><span class="tok-punct">&gt;</span>A demonstration of the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>flex-basis-min<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> class.<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex">
+  <div class="flex-grow-1 flex-shrink-1 flex-basis-min">A demonstration of the <code>flex-basis-min</code> class.</div>
+  <div class="flex-grow-1 flex-shrink-1">two</div>
+  <div class="flex-grow-1 flex-shrink-1">three</div>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+    <blok-docs-rule id="flex-basis-fit">
+  <header>
+    <h3>.flex-basis-fit</h3>
+    <div></div>
+  </header>
+  <details>
+    <summary>CSS</summary>
+    <pre><code class="language-css"><span class="tok-selector">.flex-basis-fit</span> <span class="tok-punct">{</span>
+  <span class="tok-property">flex-basis</span><span class="tok-punct">:</span> <span class="tok-value">fit-content</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+  </details>
+  
+    <div>
+      <blok-docs-rule-source><pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1 flex-basis-fit"</span><span class="tok-punct">&gt;</span>A demonstration of the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>flex-basis-fit<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> class.<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>two<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex-grow-1 flex-shrink-1"</span><span class="tok-punct">&gt;</span>three<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre></blok-docs-rule-source>
+      <blok-docs-rule-preview-container>
+<blok-docs-rule-preview layout="flex-items"><div class="flex">
+  <div class="flex-grow-1 flex-shrink-1 flex-basis-fit">A demonstration of the <code>flex-basis-fit</code> class.</div>
+  <div class="flex-grow-1 flex-shrink-1">two</div>
+  <div class="flex-grow-1 flex-shrink-1">three</div>
+</div></blok-docs-rule-preview>
+</blok-docs-rule-preview-container>
+    </div>
+  
+</blok-docs-rule>
+
+  
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#flex-general">Flex General</a></li>
+          
+          <li><a href="#item-alignment">Item Alignment</a></li>
+          
+          <li><a href="#self-alignment">Self Alignment</a></li>
+          
+          <li><a href="#justify-content">Justify Content</a></li>
+          
+          <li><a href="#align-content">Align Content</a></li>
+          
+          <li><a href="#flex-grow">Flex Grow</a></li>
+          
+          <li><a href="#flex-shrink">Flex Shrink</a></li>
+          
+          <li><a href="#flex-basis">Flex Basis</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

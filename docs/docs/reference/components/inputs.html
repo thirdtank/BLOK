@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inputs &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html" aria-current="page">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html" aria-current="page">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Components</p>
+        
+        <h1 id="inputs">Inputs</h1>
+<p>Inputs and form fields.  BLOK provides styling for all standard input controls.  In some cases, BLOK
+provides no particular styling as the defaults are often sufficient.</p>
+<h2 id="text-fields">Text Fields</h2>
+<p>Text fields have a sunken look:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-1">
+  <input type="text" name="name" id="name"
+         placeholder="e.g. Pat">
+  <label for="name" class="mb-3">Name</label>
+
+  <input type="search" name="search" id="search"
+         placeholder="e.g. Brutalist Architecture">
+  <label for="search" class="mb-3">Search</label>
+
+  <input type="password" name="password" id="password">
+  <label for="password" class="mb-3">Password</label>
+
+  <input type="number" name="number" id="number">
+  <label for="number" class="mb-3">Number</label>
+
+  <textarea name="textarea" id="textarea" rows="5">
+  </textarea>
+  <label for="textarea" class="mb-3">Textarea</label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"name"</span>
+         <span class="tok-attr">placeholder</span><span class="tok-punct">=</span><span class="tok-string">"e.g. Pat"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mb-3"</span><span class="tok-punct">&gt;</span>Name<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"search"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"search"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"search"</span>
+         <span class="tok-attr">placeholder</span><span class="tok-punct">=</span><span class="tok-string">"e.g. Brutalist Architecture"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"search"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mb-3"</span><span class="tok-punct">&gt;</span>Search<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"password"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"password"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"password"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"password"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mb-3"</span><span class="tok-punct">&gt;</span>Password<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"number"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"number"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"number"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"number"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mb-3"</span><span class="tok-punct">&gt;</span>Number<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;textarea</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"textarea"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"textarea"</span> <span class="tok-attr">rows</span><span class="tok-punct">=</span><span class="tok-string">"5"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/textarea</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"textarea"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mb-3"</span><span class="tok-punct">&gt;</span>Textarea<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Disabled and readonly states are also styled:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-1">
+  <input type="text" name="name" id="name" disabled
+         value="Disabled Text">
+  <label for="name" class="mb-3">Name</label>
+
+  <input type="text" name2="name2" id="name2" readonly
+         value="Read-Only Text">
+  <label for="name2" class="mb-3">Name</label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-punct">disabled</span>
+         <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Disabled Text"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mb-3"</span><span class="tok-punct">&gt;</span>Name<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name2</span><span class="tok-punct">=</span><span class="tok-string">"name2"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"name2"</span> <span class="tok-punct">readonly</span>
+         <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Read-Only Text"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"name2"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mb-3"</span><span class="tok-punct">&gt;</span>Name<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>Error states are styled, but BLOK avoids showing error states until a form has been submitted.
+<a href="/docs/reference/components/form-validations.html">Form Validations</a> details this process, but for server-generated inputs containing
+invalid data, set <code>aria-invalid</code> on the <code>&lt;input&gt;</code>.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-1">
+  <input type="text" name="name" id="name" aria-invalid value="Pa">
+  <label for="name" class="mb-3">Name (at least 3 characters)</label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-punct">aria-invalid</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Pa"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"name"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"mb-3"</span><span class="tok-punct">&gt;</span>Name (at least 3 characters)<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>If you are creating your own <a href="/docs/reference/components/form-fields.html">Form Fields</a> instead of using BLOK&#39;s, you can use the CSS
+classes <code>small</code> or <code>large</code> to adjust the size of the inputs.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-1">
+  <input class="small" value="Small field"
+         type="text" placeholder="e.g. Pat">
+  <textarea class="small" name="textarea" rows="5">Small textarea
+  </textarea>
+  <hr>
+  <input class="large" value="Large field"
+         type="text" placeholder="e.g. Pat">
+  <textarea class="large" name="textarea" rows="5">Large textarea
+  </textarea>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Small field"</span>
+         <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">placeholder</span><span class="tok-punct">=</span><span class="tok-string">"e.g. Pat"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;textarea</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"textarea"</span> <span class="tok-attr">rows</span><span class="tok-punct">=</span><span class="tok-string">"5"</span><span class="tok-punct">&gt;</span>Small textarea
+  <span class="tok-tag">&lt;/textarea</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;hr</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Large field"</span>
+         <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">placeholder</span><span class="tok-punct">=</span><span class="tok-string">"e.g. Pat"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;textarea</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"textarea"</span> <span class="tok-attr">rows</span><span class="tok-punct">=</span><span class="tok-string">"5"</span><span class="tok-punct">&gt;</span>Large textarea
+  <span class="tok-tag">&lt;/textarea</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="checkboxes">Checkboxes</h2>
+<p>Checkboxes use the brand color and can be disabled as well.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-1">
+  <input type="checkbox" id="enabled">
+  <label for="enabled">Enabled Checkbox</label>
+  <input type="checkbox" checked id="checked">
+  <label for="checked">Checked Checkbox</label>
+  <input type="checkbox" disabled id="disabled">
+  <label for="disabled">Disabled Checkbox</label>
+  <input type="checkbox" checked disabled id="checked-disabled">
+  <label for="checked-disabled">Checked, Disabled Checkbox</label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"enabled"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"enabled"</span><span class="tok-punct">&gt;</span>Enabled Checkbox<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-punct">checked</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"checked"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"checked"</span><span class="tok-punct">&gt;</span>Checked Checkbox<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-punct">disabled</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"disabled"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"disabled"</span><span class="tok-punct">&gt;</span>Disabled Checkbox<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-punct">checked</span> <span class="tok-punct">disabled</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"checked-disabled"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"checked-disabled"</span><span class="tok-punct">&gt;</span>Checked, Disabled Checkbox<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>If not using BLOK&#39;s <a href="/docs/reference/components/form-fields.html">Form Fields</a>, you can use <code>.small</code> or <code>.large</code> to adjust the size
+checkboxes.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-1">
+  <input class="small" type="checkbox" id="small-checkbox">
+  <label for="small-checkbox">Small Checkbox</label>
+  <input class="large" type="checkbox" id="large-checkbox">
+  <label for="large-checkbox">Large Checkbox</label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"small-checkbox"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"small-checkbox"</span><span class="tok-punct">&gt;</span>Small Checkbox<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"checkbox"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"large-checkbox"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"large-checkbox"</span><span class="tok-punct">&gt;</span>Large Checkbox<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="radio-buttons">Radio Buttons</h2>
+<p>Radio buttons use the brand color and can be disabled as well.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-1">
+  <input type="radio" name="radio" id="enabled-radio">
+  <label for="enabled-radio">Enabled Radio Button</label>
+
+  <input type="radio" checked name="radio" id="checked-radio">
+  <label for="checked-radio">Checked Radio Button</label>
+
+  <input type="radio" name="radio" id="another-radio">
+  <label for="another-radio">Another Radio Button</label>
+
+  <hr>
+
+  <input type="radio" name="radio2" disabled id="disabled-radio">
+  <label for="disabled-radio">Disabled Radio Button</label>
+
+  <input type="radio" name="radio2" checked disabled id="disabled-checked-radio">
+  <label for="disabled-checked-radio">Checked, Disabled Radio Button</label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"enabled-radio"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"enabled-radio"</span><span class="tok-punct">&gt;</span>Enabled Radio Button<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-punct">checked</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"checked-radio"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"checked-radio"</span><span class="tok-punct">&gt;</span>Checked Radio Button<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"another-radio"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"another-radio"</span><span class="tok-punct">&gt;</span>Another Radio Button<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;hr</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"radio2"</span> <span class="tok-punct">disabled</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"disabled-radio"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"disabled-radio"</span><span class="tok-punct">&gt;</span>Disabled Radio Button<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"radio2"</span> <span class="tok-punct">checked</span> <span class="tok-punct">disabled</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"disabled-checked-radio"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"disabled-checked-radio"</span><span class="tok-punct">&gt;</span>Checked, Disabled Radio Button<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>If not using BLOK&#39;s <a href="/docs/reference/components/form-fields.html">Form Fields</a>, you can use <code>.small</code> or <code>.large</code> to adjust the size
+radio buttons.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-1">
+  <input class="small" type="radio" name="radio" id="small-radio">
+  <label for="small-radio">Small Radio Button</label>
+
+  <input class="large" type="radio" name="radio" id="large-radio">
+  <label for="large-radio">Large Radio Button</label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"small-radio"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"small-radio"</span><span class="tok-punct">&gt;</span>Small Radio Button<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"radio"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"large-radio"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"large-radio"</span><span class="tok-punct">&gt;</span>Large Radio Button<span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="file-uploads">File Uploads</h2>
+<p>File uploads have a button styled like other buttons.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-1">
+  <input type="file">
+  <input type="file" disabled>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"file"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"file"</span> <span class="tok-punct">disabled&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>File uploads can also be <code>small</code> or <code>large</code>:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form>
+  <input class="small" type="file">Small Upload
+  <input class="large" type="file">Large Upload
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"file"</span><span class="tok-punct">&gt;</span>Small Upload
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"large"</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"file"</span><span class="tok-punct">&gt;</span>Large Upload
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="color">Color</h2>
+<p>Color inputs use the system UI for the most part.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-1">
+  <input type="color" name="color" id="color">
+  <label for="color">
+  Color
+  </label>
+
+  <input type="color" name="color-disabled" id="color-disabled" disabled>
+  <label for="color-disabled">
+  Color (disabled)
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-1"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"color"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"color"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"color"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"color"</span><span class="tok-punct">&gt;</span>
+  Color
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"color"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"color-disabled"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"color-disabled"</span> <span class="tok-punct">disabled&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"color-disabled"</span><span class="tok-punct">&gt;</span>
+  Color (disabled)
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="range">Range</h2>
+<p>Range has no additional styling from BLOK.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <form class="flex flex-column gap-3">
+  <label for="range">
+  Range
+  <input type="range" name="range" id="range">
+  </label>
+
+  <label for="range-disabled">
+  Range (disabled)
+  <input type="range" name="range-disabled" id="range-disabled" disabled>
+  </label>
+</form>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;form</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"flex flex-column gap-3"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"range"</span><span class="tok-punct">&gt;</span>
+  Range
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"range"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"range"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"range"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+
+  <span class="tok-tag">&lt;label</span> <span class="tok-attr">for</span><span class="tok-punct">=</span><span class="tok-string">"range-disabled"</span><span class="tok-punct">&gt;</span>
+  Range (disabled)
+  <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"range"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"range-disabled"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"range-disabled"</span> <span class="tok-punct">disabled&gt;</span>
+  <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+<h2 id="custom-properties">Custom Properties</h2>
+<p>Custom properties for inputs and textareas: colors, radius, and type, plus
+the invalid-state colors.  The sunken shadow is an internal and stays in
+the component&#39;s scope.</p>
+
+<h3 id="input-bg-color"><code>--input-bg-color</code></h3>
+<p>Background color of a text input or textarea.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--input-bg-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">rgb</span><span class="tok-punct">(</span><span class="tok-selector">255</span> <span class="tok-selector">255</span> <span class="tok-selector">255</span> <span class="tok-selector">/</span> <span class="tok-selector">80%</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">rgb</span><span class="tok-punct">(</span><span class="tok-selector">255</span> <span class="tok-selector">255</span> <span class="tok-selector">255</span> <span class="tok-selector">/</span> <span class="tok-selector">10%</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="input-bc"><code>--input-bc</code></h3>
+<p>Border color of a text input or textarea.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--input-bc</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">rgb</span><span class="tok-punct">(</span><span class="tok-selector">0</span> <span class="tok-selector">0</span> <span class="tok-selector">0</span> <span class="tok-selector">/</span> <span class="tok-selector">15%</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">rgb</span><span class="tok-punct">(</span><span class="tok-selector">255</span> <span class="tok-selector">255</span> <span class="tok-selector">255</span> <span class="tok-selector">/</span> <span class="tok-selector">5%</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="input-br"><code>--input-br</code></h3>
+<p>Border radius of a text input or textarea.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--input-br</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="input-padding-h"><code>--input-padding-h</code></h3>
+<p>Horizontal padding of a text input or textarea.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--input-padding-h</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="input-padding-v"><code>--input-padding-v</code></h3>
+<p>Vertical padding of a text input or textarea.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--input-padding-v</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="input-fs"><code>--input-fs</code></h3>
+<p>Font size of a text input or textarea.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--input-fs</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--fs-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="input-invalid-bg-color"><code>--input-invalid-bg-color</code></h3>
+<p>Background color for an input that is <code>user-invalid</code>.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--input-invalid-bg-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--red-100</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--red-900</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+<h3 id="input-invalid-color"><code>--input-invalid-color</code></h3>
+<p>Color for an input that is <code>user-invalid</code>.</p>
+
+<pre><code class="language-css"><span class="tok-selector">--input-invalid-color</span><span class="tok-punct">:</span> <span class="tok-selector">light-dark</span><span class="tok-punct">(</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--red-700</span><span class="tok-punct">)</span><span class="tok-punct">,</span>
+    <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--red-200</span><span class="tok-punct">)</span>
+  <span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#text-fields">Text Fields</a></li>
+          
+          <li><a href="#checkboxes">Checkboxes</a></li>
+          
+          <li><a href="#radio-buttons">Radio Buttons</a></li>
+          
+          <li><a href="#file-uploads">File Uploads</a></li>
+          
+          <li><a href="#color">Color</a></li>
+          
+          <li><a href="#range">Range</a></li>
+          
+          <li><a href="#custom-properties">Custom Properties</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>

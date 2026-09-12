@@ -1,0 +1,910 @@
+// src/js/custom-elements/Logger.js
+var Logger = class {
+  /** Create a logger for the given prefix.
+   *
+   * @param {string|false} stringOrFalse - if false,returns a {@link BufferedLogger}. Otherwise, returns a {@link PrefixedLogger} using the param's value as the prefix.
+   *
+   * @returns {Logger}
+   */
+  static forPrefix(stringOrFalse) {
+    if (!stringOrFalse) {
+      return new BufferedLogger();
+    } else {
+      return new PrefixedLogger(stringOrFalse);
+    }
+  }
+  /** Subclasses must implement this.
+   *
+   * @param {string} level - 'info' or 'warn' to indicate the logging level
+   * @param {...*} args - args to pass directly to console.log
+   */
+  log() {
+    throw `Subclass must implement`;
+  }
+  /** Log an informational bit of information */
+  info(...args) {
+    this.log("info", ...args);
+  }
+  /** Log a warning */
+  warn(...args) {
+    this.log("warn", ...args);
+  }
+};
+var BufferedLogger = class extends Logger {
+  constructor() {
+    super();
+    this.messages = [];
+  }
+  log(...args) {
+    this.messages.push(args);
+  }
+};
+var PrefixedLogger = class extends Logger {
+  /** Create a PrefixedLogger.
+   *
+   * @param {string|true} prefixOrTrue - if true, uses the prefix `"debug"`, otherwise uses the param as the prefix to all
+   * messages output.
+   */
+  constructor(prefixOrTrue) {
+    super();
+    this.prefix = prefixOrTrue === true ? "debug" : prefixOrTrue;
+  }
+  /** Dumps hte contents of a {@link BufferedLogger} to this logger's output.
+   *
+   * @param {BufferedLogger} bufferedLogger - a logger with pent-up messages, waiting to be logged.
+   */
+  dump(bufferedLogger) {
+    if (bufferedLogger instanceof BufferedLogger) {
+      bufferedLogger.messages.forEach((args) => {
+        this.log(...args);
+      });
+    }
+  }
+  log(level, ...args) {
+    if (typeof args[0] === "string") {
+      const message = `[prefix:${this.prefix}]:${args[0]}`;
+      console[level](message, ...args.slice(1));
+    } else {
+      console[level](this.prefix, ...args);
+    }
+  }
+};
+var Logger_default = Logger;
+
+// src/js/custom-elements/RichString.js
+var RichString = class _RichString {
+  /** Prefer this over the constructor, as this will
+   * wrap `possiblyDefinedStringOrRichString` only if necessary
+   * as well as handle `null`.
+   *
+   * @param {null|undefined|String|RichString} possiblyDefinedStringOrRichString - if `null`, `undefined`, or otherwise falsey, this method returns `null`. If a String, returns a new `RichString` wrapping it. If a `RichString`, returns the `RichString` unchanged.
+   */
+  static fromString(possiblyDefinedStringOrRichString, { allowBlank = false } = {}) {
+    if (possiblyDefinedStringOrRichString instanceof _RichString) {
+      return possiblyDefinedStringOrRichString;
+    }
+    if (allowBlank && possiblyDefinedStringOrRichString === "") {
+      return new _RichString("");
+    }
+    if (!possiblyDefinedStringOrRichString) {
+      return null;
+    }
+    return new _RichString(String(possiblyDefinedStringOrRichString));
+  }
+  /** Prefer `fromString` */
+  constructor(string) {
+    if (typeof string !== "string") {
+      throw `You may only construct a RichString with a String, not a ${typeof string}`;
+    }
+    this.string = string;
+  }
+  /** Returns a `RichString` with the string capitalized. */
+  capitalize() {
+    return new _RichString(this.string.charAt(0).toUpperCase() + this.string.slice(1));
+  }
+  /** Returns a `RichString` with the string un-capitalized. */
+  decapitalize() {
+    return new _RichString(this.string.charAt(0).toLowerCase() + this.string.slice(1));
+  }
+  /** Returns a `RichString` with the string converted from snake or kebab case into camel case. */
+  camelize() {
+    return _RichString.fromString(this.string.replace(/[_.-](\w|$)/g, function(_, x) {
+      return x.toUpperCase();
+    }));
+  }
+  /** Returns a 'humanized' `RichString`, which is basically a de-camelized version with the first letter
+   * capitalized.
+   */
+  humanize() {
+    return this.decamlize({ spacer: " " }).capitalize();
+  }
+  /** Returns a `RichString` with the string converted from camel case to snake or kebab case.
+    *
+    * @param {Object} parameters
+    * @param {string} parameters.spacer ["_"] - a string to use when joining words together.
+    *
+    */
+  decamlize({ spacer = "_" } = {}) {
+    if (this.string.length < 2) {
+      return new _RichString(this.string.toLowerCase());
+    }
+    const replacement = `$1${spacer}$2`;
+    const decamelized = this.string.replace(
+      /([\p{Lowercase_Letter}\d])(\p{Uppercase_Letter})/gu,
+      replacement
+    );
+    return new _RichString(
+      decamelized.replace(
+        /(\p{Uppercase_Letter})(\p{Uppercase_Letter}\p{Lowercase_Letter}+)/gu,
+        replacement
+      ).toLowerCase()
+    );
+  }
+  /** Return the underlying String value */
+  toString() {
+    return this.string;
+  }
+  /** Return the underlying String value or null if the string is blank */
+  toStringOrNull() {
+    if (this.isBlank()) {
+      return null;
+    } else {
+      return this.string;
+    }
+  }
+  /* Returns true if this string has only whitespace in it */
+  isBlank() {
+    return this.string.trim() == "";
+  }
+};
+var RichString_default = RichString;
+
+// src/js/custom-elements/BaseCustomElement.js
+var BaseCustomElement = class extends HTMLElement {
+  /** A {@link Logger} you can use to write warning messages.  By default, these
+   * messages are not shown in the console. If you put `show-warnings` as an attribute on your
+   * element, warnings sent to this logger *are* shown.
+   */
+  logger = Logger_default.forPrefix(null);
+  #_connectedCallbackCalled = false;
+  #_disconnectedCallbackCalled = false;
+  constructor() {
+    super();
+    this.logger = Logger_default.forPrefix(null);
+  }
+  /** You must call this to define the custom element.  This is bascially
+   * a wrapper around `customElements.define`. It is recommended that you call 
+   * this inside a `DOMContentLoaded` event, or after the page's HTML has been processed.
+   * 
+   * @see external:CustomElementRegistry
+   */
+  static define() {
+    if (!this.tagName) {
+      throw `To use BaseCustomElement, you must define the static member tagName to return your custom tag's name`;
+    }
+    if (!customElements.get(this.tagName)) {
+      customElements.define(this.tagName, this);
+    }
+  }
+  showWarningsChangedCallback({ oldValue, newValue }) {
+    let oldLogger;
+    if (!oldValue && newValue) {
+      oldLogger = this.logger;
+    }
+    let prefix = newValue == "" ? this.id : newValue;
+    if (!prefix) {
+      prefix = "UNKNOWN COMPONENT";
+    }
+    this.logger = Logger_default.forPrefix(prefix);
+    if (oldLogger) {
+      this.logger.dump(oldLogger);
+    }
+  }
+  /**
+   * Overrides the standard callback to allow subclasses to have a slightly easier API when responding
+   * to attribute changes. You can override this to use the custom element callback directly. Note that if
+   * you do, `show-warnings` will not have any affect and you probably don't need to bother using
+   * this class as your base class.
+   *
+   * This method will locate a per-attribute method and call that.
+   * Attribute names are assumed to be in kebab-case and are translated to camelCase to create a method name.
+   * That method is `«attributeInCamelCase»ChangedCallback`, so if your attribute is `hex-code`,
+   * a method named `hexCodeChangedCallback` in invoked.  If no such method is defined, a
+   * warning is logged in the console, regardless of the `show-warnings` attribute.
+   *
+   * The method is invoked with `{oldValue,newValue,newValueAsBoolean}` - i.e. an object and not positional parameters. This 
+   * means your implementation can omit any parameters it doesn't care about. `newValueAsBoolean` is not part of
+   * the custom element spec, but is provided as an unambiguous way to know if a boolean attribute was set or not. This is
+   * because if the value is set, it is likely to be the empty string, which is considered false by JavaScript. Cool.
+   *
+   * The return value of the method is ignored.
+   *
+   * After your method is called, if there is a method named `update`, it is called with no arguments.
+   *
+   * What this allows you to do is separate how you manage your element's attributes from how your logic
+   * is managed. For complex elements that take a lot of attributes, this can simplify your element's code without straying too far from the spec.
+   *
+   * @example
+   *
+   * // If your element accepts the attribute `warning-message` that will be trimmed of whitespace
+   * // then placed into all `H1` tags inside the element, you can manage that like so:
+   * class MyElement extends BaseCustomElement {
+   *   static tagName = "my-element"
+   *   static observedAttributes = [
+   *     "warning-message",
+   *   ]
+   *
+   *   // called by attributeChangedCallback when warning-message's value changes
+   *   warningMessageChangedCallback({newValue}) {
+   *     this.warningMessage = (newValue || "").trim()
+   *   }
+   *
+   *   // called after attributeChangedCallback calls warningMessageChangedCallback
+   *   update() {
+   *     this.querySelectorAll("h1").forEach( (e) => e.textContent = this.warningMessage )
+   *   }
+   * }
+   *
+   *
+   * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements}
+   *
+   */
+  attributeChangedCallback(name, oldValue, newValue) {
+    const callbackName = `${new RichString_default(name).camelize()}ChangedCallback`;
+    if (this[callbackName]) {
+      const newValueAsBoolean = newValue !== null;
+      this[callbackName]({ oldValue, newValue, newValueAsBoolean });
+    } else if (this.constructor.observedAttributes.indexOf(name) != -1) {
+      console.warn("Observing %s but no method named %s was found to handle it", name, callbackName);
+    }
+    this.__update();
+  }
+  /** Overrides the custom element callback to set internal flags allowing you to know if your
+   * element has been disconnected. When an element is disconnected, `update` is not called.
+   *
+   * If you want to add your own logic during disconnection, override {@link onDisconnected}.
+   *
+   * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements}
+   */
+  disconnectedCallback() {
+    this.#_disconnectedCallbackCalled = true;
+    this.onDisconnected();
+  }
+  /** Override this to add logic when `disconnectedCallback` is called by the browser.  This will
+   * not be called if you overrode `disconnectedCallback`.
+   */
+  onDisconnected() {
+  }
+  /** Overrides the custom element callback to set internal flags allowing you to know if your
+   * element has been connected. `update` is still called for elements that have not yet connected, however
+   * in practice your element will be connected before any codepath that calls `update` is called.
+   *
+   * To add logic when your element is connected, override {@link onConnected}
+   *
+   * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements}
+   * @see BaseCustomElement#connectedCallbackCalled
+   */
+  connectedCallback() {
+    this.#_connectedCallbackCalled = true;
+    this.onConnected();
+    this.__update();
+  }
+  /** Override this to add logic when `connectedCallback` is called by the browser. This will
+   * not be called if you overrode `connectedCallback`
+   */
+  onConnected() {
+  }
+  /** Returns true if this element is connected and the connected callback has been called.
+   * This is different from `Node#isConnected`, which can return true before `connectedCallback` is called.
+   */
+  get connectedCallbackCalled() {
+    return !!this.#_connectedCallbackCalled;
+  }
+  /** Override this to perform whatever logic your element must perform.
+   * Because changes to your element's attributes can happen at any time and in any order,
+   * you will want to consolidate all logic into one method—this one. You will also
+   * want to make sure that this method is idempotent and fault-tolerant. It will be called multiple times.
+   *
+   * It is called by {@link BaseCustomElement#attributeChangedCallback|attributeChangedCallback} and {@link BaseCustomElement#connectedCallback|connectedCallback}, however
+   * it will *not* be called after the elment has been disconnected.
+   *
+   * That means that any event listeners, rendering, content manipulation, or other behavior should happen hear
+   * and it *must* be idempotent.  In particular, any event listeners you attach must be done with care. Using
+   * anonymous functions could result in duplicate listeners.
+   */
+  update() {
+  }
+  __update() {
+    if (this.#_disconnectedCallbackCalled) {
+      return;
+    }
+    this.update();
+  }
+};
+var BaseCustomElement_default = BaseCustomElement;
+
+// src/js/custom-elements/ButtonGroup.js
+var ButtonGroup = class _ButtonGroup extends BaseCustomElement_default {
+  static tagName = "blok-button-group";
+  static observedAttributes = [
+    "show-warnings"
+  ];
+  #DETAILS_DROP_DOWN_SELECTOR = "details.drop-down";
+  #closeDropDown = (event) => {
+    const details = this.#dropdownDetailsElement();
+    if (details) {
+      details.open = false;
+    }
+  };
+  #closeOtherDropDowns = (event) => {
+    if (event.target.open) {
+      const parentButtonGroup = event.target.closest(_ButtonGroup.tagName);
+      if (parentButtonGroup) {
+        parentButtonGroup.querySelectorAll(this.#DETAILS_DROP_DOWN_SELECTOR).forEach((details) => {
+          if (details != event.target) {
+            details.open = false;
+          }
+        });
+      }
+    }
+  };
+  update() {
+    const details = this.#dropdownDetailsElement();
+    if (details) {
+      details.addEventListener("toggle", this.#closeOtherDropDowns);
+      this.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", this.#closeDropDown);
+      });
+      const parentButtonGroup = this.parentNode.closest(_ButtonGroup.tagName);
+      if (parentButtonGroup) {
+        parentButtonGroup.querySelectorAll("button").forEach((button) => {
+          button.addEventListener("click", this.#closeDropDown);
+        });
+      }
+    }
+  }
+  #dropdownDetailsElement() {
+    return this.closest(this.#DETAILS_DROP_DOWN_SELECTOR);
+  }
+};
+
+// src/js/custom-elements/I18nTranslation.js
+var I18nTranslation = class extends BaseCustomElement_default {
+  static tagName = "blok-i18n-translation";
+  static observedAttributes = [
+    "show-warnings",
+    "key",
+    "value"
+  ];
+  #key = null;
+  #value = "";
+  keyChangedCallback({ newValue }) {
+    this.#key = newValue;
+  }
+  valueChangedCallback({ newValue }) {
+    this.#value = newValue ? String(newValue) : "";
+  }
+  /**
+   * Called by other JavaScript to get the translated string.
+   * @param {Object} interpolatedValues - Object where the keys are placeholders in the string for interpolation and the values are
+   * the values to replace.  Placeholders not in the translated value are ignored. Missing placeholders won't cause an error, but the
+   * placeholder will be present verbatim in the translated string.
+   *
+   * @example
+   * const element = document.querySeletor("blok-i18n-translation[key='greeting']")
+   * if (element) {
+   *   const translation = element.translation({ username: "Pat" })
+   *   alert(translation) // Shows 'Hello Pat'
+   * }
+   */
+  translation(interpolatedValues) {
+    if (!this.#value) {
+      this.logger.warn("No value attribute for key '%s', so translation will be blank", this.#key);
+    }
+    return this.#value.replaceAll(/%\{([^}%]+)\}/g, (match, key) => {
+      if (interpolatedValues[key]) {
+        return interpolatedValues[key];
+      }
+      return match;
+    });
+  }
+};
+var I18nTranslation_default = I18nTranslation;
+
+// src/js/custom-elements/ConstraintViolationMessage.js
+var ConstraintViolationMessage = class _ConstraintViolationMessage extends BaseCustomElement_default {
+  static tagName = "blok-cv";
+  static observedAttributes = [
+    "show-warnings",
+    "key",
+    "input-name",
+    "server-side",
+    "client-side",
+    "server-generated"
+  ];
+  static createElement(document2, attributes) {
+    const element = document2.createElement(_ConstraintViolationMessage.tagName);
+    element.setAttribute("key", this.i18nKey("cs", attributes.key));
+    element.setAttribute("input-name", attributes["input-name"]);
+    element.setAttribute("client-side", "");
+    if (Object.hasOwn(attributes, "show-warnings")) {
+      element.setAttribute("show-warnings", attributes["show-warnings"]);
+    }
+    return element;
+  }
+  static markServerSide(element) {
+    if (element.tagName.toLowerCase() == this.tagName) {
+      element.setAttribute("server-side", true);
+    }
+  }
+  static clientSideSelector() {
+    return `${this.tagName}:not([server-side])`;
+  }
+  static serverSideSelector() {
+    return `${this.tagName}[server-side]`;
+  }
+  /** Returns the I18N key used for front-end constraint violations. This is useful
+   * if you need to construct a key and want to follow Brut's conventions on how they
+   * are managed.
+   *
+   * @param {...String} keyPath - parts of the path of the key after the namespace that Brut manages.
+   */
+  static i18nKey(...keyPath) {
+    const path = ["cv"];
+    return path.concat(keyPath).join(".");
+  }
+  #key = null;
+  #inputNameKey = null;
+  #thisFieldKey = this.#i18nKey("this_field");
+  keyChangedCallback({ newValue }) {
+    this.#key = newValue;
+  }
+  inputNameChangedCallback({ newValue }) {
+    this.#inputNameKey = this.#i18nKey("cs", "fieldNames", newValue);
+  }
+  serverSideChangedCallback({ newValueAsBoolean }) {
+  }
+  clientSideChangedCallback({ newValueAsBoolean }) {
+  }
+  serverGeneratedChangedCallback({ newValueAsBoolean }) {
+  }
+  update() {
+    if (!this.#key) {
+      this.logger.info("No key attribute, so can't do anything");
+      return;
+    }
+    const selector = `${I18nTranslation_default.tagName}[key='${this.#key}']`;
+    const translation = document.querySelector(selector);
+    if (!translation) {
+      this.logger.info("Could not find translation based on selector '%s'", selector);
+      return;
+    }
+    const fieldNameSelector = `${I18nTranslation_default.tagName}[key='${this.#inputNameKey}']`;
+    const thisFieldSelector = `${I18nTranslation_default.tagName}[key='${this.#thisFieldKey}']`;
+    let fieldNameTranslation = document.querySelector(fieldNameSelector);
+    if (!fieldNameTranslation) {
+      this.logger.info("Could not find translation for input/field name based on selector '%s'. Will try 'this field' fallback", fieldNameSelector);
+      fieldNameTranslation = document.querySelector(thisFieldSelector);
+      if (!fieldNameTranslation) {
+        this.logger.info("Could not find translation for 'this field' fallback key, based on selector '%s'", thisFieldSelector);
+      }
+    }
+    const fieldName = fieldNameTranslation ? fieldNameTranslation.translation() : "this field";
+    this.textContent = RichString_default.fromString(translation.translation({ field: fieldName })).capitalize().toString();
+  }
+  /** Helper that calls the static version */
+  #i18nKey(...keyPath) {
+    return this.constructor.i18nKey(...keyPath);
+  }
+};
+var ConstraintViolationMessage_default = ConstraintViolationMessage;
+
+// src/js/custom-elements/ConstraintViolationMessages.js
+var ConstraintViolationMessages = class extends BaseCustomElement_default {
+  static tagName = "blok-cv-messages";
+  static observedAttributes = [
+    "show-warnings",
+    "input-name"
+  ];
+  onConnected() {
+    if (!this.id) {
+      this.id = `error-${crypto.randomUUID()}`;
+    }
+  }
+  inputNameChangedCallback({ newValue }) {
+  }
+  /** 
+   * Creates error messages based on the passed `ValidityState` and input name.
+   *
+   * This should be called as part of a Form validation event to provide a customized UX for
+   * the error messages, beyond what the browser would do by default.  The keys used are the same
+   * as the attributes of a `ValidityState`, so for example, a range underflow would mean that `validity.rangeUnderflow` would return
+   * true.  Thus, a `<blok-cv>` would be created with `key="cv.cs.rangeUnderflow"`.
+   *
+   * The `cv.cs` is hard-coded to be consistent with Brut's server-side translation management.
+   *
+   * @param {ValidityState} validityState - the return from an element's `validity` when it's found to have constraint violations.
+   * @param {String} inputName - the element's `name`.
+   */
+  createMessages({ validityState, inputName }) {
+    const errors = this.#VALIDITY_STATE_ATTRIBUTES.filter((attribute) => validityState[attribute]);
+    this.clearClientSideMessages();
+    errors.forEach((key) => {
+      const options = {
+        key,
+        "input-name": inputName
+      };
+      const showWarnings = this.getAttribute("show-warnings");
+      if (showWarnings != null) {
+        options["show-warnings"] = showWarnings;
+      }
+      const element = ConstraintViolationMessage_default.createElement(document, options);
+      this.appendChild(element);
+    });
+  }
+  /**
+   * Clear any client-side messages previously inserted by another element.
+   * This is useful to remove potentially out-of-date messages to replace with up-to-date ones.
+   */
+  clearClientSideMessages() {
+    this.querySelectorAll(ConstraintViolationMessage_default.clientSideSelector()).forEach((element) => {
+      this.removeChild(element);
+    });
+  }
+  /**
+   * Clear any server-side messages previously inserted by another element or rendered from the server.
+   * This is useful to remove potentially out-of-date messages to replace with up-to-date ones.
+   */
+  clearServerSideMessages() {
+    this.querySelectorAll(ConstraintViolationMessage_default.serverSideSelector()).forEach((element) => {
+      this.removeChild(element);
+    });
+  }
+  #VALIDITY_STATE_ATTRIBUTES = [
+    "badInput",
+    "patternMismatch",
+    "rangeOverflow",
+    "rangeUnderflow",
+    "stepMismatch",
+    "tooLong",
+    "tooShort",
+    "typeMismatch",
+    "valueMissing"
+    // customError omitted, since it makes no sense as a general error key to look up
+  ];
+};
+var ConstraintViolationMessages_default = ConstraintViolationMessages;
+
+// src/js/custom-elements/Form.js
+var Form = class extends BaseCustomElement_default {
+  static tagName = "blok-form";
+  static observedAttributes = [
+    "submitted-invalid",
+    "show-warnings"
+  ];
+  #markFormSubmittedInvalid = (event) => {
+    this.setAttribute("submitted-invalid", "");
+  };
+  #squelchBrowserUXAndUpdateValidity = (event) => {
+    event.preventDefault();
+    this.#updateValidity(event);
+  };
+  #updateValidity = (event) => {
+    this.#updateErrorMessages(event);
+  };
+  #sendValid = () => {
+    this.dispatchEvent(new CustomEvent("blok:valid"));
+  };
+  #sendInvalid = () => {
+    this.dispatchEvent(new CustomEvent("blok:invalid"));
+  };
+  submittedInvalidChangedCallback() {
+  }
+  update() {
+    const forms = this.querySelectorAll("form");
+    if (forms.length == 0) {
+      this.logger.warn("Didn't find any forms. Ignoring");
+      return;
+    }
+    forms.forEach((form) => {
+      Array.from(form.elements).forEach((formElement) => {
+        formElement.addEventListener("invalid", this.#markFormSubmittedInvalid);
+        formElement.addEventListener("invalid", this.#squelchBrowserUXAndUpdateValidity);
+        formElement.addEventListener("input", this.#updateValidity);
+      });
+    });
+  }
+  #updateErrorMessages(event) {
+    const element = event.target;
+    let constraintViolationMessages = [];
+    if (element.name && element.form) {
+      const selector = `${ConstraintViolationMessages_default.tagName}[input-name='${element.name}']`;
+      constraintViolationMessages = element.form.querySelectorAll(selector);
+      if (constraintViolationMessages.length == 0) {
+        const label = element.closest("label");
+        if (label) {
+          constraintViolationMessages = label.querySelectorAll(`${ConstraintViolationMessages_default.tagName}:not([input-name])`);
+        }
+      }
+      if (constraintViolationMessages.length == 0) {
+        this.logger.warn(`Did not find any elements matching ${selector}, so no error messages will be shown`);
+      }
+    } else {
+      if (element.name) {
+        this.logger.warn("Element has a name (%s), but is not associated with any form.", element.name);
+      } else {
+        this.logger.warn("Element has a form, but has no name, which means we cannot locate %s by input-name", ConstraintViolationMessages_default.tagName);
+      }
+    }
+    if (constraintViolationMessages.length == 0) {
+      return;
+    }
+    let anyErrors = false;
+    constraintViolationMessages.forEach((errorLabel2) => {
+      if (element.validity.valid) {
+        errorLabel2.clearClientSideMessages();
+      } else {
+        anyErrors = true;
+        errorLabel2.createMessages({
+          validityState: element.validity,
+          inputName: element.name
+        });
+      }
+    });
+    if (this.hasAttribute("submitted-invalid")) {
+      if (anyErrors) {
+        element.setAttribute("aria-invalid", "true");
+        element.setAttribute("aria-errormessage", errorLabel.id);
+      } else {
+        element.removeAttribute("aria-invalid");
+        element.removeAttribute("aria-errormessage");
+      }
+    }
+    if (anyErrors) {
+      this.#sendInvalid();
+    } else {
+      this.#sendValid();
+    }
+  }
+};
+var Form_default = Form;
+
+// src/js/custom-elements/Message.js
+var Message = class _Message extends BaseCustomElement_default {
+  static tagName = "blok-message";
+  static observedAttributes = [
+    "show-warnings",
+    "key"
+  ];
+  /*
+   * Creates a new `<blok-message>` element with the given attributes.
+   */
+  static createElement(document2, attributes) {
+    const element = document2.createElement(_Message.tagName);
+    Object.entries(attributes).forEach(([name, value]) => {
+      if (value !== null && value !== void 0) {
+        element.setAttribute(name, value);
+      }
+    });
+    return element;
+  }
+  #key = null;
+  keyChangedCallback({ newValue }) {
+    this.#key = newValue;
+  }
+  update() {
+    if (!this.#key) {
+      this.logger.info("No key attribute, so can't do anything");
+      return;
+    }
+    const selector = `${I18nTranslation_default.tagName}[key='${this.#key}']`;
+    const translation = document.querySelector(selector);
+    if (!translation) {
+      this.logger.info("Could not find translation based on selector '%s'", selector);
+      return;
+    }
+    this.textContent = RichString_default.fromString(translation.translation(), { allowBlank: true }).capitalize().toString();
+  }
+};
+var Message_default = Message;
+
+// src/js/custom-elements/Notification.js
+var Notification = class extends BaseCustomElement_default {
+  static tagName = "blok-notification";
+  static observedAttributes = [
+    "show-warnings"
+  ];
+  #dismissListener = (event) => {
+    this.setAttribute("dismissed", "");
+  };
+  update() {
+    this.querySelectorAll("button[type='button']").forEach((button) => {
+      button.addEventListener("click", this.#dismissListener);
+    });
+  }
+};
+
+// src/js/custom-elements/RangeValue.js
+var RangeValue = class extends BaseCustomElement_default {
+  static tagName = "blok-range-value";
+  static observedAttributes = [
+    "show-warnings"
+  ];
+  #updateValue = (event) => {
+    this.textContent = event.target.value;
+  };
+  #updateValueFromMutation = (mutations) => {
+    if (mutations.length > 0) {
+      const latestMutation = mutations[mutations.length - 1];
+      if (latestMutation.target.value && latestMutation.target.hasAttribute("value")) {
+        this.textContent = latestMutation.target.value;
+      } else {
+        this.textContent = "";
+      }
+    }
+  };
+  update() {
+    const element = this.#element();
+    if (element) {
+      this.textContent = element.value;
+      if (element.tagName === "INPUT") {
+        element.addEventListener("input", this.#updateValue);
+      } else {
+        const observer = new MutationObserver(this.#updateValueFromMutation);
+        observer.observe(element, {
+          attributes: true,
+          attributeFilter: ["value"]
+        });
+      }
+    }
+  }
+  #element() {
+    const label = this.closest("label");
+    if (label) {
+      const elements = label.querySelectorAll("input[type='range'],progress,meter");
+      if (elements.length == 1) {
+        return elements[0];
+      } else if (elements.length == 0) {
+        this.logger.warn("No <input type='range'>,<progress>, or <meter> inside the <label> containing this element - nothing to do");
+      } else {
+        this.logger.warn("Found %d <input type='range'>,<progress>, and/or <meter> elements inside the <label> containing this element - don't know which range to use", elements.length);
+      }
+    } else {
+      this.logger.warn("No <label> containing this element - cannot locate range/meter/progress");
+    }
+    return null;
+  }
+};
+
+// src/js/custom-elements/Tabs.js
+var Tabs = class extends BaseCustomElement_default {
+  static tagName = "blok-tabs";
+  static observedAttributes = [
+    "tab-selection-pushes-and-restores-state",
+    "show-warnings"
+  ];
+  tabSelectionPushesAndRestoresStateChangedCallback({ newValue, oldValue }) {
+    this.#pushAndRestoreTabState = newValue != null;
+  }
+  update() {
+    this.#tabs().forEach((tab) => {
+      tab.addEventListener("click", this.#tabClicked);
+    });
+  }
+  #pushAndRestoreTabState = false;
+  #tabClicked = (event) => {
+    event.preventDefault();
+    this.#setTabAsSelected(event.target);
+    event.preventDefault();
+  };
+  #reloadTab = (event) => {
+    const tab = document.getElementById(event.state.tabId);
+    if (tab) {
+      this.#setTabAsSelected(tab, { skipPushState: true });
+    }
+  };
+  #setTabAsSelected(selectedTab, { skipPushState = false } = {}) {
+    this.#tabs().forEach((tab) => {
+      const tabPanels = [];
+      const ariaControls = tab.getAttribute("aria-controls");
+      if (ariaControls) {
+        ariaControls.split(/\s+/).forEach((id) => {
+          const panel = document.getElementById(id);
+          if (panel) {
+            tabPanels.push(panel);
+          } else {
+            this.logger.warn("Tab %o references panel with id %s, but no such element exists with that id", tab, id);
+          }
+        });
+      }
+      if (tab == selectedTab) {
+        tab.setAttribute("aria-selected", true);
+        tab.setAttribute("tabindex", "0");
+        tabPanels.forEach((panel) => panel.removeAttribute("hidden"));
+        if (this.#pushAndRestoreTabState && !skipPushState) {
+          let href = tab.getAttribute("href") || "";
+          if (href.startsWith("?")) {
+            let hrefQueryString = href.slice(1);
+            const anchorIndex = hrefQueryString.indexOf("#");
+            if (anchorIndex != -1) {
+              hrefQueryString = hrefQueryString.slice(-1 * (hrefQueryString.length - anchorIndex - 1));
+            }
+            const currentQuery = new URLSearchParams(window.location.search);
+            const hrefQuery = new URLSearchParams(hrefQueryString);
+            hrefQuery.forEach((value, key) => {
+              currentQuery.set(key, value);
+            });
+            href = "?" + currentQuery.toString() + (anchorIndex == -1 ? "" : hrefQueryString.slice(anchorIndex));
+          }
+          window.history.pushState({ tabId: tab.id }, "", href);
+          window.addEventListener("popstate", this.#reloadTab);
+        }
+        this.dispatchEvent(new CustomEvent("blok:tabselected", { tabId: tab.id }));
+      } else {
+        tab.setAttribute("aria-selected", false);
+        tab.setAttribute("tabindex", "-1");
+        tabPanels.forEach((panel) => panel.setAttribute("hidden", true));
+      }
+    });
+  }
+  #tabs() {
+    const tabs = [];
+    this.querySelectorAll("[role=tab]").forEach((tab) => {
+      if (tab.tagName.toLowerCase() == "a" || tab.tagName.toLowerCase() == "button") {
+        tabs.push(tab);
+      } else {
+        this.logger.warn("An element with tag %s was assigned role=tab, and %s doesn't work that way. Use an <a> or a <button>", tab.tagName, this.constructor.name);
+      }
+    });
+    return tabs;
+  }
+};
+var Tabs_default = Tabs;
+
+// src/js/custom-elements/index.js
+ButtonGroup.define();
+ConstraintViolationMessage_default.define();
+ConstraintViolationMessages_default.define();
+Form_default.define();
+I18nTranslation_default.define();
+Message_default.define();
+Notification.define();
+RangeValue.define();
+Tabs_default.define();
+
+// src/js/invoker-commands.js
+var hasNativeInvoker = "commandForElement" in HTMLButtonElement.prototype;
+var COMMANDS = {
+  "show-modal": (dialog) => {
+    if (!dialog.open) dialog.showModal?.();
+  },
+  "close": (dialog) => {
+    if (dialog.open) dialog.close?.();
+  },
+  // Mirrors the native "request close" algorithm: fire a cancelable `cancel`
+  // event and close only if it was not prevented.
+  "request-close": (dialog) => {
+    const cancelled = !dialog.dispatchEvent(
+      new Event("cancel", { bubbles: false, cancelable: true })
+    );
+    if (!cancelled) dialog.close?.();
+  }
+};
+function polyfillInvokerCommands() {
+  if (hasNativeInvoker) return;
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented) return;
+    const invoker = event.target.closest?.("[commandfor][command]");
+    if (!invoker) return;
+    const command = invoker.getAttribute("command");
+    const target = document.getElementById(invoker.getAttribute("commandfor"));
+    if (!target) return;
+    const run = COMMANDS[command];
+    if (!run) return;
+    event.preventDefault();
+    run(target);
+  });
+}
+
+// src/js/index.js
+polyfillInvokerCommands();

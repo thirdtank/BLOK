@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Spacing &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/docs/tutorials/index.html">Tutorials</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html" aria-current="page">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/docs/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/docs/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/docs/customizing.html">Customizing</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Properties</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/properties/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/palette.html">Palette</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/semantic.html">Semantic</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/spacing.html" aria-current="page">Spacing</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/properties/internals.html">Internals</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Base</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/base/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/consistency-and-bugs.html">Consistency And Bugs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/base/opinions.html">Opinions</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Components</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/components/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/text.html">Text</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/buttons.html">Buttons</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/button-groups.html">Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/inputs.html">Inputs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/selects.html">Selects</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-fields.html">Form Fields</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/i18n.html">I18n Translations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/form-validations.html">Form Validations</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/notifications.html">Notifications</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/dialogs.html">Dialogs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tags.html">Tags</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/progress.html">Progress And Meter</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/tabs.html">Tabs</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/components/prose.html">Prose</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Utilities</p>
+  <ul>
+    
+    <li>
+      <a href="/docs/reference/utilities/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/appearance.html">Appearance and Decoration</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/border.html">Borders</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/colors.html">Colors</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/dimensions.html">Dimensions</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/flex.html">Flex</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/layout.html">Layout</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/list.html">Lists</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/positioning.html">Positioning</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/spacing.html">Spacings</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/typography.html">Typography</a>
+    </li>
+    
+    <li>
+      <a href="/docs/reference/utilities/utils.html">Junk Drawer</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Custom Properties</p>
+        
+        <h1 id="spacing">Spacing</h1>
+
+  <p>Provides a small set of spacings to be used for padding, margin, widths, heights, etc.  These
+should all generally work well together and maintain a visual rhythm.  Some are algorithmically
+derived, others are hand-crafted.  You can override as needed.</p>
+
+
+
+  
+    <h2 id="border-radius">Border Radius</h2>
+  
+  
+    <p>Border radiuses. This scale is currently based on the border-widths</p>
+
+  
+  
+    <h3 id="br-1">
+      <code>--br-1</code>
+      
+    </h3>
+    
+    
+      <p>Smallest border width.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--br-1</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--bw-1</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="br-2">
+      <code>--br-2</code>
+      
+    </h3>
+    
+    
+      <p>Second smallest border width.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--br-2</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--bw-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="br-3">
+      <code>--br-3</code>
+      
+    </h3>
+    
+    
+      <p>Middle border width.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--br-3</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--bw-3</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="br-4">
+      <code>--br-4</code>
+      
+    </h3>
+    
+    
+      <p>Second largest border width.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--br-4</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--bw-4</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="br-5">
+      <code>--br-5</code>
+      
+    </h3>
+    
+    
+      <p>Largest border width.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--br-5</span><span class="tok-punct">:</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--bw-5</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+
+  
+    <h2 id="border-width">Border Width</h2>
+  
+  
+    <p>Border widths. This scale is hand-crafted, so if you override
+any one of these, consider overriding them all.</p>
+
+  
+  
+    <h3 id="bw-1">
+      <code>--bw-1</code>
+      
+    </h3>
+    
+    
+      <p>Smallest border width.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--bw-1</span><span class="tok-punct">:</span> <span class="tok-selector">0.125rem</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="bw-2">
+      <code>--bw-2</code>
+      
+    </h3>
+    
+    
+      <p>Second smallest border width.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--bw-2</span><span class="tok-punct">:</span> <span class="tok-selector">0.25rem</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="bw-3">
+      <code>--bw-3</code>
+      
+    </h3>
+    
+    
+      <p>Middle border width.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--bw-3</span><span class="tok-punct">:</span> <span class="tok-selector">0.5rem</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="bw-4">
+      <code>--bw-4</code>
+      
+    </h3>
+    
+    
+      <p>Second largest border width.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--bw-4</span><span class="tok-punct">:</span> <span class="tok-selector">1rem</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="bw-5">
+      <code>--bw-5</code>
+      
+    </h3>
+    
+    
+      <p>Largest border width.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--bw-5</span><span class="tok-punct">:</span> <span class="tok-selector">2rem</span><span class="tok-punct">;</span></code></pre>
+  
+
+  
+    <h2 id="sizes">Sizes</h2>
+  
+  
+    <p>Sizing scale used for widths and heights</p>
+
+  
+  
+    <h3 id="size-1">
+      <code>--size-1</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Smallest size.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--size-1</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">2</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-1</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="size-2">
+      <code>--size-2</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Second smallest size.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--size-2</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">2</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-2</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="size-3">
+      <code>--size-3</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Third smallest size.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--size-3</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">2</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-3</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="size-4">
+      <code>--size-4</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Fourth smallest size.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--size-4</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">2</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-4</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="size-5">
+      <code>--size-5</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Fourth largest size.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--size-5</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">2</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-5</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="size-6">
+      <code>--size-6</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Third largest size.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--size-6</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">2</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-6</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="size-7">
+      <code>--size-7</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Second largest size.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--size-7</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">2</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-7</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="size-8">
+      <code>--size-8</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Largest size.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--size-8</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">2</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-8</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+
+  
+    <h2 id="spacing-1">Spacing</h2>
+  
+  
+    <p>Spacing scale used in padding and margins.</p>
+
+  
+  
+    <h3 id="sp-1">
+      <code>--sp-1</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Smallest spacing.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--sp-1</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-2</span><span class="tok-punct">)</span> <span class="tok-selector">/</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="sp-2">
+      <code>--sp-2</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Second smallest spacing.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--sp-2</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-3</span><span class="tok-punct">)</span> <span class="tok-selector">/</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="sp-3">
+      <code>--sp-3</code>
+      
+    </h3>
+    
+    
+      <p>Third smallest spacing. All other spacings are based off of this one, so 
+changing this will affect all other spacings and sizings.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--sp-3</span><span class="tok-punct">:</span> <span class="tok-selector">1rem</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="sp-4">
+      <code>--sp-4</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Fourth smallest spacing.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--sp-4</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-3</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="sp-5">
+      <code>--sp-5</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Fourth largest spacing.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--sp-5</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-4</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="sp-6">
+      <code>--sp-6</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Third largest spacing.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--sp-6</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-5</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="sp-7">
+      <code>--sp-7</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Second largest spacing.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--sp-7</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-6</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">1.5</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="sp-8">
+      <code>--sp-8</code>
+      
+        <span class="customization-recommendation customization-discouraged" title="You should not change this property since it's based on other properties; instead override the properties this one uses">Do not override</span>
+      
+    </h3>
+    
+    
+      <p>Largest spacing.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--sp-8</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-6</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+  
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#border-radius">Border Radius</a></li>
+          
+          <li><a href="#border-width">Border Width</a></li>
+          
+          <li><a href="#sizes">Sizes</a></li>
+          
+          <li><a href="#spacing-1">Spacing</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/blok.js"></script>
+  </body>
+</html>
