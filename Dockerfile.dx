@@ -52,6 +52,9 @@ USER appuser
 # no matter what your setup. Cool.
 ENV NODE_DISABLE_COLORS=1
 
+# In theory, this works
+RUN curl -fsSL https://raw.githubusercontent.com/fw-ai/fireconnect/main/install.sh | bash
+
 # This entrypoint produces a nice help message and waits around for you to do
 # something with the container.
 COPY dx/show-help-in-app-container-then-wait.sh /root
