@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 - 2026-09-13
+
+Changed what is exported to be a class where you can call a method to define the elements explicitly
+
 ## 0.2.0 - 2026-09-12
 
 Initial version

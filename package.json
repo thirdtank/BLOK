@@ -1,6 +1,6 @@
 {
   "name": "@brutrb/blok",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "BLOK is a UI component framework and CSS library to create simple, usable, and accessible web apps following a brutalist/minimalist web design",
   "type": "module",
   "main": "./dist/blok.js",
