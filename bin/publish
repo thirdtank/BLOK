@@ -10,6 +10,36 @@ usage() {
   exit 1
 }
 
+check_npm_auth() {
+  local scope registry auth_line user
+
+  # Figure out which registry npm publish will use for this package.
+  scope="$(node -e "try { const n = require('./package.json').name; const i = n.indexOf('/'); process.stdout.write(i >= 0 ? n.slice(0, i) : '') } catch { process.stdout.write('') }" 2>/dev/null || true)"
+  if [ -n "$scope" ]; then
+    registry="$(npm config get "${scope}:registry" 2>/dev/null || true)"
+  fi
+  if [ -z "$registry" ] || [ "$registry" = "undefined" ]; then
+    registry="$(npm config get registry 2>/dev/null || true)"
+  fi
+  if [ -z "$registry" ] || [ "$registry" = "undefined" ]; then
+    registry="https://registry.npmjs.org/"
+  fi
+
+  auth_line="//$(printf '%s' "$registry" | sed -e 's#^[a-zA-Z][a-zA-Z0-9+.-]*://##' -e 's#/$##')/"
+
+  if ! user="$(npm whoami --registry "$registry" 2>/dev/null)"; then
+    echo "NPM credentials out of date or missing." >&2
+    echo "" >&2
+    echo "To fix this: " >&2
+    echo "  npm login" >&2
+    echo "" >&2
+    echo "Then rerun this" >&2
+    exit 1
+  fi
+
+  echo "npm credentials OK (logged in as $user)"
+}
+
 DRY_RUN=1
 
 if [ "$#" -eq 0 ]; then
@@ -23,6 +53,8 @@ elif [ "$#" -eq 1 ]; then
 else
   usage
 fi
+
+check_npm_auth
 
 # Build first so publish always ships the current sources.
 "$DIR/build"

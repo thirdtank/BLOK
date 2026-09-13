@@ -463,6 +463,9 @@ JavaScript, your backend will generate HTML that shows that tab as selected. If 
 set the attribute <code>tab-selection-pushes-and-restores-state</code>, the control
 will use push state to record tab selections both in the URL (so bookmarking works) 
 and so that the back button works.</p>
+<p>Lastly, the tabs will scroll horizontally.  While this is unpleasant, stacked/wrapped tabs can be
+weird and confusing as well. If you have so many tabs that they cannot fit on the screen, you should
+consider using another method of organization.</p>
 <blok-docs-component-example>
   <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
   <div class="component-canvas BLOK">
@@ -807,6 +810,6 @@ border color, and the corner radii.</p>
       </nav>
       
     </main>
-    <script type="module" src="/blok.js"></script>
+    <script type="module" src="/index.js"></script>
   </body>
 </html>

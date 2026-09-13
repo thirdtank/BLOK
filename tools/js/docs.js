@@ -4,6 +4,7 @@ import { fileURLToPath } from "url"
 import { Marked } from "marked"
 import postcss from "postcss"
 import ejs from "ejs"
+import esbuild from "esbuild"
 import { highlight, esc } from "./highlight.js"
 import { extractExamples, extractOrdered, buildExamples, buildComponentExample, buildOverviews } from "./examples.js"
 
@@ -18,6 +19,8 @@ const jsPath      = path.join(__dirname, "../../dist/blok.js")
 const propsDir    = path.join(__dirname, "../../src/css/base/properties")
 const cssDir      = path.join(__dirname, "../../src/css")
 const outputDir   = path.join(__dirname, "../../docs")
+const siteJsPath  = path.join(siteDir, "index.js")
+const siteJsOutputPath = path.join(outputDir, "index.js")
 const layoutPath  = path.join(ejsDir, "layout.ejs")
 const docsTplPath = path.join(ejsDir, "docs.ejs")
 const referenceTplPath = path.join(ejsDir, "reference.ejs")
@@ -28,7 +31,7 @@ const referenceOverviewTplPath = path.join(ejsDir, "reference-overview.ejs")
 
 // Absolute hrefs for the stylesheets and script every page references.
 const blokCssHref   = "/blok.css"
-const blokJsHref    = "/blok.js"
+const siteJsHref    = "/index.js"
 const stylesCssHref = "/styles.css"
 
 // Color-family token prefixes used to recognize color custom properties.
@@ -1288,6 +1291,31 @@ function copyAsset(sourcePath, relative) {
   console.log(`Copied ${relative}`)
 }
 
+// Bundle the doc-site JavaScript. BLOK's JS is imported and defineAll() is
+// called inside site/index.js, so the site controls when elements are defined.
+function bundleSiteJs() {
+  if (!fs.existsSync(siteJsPath)) {
+    console.log(`No site JavaScript found at ${siteJsPath}; skipping site JS bundle.`)
+    return
+  }
+
+  console.log(`Bundling doc-site JavaScript from: ${siteJsPath}`)
+
+  return esbuild.build({
+    entryPoints: [siteJsPath],
+    outfile: siteJsOutputPath,
+    bundle: true,
+    format: "esm",
+  })
+    .then(() => {
+      console.log(`Successfully built doc-site JavaScript to: ${siteJsOutputPath}`)
+    })
+    .catch((error) => {
+      console.error("Error building doc-site JavaScript:", error)
+      process.exit(1)
+    })
+}
+
 // Render one docs page through a template, write it into outputDir, and log it.
 function writeDocPage({ relative, outputPath, title, body, toc, nav, template }) {
   ensureDir(path.dirname(outputPath))
@@ -1296,7 +1324,7 @@ function writeDocPage({ relative, outputPath, title, body, toc, nav, template })
   const html = ejs.render(template, {
     title: title,
     blokCss: blokCssHref,
-    blokJs: blokJsHref,
+    siteJs: siteJsHref,
     stylesCss: stylesCssHref,
     body: body,
     toc: toc,
@@ -1380,9 +1408,9 @@ function generate() {
   // generated file is served as-is.
   fs.writeFileSync(path.join(outputDir, ".nojekyll"), "")
 
-  // Always ship the freshly built stylesheet and custom elements alongside the docs.
+  // Always ship the freshly built stylesheet alongside the docs. JavaScript is
+  // bundled separately from site/index.js into /index.js.
   copyAsset(cssPath, "blok.css")
-  copyAsset(jsPath, "blok.js")
 
   const layout = fs.readFileSync(layoutPath, "utf8")
   const docsTpl = fs.readFileSync(docsTplPath, "utf8")
@@ -1471,6 +1499,10 @@ function generate() {
     const isMarkdown = path.extname(sourcePath).toLowerCase() === ".md"
 
     if (!isMarkdown) {
+      if (path.basename(sourcePath) === "index.js" && path.dirname(sourcePath) === siteDir) {
+        return
+      }
+
       copyAsset(sourcePath, relative)
       return
     }
@@ -1491,6 +1523,8 @@ function generate() {
   })
 
   console.log(`Successfully built docs to: ${outputDir}`)
+
+  return bundleSiteJs()
 }
 
 generate()

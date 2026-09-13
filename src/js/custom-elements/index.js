@@ -8,13 +8,18 @@ import Notification from "./Notification"
 import RangeValue from "./RangeValue"
 import Tabs from "./Tabs"
 
-ButtonGroup.define()
-ConstraintViolationMessage.define()
-ConstraintViolationMessages.define()
-Form.define()
-I18nTranslation.define()
-Message.define()
-Notification.define()
-RangeValue.define()
-Tabs.define()
+export default class BLOKCustomElements {
+  static defineAll() {
+    ButtonGroup.define()
+    ConstraintViolationMessage.define()
+    ConstraintViolationMessages.define()
+    Form.define()
+    I18nTranslation.define()
+    Message.define()
+    Notification.define()
+    RangeValue.define()
+    Tabs.define()
+  }
+}
+
 

@@ -1,4 +1,4 @@
-// src/js/custom-elements/Logger.js
+// dist/blok.js
 var Logger = class {
   /** Create a logger for the given prefix.
    *
@@ -70,8 +70,6 @@ var PrefixedLogger = class extends Logger {
   }
 };
 var Logger_default = Logger;
-
-// src/js/custom-elements/RichString.js
 var RichString = class _RichString {
   /** Prefer this over the constructor, as this will
    * wrap `possiblyDefinedStringOrRichString` only if necessary
@@ -158,8 +156,6 @@ var RichString = class _RichString {
   }
 };
 var RichString_default = RichString;
-
-// src/js/custom-elements/BaseCustomElement.js
 var BaseCustomElement = class extends HTMLElement {
   /** A {@link Logger} you can use to write warning messages.  By default, these
    * messages are not shown in the console. If you put `show-warnings` as an attribute on your
@@ -322,8 +318,6 @@ var BaseCustomElement = class extends HTMLElement {
   }
 };
 var BaseCustomElement_default = BaseCustomElement;
-
-// src/js/custom-elements/ButtonGroup.js
 var ButtonGroup = class _ButtonGroup extends BaseCustomElement_default {
   static tagName = "blok-button-group";
   static observedAttributes = [
@@ -367,8 +361,6 @@ var ButtonGroup = class _ButtonGroup extends BaseCustomElement_default {
     return this.closest(this.#DETAILS_DROP_DOWN_SELECTOR);
   }
 };
-
-// src/js/custom-elements/I18nTranslation.js
 var I18nTranslation = class extends BaseCustomElement_default {
   static tagName = "blok-i18n-translation";
   static observedAttributes = [
@@ -410,8 +402,6 @@ var I18nTranslation = class extends BaseCustomElement_default {
   }
 };
 var I18nTranslation_default = I18nTranslation;
-
-// src/js/custom-elements/ConstraintViolationMessage.js
 var ConstraintViolationMessage = class _ConstraintViolationMessage extends BaseCustomElement_default {
   static tagName = "blok-cv";
   static observedAttributes = [
@@ -498,8 +488,6 @@ var ConstraintViolationMessage = class _ConstraintViolationMessage extends BaseC
   }
 };
 var ConstraintViolationMessage_default = ConstraintViolationMessage;
-
-// src/js/custom-elements/ConstraintViolationMessages.js
 var ConstraintViolationMessages = class extends BaseCustomElement_default {
   static tagName = "blok-cv-messages";
   static observedAttributes = [
@@ -574,8 +562,6 @@ var ConstraintViolationMessages = class extends BaseCustomElement_default {
   ];
 };
 var ConstraintViolationMessages_default = ConstraintViolationMessages;
-
-// src/js/custom-elements/Form.js
 var Form = class extends BaseCustomElement_default {
   static tagName = "blok-form";
   static observedAttributes = [
@@ -668,8 +654,6 @@ var Form = class extends BaseCustomElement_default {
   }
 };
 var Form_default = Form;
-
-// src/js/custom-elements/Message.js
 var Message = class _Message extends BaseCustomElement_default {
   static tagName = "blok-message";
   static observedAttributes = [
@@ -707,8 +691,6 @@ var Message = class _Message extends BaseCustomElement_default {
   }
 };
 var Message_default = Message;
-
-// src/js/custom-elements/Notification.js
 var Notification = class extends BaseCustomElement_default {
   static tagName = "blok-notification";
   static observedAttributes = [
@@ -723,8 +705,6 @@ var Notification = class extends BaseCustomElement_default {
     });
   }
 };
-
-// src/js/custom-elements/RangeValue.js
 var RangeValue = class extends BaseCustomElement_default {
   static tagName = "blok-range-value";
   static observedAttributes = [
@@ -775,8 +755,6 @@ var RangeValue = class extends BaseCustomElement_default {
     return null;
   }
 };
-
-// src/js/custom-elements/Tabs.js
 var Tabs = class extends BaseCustomElement_default {
   static tagName = "blok-tabs";
   static observedAttributes = [
@@ -860,19 +838,19 @@ var Tabs = class extends BaseCustomElement_default {
   }
 };
 var Tabs_default = Tabs;
-
-// src/js/custom-elements/index.js
-ButtonGroup.define();
-ConstraintViolationMessage_default.define();
-ConstraintViolationMessages_default.define();
-Form_default.define();
-I18nTranslation_default.define();
-Message_default.define();
-Notification.define();
-RangeValue.define();
-Tabs_default.define();
-
-// src/js/invoker-commands.js
+var BLOKCustomElements = class {
+  static defineAll() {
+    ButtonGroup.define();
+    ConstraintViolationMessage_default.define();
+    ConstraintViolationMessages_default.define();
+    Form_default.define();
+    I18nTranslation_default.define();
+    Message_default.define();
+    Notification.define();
+    RangeValue.define();
+    Tabs_default.define();
+  }
+};
 var hasNativeInvoker = "commandForElement" in HTMLButtonElement.prototype;
 var COMMANDS = {
   "show-modal": (dialog) => {
@@ -905,6 +883,7 @@ function polyfillInvokerCommands() {
     run(target);
   });
 }
-
-// src/js/index.js
 polyfillInvokerCommands();
+
+// site/index.js
+BLOKCustomElements.defineAll();
