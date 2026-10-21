@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 - 2026-10-21
+
+Unclear
+
 ## 0.3.1 - 2026-09-13
 
 Explicitly export `BaseCustomElement`
