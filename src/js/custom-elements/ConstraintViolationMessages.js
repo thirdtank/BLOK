@@ -1,5 +1,5 @@
 import BaseCustomElement from "./BaseCustomElement"
-import RichString from "./RichString"
+import RichString from "../junk-drawer/RichString"
 import ConstraintViolationMessage from "./ConstraintViolationMessage"
 
 /**

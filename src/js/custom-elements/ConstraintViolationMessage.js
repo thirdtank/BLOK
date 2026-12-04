@@ -1,5 +1,5 @@
 import BaseCustomElement from "./BaseCustomElement"
-import RichString from "./RichString"
+import RichString from "../junk-drawer/RichString"
 import I18nTranslation from "./I18nTranslation"
 
 /** Like {@link I18nMessage} but specific to constraint violations of input fields.  This accepts the name

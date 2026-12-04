@@ -1,4 +1,4 @@
-import Logger from "./custom-elements/Logger"
+import Logger from "./junk-drawer/Logger"
 
 const hasNativeInvoker = "commandForElement" in HTMLButtonElement.prototype
 

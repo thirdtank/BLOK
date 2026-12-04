@@ -1,5 +1,5 @@
-import Logger from "./Logger"
-import RichString from "./RichString"
+import Logger from "../junk-drawer/Logger"
+import RichString from "../junk-drawer/RichString"
 
 /** Base class for Custom Elements that provides a few quality-of-life enhancements.
   * 

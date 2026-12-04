@@ -1,5 +1,5 @@
 import BaseCustomElement from "./BaseCustomElement"
-import RichString from "./RichString"
+import RichString from "../junk-drawer/RichString"
 import I18nTranslation from "./I18nTranslation"
 
 /** Renders a translated message for a given key, handling all the needed interpolation based
