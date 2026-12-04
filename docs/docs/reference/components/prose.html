@@ -431,8 +431,9 @@
         <p class="eyebrow">Components</p>
         
         <h1 id="prose">Prose</h1>
-<p>For prose formatting, add the class <code>prose</code> to an element inside <code>.BLOK</code>; it applies the styles
-below to all text formatting tags within it.
+<p>For prose formatting, add the class <code>prose</code> to an element inside <code>.BLOK</code>, or to the <code>.BLOK</code>
+element itself (<code>class=&quot;BLOK prose&quot;</code>); it applies the styles below to all text formatting tags
+within it.
 Unlike <a href="/docs/reference/components/text.html">Text</a>, prose applies only do elements or their ARIA equivalents.  So, you cannot
 use the <code>h1</code> class on a <code>&lt;div&gt;</code> to achieve an <code>h1</code>&#39;s styling.</p>
 <h2 id="basic-text-styles">Basic Text Styles</h2>
@@ -459,7 +460,9 @@ long form writing.</p>
 <h2>How it Works</h2>
 <p>
   BLOK activates the prose styles through the <code>prose</code> class, scoped to
-  <code>.BLOK</code>.  What you are reading now is inside an
+  <code>.BLOK</code>.  The <code>prose</code> class can go on any element inside the
+  <code>.BLOK</code> element, or on the <code>.BLOK</code> element itself, so
+  <code>&lt;body class="BLOK prose"&gt;</code> works.  What you are reading now is inside an
   <code>&lt;article class="prose"&gt;</code>.
 </p>
 <h2>What it Does</h2>
@@ -552,7 +555,9 @@ way.
 <span class="tok-tag">&lt;h2</span><span class="tok-punct">&gt;</span>How it Works<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
 <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
   BLOK activates the prose styles through the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>prose<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> class, scoped to
-  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.BLOK<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>.  What you are reading now is inside an
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.BLOK<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>.  The <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>prose<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> class can go on any element inside the
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.BLOK<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> element, or on the <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>.BLOK<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> element itself, so
+  <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>&amp;lt;body class="BLOK prose"&amp;gt;<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span> works.  What you are reading now is inside an
   <span class="tok-tag">&lt;code</span><span class="tok-punct">&gt;</span>&amp;lt;article class="prose"&amp;gt;<span class="tok-tag">&lt;/code</span><span class="tok-punct">&gt;</span>.
 <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
 <span class="tok-tag">&lt;h2</span><span class="tok-punct">&gt;</span>What it Does<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>

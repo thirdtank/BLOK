@@ -6012,8 +6012,9 @@ fieldset, dialog {
 }
 @layer blok-components{
 /*
- * For prose formatting, add the class `prose` to an element inside `.BLOK`; it applies the styles
- * below to all text formatting tags within it.
+ * For prose formatting, add the class `prose` to an element inside `.BLOK`, or to the `.BLOK`
+ * element itself (`class="BLOK prose"`); it applies the styles below to all text formatting tags
+ * within it.
  * Unlike {@see:category:text}, prose applies only do elements or their ARIA equivalents.  So, you cannot
  * use the `h1` class on a `<div>` to achieve an `h1`'s styling.
  *
@@ -6044,7 +6045,9 @@ fieldset, dialog {
  * <h2>How it Works</h2>
  * <p>
  *   BLOK activates the prose styles through the <code>prose</code> class, scoped to
- *   <code>.BLOK</code>.  What you are reading now is inside an
+ *   <code>.BLOK</code>.  The <code>prose</code> class can go on any element inside the
+ *   <code>.BLOK</code> element, or on the <code>.BLOK</code> element itself, so
+ *   <code>&lt;body class="BLOK prose"&gt;</code> works.  What you are reading now is inside an
  *   <code>&lt;article class="prose"&gt;</code>.
  * </p>
  * <h2>What it Does</h2>
@@ -6341,7 +6344,7 @@ fieldset, dialog {
  *
  */
 :where(.BLOK) {
-  .prose {
+  .prose, &.prose {
     --p-margin-block: var(--sp-2);
     --h-margin-block: var(--sp-4) var(--sp-2);
 
