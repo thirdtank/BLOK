@@ -31,6 +31,9 @@
   "publishConfig": {
     "access": "public"
   },
+  "allowScripts": {
+    "esbuild": true
+  },
   "devDependencies": {
     "chokidar": "^5.0.0",
     "ejs": "^6.0.1",
