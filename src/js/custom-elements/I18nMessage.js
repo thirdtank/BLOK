@@ -8,10 +8,11 @@ import I18nTranslation from "./I18nTranslation"
  * When the `key` attribute has a value, this element will locate the `<blok-i18-translation>` element and call `translate`. Note that
  * interpolation is not supported.
  *
- * @property {string} key - the i18n translation key to use.  It must map to the `key` of a `<blok-i18n-translation>` on the page or
+ * @attr {string} key - the i18n translation key to use.  It must map to the `key` of a `<blok-i18n-translation>` on the page or
  * the element will not render any text.
  *
  * @see I18nTranslation
+ * @see category:i18n-translations
  * @see ConstraintViolationMessage
  *
  * @customElement blok-i18n-message

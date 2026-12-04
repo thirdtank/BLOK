@@ -9,7 +9,13 @@ import Notification from "./Notification"
 import RangeValue from "./RangeValue"
 import Tabs from "./Tabs"
 
+/**
+ * Entry point for defining all elements with one call.
+ *
+ * @see BaseCustomElement
+ */
 class BLOKCustomElements {
+  /** Defines all BLOK custom elements. */
   static defineAll() {
     ButtonGroup.define()
     ConstraintViolationMessage.define()

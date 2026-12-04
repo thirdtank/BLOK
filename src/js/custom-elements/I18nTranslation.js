@@ -7,11 +7,13 @@ import BaseCustomElement from "./BaseCustomElement"
  * call `translation` to get the human-readable key.  It is assumed that the server would render
  * in the language required by the visitor, so there is no need to first select by locale.
  *
- * @property {string} key - an i18n key, presumably dot-delimited, however it can be any valid attribute value.
- * @property {string} value - the value of the key, in the browser's locale. It may contain placeholders for interpolation using `%{«placeholder»}` syntax.
+ * @attr {string} key - an i18n key, presumably dot-delimited, however it can be any valid attribute value.
+ * @attr {string} value - the value of the key, in the browser's locale. It may contain placeholders for interpolation using `%{«placeholder»}` syntax.
  *
  * @example
  * <blok-i18n-translation key="greeting" value="Hello %{username}"></blok-i18n-translation>
+ *
+ * @see category:i18n-translations
  *
  * @customElement blok-i18n-translation
  */

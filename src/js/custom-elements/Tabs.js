@@ -19,7 +19,7 @@ import BaseCustomElement from "./BaseCustomElement"
  * every tab (by setting the `hidden` attribute), then show only those panels referred to by the clicked
  * tab.  You can use CSS to style everything the way you like it.
  *
- * @property {boolean} tab-selection-pushes-and-restores-state if set, this custom element will use the 
+ * @attr {boolean} tab-selection-pushes-and-restores-state if set, this custom element will use the 
  *                                                             history API to manage state. When a tab
  *                                                             implemented by an `<a>` with an `href` is
  *                                                             clicked, that `href` will be pushed into 
@@ -31,6 +31,7 @@ import BaseCustomElement from "./BaseCustomElement"
  *                                                             style UI.
  *
  * @fires Tabs#blok:tabselected whenever the tab selection has changed
+ * @see category:tabs
  * @example
  * <blok-tabs>
  *   <a role="tab" aria-selected="true"  tabindex="0"  aria-controls="inbox-panel"  id="inbox-tab"

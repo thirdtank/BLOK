@@ -107,7 +107,7 @@ class RichString {
     }
   }
 
-  /* Returns true if this string has only whitespace in it */
+  /** Returns true if this string has only whitespace in it. */
   isBlank() {
     return this.string.trim() == ""
   }

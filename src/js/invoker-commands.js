@@ -19,6 +19,14 @@ const COMMANDS = {
   }
 }
 
+/**
+ * Installs a small polyfill for the HTML button `commandfor`/`command`
+ * attributes, which let a button open, close, or request-close a dialog. Native
+ * support is used when present, so this only adds a click listener on browsers
+ * without it.
+ *
+ * @see category:dialogs
+ */
 export function polyfillInvokerCommands() {
   const logger = Logger.forPrefix("invoker-shim")
   if (hasNativeInvoker) {

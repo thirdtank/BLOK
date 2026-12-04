@@ -55,7 +55,7 @@ function normalizeComment(text) {
 }
 
 // Split a JSDoc comment into prose and tags. A tag owns every following line
-// until the next tag, which lets multiline @property/@param/@example values
+// until the next tag, which lets multiline @attr/@property/@param/@example values
 // keep their formatting.
 function parseDocComment(text) {
   const tags = []
@@ -244,6 +244,7 @@ function classFromComment(comment, declaration, sourcePath) {
     sourcePath: sourcePath,
     doc: comment.description,
     customElement: customElementTag ? tagValue(customElementTag) : null,
+    attributes: tagsNamed(comment, "attr").map((tag) => parseTypedEntry(tagValue(tag))).filter(Boolean),
     properties: tagsNamed(comment, "property").map((tag) => parseTypedEntry(tagValue(tag))).filter(Boolean),
     fires: tagsNamed(comment, "fires").map((tag) => parseFires(tagValue(tag))).filter(Boolean),
     examples: tagsNamed(comment, "example").map((tag) => parseExample(tagValue(tag))),
@@ -260,6 +261,7 @@ function functionFromComment(comment, declaration, sourcePath) {
     sourcePath: sourcePath,
     doc: comment.description,
     customElement: null,
+    attributes: [],
     properties: [],
     fires: [],
     params: tagsNamed(comment, "param").map((tag) => parseTypedEntry(tagValue(tag))).filter(Boolean),
@@ -343,6 +345,9 @@ export function buildJsReferences(pages) {
     const members = new Map()
     page.members.forEach((member) => {
       members.set(member.name, `${jsPageHref(page)}#${memberAnchor(member)}`)
+    })
+    page.attributes.forEach((attribute) => {
+      members.set(attribute.name, `${jsPageHref(page)}#${anchorForName(attribute.name)}`)
     })
     page.properties.forEach((property) => {
       members.set(property.name, `${jsPageHref(page)}#${anchorForName(property.name)}`)
@@ -557,9 +562,9 @@ export function renderJsPage(page, context) {
       html: exampleHtml(example),
     })),
     examplesId: null,
-    attributes: buildPropertyEntries(page.properties, page, context),
+    attributes: buildPropertyEntries(page.attributes, page, context),
     attributesId: null,
-    properties: buildPropertyEntries(page.members.filter((member) => member.kind === "field"), page, context),
+    properties: buildPropertyEntries(page.properties.concat(page.members.filter((member) => member.kind === "field")), page, context),
     propertiesId: null,
     params: (page.params ?? []).map((param) => ({
       name: param.name,

@@ -12,22 +12,23 @@ import I18nTranslation from "./I18nTranslation"
  *    `cv.this_field` (the underscore being what is used on Brut's server side).
  * 3. If that is not found, it will use the literaly string "this field" and emit a console warning.
  *
- * @property {string} key - the i18n translation key to use.  It must map to the `key` of a `<blok-i18n-translation>` on the page or
+ * @attr {string} key - the i18n translation key to use.  It must map to the `key` of a `<blok-i18n-translation>` on the page or
  * the element will not render any text.
- * @property {string} input-name - the name of the input, used to insert into the message, e.g. "Title is required".
- * @property {boolean} server-generated if true, this indicates the element's HTML was generated on the server.
+ * @attr {string} input-name - the name of the input, used to insert into the message, e.g. "Title is required".
+ * @attr {boolean} server-generated if true, this indicates the element's HTML was generated on the server.
  *           This means that your CSS can target it for display in all cases.  If this is not present,
  *           you may want to avoid showing this element if the form has not been submitted yet.
  *           Does not affect behavior.
- * @property {boolean} server-side if true, this indicates the element contains constraint violation messages
+ * @attr {boolean} server-side if true, this indicates the element contains constraint violation messages
  *           from the server.  Does not affect behavior.
- * @property {boolean} client-side if true, this indicates the element contains constraint violation messages
+ * @attr {boolean} client-side if true, this indicates the element contains constraint violation messages
  *           from the client, however they may have been generated from the server, since the server may
  *           re-evaluate the client-side constraints.  Does not affect behavior of this tag.
  *
  * @see I18nTranslation
  * @see ConstraintViolationMessages
  * @see I18nMessage
+ * @see category:form-validations
  *
  * @customElement blok-cv
  */

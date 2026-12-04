@@ -268,8 +268,9 @@ the generated list of every JavaScript page.
 * The custom `@customElement <tag>` JSDoc tag marks a class as defining a custom element. Its page
 shows a callout identifying it as a custom element and displays the tag in code font, e.g.
 `<blok-i18n-message>`.
-* `@property {type} name - description` documents custom-element attributes, `@fires` documents
-events, and `@param`/`@returns`/`@example` document methods and functions.
+* `@attr {type} name - description` documents custom-element attributes and renders them under
+"Attributes". `@property` is reserved for actual JavaScript properties. `@fires` documents events,
+and `@param`/`@returns`/`@example` document methods and functions.
 * `@see <ClassName>` and inline `{@link <ClassName>}` cross-reference another JavaScript page.
 `@see <ClassName>#<member>` and `{@link <ClassName>#<member>}` link to a member. `external:<name>`
 looks up a web-platform symbol in `tools/js/external-references.js` and links to its URL; an

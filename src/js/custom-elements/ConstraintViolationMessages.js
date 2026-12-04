@@ -9,14 +9,14 @@ import ConstraintViolationMessage from "./ConstraintViolationMessage"
  * to `createMessages`. Note that this will not insert an element for `customError`, since there can't be
  * any sort of general error message to correspond to that.
  *
- * @property {string} input-name if set, this indicates this element contains constraint violation messages
+ * @attr {string} input-name if set, this indicates this element contains constraint violation messages
  *                               for the input with this name inside the form this element is in. Currently doesn't affect
  *                               this element's behavior, however AjaxSubmit will use it to locate where it 
  *                               should insert server-side errors.
  *
  * @see Form
  * @see ConstraintViolationMessage
- * @see AjaxSubmit
+ * @see category:form-validations
  *
  * @customElement blok-cv-messages
  */

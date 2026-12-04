@@ -1,7 +1,13 @@
 import BaseCustomElement from "./BaseCustomElement"
 
-/* 
- * A group of buttons that can be used in a variety of ways.
+/**
+ * A group of buttons that can be used in a variety of ways.  This adds dynamic behavior to try
+ * close drop-downs when buttons are clicked.  Without JavaScript, a complex button group could get into
+ * an odd visual state.
+ *
+ * @see category:button-groups
+ *
+ * @customElement blok-button-group
  */
 export default class ButtonGroup extends BaseCustomElement {
   static tagName = "blok-button-group"

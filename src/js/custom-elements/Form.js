@@ -56,8 +56,9 @@ import ConstraintViolationMessages from "./ConstraintViolationMessages"
  *   </form>
  * </blok-form>
  *
- * @property {boolean} submitted-invalid - set by this element when the form is submitted. Does not trigger any behavior and can be used in CSS.
+ * @attr {boolean} submitted-invalid - set by this element when the form is submitted. Does not trigger any behavior and can be used in CSS.
  * @see ConstraintViolationMessages
+ * @see category:form-validations
  *
  * @customElement blok-form
  */

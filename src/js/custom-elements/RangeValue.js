@@ -1,7 +1,11 @@
 import BaseCustomElement from "./BaseCustomElement"
 
-/* 
+/**
  * Inserts a range, progress, or meter's value as its text content.
+ *
+ * @see category:progress-and-meter
+ *
+ * @customElement blok-range-value
  */
 export default class RangeValue extends BaseCustomElement {
   static tagName = "blok-range-value"
