@@ -13,7 +13,7 @@
       <a href="/index.html" rel="home">BLOK</a>
       <nav aria-label="Sections">
         <a href="/docs/index.html">Docs</a>
-        <a href="/docs/tutorials/index.html">Tutorials</a>
+        <a href="/recipes/index.html">Recipes</a>
       </nav>
     </header>
 
@@ -490,82 +490,6 @@ should have a name, and it&#39;s <em>recommended</em> that this refer to the id 
 <span class="tok-tag">&lt;/dialog</span><span class="tok-punct">&gt;</span></code></pre>
 </blok-docs-component-example>
 
-<h2 id="confirm-form-submission">Confirm Form Submission</h2>
-<p>Instead of using <code>confirm(...)</code> and JavaScript, the simplest way to confirm a form
-submission is to replace your form&#39;s submit button wiht the button used to 
-open the dialog. Then move your form&#39;s submit button into the dialog itself.</p>
-<p>You can also place a <code>&lt;button type=&quot;button&quot;&gt;</code> inside the dialog to act as a
-&quot;Cancel&quot; or &quot;Nevermind&quot; button.  To ensure formatting works, place both buttons
-in a <code>&lt;div&gt;</code>.</p>
-<blok-docs-component-example>
-  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
-  <div class="component-canvas BLOK">
-    <blok-form>
-  <form method="GET" id="sample-form">
-    <input type="hidden" name="hidden-value" value="form was submitted">
-    <label>
-      Sample Value
-      <input type="text" name="sample">
-    </label>
-  <div>
-    <button type="button" commandfor="dialog-form-confirm" command="show-modal" class="primary">
-      Submit
-    </button>
-  </div>
-  </form>
-</blok-form>
-<dialog id="dialog-form-confirm" aria-labeledby="dialog-form-confirm-title">
-  <h2 id="dialog-form-confirm-title">Submit this?</h2>
-  <p>
-    Once you submit your sample, it can't be undone.
-  </p>
-  <div>
-    <button class="small"
-            commandfor="dialog-form-confirm"
-            command="request-close">
-      Nevermind
-    </button>
-    <button form="sample-form" class="primary">
-      Submit Sample
-    </button>
-  </div>
-</dialog>
-  </div>
-  <pre><code class="language-html"><span class="tok-tag">&lt;blok-form</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;form</span> <span class="tok-attr">method</span><span class="tok-punct">=</span><span class="tok-string">"GET"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"sample-form"</span><span class="tok-punct">&gt;</span>
-    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"hidden"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"hidden-value"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"form was submitted"</span><span class="tok-punct">&gt;</span>
-    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
-      Sample Value
-      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"sample"</span><span class="tok-punct">&gt;</span>
-    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
-    <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"button"</span> <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-confirm"</span> <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"show-modal"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>
-      Submit
-    <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span>
-<span class="tok-tag">&lt;/blok-form</span><span class="tok-punct">&gt;</span>
-<span class="tok-tag">&lt;dialog</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-confirm"</span> <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-confirm-title"</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;h2</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-confirm-title"</span><span class="tok-punct">&gt;</span>Submit this?<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
-    Once you submit your sample, it can't be undone.
-  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
-    <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span>
-            <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-confirm"</span>
-            <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"request-close"</span><span class="tok-punct">&gt;</span>
-      Nevermind
-    <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
-    <span class="tok-tag">&lt;button</span> <span class="tok-attr">form</span><span class="tok-punct">=</span><span class="tok-string">"sample-form"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>
-      Submit Sample
-    <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
-<span class="tok-tag">&lt;/dialog</span><span class="tok-punct">&gt;</span></code></pre>
-</blok-docs-component-example>
-
-<p>Note that this technique is broadly applicable to a lot of user actions, as long as all user *actions
-are ultimately submitting a form.  This is how the web is designed, so this should cover most of your
-needs and should not require the use of e.g. <code>confirm(...)</code>.</p>
 <h2 id="dialogs-with-forms">Dialogs with Forms</h2>
 <p>A dialog can be used to collect information beyond just confirming an action or informing the user of
 something. If your <code>&lt;dialog&gt;</code> contains a <code>&lt;blok-form&gt;&lt;form&gt;...</code>, all is well, but if your dialog&#39;s
@@ -664,6 +588,7 @@ inputs shown to the user will be submitted when the form is submitted.</li>
 <li>Set <code>form=</code> on the inputs inside the <code>&lt;dialog&gt;</code>.</li>
 <li>Use a <code>&lt;form method=&quot;dialog&quot;&gt;</code> and write JavaScript to access the form fields after its been closed.</li>
 </ul>
+<p>See also: <a href="/recipes/confirm-form-submission.html">Confirm Form Submission</a></p>
 
 <h2 id="custom-properties">Custom Properties</h2>
 <p>Custom properties for dialogs: border, corner radii, shadow color, and
@@ -709,8 +634,6 @@ padding.  The dialog&#39;s layout and shadow geometry are internal.</p>
         <ul>
           
           <li><a href="#basic-alert-dialog">Basic Alert Dialog</a></li>
-          
-          <li><a href="#confirm-form-submission">Confirm Form Submission</a></li>
           
           <li><a href="#dialogs-with-forms">Dialogs with Forms</a></li>
           

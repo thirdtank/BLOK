@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Confirm Form Submission &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/recipes/index.html" aria-current="page">Recipes</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Recipes</p>
+  <ul>
+    
+    <li>
+      <a href="/recipes/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/recipes/confirm-form-submission.html" aria-current="page">Confirm Form Submission</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Recipes</p>
+  <ul>
+    
+    <li>
+      <a href="/recipes/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/recipes/confirm-form-submission.html" aria-current="page" autofocus>Confirm Form Submission</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Recipes</p>
+        
+        <h1 id="confirm-form-submission">Confirm Form Submission</h1>
+<p>Ask the visitor to confirm a submission that can&#39;t be undone, without <code>confirm(...)</code> and without any
+JavaScript.</p>
+<h2 id="the-approach">The Approach</h2>
+<p>The web already has one mechanism for user actions: submitting a form. Instead of interrupting that
+submission with <code>confirm(...)</code>, put a <code>&lt;dialog&gt;</code> in front of it.</p>
+<p>Move the form&#39;s submit button into the dialog, and make the button that used to submit the form open
+the dialog instead:</p>
+<ul>
+<li>The button that was the submit button becomes <code>type=&quot;button&quot;</code> with <code>commandfor</code> pointing at the
+dialog and <code>command=&quot;show-modal&quot;</code>, so it opens the dialog instead of submitting.</li>
+<li>The real submit button lives inside the dialog and uses <code>form=&quot;&lt;form-id&gt;&quot;</code>, so it still submits the
+form even though it&#39;s outside it.</li>
+<li>An optional <code>&lt;button type=&quot;button&quot; command=&quot;request-close&quot;&gt;</code> acts as &quot;Nevermind&quot;. Put both buttons in
+a <code>&lt;div&gt;</code> so the dialog lays them out as a row.</li>
+</ul>
+<h2 id="example">Example</h2>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-form>
+  <form method="GET" id="recipe-confirm-form">
+    <input type="hidden" name="hidden-value" value="form was submitted">
+    <label>
+      Sample Value
+      <input type="text" name="sample">
+    </label>
+    <div>
+      <button type="button"
+              commandfor="recipe-confirm-dialog"
+              command="show-modal"
+              class="primary">
+        Submit
+      </button>
+    </div>
+  </form>
+</blok-form>
+<dialog id="recipe-confirm-dialog"
+        aria-labeledby="recipe-confirm-dialog-title">
+  <h2 id="recipe-confirm-dialog-title">Submit this?</h2>
+  <p>
+    Once you submit your sample, it can't be undone.
+  </p>
+  <div>
+    <button class="small"
+            commandfor="recipe-confirm-dialog"
+            command="request-close">
+      Nevermind
+    </button>
+    <button form="recipe-confirm-form" class="primary">
+      Submit Sample
+    </button>
+  </div>
+</dialog>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;form</span> <span class="tok-attr">method</span><span class="tok-punct">=</span><span class="tok-string">"GET"</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"recipe-confirm-form"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"hidden"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"hidden-value"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"form was submitted"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      Sample Value
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"sample"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"button"</span>
+              <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"recipe-confirm-dialog"</span>
+              <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"show-modal"</span>
+              <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>
+        Submit
+      <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;dialog</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"recipe-confirm-dialog"</span>
+        <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"recipe-confirm-dialog-title"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;h2</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"recipe-confirm-dialog-title"</span><span class="tok-punct">&gt;</span>Submit this?<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+    Once you submit your sample, it can't be undone.
+  <span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small"</span>
+            <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"recipe-confirm-dialog"</span>
+            <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"request-close"</span><span class="tok-punct">&gt;</span>
+      Nevermind
+    <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">form</span><span class="tok-punct">=</span><span class="tok-string">"recipe-confirm-form"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"primary"</span><span class="tok-punct">&gt;</span>
+      Submit Sample
+    <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/dialog</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<h2 id="when-to-use-this">When to Use This</h2>
+<p>This technique applies to any user action that ultimately submits a form, which is how the web is
+designed. Because of that it covers most confirmation needs and shouldn&#39;t require <code>confirm(...)</code>.</p>
+<p>See <a href="/docs/reference/components/dialogs.html">Dialogs</a> for the dialog markup BLOK expects, and <a href="/docs/reference/components/dialogs.html#custom-properties">Dialogs</a> for
+the dialog values you can override.</p>
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#the-approach">The Approach</a></li>
+          
+          <li><a href="#example">Example</a></li>
+          
+          <li><a href="#when-to-use-this">When to Use This</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>
