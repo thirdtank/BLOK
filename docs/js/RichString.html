@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RichString &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/recipes/index.html">Recipes</a>
+        <a href="/js/index.html" aria-current="page">JS</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>JS</p>
+  <ul>
+    
+    <li>
+      <a href="/js/index.html">Overview</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Elements</p>
+  <ul>
+    
+    <li>
+      <a href="/js/ButtonGroup.html">ButtonGroup</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessage.html">ConstraintViolationMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>
+    </li>
+    
+    <li>
+      <a href="/js/Form.html">Form</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nMessage.html">I18nMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nTranslation.html">I18nTranslation</a>
+    </li>
+    
+    <li>
+      <a href="/js/Notification.html">Notification</a>
+    </li>
+    
+    <li>
+      <a href="/js/RangeValue.html">RangeValue</a>
+    </li>
+    
+    <li>
+      <a href="/js/Tabs.html">Tabs</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Classes</p>
+  <ul>
+    
+    <li>
+      <a href="/js/BaseCustomElement.html">BaseCustomElement</a>
+    </li>
+    
+    <li>
+      <a href="/js/BLOKCustomElements.html">BLOKCustomElements</a>
+    </li>
+    
+    <li>
+      <a href="/js/BufferedLogger.html">BufferedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/Logger.html">Logger</a>
+    </li>
+    
+    <li>
+      <a href="/js/PrefixedLogger.html">PrefixedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/RichString.html" aria-current="page">RichString</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Functions</p>
+  <ul>
+    
+    <li>
+      <a href="/js/polyfillInvokerCommands.html">polyfillInvokerCommands</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>JS</p>
+  <ul>
+    
+    <li>
+      <a href="/js/index.html">Overview</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Elements</p>
+  <ul>
+    
+    <li>
+      <a href="/js/ButtonGroup.html">ButtonGroup</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessage.html">ConstraintViolationMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>
+    </li>
+    
+    <li>
+      <a href="/js/Form.html">Form</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nMessage.html">I18nMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nTranslation.html">I18nTranslation</a>
+    </li>
+    
+    <li>
+      <a href="/js/Notification.html">Notification</a>
+    </li>
+    
+    <li>
+      <a href="/js/RangeValue.html">RangeValue</a>
+    </li>
+    
+    <li>
+      <a href="/js/Tabs.html">Tabs</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Classes</p>
+  <ul>
+    
+    <li>
+      <a href="/js/BaseCustomElement.html">BaseCustomElement</a>
+    </li>
+    
+    <li>
+      <a href="/js/BLOKCustomElements.html">BLOKCustomElements</a>
+    </li>
+    
+    <li>
+      <a href="/js/BufferedLogger.html">BufferedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/Logger.html">Logger</a>
+    </li>
+    
+    <li>
+      <a href="/js/PrefixedLogger.html">PrefixedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/RichString.html" aria-current="page" autofocus>RichString</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Functions</p>
+  <ul>
+    
+    <li>
+      <a href="/js/polyfillInvokerCommands.html">polyfillInvokerCommands</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Classes</p>
+        
+        <h1 id="richstring">RichString</h1>
+
+<p>A wrapper around a string that provides useful utility functions
+not present in the standard library.</p>
+
+
+
+<h2 id="examples">Examples</h2>
+
+<figure class="js-example">
+  
+  <pre><code class="language-js">const string = RichString.fromString(element.textContent)
+element.textContent = string.humanize().toString()</code></pre>
+</figure>
+
+
+
+
+
+
+
+
+<h2 id="methods">Methods</h2>
+
+<section class="js-member">
+  <h3 id="fromstring"><code>static fromString(possiblyDefinedStringOrRichString, {allowBlank=false} = {})</code></h3>
+  <p>Prefer this over the constructor, as this will
+wrap <code>possiblyDefinedStringOrRichString</code> only if necessary
+as well as handle <code>null</code>.</p>
+
+  
+  
+  <h4>Parameters</h4>
+  <dl class="js-properties">
+    
+    <dt>
+      <code>possiblyDefinedStringOrRichString</code>
+      
+      <span class="js-type">null|undefined|String|RichString</span>
+      
+    </dt>
+    <dd><p>if <code>null</code>, <code>undefined</code>, or otherwise falsey, this method returns <code>null</code>. If a String, returns a new <code>RichString</code> wrapping it. If a <code>RichString</code>, returns the <code>RichString</code> unchanged.</p>
+</dd>
+    
+  </dl>
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="constructor"><code>constructor(string)</code></h3>
+  <p>Prefer <code>fromString</code></p>
+
+  
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="capitalize"><code>capitalize()</code></h3>
+  <p>Returns a <code>RichString</code> with the string capitalized.</p>
+
+  
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="decapitalize"><code>decapitalize()</code></h3>
+  <p>Returns a <code>RichString</code> with the string un-capitalized.</p>
+
+  
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="camelize"><code>camelize()</code></h3>
+  <p>Returns a <code>RichString</code> with the string converted from snake or kebab case into camel case.</p>
+
+  
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="humanize"><code>humanize()</code></h3>
+  <p>Returns a &#39;humanized&#39; <code>RichString</code>, which is basically a de-camelized version with the first letter
+capitalized.</p>
+
+  
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="decamlize"><code>decamlize({spacer=&#34;_&#34;} = {})</code></h3>
+  <p>Returns a <code>RichString</code> with the string converted from camel case to snake or kebab case.</p>
+
+  
+  
+  <h4>Parameters</h4>
+  <dl class="js-properties">
+    
+    <dt>
+      <code>parameters</code>
+      
+      <span class="js-type">Object</span>
+      
+    </dt>
+    <dd></dd>
+    
+    <dt>
+      <code>parameters.spacer</code>
+      
+      <span class="js-type">string</span>
+      
+    </dt>
+    <dd><p>[&quot;_&quot;] - a string to use when joining words together.</p>
+</dd>
+    
+  </dl>
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="tostring"><code>toString()</code></h3>
+  <p>Return the underlying String value</p>
+
+  
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="tostringornull"><code>toStringOrNull()</code></h3>
+  <p>Return the underlying String value or null if the string is blank</p>
+
+  
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="isblank"><code>isBlank()</code></h3>
+  <p>Returns true if this string has only whitespace in it.</p>
+
+  
+  
+  
+  
+</section>
+
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#examples">Examples</a></li>
+          
+          <li><a href="#methods">Methods</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

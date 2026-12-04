@@ -150,7 +150,7 @@ var RichString = class _RichString {
       return this.string;
     }
   }
-  /* Returns true if this string has only whitespace in it */
+  /** Returns true if this string has only whitespace in it. */
   isBlank() {
     return this.string.trim() == "";
   }
@@ -827,6 +827,7 @@ var Tabs = class extends BaseCustomElement_default {
 };
 var Tabs_default = Tabs;
 var BLOKCustomElements = class {
+  /** Defines all BLOK custom elements. */
   static defineAll() {
     ButtonGroup.define();
     ConstraintViolationMessage_default.define();

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BaseCustomElement &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/recipes/index.html">Recipes</a>
+        <a href="/js/index.html" aria-current="page">JS</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>JS</p>
+  <ul>
+    
+    <li>
+      <a href="/js/index.html">Overview</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Elements</p>
+  <ul>
+    
+    <li>
+      <a href="/js/ButtonGroup.html">ButtonGroup</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessage.html">ConstraintViolationMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>
+    </li>
+    
+    <li>
+      <a href="/js/Form.html">Form</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nMessage.html">I18nMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nTranslation.html">I18nTranslation</a>
+    </li>
+    
+    <li>
+      <a href="/js/Notification.html">Notification</a>
+    </li>
+    
+    <li>
+      <a href="/js/RangeValue.html">RangeValue</a>
+    </li>
+    
+    <li>
+      <a href="/js/Tabs.html">Tabs</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Classes</p>
+  <ul>
+    
+    <li>
+      <a href="/js/BaseCustomElement.html" aria-current="page">BaseCustomElement</a>
+    </li>
+    
+    <li>
+      <a href="/js/BLOKCustomElements.html">BLOKCustomElements</a>
+    </li>
+    
+    <li>
+      <a href="/js/BufferedLogger.html">BufferedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/Logger.html">Logger</a>
+    </li>
+    
+    <li>
+      <a href="/js/PrefixedLogger.html">PrefixedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/RichString.html">RichString</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Functions</p>
+  <ul>
+    
+    <li>
+      <a href="/js/polyfillInvokerCommands.html">polyfillInvokerCommands</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>JS</p>
+  <ul>
+    
+    <li>
+      <a href="/js/index.html">Overview</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Elements</p>
+  <ul>
+    
+    <li>
+      <a href="/js/ButtonGroup.html">ButtonGroup</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessage.html">ConstraintViolationMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>
+    </li>
+    
+    <li>
+      <a href="/js/Form.html">Form</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nMessage.html">I18nMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nTranslation.html">I18nTranslation</a>
+    </li>
+    
+    <li>
+      <a href="/js/Notification.html">Notification</a>
+    </li>
+    
+    <li>
+      <a href="/js/RangeValue.html">RangeValue</a>
+    </li>
+    
+    <li>
+      <a href="/js/Tabs.html">Tabs</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Classes</p>
+  <ul>
+    
+    <li>
+      <a href="/js/BaseCustomElement.html" aria-current="page" autofocus>BaseCustomElement</a>
+    </li>
+    
+    <li>
+      <a href="/js/BLOKCustomElements.html">BLOKCustomElements</a>
+    </li>
+    
+    <li>
+      <a href="/js/BufferedLogger.html">BufferedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/Logger.html">Logger</a>
+    </li>
+    
+    <li>
+      <a href="/js/PrefixedLogger.html">PrefixedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/RichString.html">RichString</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Functions</p>
+  <ul>
+    
+    <li>
+      <a href="/js/polyfillInvokerCommands.html">polyfillInvokerCommands</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Classes</p>
+        
+        <h1 id="basecustomelement">BaseCustomElement</h1>
+
+<p>Base class for Custom Elements that provides a few quality-of-life enhancements.</p>
+<p>Custom elements that use this base class instead of <code>HTMLElement</code> get the following features:</p>
+<ul>
+<li><code>connectedCallback</code> and <code>attributeChangedCallback</code> call into a central <code>update</code> method where the 
+class can centralilize its logic</li>
+<li>Instead of implementing <code>attributeChangedCallback</code> and checking the name, per-attribute
+callbacks can be implemented that are called when an observed attribute is changed.  See <a href="#attributechangedcallback">attributeChangedCallback</a>.</li>
+<li>Support for defining the element by declaring a tag name</li>
+<li>Opt-in debugging support to allow verbose logging of mistaken use of the element that can be turned
+off for production use.</li>
+</ul>
+<p>How to use this class:</p>
+<ol>
+<li>Your custom element should extend this class via <code>extends BaseCustomElement</code></li>
+<li>Create a static property called <code>tagName</code> that will be your element&#39;s tag name. Remember that all tag names must have a dash in them.</li>
+<li>Create a static property called <code>observedAttributes</code> that is an array of attribute names your element supports. This is part of the HTML spec and not specific to this base class.</li>
+<li>If you include the attribute <code>show-warnings</code> in your list of <code>observedAttributes</code>, you will have enhanced debugging abilities.</li>
+<li>For each attribute <em>other</em> than <code>show-warnings</code>, implement a callback to receive notifications on the attribute&#39;s changes. See <a href="#attributechangedcallback">attributeChangedCallback</a> for more info.</li>
+<li>Implement <code>update</code> to execute whatever logic the component needs.  <code>update</code> will be called multiple times and thus should be relatively idempotent.  Specifically, it will be called after any attribute has changed, and it will be called as part of the standard <code>connectedCallback</code>.</li>
+<li>To use your component, call the static <a href="#define">define</a> method.</li>
+</ol>
+<p>Debugging</p>
+<p>Custom Elements have to work under a variety of degenerate cirucmstances.  Further, if you are building 
+elements that wrap and enhance conventional elements, it can be easy to make a mistake, for example intending
+to wrap a <code>FORM</code>, but wrapping only an <code>INPUT</code>.</p>
+<p>To help debug these situations, you are encouraged to use <code>this.logger.warn(...)</code> to emit warnings when
+potentially incorrect use of your component is detected.  By default, these warnings will not be shown. This
+provides your users with a drama-free console.  During development, however, you can add the <code>show-warnings</code>
+attribute to your element.  If that is set, warnings <em>are</em> shown in the console.</p>
+<p><code>show-warnings</code> can be given a value, in which case that value if used to prefix all warnings the element emits.
+This can be useful to know which use of an element is causing problems.  If you don&#39;t give any value
+to <code>show-warnings</code>, the element&#39;s <code>id</code> will be used as the prefix.  If the element has no <code>id</code>, you will
+still see warnings, but without a prefix. This could make it hard to know where the warnings are coming from.</p>
+
+
+
+<h2 id="examples">Examples</h2>
+
+<figure class="js-example">
+  
+  <pre><code class="language-html">// Replaces all span elements inside the component with
+// an upper-cased value of the attribute 'some-attribute'
+class MyComponent extends BaseCustomElement {
+  static tagName = "my-component"
+  static observedAttributes = [
+    "show-warnings",
+    "some-attribute",
+  ]
+
+  someAttributeChangedCallback({newValue}) {
+    this.someAttribute = newValue ? newValue.toUpperCase() : null
+  }
+
+  update() {
+    const spans = this.querySelectorAll("span")
+    if (spans.length == 0) {
+      this.logger.warn("Did not find any <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span> elements - element won't do anything")
+    }
+    spans.forEach( (element) =&gt; {
+      element.textContent = this.someAttribute
+    })
+  }
+}
+docment.addEventListener("DOMContentLoaded", () =&gt; {
+  MyComponent.define()
+})
+
+// Then, in your HTML
+<span class="tok-tag">&lt;my-component</span> <span class="tok-attr">some-attribute</span><span class="tok-punct">=</span><span class="tok-string">"hello there"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/my-component</span><span class="tok-punct">&gt;</span>
+
+// The browser will effectively produce this HTML:
+<span class="tok-tag">&lt;my-component</span> <span class="tok-attr">some-attribute</span><span class="tok-punct">=</span><span class="tok-string">"hello there"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>HELLO THERE<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>HELLO THERE<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/my-component</span><span class="tok-punct">&gt;</span>
+
+// If JavaScript (or browser dev tools) changed some-attribute
+// to be "goodbye then", the markup will change to look like so:
+<span class="tok-tag">&lt;my-component</span> <span class="tok-attr">some-attribute</span><span class="tok-punct">=</span><span class="tok-string">"goodby then"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>GOODBYE THEN<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;span</span><span class="tok-punct">&gt;</span>GOODBYE THEN<span class="tok-tag">&lt;/span</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/my-component</span><span class="tok-punct">&gt;</span></code></pre>
+</figure>
+
+
+
+
+
+
+<h2 id="properties">Properties</h2>
+<dl class="js-properties">
+  
+  <dt id="logger">
+    <code>logger</code>
+    
+  </dt>
+  <dd><p>A <a href="/js/Logger.html">Logger</a> you can use to write warning messages.  By default, these
+messages are not shown in the console. If you put <code>show-warnings</code> as an attribute on your
+element, warnings sent to this logger <em>are</em> shown.</p>
+</dd>
+  
+</dl>
+
+
+
+<h2 id="methods">Methods</h2>
+
+<section class="js-member">
+  <h3 id="define"><code>static define()</code></h3>
+  <p>You must call this to define the custom element.  This is bascially
+a wrapper around <code>customElements.define</code>. It is recommended that you call 
+this inside a <code>DOMContentLoaded</code> event, or after the page&#39;s HTML has been processed.</p>
+
+  <p class="js-see">See also: <a href="https://developer.mozilla.org/en-US/docs/Web/API/CustomElementRegistry">CustomElementRegistry</a></p>
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="attributechangedcallback"><code>attributeChangedCallback(name,oldValue,newValue)</code></h3>
+  <p>Overrides the standard callback to allow subclasses to have a slightly easier API when responding
+to attribute changes. You can override this to use the custom element callback directly. Note that if
+you do, <code>show-warnings</code> will not have any affect and you probably don&#39;t need to bother using
+this class as your base class.</p>
+<p>This method will locate a per-attribute method and call that.
+Attribute names are assumed to be in kebab-case and are translated to camelCase to create a method name.
+That method is <code>«attributeInCamelCase»ChangedCallback</code>, so if your attribute is <code>hex-code</code>,
+a method named <code>hexCodeChangedCallback</code> in invoked.  If no such method is defined, a
+warning is logged in the console, regardless of the <code>show-warnings</code> attribute.</p>
+<p>The method is invoked with <code>{oldValue,newValue,newValueAsBoolean}</code> - i.e. an object and not positional parameters. This 
+means your implementation can omit any parameters it doesn&#39;t care about. <code>newValueAsBoolean</code> is not part of
+the custom element spec, but is provided as an unambiguous way to know if a boolean attribute was set or not. This is
+because if the value is set, it is likely to be the empty string, which is considered false by JavaScript. Cool.</p>
+<p>The return value of the method is ignored.</p>
+<p>After your method is called, if there is a method named <code>update</code>, it is called with no arguments.</p>
+<p>What this allows you to do is separate how you manage your element&#39;s attributes from how your logic
+is managed. For complex elements that take a lot of attributes, this can simplify your element&#39;s code without straying too far from the spec.</p>
+
+  <p class="js-see">See also: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements">https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements</a></p>
+  
+  
+  
+  <figure class="js-example">
+    
+    <pre><code class="language-js">// If your element accepts the attribute `warning-message` that will be trimmed of whitespace
+// then placed into all `H1` tags inside the element, you can manage that like so:
+class MyElement extends BaseCustomElement {
+  static tagName = "my-element"
+  static observedAttributes = [
+    "warning-message",
+  ]
+
+  // called by attributeChangedCallback when warning-message's value changes
+  warningMessageChangedCallback({newValue}) {
+    this.warningMessage = (newValue || "").trim()
+  }
+
+  // called after attributeChangedCallback calls warningMessageChangedCallback
+  update() {
+    this.querySelectorAll("h1").forEach( (e) =&gt; e.textContent = this.warningMessage )
+  }
+}</code></pre>
+  </figure>
+  
+</section>
+
+<section class="js-member">
+  <h3 id="disconnectedcallback"><code>disconnectedCallback()</code></h3>
+  <p>Overrides the custom element callback to set internal flags allowing you to know if your
+element has been disconnected. When an element is disconnected, <code>update</code> is not called.</p>
+<p>If you want to add your own logic during disconnection, override <a href="#ondisconnected">onDisconnected</a>.</p>
+
+  <p class="js-see">See also: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements">https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements</a></p>
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="ondisconnected"><code>onDisconnected()</code></h3>
+  <p>Override this to add logic when <code>disconnectedCallback</code> is called by the browser.  This will
+not be called if you overrode <code>disconnectedCallback</code>.</p>
+
+  
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="connectedcallback"><code>connectedCallback()</code></h3>
+  <p>Overrides the custom element callback to set internal flags allowing you to know if your
+element has been connected. <code>update</code> is still called for elements that have not yet connected, however
+in practice your element will be connected before any codepath that calls <code>update</code> is called.</p>
+<p>To add logic when your element is connected, override <a href="#onconnected">onConnected</a></p>
+
+  <p class="js-see">See also: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements">https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements</a>, <a href="/js/BaseCustomElement.html#connectedcallbackcalled">BaseCustomElement#connectedCallbackCalled</a></p>
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="onconnected"><code>onConnected()</code></h3>
+  <p>Override this to add logic when <code>connectedCallback</code> is called by the browser. This will
+not be called if you overrode <code>connectedCallback</code></p>
+
+  
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="connectedcallbackcalled"><code>get connectedCallbackCalled()</code></h3>
+  <p>Returns true if this element is connected and the connected callback has been called.
+This is different from <code>Node#isConnected</code>, which can return true before <code>connectedCallback</code> is called.</p>
+
+  
+  
+  
+  
+</section>
+
+<section class="js-member">
+  <h3 id="update"><code>update()</code></h3>
+  <p>Override this to perform whatever logic your element must perform.
+Because changes to your element&#39;s attributes can happen at any time and in any order,
+you will want to consolidate all logic into one method—this one. You will also
+want to make sure that this method is idempotent and fault-tolerant. It will be called multiple times.</p>
+<p>It is called by <a href="/js/BaseCustomElement.html#attributechangedcallback">attributeChangedCallback</a> and <a href="/js/BaseCustomElement.html#connectedcallback">connectedCallback</a>, however
+it will <em>not</em> be called after the elment has been disconnected.</p>
+<p>That means that any event listeners, rendering, content manipulation, or other behavior should happen hear
+and it <em>must</em> be idempotent.  In particular, any event listeners you attach must be done with care. Using
+anonymous functions could result in duplicate listeners.</p>
+
+  
+  
+  
+  
+</section>
+
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#examples">Examples</a></li>
+          
+          <li><a href="#properties">Properties</a></li>
+          
+          <li><a href="#methods">Methods</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

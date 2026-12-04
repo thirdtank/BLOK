@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>I18nTranslation &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/recipes/index.html">Recipes</a>
+        <a href="/js/index.html" aria-current="page">JS</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>JS</p>
+  <ul>
+    
+    <li>
+      <a href="/js/index.html">Overview</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Elements</p>
+  <ul>
+    
+    <li>
+      <a href="/js/ButtonGroup.html">ButtonGroup</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessage.html">ConstraintViolationMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>
+    </li>
+    
+    <li>
+      <a href="/js/Form.html">Form</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nMessage.html">I18nMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nTranslation.html" aria-current="page">I18nTranslation</a>
+    </li>
+    
+    <li>
+      <a href="/js/Notification.html">Notification</a>
+    </li>
+    
+    <li>
+      <a href="/js/RangeValue.html">RangeValue</a>
+    </li>
+    
+    <li>
+      <a href="/js/Tabs.html">Tabs</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Classes</p>
+  <ul>
+    
+    <li>
+      <a href="/js/BaseCustomElement.html">BaseCustomElement</a>
+    </li>
+    
+    <li>
+      <a href="/js/BLOKCustomElements.html">BLOKCustomElements</a>
+    </li>
+    
+    <li>
+      <a href="/js/BufferedLogger.html">BufferedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/Logger.html">Logger</a>
+    </li>
+    
+    <li>
+      <a href="/js/PrefixedLogger.html">PrefixedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/RichString.html">RichString</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Functions</p>
+  <ul>
+    
+    <li>
+      <a href="/js/polyfillInvokerCommands.html">polyfillInvokerCommands</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>JS</p>
+  <ul>
+    
+    <li>
+      <a href="/js/index.html">Overview</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Elements</p>
+  <ul>
+    
+    <li>
+      <a href="/js/ButtonGroup.html">ButtonGroup</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessage.html">ConstraintViolationMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>
+    </li>
+    
+    <li>
+      <a href="/js/Form.html">Form</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nMessage.html">I18nMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nTranslation.html" aria-current="page" autofocus>I18nTranslation</a>
+    </li>
+    
+    <li>
+      <a href="/js/Notification.html">Notification</a>
+    </li>
+    
+    <li>
+      <a href="/js/RangeValue.html">RangeValue</a>
+    </li>
+    
+    <li>
+      <a href="/js/Tabs.html">Tabs</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Classes</p>
+  <ul>
+    
+    <li>
+      <a href="/js/BaseCustomElement.html">BaseCustomElement</a>
+    </li>
+    
+    <li>
+      <a href="/js/BLOKCustomElements.html">BLOKCustomElements</a>
+    </li>
+    
+    <li>
+      <a href="/js/BufferedLogger.html">BufferedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/Logger.html">Logger</a>
+    </li>
+    
+    <li>
+      <a href="/js/PrefixedLogger.html">PrefixedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/RichString.html">RichString</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Functions</p>
+  <ul>
+    
+    <li>
+      <a href="/js/polyfillInvokerCommands.html">polyfillInvokerCommands</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Custom Elements</p>
+        
+        <h1 id="i18ntranslation">I18nTranslation</h1>
+
+<aside class="custom-element-callout">
+  <p><strong>Custom Element</strong></p>
+  <p>Defines the <code>&lt;blok-i18n-translation&gt;</code> custom element.</p>
+</aside>
+
+<p>Manages a translation based on a key and value, with the value potentially having interpolation.</p>
+<p>This is intended to be server-rendered with the subset of keys the server manages that are relevant
+to the front-end.  Any other code on the page can then locate an element with the desired key and
+call <code>translation</code> to get the human-readable key.  It is assumed that the server would render
+in the language required by the visitor, so there is no need to first select by locale.</p>
+
+<p class="js-see">See also: <a href="/docs/reference/components/i18n.html">I18n Translations</a></p>
+
+<h2 id="examples">Examples</h2>
+
+<figure class="js-example">
+  
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"greeting"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Hello %{username}"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span></code></pre>
+</figure>
+
+
+
+
+
+<h2 id="attributes">Attributes</h2>
+<dl class="js-properties">
+  
+  <dt id="key">
+    <code>key</code>
+    
+    <span class="js-type">string</span>
+    
+  </dt>
+  <dd><p>an i18n key, presumably dot-delimited, however it can be any valid attribute value.</p>
+</dd>
+  
+  <dt id="value">
+    <code>value</code>
+    
+    <span class="js-type">string</span>
+    
+  </dt>
+  <dd><p>the value of the key, in the browser&#39;s locale. It may contain placeholders for interpolation using <code>%{«placeholder»}</code> syntax.</p>
+</dd>
+  
+</dl>
+
+
+
+
+<h2 id="methods">Methods</h2>
+
+<section class="js-member">
+  <h3 id="translation"><code>translation(interpolatedValues)</code></h3>
+  <p>Called by other JavaScript to get the translated string.</p>
+
+  
+  
+  <h4>Parameters</h4>
+  <dl class="js-properties">
+    
+    <dt>
+      <code>interpolatedValues</code>
+      
+      <span class="js-type">Object</span>
+      
+    </dt>
+    <dd><p>Object where the keys are placeholders in the string for interpolation and the values are
+the values to replace.  Placeholders not in the translated value are ignored. Missing placeholders won&#39;t cause an error, but the
+placeholder will be present verbatim in the translated string.</p>
+</dd>
+    
+  </dl>
+  
+  
+  
+  <figure class="js-example">
+    
+    <pre><code class="language-js">const element = document.querySeletor("blok-i18n-translation[key='greeting']")
+if (element) {
+  const translation = element.translation({ username: "Pat" })
+  alert(translation) // Shows 'Hello Pat'
+}</code></pre>
+  </figure>
+  
+</section>
+
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#examples">Examples</a></li>
+          
+          <li><a href="#attributes">Attributes</a></li>
+          
+          <li><a href="#methods">Methods</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

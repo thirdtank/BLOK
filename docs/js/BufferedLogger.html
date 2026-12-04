@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BufferedLogger &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/recipes/index.html">Recipes</a>
+        <a href="/js/index.html" aria-current="page">JS</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>JS</p>
+  <ul>
+    
+    <li>
+      <a href="/js/index.html">Overview</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Elements</p>
+  <ul>
+    
+    <li>
+      <a href="/js/ButtonGroup.html">ButtonGroup</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessage.html">ConstraintViolationMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>
+    </li>
+    
+    <li>
+      <a href="/js/Form.html">Form</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nMessage.html">I18nMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nTranslation.html">I18nTranslation</a>
+    </li>
+    
+    <li>
+      <a href="/js/Notification.html">Notification</a>
+    </li>
+    
+    <li>
+      <a href="/js/RangeValue.html">RangeValue</a>
+    </li>
+    
+    <li>
+      <a href="/js/Tabs.html">Tabs</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Classes</p>
+  <ul>
+    
+    <li>
+      <a href="/js/BaseCustomElement.html">BaseCustomElement</a>
+    </li>
+    
+    <li>
+      <a href="/js/BLOKCustomElements.html">BLOKCustomElements</a>
+    </li>
+    
+    <li>
+      <a href="/js/BufferedLogger.html" aria-current="page">BufferedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/Logger.html">Logger</a>
+    </li>
+    
+    <li>
+      <a href="/js/PrefixedLogger.html">PrefixedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/RichString.html">RichString</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Functions</p>
+  <ul>
+    
+    <li>
+      <a href="/js/polyfillInvokerCommands.html">polyfillInvokerCommands</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>JS</p>
+  <ul>
+    
+    <li>
+      <a href="/js/index.html">Overview</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Elements</p>
+  <ul>
+    
+    <li>
+      <a href="/js/ButtonGroup.html">ButtonGroup</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessage.html">ConstraintViolationMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>
+    </li>
+    
+    <li>
+      <a href="/js/Form.html">Form</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nMessage.html">I18nMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nTranslation.html">I18nTranslation</a>
+    </li>
+    
+    <li>
+      <a href="/js/Notification.html">Notification</a>
+    </li>
+    
+    <li>
+      <a href="/js/RangeValue.html">RangeValue</a>
+    </li>
+    
+    <li>
+      <a href="/js/Tabs.html">Tabs</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Classes</p>
+  <ul>
+    
+    <li>
+      <a href="/js/BaseCustomElement.html">BaseCustomElement</a>
+    </li>
+    
+    <li>
+      <a href="/js/BLOKCustomElements.html">BLOKCustomElements</a>
+    </li>
+    
+    <li>
+      <a href="/js/BufferedLogger.html" aria-current="page" autofocus>BufferedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/Logger.html">Logger</a>
+    </li>
+    
+    <li>
+      <a href="/js/PrefixedLogger.html">PrefixedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/RichString.html">RichString</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Functions</p>
+  <ul>
+    
+    <li>
+      <a href="/js/polyfillInvokerCommands.html">polyfillInvokerCommands</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Classes</p>
+        
+        <h1 id="bufferedlogger">BufferedLogger</h1>
+
+<p>Logger that buffers, but does not print, its logged messages.
+The reason it buffers them is to allow custom elements to retroatively log
+information captured before warnings were turned on.</p>
+
+
+
+
+
+
+
+
+
+
+      </article>
+
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

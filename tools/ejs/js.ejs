@@ -1,0 +1,121 @@
+<h1 id="<%= id %>"><%= title %></h1>
+<% if (customElement) { %>
+<aside class="custom-element-callout">
+  <p><strong>Custom Element</strong></p>
+  <p>Defines the <code>&lt;<%= customElement %>&gt;</code> custom element.</p>
+</aside>
+<% } %>
+<%- docHtml %>
+<%- seeHtml %>
+<% if (examples.length > 0) { %>
+<h2 id="<%= examplesId %>">Examples</h2>
+<% examples.forEach((example) => { %>
+<figure class="js-example">
+  <% if (example.caption) { %>
+  <figcaption><%= example.caption %></figcaption>
+  <% } %>
+  <%- example.html %>
+</figure>
+<% }) %>
+<% } %>
+<% if (params.length > 0) { %>
+<h2 id="<%= paramsId %>">Parameters</h2>
+<dl class="js-properties">
+  <% params.forEach((param) => { %>
+  <dt>
+    <code><%= param.name %></code>
+    <% if (param.type) { %>
+    <span class="js-type"><%= param.type %></span>
+    <% } %>
+  </dt>
+  <dd><%- param.docHtml %></dd>
+  <% }) %>
+</dl>
+<% } %>
+<% if (returns) { %>
+<h2 id="<%= returnsId %>">Returns</h2>
+<p class="js-returns">
+  <% if (returns.type) { %>
+  <span class="js-type"><%= returns.type %></span>
+  <% } %>
+  <%- returns.docHtml %>
+</p>
+<% } %>
+<% if (attributes.length > 0) { %>
+<h2 id="<%= attributesId %>">Attributes</h2>
+<dl class="js-properties">
+  <% attributes.forEach((attribute) => { %>
+  <dt id="<%= attribute.id %>">
+    <code><%= attribute.name %></code>
+    <% if (attribute.type) { %>
+    <span class="js-type"><%= attribute.type %></span>
+    <% } %>
+  </dt>
+  <dd><%- attribute.docHtml %></dd>
+  <% }) %>
+</dl>
+<% } %>
+<% if (properties.length > 0) { %>
+<h2 id="<%= propertiesId %>">Properties</h2>
+<dl class="js-properties">
+  <% properties.forEach((property) => { %>
+  <dt id="<%= property.id %>">
+    <code><%= property.name %></code>
+    <% if (property.type) { %>
+    <span class="js-type"><%= property.type %></span>
+    <% } %>
+  </dt>
+  <dd><%- property.docHtml %></dd>
+  <% }) %>
+</dl>
+<% } %>
+<% if (fires.length > 0) { %>
+<h2 id="<%= firesId %>">Events</h2>
+<dl class="js-properties">
+  <% fires.forEach((fire) => { %>
+  <dt><code><%= fire.name %></code></dt>
+  <dd><%- fire.docHtml %></dd>
+  <% }) %>
+</dl>
+<% } %>
+<% if (members.length > 0) { %>
+<h2 id="<%= membersId %>">Methods</h2>
+<% members.forEach((member) => { %>
+<section class="js-member">
+  <h3 id="<%= member.id %>"><code><%= member.signature %></code></h3>
+  <%- member.docHtml %>
+  <%- member.seeHtml %>
+  <% if (member.params.length > 0) { %>
+  <h4>Parameters</h4>
+  <dl class="js-properties">
+    <% member.params.forEach((param) => { %>
+    <dt>
+      <code><%= param.name %></code>
+      <% if (param.type) { %>
+      <span class="js-type"><%= param.type %></span>
+      <% } %>
+    </dt>
+    <dd><%- param.docHtml %></dd>
+    <% }) %>
+  </dl>
+  <% } %>
+  <% if (member.returns) { %>
+  <p class="js-returns">
+    <strong>Returns</strong>
+    <% if (member.returns.type) { %>
+    <span class="js-type"><%= member.returns.type %></span>
+    <% } %>
+    <%- member.returns.docHtml %>
+  </p>
+  <% } %>
+  <% member.examples.forEach((example) => { %>
+  <figure class="js-example">
+    <% if (example.caption) { %>
+    <figcaption><%= example.caption %></figcaption>
+    <% } %>
+    <%- example.html %>
+  </figure>
+  <% }) %>
+</section>
+<% }) %>
+<% } %>

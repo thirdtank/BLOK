@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Form &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/recipes/index.html">Recipes</a>
+        <a href="/js/index.html" aria-current="page">JS</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>JS</p>
+  <ul>
+    
+    <li>
+      <a href="/js/index.html">Overview</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Elements</p>
+  <ul>
+    
+    <li>
+      <a href="/js/ButtonGroup.html">ButtonGroup</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessage.html">ConstraintViolationMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>
+    </li>
+    
+    <li>
+      <a href="/js/Form.html" aria-current="page">Form</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nMessage.html">I18nMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nTranslation.html">I18nTranslation</a>
+    </li>
+    
+    <li>
+      <a href="/js/Notification.html">Notification</a>
+    </li>
+    
+    <li>
+      <a href="/js/RangeValue.html">RangeValue</a>
+    </li>
+    
+    <li>
+      <a href="/js/Tabs.html">Tabs</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Classes</p>
+  <ul>
+    
+    <li>
+      <a href="/js/BaseCustomElement.html">BaseCustomElement</a>
+    </li>
+    
+    <li>
+      <a href="/js/BLOKCustomElements.html">BLOKCustomElements</a>
+    </li>
+    
+    <li>
+      <a href="/js/BufferedLogger.html">BufferedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/Logger.html">Logger</a>
+    </li>
+    
+    <li>
+      <a href="/js/PrefixedLogger.html">PrefixedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/RichString.html">RichString</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Functions</p>
+  <ul>
+    
+    <li>
+      <a href="/js/polyfillInvokerCommands.html">polyfillInvokerCommands</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>JS</p>
+  <ul>
+    
+    <li>
+      <a href="/js/index.html">Overview</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Custom Elements</p>
+  <ul>
+    
+    <li>
+      <a href="/js/ButtonGroup.html">ButtonGroup</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessage.html">ConstraintViolationMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>
+    </li>
+    
+    <li>
+      <a href="/js/Form.html" aria-current="page" autofocus>Form</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nMessage.html">I18nMessage</a>
+    </li>
+    
+    <li>
+      <a href="/js/I18nTranslation.html">I18nTranslation</a>
+    </li>
+    
+    <li>
+      <a href="/js/Notification.html">Notification</a>
+    </li>
+    
+    <li>
+      <a href="/js/RangeValue.html">RangeValue</a>
+    </li>
+    
+    <li>
+      <a href="/js/Tabs.html">Tabs</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Classes</p>
+  <ul>
+    
+    <li>
+      <a href="/js/BaseCustomElement.html">BaseCustomElement</a>
+    </li>
+    
+    <li>
+      <a href="/js/BLOKCustomElements.html">BLOKCustomElements</a>
+    </li>
+    
+    <li>
+      <a href="/js/BufferedLogger.html">BufferedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/Logger.html">Logger</a>
+    </li>
+    
+    <li>
+      <a href="/js/PrefixedLogger.html">PrefixedLogger</a>
+    </li>
+    
+    <li>
+      <a href="/js/RichString.html">RichString</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Functions</p>
+  <ul>
+    
+    <li>
+      <a href="/js/polyfillInvokerCommands.html">polyfillInvokerCommands</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Custom Elements</p>
+        
+        <h1 id="form">Form</h1>
+
+<aside class="custom-element-callout">
+  <p><strong>Custom Element</strong></p>
+  <p>Defines the <code>&lt;blok-form&gt;</code> custom element.</p>
+</aside>
+
+<p>A web component that enhances a form it contains to make constraint validations
+easier to manage and control.</p>
+<p>This provides two main features:</p>
+<ul>
+<li>While the <code>:user-invalid</code> selector allows you to target inputs that have been interacted
+with (thus avoiding issues when using <code>:invalid</code>), this still creates the experience of a
+user tabbing off of a control and getting an error message.  If, instead, you only
+want to show these errors when a submit has been attempted, this element will
+set <code>submitted-invalid</code> on itself when that happens, thus allowing you to target invalid
+fields only after a submission attempt.</li>
+<li>You may wish to control the messaging of client-side constraint violations
+beyond what the browser gives you. Assuming you have generated a <code>&lt;blok-cv-messages input-name=&quot;«input name»&quot;&gt;&lt;/blok-cv-messasges&gt;</code>, it will be populated with <code>&lt;blok-cv&gt;</code> elements for each client-side constraint violation, based on the <a href="https://developer.mozilla.org/en-US/docs/Web/API/ValidityState">ValidityState</a> of the control.</li>
+</ul>
+
+<p class="js-see">See also: <a href="/js/ConstraintViolationMessages.html">ConstraintViolationMessages</a>, <a href="/docs/reference/components/form-validations.html">Form Validations</a></p>
+
+<h2 id="examples">Examples</h2>
+
+<figure class="js-example">
+  
+  <figcaption>Basic Structure Required</figcaption>
+  
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-form</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;form</span> <span class="tok-punct">...&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-punct">required</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"username"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv-messages</span> <span class="tok-attr">input-name</span><span class="tok-punct">=</span><span class="tok-string">"username"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span> <span class="tok-comment">&lt;!-- container need not be a label --&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-punct">required</span> <span class="tok-attr">minlength</span><span class="tok-punct">=</span><span class="tok-string">"4"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"alias"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv-messages</span> <span class="tok-attr">input-name</span><span class="tok-punct">=</span><span class="tok-string">"alias"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Submit<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-form</span><span class="tok-punct">&gt;</span>
+<span class="tok-comment">&lt;!-- after a submit of this form, the HTML will effectively be as follows --&gt;</span>
+<span class="tok-tag">&lt;blok-form</span> <span class="tok-punct">submitted-invalid&gt;</span>
+  <span class="tok-tag">&lt;form</span> <span class="tok-punct">...&gt;</span>
+    <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-punct">required</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"username"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv-messages</span> <span class="tok-attr">input-name</span><span class="tok-punct">=</span><span class="tok-string">"username"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This field is required<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/label</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;div</span><span class="tok-punct">&gt;</span> <span class="tok-comment">&lt;!-- container need not be a label --&gt;</span>
+      <span class="tok-tag">&lt;input</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"text"</span> <span class="tok-punct">required</span> <span class="tok-attr">minlength</span><span class="tok-punct">=</span><span class="tok-string">"4"</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"alias"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;blok-cv-messages</span> <span class="tok-attr">input-name</span><span class="tok-punct">=</span><span class="tok-string">"alias"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-tag">&lt;blok-cv</span><span class="tok-punct">&gt;</span>This field is required<span class="tok-tag">&lt;/blok-cv</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;/blok-cv-messages</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Submit<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/form</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-form</span><span class="tok-punct">&gt;</span></code></pre>
+</figure>
+
+
+
+
+
+<h2 id="attributes">Attributes</h2>
+<dl class="js-properties">
+  
+  <dt id="submitted-invalid">
+    <code>submitted-invalid</code>
+    
+    <span class="js-type">boolean</span>
+    
+  </dt>
+  <dd><p>set by this element when the form is submitted. Does not trigger any behavior and can be used in CSS.</p>
+</dd>
+  
+</dl>
+
+
+
+<h2 id="events">Events</h2>
+<dl class="js-properties">
+  
+  <dt><code>blok:invalid</code></dt>
+  <dd><p>Fired when any element is found to be invalid</p>
+</dd>
+  
+  <dt><code>blok:valid</code></dt>
+  <dd><p>Fired when no element is found to be invalid.  This should be reliable to know
+when constraint violations have cleared.</p>
+</dd>
+  
+</dl>
+
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#examples">Examples</a></li>
+          
+          <li><a href="#attributes">Attributes</a></li>
+          
+          <li><a href="#events">Events</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

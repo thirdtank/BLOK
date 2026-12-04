@@ -254,3 +254,28 @@ vocabulary work in recipes too. Unknown references fail the build, just like ref
 
 Recipes are rendered with the standard three-column docs template, so they get the same left nav, the
 same right-hand "On this Page" TOC (from their H2s), and the same eyebrow.
+
+## Phase 6 - JavaScript
+
+JSDoc in `src/js` generates a third published section, `/js/`, sibling to `/docs/` and `/recipes/`.
+The header links all three. JavaScript pages use the standard three-column docs template with a
+JavaScript-only sidebar grouping the generated pages into "Custom Elements", "Classes", and "Functions".
+
+* `tools/js/js-docs.js` parses the `/** ... */` comments in `src/js`. One page is generated per
+documented class or function; member comments become the page's Methods/Properties sections.
+* `site/js/index.md` is the authored overview. Its H1 is the page title; its prose is rendered above
+the generated list of every JavaScript page.
+* The custom `@customElement <tag>` JSDoc tag marks a class as defining a custom element. Its page
+shows a callout identifying it as a custom element and displays the tag in code font, e.g.
+`<blok-i18n-message>`.
+* `@property {type} name - description` documents custom-element attributes, `@fires` documents
+events, and `@param`/`@returns`/`@example` document methods and functions.
+* `@see <ClassName>` and inline `{@link <ClassName>}` cross-reference another JavaScript page.
+`@see <ClassName>#<member>` and `{@link <ClassName>#<member>}` link to a member. `external:<name>`
+looks up a web-platform symbol in `tools/js/external-references.js` and links to its URL; an
+undefined external reference fails the build.
+* `@see category:<name>` and inline `{@see:category:<name>}` use the CSS reference vocabulary to link
+a JavaScript page to its component documentation. For example, `Notification.js` links to the
+notifications component page. The other `@see` reference kinds (group, scale, property-group,
+property-scale, recipe) work the same way.
+* Unknown JavaScript references or CSS references fail the build.

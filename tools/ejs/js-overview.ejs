@@ -1,0 +1,12 @@
+<h1 id="<%= id %>"><%= title %></h1>
+<%- overviewDocHtml %>
+<% groups.forEach((group) => { %>
+<section class="overview-pages">
+  <h2 id="<%= group.id %>"><%= group.title %></h2>
+  <ul>
+    <% group.pages.forEach((page) => { %>
+    <li><a href="<%= page.href %>"><%= page.title %></a></li>
+    <% }) %>
+  </ul>
+</section>
+<% }) %>
