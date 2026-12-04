@@ -2,7 +2,7 @@ import BaseCustomElement from "./BaseCustomElement"
 import RichString from "./RichString"
 import I18nTranslation from "./I18nTranslation"
 
-/** Like {@link Message} but specific to constraint violations of input fields.  This accepts the name
+/** Like {@link I18nMessage} but specific to constraint violations of input fields.  This accepts the name
  * of an input field via `input-name`, which can be used to locate the field's localized name.
  *
  * Here is how the field's name is determined:
@@ -27,7 +27,7 @@ import I18nTranslation from "./I18nTranslation"
  *
  * @see I18nTranslation
  * @see ConstraintViolationMessages
- * @see Message
+ * @see I18nMessage
  *
  * @customElement blok-cv
  */

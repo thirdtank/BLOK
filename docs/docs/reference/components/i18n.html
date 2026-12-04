@@ -436,24 +436,24 @@ The basic idea is that your server will generate <code>&lt;blok-i18n-translation
 messages in the current locale.  Other elements can then use them when dynamic information is
 required.</p>
 <h2 id="basic-messages">Basic Messages</h2>
-<p><code>&lt;blok-message&gt;</code> accepts a <code>key</code> that will locate the <code>&lt;blok-i18n-translation&gt;</code> element with that key
-and replace the <code>&lt;blok-message&gt;</code>&#39;s text content with the <code>&lt;blok-i18n-translation&gt;</code>&#39;s <code>value</code>
+<p><code>&lt;blok-i18n-message&gt;</code> accepts a <code>key</code> that will locate the <code>&lt;blok-i18n-translation&gt;</code> element with that key
+and replace the <code>&lt;blok-i18n-message&gt;</code>&#39;s text content with the <code>&lt;blok-i18n-translation&gt;</code>&#39;s <code>value</code>
 attribute.</p>
 <blok-docs-component-example>
   <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
   <div class="component-canvas BLOK">
     <blok-i18n-translation key="greeting" value="Hello there!">
 </blok-i18n-translation>
-<h1><blok-message key="greeting"></blok-message></h1>
+<h1><blok-i18n-message key="greeting"></blok-i18n-message></h1>
   </div>
   <pre><code class="language-html"><span class="tok-tag">&lt;blok-i18n-translation</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"greeting"</span> <span class="tok-attr">value</span><span class="tok-punct">=</span><span class="tok-string">"Hello there!"</span><span class="tok-punct">&gt;</span>
 <span class="tok-tag">&lt;/blok-i18n-translation</span><span class="tok-punct">&gt;</span>
-<span class="tok-tag">&lt;h1</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;blok-message</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"greeting"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/blok-message</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span></code></pre>
+<span class="tok-tag">&lt;h1</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;blok-i18n-message</span> <span class="tok-attr">key</span><span class="tok-punct">=</span><span class="tok-string">"greeting"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/blok-i18n-message</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/h1</span><span class="tok-punct">&gt;</span></code></pre>
 </blok-docs-component-example>
 
 <p>This isn&#39;t particularly useful on its own, but provides the building blocks for more sophisticated
-interactions. Below you can see that dynamically inserting a <code>&lt;blok-message&gt;</code> with just a key will do
-the lookup automatically. This means your server could send <code>&lt;blok-message&gt;</code> elements to control
+interactions. Below you can see that dynamically inserting a <code>&lt;blok-i18n-message&gt;</code> with just a key will do
+the lookup automatically. This means your server could send <code>&lt;blok-i18n-message&gt;</code> elements to control
 client-side messaging instead of plain text.</p>
 <blok-docs-component-example>
   <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
@@ -472,7 +472,7 @@ client-side messaging instead of plain text.</p>
   const status = document.getElementById("status")
   document.getElementById("trigger-save").
            addEventListener("click", () => {
-    const message = document.createElement("blok-message")
+    const message = document.createElement("blok-i18n-message")
     message.setAttribute("key","save-successful")
     status.textContent = ""
     status.setAttribute("role","status")
@@ -480,7 +480,7 @@ client-side messaging instead of plain text.</p>
   })
   document.getElementById("trigger-fail").
            addEventListener("click", () => {
-    const message = document.createElement("blok-message")
+    const message = document.createElement("blok-i18n-message")
     message.setAttribute("key","save-failed")
     status.textContent = ""
     status.setAttribute("role","alert")
@@ -502,7 +502,7 @@ client-side messaging instead of plain text.</p>
   const status = document.getElementById("status")
   document.getElementById("trigger-save").
            addEventListener("click", () =&gt; {
-    const message = document.createElement("blok-message")
+    const message = document.createElement("blok-i18n-message")
     message.setAttribute("key","save-successful")
     status.textContent = ""
     status.setAttribute("role","status")
@@ -510,7 +510,7 @@ client-side messaging instead of plain text.</p>
   })
   document.getElementById("trigger-fail").
            addEventListener("click", () =&gt; {
-    const message = document.createElement("blok-message")
+    const message = document.createElement("blok-i18n-message")
     message.setAttribute("key","save-failed")
     status.textContent = ""
     status.setAttribute("role","alert")

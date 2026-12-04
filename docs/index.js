@@ -654,24 +654,12 @@ var Form = class extends BaseCustomElement_default {
   }
 };
 var Form_default = Form;
-var Message = class _Message extends BaseCustomElement_default {
-  static tagName = "blok-message";
+var I18nMessage = class extends BaseCustomElement_default {
+  static tagName = "blok-i18n-message";
   static observedAttributes = [
     "show-warnings",
     "key"
   ];
-  /*
-   * Creates a new `<blok-message>` element with the given attributes.
-   */
-  static createElement(document2, attributes) {
-    const element = document2.createElement(_Message.tagName);
-    Object.entries(attributes).forEach(([name, value]) => {
-      if (value !== null && value !== void 0) {
-        element.setAttribute(name, value);
-      }
-    });
-    return element;
-  }
   #key = null;
   keyChangedCallback({ newValue }) {
     this.#key = newValue;
@@ -690,7 +678,7 @@ var Message = class _Message extends BaseCustomElement_default {
     this.textContent = RichString_default.fromString(translation.translation(), { allowBlank: true }).capitalize().toString();
   }
 };
-var Message_default = Message;
+var I18nMessage_default = I18nMessage;
 var Notification = class extends BaseCustomElement_default {
   static tagName = "blok-notification";
   static observedAttributes = [
@@ -845,7 +833,7 @@ var BLOKCustomElements = class {
     ConstraintViolationMessages_default.define();
     Form_default.define();
     I18nTranslation_default.define();
-    Message_default.define();
+    I18nMessage_default.define();
     Notification.define();
     RangeValue.define();
     Tabs_default.define();
@@ -859,8 +847,6 @@ var COMMANDS = {
   "close": (dialog) => {
     if (dialog.open) dialog.close?.();
   },
-  // Mirrors the native "request close" algorithm: fire a cancelable `cancel`
-  // event and close only if it was not prevented.
   "request-close": (dialog) => {
     const cancelled = !dialog.dispatchEvent(
       new Event("cancel", { bubbles: false, cancelable: true })
@@ -869,16 +855,29 @@ var COMMANDS = {
   }
 };
 function polyfillInvokerCommands() {
-  if (hasNativeInvoker) return;
+  const logger = Logger_default.forPrefix("invoker-shim");
+  if (hasNativeInvoker) {
+    return;
+  }
   document.addEventListener("click", (event) => {
-    if (event.defaultPrevented) return;
+    if (event.defaultPrevented) {
+      return;
+    }
     const invoker = event.target.closest?.("[commandfor][command]");
-    if (!invoker) return;
+    if (!invoker) {
+      return;
+    }
     const command = invoker.getAttribute("command");
     const target = document.getElementById(invoker.getAttribute("commandfor"));
-    if (!target) return;
+    if (!target) {
+      logger.warn(`commandFor='${target}' - no element with id ${target}`);
+      return;
+    }
     const run = COMMANDS[command];
-    if (!run) return;
+    if (!run) {
+      logger.warn(`command='${command}' is not supported`);
+      return;
+    }
     event.preventDefault();
     run(target);
   });

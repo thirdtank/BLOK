@@ -14,27 +14,14 @@ import I18nTranslation from "./I18nTranslation"
  * @see I18nTranslation
  * @see ConstraintViolationMessage
  *
- * @customElement blok-message
+ * @customElement blok-i18n-message
  */
-class Message extends BaseCustomElement {
-  static tagName = "blok-message"
+class I18nMessage extends BaseCustomElement {
+  static tagName = "blok-i18n-message"
   static observedAttributes = [
     "show-warnings",
     "key",
   ]
-
-  /*
-   * Creates a new `<blok-message>` element with the given attributes.
-   */
-  static createElement(document,attributes) {
-    const element = document.createElement(Message.tagName)
-    Object.entries(attributes).forEach(([name,value]) => {
-      if (value !== null && value !== undefined) {
-        element.setAttribute(name,value)
-      }
-    })
-    return element
-  }
 
   #key = null
 
@@ -59,4 +46,4 @@ class Message extends BaseCustomElement {
   }
 }
 
-export default Message
+export default I18nMessage

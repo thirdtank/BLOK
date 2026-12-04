@@ -8,20 +8,20 @@
  *
  * ## Basic Messages
  *
- * `<blok-message>` accepts a `key` that will locate the `<blok-i18n-translation>` element with that key
- * and replace the `<blok-message>`'s text content with the `<blok-i18n-translation>`'s `value`
+ * `<blok-i18n-message>` accepts a `key` that will locate the `<blok-i18n-translation>` element with that key
+ * and replace the `<blok-i18n-message>`'s text content with the `<blok-i18n-translation>`'s `value`
  * attribute.
  *
  * @example
  * ```html
  * <blok-i18n-translation key="greeting" value="Hello there!">
  * </blok-i18n-translation>
- * <h1><blok-message key="greeting"></blok-message></h1>
+ * <h1><blok-i18n-message key="greeting"></blok-i18n-message></h1>
  * ```
  *
  * This isn't particularly useful on its own, but provides the building blocks for more sophisticated
- * interactions. Below you can see that dynamically inserting a `<blok-message>` with just a key will do
- * the lookup automatically. This means your server could send `<blok-message>` elements to control
+ * interactions. Below you can see that dynamically inserting a `<blok-i18n-message>` with just a key will do
+ * the lookup automatically. This means your server could send `<blok-i18n-message>` elements to control
  * client-side messaging instead of plain text.
  *
  * @example
@@ -40,7 +40,7 @@
  *   const status = document.getElementById("status")
  *   document.getElementById("trigger-save").
  *            addEventListener("click", () => {
- *     const message = document.createElement("blok-message")
+ *     const message = document.createElement("blok-i18n-message")
  *     message.setAttribute("key","save-successful")
  *     status.textContent = ""
  *     status.setAttribute("role","status")
@@ -48,7 +48,7 @@
  *   })
  *   document.getElementById("trigger-fail").
  *            addEventListener("click", () => {
- *     const message = document.createElement("blok-message")
+ *     const message = document.createElement("blok-i18n-message")
  *     message.setAttribute("key","save-failed")
  *     status.textContent = ""
  *     status.setAttribute("role","alert")
