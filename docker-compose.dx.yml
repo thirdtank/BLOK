@@ -22,5 +22,6 @@ services:
       TERM: ${TERM}
       PROJECT_ROOT: ${PWD}
     ports:
-      - "8088:8088"
+      - "8089:8088"
+      - "127.0.0.1:8090:8192"
 
