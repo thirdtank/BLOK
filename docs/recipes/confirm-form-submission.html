@@ -35,6 +35,14 @@
       <a href="/recipes/confirm-form-submission.html" aria-current="page">Confirm Form Submission</a>
     </li>
     
+    <li>
+      <a href="/recipes/dropdown-menu-using-button-groups.html">Drop-Down Menus using Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/recipes/split-buttons-using-button-groups.html">Split Buttons using Button Groups</a>
+    </li>
+    
   </ul>
 </li>
 
@@ -58,6 +66,14 @@
       <a href="/recipes/confirm-form-submission.html" aria-current="page" autofocus>Confirm Form Submission</a>
     </li>
     
+    <li>
+      <a href="/recipes/dropdown-menu-using-button-groups.html">Drop-Down Menus using Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/recipes/split-buttons-using-button-groups.html">Split Buttons using Button Groups</a>
+    </li>
+    
   </ul>
 </li>
 
@@ -70,22 +86,23 @@
         <p class="eyebrow">Recipes</p>
         
         <h1 id="confirm-form-submission">Confirm Form Submission</h1>
-<p>Ask the visitor to confirm a submission that can&#39;t be undone, without <code>confirm(...)</code> and without any
-JavaScript.</p>
-<h2 id="the-approach">The Approach</h2>
-<p>The web already has one mechanism for user actions: submitting a form. Instead of interrupting that
-submission with <code>confirm(...)</code>, put a <code>&lt;dialog&gt;</code> in front of it.</p>
-<p>Move the form&#39;s submit button into the dialog, and make the button that used to submit the form open
-the dialog instead:</p>
-<ul>
-<li>The button that was the submit button becomes <code>type=&quot;button&quot;</code> with <code>commandfor</code> pointing at the
-dialog and <code>command=&quot;show-modal&quot;</code>, so it opens the dialog instead of submitting.</li>
-<li>The real submit button lives inside the dialog and uses <code>form=&quot;&lt;form-id&gt;&quot;</code>, so it still submits the
-form even though it&#39;s outside it.</li>
-<li>An optional <code>&lt;button type=&quot;button&quot; command=&quot;request-close&quot;&gt;</code> acts as &quot;Nevermind&quot;. Put both buttons in
-a <code>&lt;div&gt;</code> so the dialog lays them out as a row.</li>
-</ul>
-<h2 id="example">Example</h2>
+<p>When a form submission triggers something that can&#39;t be undone or is dangerous, it&#39;s often desirable to
+confirm the submission before doing it.</p>
+<h2 id="feature">Feature</h2>
+<p>A visitor has provided information on a form and clicks the submit button.  The site shows a styled
+dialog confirming the submission.  The visitor can confirm, which submits the form as usual, or dismiss
+the confirmation, which doesn&#39;t submit the form.</p>
+<p>This feature does not require JavaScript on modern browsers that support
+<a href="https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API">Invokers</a></p>
+<h2 id="recipe">Recipe</h2>
+<p>Instead of attach behavior to the form submission or submit button, you can use <code>commandFor</code> to trigger
+the dialog.  The dialog, instead of using <code>confirm(...)</code>, uses the <code>&lt;dialog&gt;</code> element, allowing for
+styled HTML to be used.  The confirmation button in this dialog is actually the form&#39;s true submit
+button.</p>
+<p>This can be achieved by nesting the <code>&lt;dialog&gt;</code> inside the <code>&lt;form&gt;</code>, or by using the <code>form</code> property of
+the <code>&lt;button&gt;</code> inside the dialog.  In the later case, the <code>&lt;dialog&gt;</code> can be located anywhere on the page.
+That is the how the example below works.</p>
+<p>See <a href="/docs/reference/components/dialogs.html">Dialogs</a> for details.</p>
 <blok-docs-component-example>
   <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
   <div class="component-canvas BLOK">
@@ -160,11 +177,11 @@ a <code>&lt;div&gt;</code> so the dialog lays them out as a row.</li>
 <span class="tok-tag">&lt;/dialog</span><span class="tok-punct">&gt;</span></code></pre>
 </blok-docs-component-example>
 
-<h2 id="when-to-use-this">When to Use This</h2>
-<p>This technique applies to any user action that ultimately submits a form, which is how the web is
-designed. Because of that it covers most confirmation needs and shouldn&#39;t require <code>confirm(...)</code>.</p>
-<p>See <a href="/docs/reference/components/dialogs.html">Dialogs</a> for the dialog markup BLOK expects, and <a href="/docs/reference/components/dialogs.html#custom-properties">Dialogs</a> for
-the dialog values you can override.</p>
+<h2 id="notes">Notes</h2>
+<p>For browsers that do not implement Invokers, BLOK provides a very basic shim, however this means that
+JavaScript is required for the confirmation to work.  If confirmation is critical, and you cannot rely on
+JavaScript, you should not use this feature and instead redesign your UI to render a confirmation page
+before actually processing the form submission.</p>
 
       </article>
 
@@ -173,11 +190,11 @@ the dialog values you can override.</p>
         <p>On this Page</p>
         <ul>
           
-          <li><a href="#the-approach">The Approach</a></li>
+          <li><a href="#feature">Feature</a></li>
           
-          <li><a href="#example">Example</a></li>
+          <li><a href="#recipe">Recipe</a></li>
           
-          <li><a href="#when-to-use-this">When to Use This</a></li>
+          <li><a href="#notes">Notes</a></li>
           
         </ul>
       </nav>

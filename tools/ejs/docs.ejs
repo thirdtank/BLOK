@@ -13,7 +13,7 @@
       <a href="/index.html" rel="home">BLOK</a>
       <nav aria-label="Sections">
         <a href="/docs/index.html"<%- currentPath.split("#")[0] === "/docs/index.html" ? ' aria-current="page"' : "" %>>Docs</a>
-        <a href="/docs/tutorials/index.html"<%- currentPath.split("#")[0] === "/docs/tutorials/index.html" ? ' aria-current="page"' : "" %>>Tutorials</a>
+        <a href="/recipes/index.html"<%- currentPath.split("#")[0].startsWith("/recipes/") ? ' aria-current="page"' : "" %>>Recipes</a>
       </nav>
     </header>
 

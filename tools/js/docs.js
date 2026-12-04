@@ -21,6 +21,8 @@ const cssDir      = path.join(__dirname, "../../src/css")
 const outputDir   = path.join(__dirname, "../../docs")
 const siteJsPath  = path.join(siteDir, "index.js")
 const siteJsOutputPath = path.join(outputDir, "index.js")
+const recipesDir  = path.join(siteDir, "recipes")
+const recipesIndexPath = path.join(recipesDir, "index.md")
 const layoutPath  = path.join(ejsDir, "layout.ejs")
 const docsTplPath = path.join(ejsDir, "docs.ejs")
 const referenceTplPath = path.join(ejsDir, "reference.ejs")
@@ -626,7 +628,7 @@ function resolveExamples(ruleComment, section, pageComment) {
 }
 
 function inlineSeeMarkdown(ref, subref, references, node, filePath) {
-  if (["category", "group", "scale", "property-group", "property-scale"].includes(ref)) {
+  if (["category", "group", "scale", "property-group", "property-scale", "recipe"].includes(ref)) {
     const reference = references?.[ref]?.get(subref)
     if (!reference) {
       docsError(`references unknown @see:${ref}:${subref}`, node, filePath)
@@ -917,6 +919,45 @@ function buildPropertyReferences(propPages, referenceDirectories = []) {
   return { "property-group": groupMap, "property-scale": scaleMap }
 }
 
+// Recipes are authored Markdown pages under site/recipes/. Each `.md` file
+// except index.md is one recipe: its first H1 is the page title and nav text,
+// and its filename (without extension) is the slug used by @see:recipe:<slug>.
+function getRecipePages() {
+  if (!fs.existsSync(recipesDir)) return []
+
+  return fs.readdirSync(recipesDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".md") && entry.name !== "index.md")
+    .map((entry) => entry.name)
+    .sort()
+    .map((fileName) => {
+      const sourcePath = path.join(recipesDir, fileName)
+      // A numeric filename prefix (eg 01-) only orders the page in the nav; it
+      // is not part of the slug or the URL.
+      const basename = fileName.replace(/^\d+-/, "").replace(/\.md$/, "")
+
+      return {
+        basename: basename,
+        title: deriveTitle(fs.readFileSync(sourcePath, "utf8"), sourcePath),
+        href: `/recipes/${basename}.html`,
+        sourcePath: sourcePath,
+      }
+    })
+}
+
+// Cross-reference map for recipe pages, targetable via @see:recipe:<slug>.
+function buildRecipeReferences(recipePages) {
+  const recipeMap = new Map()
+
+  recipePages.forEach((page) => {
+    if (recipeMap.has(page.basename)) {
+      docsError(`defines duplicate recipe "${page.basename}"`, null, page.sourcePath)
+    }
+    recipeMap.set(page.basename, { title: page.title, href: page.href })
+  })
+
+  return { recipe: recipeMap }
+}
+
 // The heading tokens for a rule: [".ba"] or [".x", ".y"], or the raw selector
 // for rules without classes (e.g. base element rules like `code, kbd, samp`).
 function ruleHeadingTokens(entry) {
@@ -1097,7 +1138,6 @@ function renderEmbeddedProperties(sections, references, sourcePath) {
 function renderComponentPage(page, references) {
   const parts = []
   const previews = []
-  const componentExampleTpl = fs.readFileSync(componentExampleTplPath, "utf8")
 
   page.segments.forEach((segment) => {
     if (segment.kind === "markdown") {
@@ -1105,8 +1145,7 @@ function renderComponentPage(page, references) {
     } else if (segment.kind === "example") {
       const index = previews.length
       parts.push(`BLOK-EXAMPLE-SLOT-${index}`)
-      const example = buildComponentExample(segment.block)
-      previews.push(ejs.render(componentExampleTpl, example, { filename: componentExampleTplPath }))
+      previews.push(renderExamplePreview(segment.block))
     }
   })
 
@@ -1211,11 +1250,26 @@ function deriveTitle(markdown, sourcePath) {
   return path.basename(sourcePath, path.extname(sourcePath))
 }
 
+// Render a component-example preview (the BLOK-scoped canvas plus the
+// highlighted source) exactly as component reference pages do. Shared by
+// renderComponentPage and by `preview` fences in authored Markdown.
+let componentExampleTemplate = null
+function renderExamplePreview(block) {
+  if (componentExampleTemplate === null) {
+    componentExampleTemplate = fs.readFileSync(componentExampleTplPath, "utf8")
+  }
+
+  return ejs.render(componentExampleTemplate, buildComponentExample(block), { filename: componentExampleTplPath })
+}
+
 // Render markdown to HTML, assigning stable ids to every heading and
-// collecting an H2/H3 table of contents for the page.
+// collecting an H2/H3 table of contents for the page.  A fenced code block whose
+// info string includes `preview` (eg ```html preview) renders a live preview
+// instead of a plain code block, so authored pages can mix prose and previews.
 function renderMarkdown(markdown) {
   const seen = {}
   const toc = []
+  const previews = []
   const marked = new Marked({
     walkTokens(token) {
       if (token.type !== "heading") {
@@ -1235,14 +1289,29 @@ function renderMarkdown(markdown) {
         return `<h${token.depth} id="${token.headingId}">${text}</h${token.depth}>\n`
       },
       code(token) {
-        const lang = (token.lang || "").trim()
-        const langClass = lang ? ` class="language-${lang}"` : ""
-        return `<pre><code${langClass}>${highlight(token.text, lang)}</code></pre>\n`
+        const info = (token.lang || "").trim()
+        const params = info.split(/\s+/).filter(Boolean)
+
+        if (params.includes("preview")) {
+          const index = previews.length
+          const lang = params.find((param) => param !== "preview") || "html"
+          previews.push(renderExamplePreview({ body: token.text, lang: lang }))
+          return `<p>BLOK-PREVIEW-SLOT-${index}</p>\n`
+        }
+
+        const langClass = info ? ` class="language-${info}"` : ""
+        return `<pre><code${langClass}>${highlight(token.text, info)}</code></pre>\n`
       },
     },
   })
 
-  return { html: marked.parse(markdown), toc: toc }
+  let html = marked.parse(markdown)
+
+  previews.forEach((previewHtml, index) => {
+    html = html.split(`<p>BLOK-PREVIEW-SLOT-${index}</p>`).join(previewHtml)
+  })
+
+  return { html: html, toc: toc }
 }
 
 function ensureDir(dir) {
@@ -1269,10 +1338,12 @@ function findEyebrow(nav, currentPath) {
   return ""
 }
 
-// Files under docs/ use the three-column documentation template.
+// Files under docs/ and recipes/ use the three-column documentation template.
+// They are sibling sections of the published site: /docs/ and /recipes/.
 function isDocsPage(relative) {
   const normalized = relative.split(path.sep).join("/")
   return normalized === "docs" || normalized.startsWith("docs/")
+    || normalized === "recipes" || normalized.startsWith("recipes/")
 }
 
 function loadNav() {
@@ -1339,9 +1410,10 @@ function writeDocPage({ relative, outputPath, title, body, toc, nav, template })
   console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
 }
 
-// Assemble the nav section list: authored sections (minus any stale generated
-// "Reference" placeholder) with "Custom Properties" and the CSS reference
-// sections inserted after the first section.
+// Assemble the nav section list for Docs pages: authored sections (minus any
+// stale generated "Reference" placeholder), plus the generated Custom
+// Properties and CSS reference sections inserted after the first authored
+// section.
 function buildNavSections(nav, propLinks, referenceSections) {
   const authored = nav.sections.filter((section) => section.heading !== "Reference")
   return [
@@ -1356,6 +1428,27 @@ function buildNavSections(nav, propLinks, referenceSections) {
     ...referenceSections,
     ...authored.slice(1),
   ]
+}
+
+// Recipes get their own sidebar. Recipe pages show only the recipe list, not
+// the Docs sections.
+function buildRecipesNav(recipePages) {
+  return {
+    sections: [
+      {
+        heading: "Recipes",
+        links: [
+          { text: "Overview", href: "/recipes/index.html" },
+          ...recipePages.map((page) => ({ text: page.title, href: page.href })),
+        ],
+      },
+    ],
+  }
+}
+
+// Is this source file one of the authored recipe pages?
+function isRecipePage(sourcePath) {
+  return path.dirname(sourcePath) === recipesDir
 }
 
 // Render the "Custom Properties" overview page, sourced from the leading
@@ -1382,6 +1475,39 @@ function renderPropertiesOverview(propOverviewDoc, propLinks, nav, docsTpl) {
     body: overviewHtml,
     toc: overviewToc,
     nav: nav,
+    template: docsTpl,
+  })
+}
+
+// Render the Recipes overview page: the authored intro in
+// site/recipes/index.md (minus its H1, which the template renders as the page
+// title), followed by a list of every recipe.
+function renderRecipesOverview(recipePages, references, recipesNav, docsTpl) {
+  const relative = "recipes/index.md"
+  const outputPath = path.join(outputDir, relative.replace(/\.md$/i, ".html"))
+  const introMarkdown = fs.existsSync(recipesIndexPath)
+    ? fs.readFileSync(recipesIndexPath, "utf8").replace(/^#\s+.+$/m, "").trim()
+    : ""
+
+  const headingSeen = {}
+  const overviewModel = {
+    id: uniqueHeadingId("Recipes", headingSeen),
+    title: "Recipes",
+    overviewDocHtml: renderMarkdown(resolveInlineSee(introMarkdown, references, null, recipesIndexPath)).html,
+    pagesHeading: "Recipes",
+    pagesId: recipePages.length > 0 ? uniqueHeadingId("Recipes", headingSeen) : null,
+    pages: recipePages.map((page) => ({ title: page.title, href: page.href })),
+  }
+  const overviewHtml = ejs.render(fs.readFileSync(referenceOverviewTplPath, "utf8"), overviewModel, { filename: referenceOverviewTplPath })
+  const overviewToc = overviewModel.pages.length > 0 ? [{ text: "Recipes", id: overviewModel.pagesId }] : []
+
+  writeDocPage({
+    relative: relative,
+    outputPath: outputPath,
+    title: overviewModel.title,
+    body: overviewHtml,
+    toc: overviewToc,
+    nav: recipesNav,
     template: docsTpl,
   })
 }
@@ -1416,6 +1542,10 @@ function generate() {
   const docsTpl = fs.readFileSync(docsTplPath, "utf8")
   const nav = loadNav()
 
+  // Recipes are authored Markdown; collect them before the reference pages so
+  // CSS comments can cross-reference them with @see:recipe:<slug>.
+  const recipePages = getRecipePages()
+
   // Generate Custom Properties and CSS reference nav sections.
   const propPages = getPropertiesData(propsDir).concat(getComponentPropertyPages(path.join(cssDir, "components")))
   stripPrivateProperties(propPages)
@@ -1426,7 +1556,7 @@ function generate() {
   }))
   const referenceDirectories = getReferenceData(cssDir)
   const references = buildReferenceIndex(referenceDirectories)
-  Object.assign(references, buildPropertyReferences(propPages, referenceDirectories))
+  Object.assign(references, buildPropertyReferences(propPages, referenceDirectories), buildRecipeReferences(recipePages))
   const referenceSections = referenceDirectories.map((directory) => ({
     heading: directory.title,
     links: [
@@ -1439,9 +1569,13 @@ function generate() {
   }))
 
   nav.sections = buildNavSections(nav, propLinks, referenceSections)
+  const recipesNav = buildRecipesNav(recipePages)
 
   // The Custom Properties section gets a top-level overview page.
   renderPropertiesOverview(propOverviewDoc, propLinks, nav, docsTpl)
+
+  // Recipes are authored Markdown; their overview page lists every recipe.
+  renderRecipesOverview(recipePages, references, recipesNav, docsTpl)
 
   // Process properties pages as if they were markdown files in siteDir.
   propPages.forEach((page) => {
@@ -1495,6 +1629,12 @@ function generate() {
   })
 
   collectFiles(siteDir).forEach((sourcePath) => {
+    // The Recipes overview is generated by renderRecipesOverview, which merges
+    // this file's intro with the list of recipes.
+    if (sourcePath === recipesIndexPath) {
+      return
+    }
+
     const relative = path.relative(siteDir, sourcePath)
     const isMarkdown = path.extname(sourcePath).toLowerCase() === ".md"
 
@@ -1507,9 +1647,10 @@ function generate() {
       return
     }
 
-    const markdown = fs.readFileSync(sourcePath, "utf8")
+    const markdown = resolveInlineSee(fs.readFileSync(sourcePath, "utf8"), references, null, sourcePath)
     const rendered = renderMarkdown(markdown)
     const template = isDocsPage(relative) ? docsTpl : layout
+    const pageNav = isRecipePage(sourcePath) ? recipesNav : nav
 
     writeDocPage({
       relative: relative,
@@ -1517,7 +1658,7 @@ function generate() {
       title: deriveTitle(markdown, sourcePath),
       body: rendered.html,
       toc: rendered.toc,
-      nav: nav,
+      nav: pageNav,
       template: template,
     })
   })

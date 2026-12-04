@@ -2,6 +2,7 @@
  * to the visitor.
  *
  * @category:dialogs
+ * @see:recipe:confirm-form-submission
  *
  * ## Basic Alert Dialog
  *
@@ -40,54 +41,6 @@
  *   </button>
  * </dialog>
  * ```
- *
- * ## Confirm Form Submission
- *
- * Instead of using `confirm(...)` and JavaScript, the simplest way to confirm a form
- * submission is to replace your form's submit button wiht the button used to 
- * open the dialog. Then move your form's submit button into the dialog itself.
- *
- * You can also place a `<button type="button">` inside the dialog to act as a
- * "Cancel" or "Nevermind" button.  To ensure formatting works, place both buttons
- * in a `<div>`.
- *
- * @example
- * ```html
- * <blok-form>
- *   <form method="GET" id="sample-form">
- *     <input type="hidden" name="hidden-value" value="form was submitted">
- *     <label>
- *       Sample Value
- *       <input type="text" name="sample">
- *     </label>
- *   <div>
- *     <button type="button" commandfor="dialog-form-confirm" command="show-modal" class="primary">
- *       Submit
- *     </button>
- *   </div>
- *   </form>
- * </blok-form>
- * <dialog id="dialog-form-confirm" aria-labeledby="dialog-form-confirm-title">
- *   <h2 id="dialog-form-confirm-title">Submit this?</h2>
- *   <p>
- *     Once you submit your sample, it can't be undone.
- *   </p>
- *   <div>
- *     <button class="small"
- *             commandfor="dialog-form-confirm"
- *             command="request-close">
- *       Nevermind
- *     </button>
- *     <button form="sample-form" class="primary">
- *       Submit Sample
- *     </button>
- *   </div>
- * </dialog>
- * ```
- *
- * Note that this technique is broadly applicable to a lot of user actions, as long as all user *actions*
- * are ultimately submitting a form.  This is how the web is designed, so this should cover most of your
- * needs and should not require the use of e.g. `confirm(...)`.
  *
  * ## Dialogs with Forms
  *

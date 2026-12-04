@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Drop-Down Menus using Button Groups &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        <a href="/docs/index.html">Docs</a>
+        <a href="/recipes/index.html" aria-current="page">Recipes</a>
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Recipes</p>
+  <ul>
+    
+    <li>
+      <a href="/recipes/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/recipes/confirm-form-submission.html">Confirm Form Submission</a>
+    </li>
+    
+    <li>
+      <a href="/recipes/dropdown-menu-using-button-groups.html" aria-current="page">Drop-Down Menus using Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/recipes/split-buttons-using-button-groups.html">Split Buttons using Button Groups</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Recipes</p>
+  <ul>
+    
+    <li>
+      <a href="/recipes/index.html">Overview</a>
+    </li>
+    
+    <li>
+      <a href="/recipes/confirm-form-submission.html">Confirm Form Submission</a>
+    </li>
+    
+    <li>
+      <a href="/recipes/dropdown-menu-using-button-groups.html" aria-current="page" autofocus>Drop-Down Menus using Button Groups</a>
+    </li>
+    
+    <li>
+      <a href="/recipes/split-buttons-using-button-groups.html">Split Buttons using Button Groups</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Recipes</p>
+        
+        <h1 id="drop-down-menus-using-button-groups">Drop-Down Menus using Button Groups</h1>
+<p>You can use <a href="/docs/reference/components/button-groups.html">Button Groups</a> with <code>&lt;details class=&quot;drop-down&quot;&gt;</code> to create drop-down menu
+bars.</p>
+<h2 id="feature">Feature</h2>
+<p>You have a complex set of actions to store in a small space, and these actions are not all the same
+priority or importance.  You can create a Button Group where some buttons are actually drop-down menus
+allowing access to more actions.</p>
+<h2 id="recipe">Recipe</h2>
+<p>To create a complex button group with a drop-down menu inside, you can put a <code>&lt;details class=&quot;drop-down&quot;&gt;</code> inside the <code>&lt;blok-button-group&gt;</code>.  Note that clicking any button in the button group will close any and all of the <code>&lt;details class=&quot;drop-down&quot;&gt;</code> elements, to attempt to mimic a real menubar.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-button-group>
+  <button>Start</button>
+  <details class="drop-down">
+    <summary>Edit</summary>
+    <blok-button-group orientation="vertical">
+      <button>Cut</button>
+      <button>Copy</button>
+      <button>Paste</button>
+      <button>Paste Special…</button>
+    </blok-button-group>
+  </details>
+  <button>Exit</button>
+</blok-button-group>
+<p>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Start<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;details</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"drop-down"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;summary</span><span class="tok-punct">&gt;</span>Edit<span class="tok-tag">&lt;/summary</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">orientation</span><span class="tok-punct">=</span><span class="tok-string">"vertical"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Cut<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Copy<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste Special…<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Exit<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can mix and match other classes of buttons for the most part and things work as expected.</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <blok-button-group>
+  <details class="drop-down">
+    <summary>Edit</summary>
+    <blok-button-group show-warnings orientation="vertical">
+      <button class="danger">Cut</button>
+      <button>Copy</button>
+      <button>Paste</button>
+      <button>Paste Special…</button>
+    </blok-button-group>
+  </details>
+  <button>Start</button>
+  <button>Exit</button>
+  <details class="drop-down">
+    <summary>View</summary>
+    <blok-button-group size="large">
+      <button>Decrease</button>
+      <button>Increast</button>
+      <button>Max</button>
+      <button>100%</button>
+    </blok-button-group>
+  </details>
+</blok-button-group>
+<p>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;details</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"drop-down"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;summary</span><span class="tok-punct">&gt;</span>Edit<span class="tok-tag">&lt;/summary</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-button-group</span> <span class="tok-punct">show-warnings</span> <span class="tok-attr">orientation</span><span class="tok-punct">=</span><span class="tok-string">"vertical"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"danger"</span><span class="tok-punct">&gt;</span>Cut<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Copy<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Paste Special…<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Start<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Exit<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;details</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"drop-down"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;summary</span><span class="tok-punct">&gt;</span>View<span class="tok-tag">&lt;/summary</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;blok-button-group</span> <span class="tok-attr">size</span><span class="tok-punct">=</span><span class="tok-string">"large"</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Decrease<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Increast<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Max<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+      <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>100%<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/details</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/blok-button-group</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Structural truth at all costs was their motto and
+  all buildings which attempted to conceal the true nature
+  of their construction, or to disguise the 
+  materials in which they were carried out,
+  stood convicted of acting a lie. 
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+
+      </article>
+
+      
+      <nav class="toc">
+        <p>On this Page</p>
+        <ul>
+          
+          <li><a href="#feature">Feature</a></li>
+          
+          <li><a href="#recipe">Recipe</a></li>
+          
+        </ul>
+      </nav>
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

@@ -32,7 +32,7 @@ Before we start auto-generating, we want to sketch out the basic design of the s
 * `/docs/index.html` - the "getting started" page that shows how to install and use at a high level.
 * `/docs/reference/index.html` - root of what will be generated documentation. Minimal Boilerplate  for
 now
-* `/docs/tutorials/index.html` - root for tutorials, minimal boilerplate for now
+* `/recipes/index.html` - root for task-oriented recipes (see Phase 5)
 
 ### Design of `/docs/`
 
@@ -222,3 +222,35 @@ for now.
 
 Base doesn't have groups or scales. This is OK, just include the rules and their docs anyway, without a
 group or scale.
+
+
+## Phase 5 - Recipes
+
+Recipes are task-oriented pages: they start from a problem the user has and show how to solve it with
+BLOK, possibly using several components or no particular component at all. They are *not* API
+reference, so they are not derived from the CSS. They are authored Markdown.
+
+* Recipes live in `site/recipes/`. Each `.md` file except `index.md` is one page. The filename is
+the slug used in links and in `{@see:recipe:<slug>}` references. The first H1 is the page title and the
+nav text. A leading numeric prefix (`01-`) only orders the nav and is stripped from the slug.
+* `site/recipes/index.md` is the Recipes overview page. Its prose (minus the H1) is rendered above
+an auto-generated list of every recipe.
+* Recipe pages get their own sidebar: it lists only the recipes (Overview plus every recipe), and none of
+the Docs sections. Docs pages do not list recipes in their sidebar. Both sidebars are generated at
+build time; recipes are sorted by filename, so a numeric prefix controls order. Don't write nav by hand.
+* Recipes are top-level navigation: the header links Docs and Recipes (`/recipes/index.html`).
+Like `/docs/`, `/recipes/` is its own published section, so the source lives in `site/recipes/` and the
+output in `docs/recipes/` — sibling to `docs/docs/`, not nested inside it. Both sections use the
+three-column docs template (`isDocsPage` covers both).
+There is no Tutorials section for now; it can be re-added later.
+* A fenced code block whose info string includes `preview` (eg ```` ```html preview ````) renders the
+same live, BLOK-scoped preview with a dark/light toggle that component reference pages use. This lives
+in the Markdown renderer, so any authored page can use it. Markup is literal (no `{class}` expansion).
+* Authored Markdown is run through `resolveInlineSee`, so `{@see:category:dialogs}`,
+`{@see:property-group:semantic}`, and the rest of the reference documentation's cross-reference
+vocabulary work in recipes too. Unknown references fail the build, just like reference pages.
+* Reference docs can link to a recipe from CSS comments with `@see:recipe:<slug>` or inline
+`{@see:recipe:<slug>}`.
+
+Recipes are rendered with the standard three-column docs template, so they get the same left nav, the
+same right-hand "On this Page" TOC (from their H2s), and the same eyebrow.

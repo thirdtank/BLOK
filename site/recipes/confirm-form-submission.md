@@ -1,24 +1,29 @@
 # Confirm Form Submission
 
-Ask the visitor to confirm a submission that can't be undone, without `confirm(...)` and without any
-JavaScript.
+When a form submission triggers something that can't be undone or is dangerous, it's often desirable to
+confirm the submission before doing it.
 
-## The Approach
+## Feature
 
-The web already has one mechanism for user actions: submitting a form. Instead of interrupting that
-submission with `confirm(...)`, put a `<dialog>` in front of it.
+A visitor has provided information on a form and clicks the submit button.  The site shows a styled
+dialog confirming the submission.  The visitor can confirm, which submits the form as usual, or dismiss
+the confirmation, which doesn't submit the form.
 
-Move the form's submit button into the dialog, and make the button that used to submit the form open
-the dialog instead:
+This feature does not require JavaScript on modern browsers that support
+[Invokers](https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API)
 
-* The button that was the submit button becomes `type="button"` with `commandfor` pointing at the
-  dialog and `command="show-modal"`, so it opens the dialog instead of submitting.
-* The real submit button lives inside the dialog and uses `form="<form-id>"`, so it still submits the
-  form even though it's outside it.
-* An optional `<button type="button" command="request-close">` acts as "Nevermind". Put both buttons in
-  a `<div>` so the dialog lays them out as a row.
+## Recipe
 
-## Example
+Instead of attach behavior to the form submission or submit button, you can use `commandFor` to trigger
+the dialog.  The dialog, instead of using `confirm(...)`, uses the `<dialog>` element, allowing for
+styled HTML to be used.  The confirmation button in this dialog is actually the form's true submit
+button.
+
+This can be achieved by nesting the `<dialog>` inside the `<form>`, or by using the `form` property of
+the `<button>` inside the dialog.  In the later case, the `<dialog>` can be located anywhere on the page.
+That is the how the example below works.
+
+See {@see:category:dialogs} for details.
 
 ```html preview
 <blok-form>
@@ -57,10 +62,9 @@ the dialog instead:
 </dialog>
 ```
 
-## When to Use This
+## Notes
 
-This technique applies to any user action that ultimately submits a form, which is how the web is
-designed. Because of that it covers most confirmation needs and shouldn't require `confirm(...)`.
-
-See {@see:category:dialogs} for the dialog markup BLOK expects, and {@see:property-group:dialogs} for
-the dialog values you can override.
+For browsers that do not implement Invokers, BLOK provides a very basic shim, however this means that
+JavaScript is required for the confirmation to work.  If confirmation is critical, and you cannot rely on
+JavaScript, you should not use this feature and instead redesign your UI to render a confirmation page
+before actually processing the form submission.
