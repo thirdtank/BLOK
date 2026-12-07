@@ -5,12 +5,18 @@ import { fileURLToPath } from "url"
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const BUNDLE_PATH = path.join(__dirname, "../../dist/blok.js")
 
+// Both URLs are served by page.route below, so no server or DNS lookup happens.
+const PAGE_URL = "http://localhost/blok-test.html"
+const BUNDLE_URL = "http://localhost/blok.js"
+
 /**
- * Loads a blank page containing `html`, then evaluates the built BLOK bundle so
- * every custom element is defined. Elements already in `html` are upgraded.
+ * Loads a page containing `html`, evaluates the built BLOK bundle, and defines
+ * every custom element. Elements already in `html` are upgraded.
  *
- * The bundle is loaded as a module because that is how BLOK is published. No
- * CSS is loaded, so tests observe behaviour and DOM state only.
+ * The bundle is loaded as a real module over HTTP so that `window.BLOK` is the
+ * module namespace: tests can reach static helpers such as
+ * `BLOK.ConstraintViolationMessage.createElement` from `page.evaluate`. No CSS
+ * is loaded, so tests observe behaviour and DOM state only.
  *
  * @param {import("@playwright/test").Page} page - the page to load into
  * @param {string} html - markup to place in `<body>`
@@ -22,9 +28,26 @@ export async function loadBlok(page, html = "") {
   }
   const bundle = fs.readFileSync(BUNDLE_PATH, "utf8")
 
-  await page.setContent(`<!doctype html><html><head></head><body>${html}</body></html>`)
-  await page.addScriptTag({
-    content: `${bundle}\nBLOKCustomElements.defineAll()`,
-    type: "module",
+  await page.route(BUNDLE_URL, (route) => {
+    route.fulfill({ contentType: "text/javascript", body: bundle })
   })
+  await page.route(PAGE_URL, (route) => {
+    route.fulfill({
+      contentType: "text/html",
+      body: `<!doctype html>
+<html>
+  <head></head>
+  <body>
+    ${html}
+    <script type="module">
+      import * as BLOK from "/blok.js"
+      window.BLOK = BLOK
+      BLOK.BLOKCustomElements.defineAll()
+    </script>
+  </body>
+</html>`,
+    })
+  })
+
+  await page.goto(PAGE_URL)
 }

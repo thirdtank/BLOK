@@ -47,7 +47,9 @@ class ConstraintViolationMessage extends BaseCustomElement {
   static createElement(document,attributes) {
     const element = document.createElement(ConstraintViolationMessage.tagName)
     element.setAttribute("key",this.i18nKey("cs", attributes.key))
-    element.setAttribute("input-name",attributes["input-name"])
+    if (attributes["input-name"]) {
+      element.setAttribute("input-name",attributes["input-name"])
+    }
     element.setAttribute("client-side","")
     if (Object.hasOwn(attributes,"show-warnings")) {
       element.setAttribute("show-warnings",attributes["show-warnings"])

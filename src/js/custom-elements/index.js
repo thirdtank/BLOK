@@ -18,11 +18,11 @@ import Tabs from "./Tabs"
 class BLOKCustomElements {
   /** Defines all BLOK custom elements. */
   static defineAll() {
+    I18nTranslation.define() // MUST be first
     ButtonGroup.define()
     ConstraintViolationMessage.define()
     ConstraintViolationMessages.define()
     Form.define()
-    I18nTranslation.define()
     I18nMessage.define()
     Instrumentation.define()
     Notification.define()
