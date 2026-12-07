@@ -4,7 +4,7 @@ import { loadBlok } from "../helpers/blok-page.js"
 // Playwright does not round-trip Set across the page boundary, so the Set is
 // built here rather than inside page.evaluate.
 const keys = async (page) => new Set(await page.evaluate(() =>
-  [...document.querySelectorAll("#messages blok-cv")].map((element) => element.getAttribute("key"))
+  [...document.querySelectorAll('[data-testid="messages"] blok-cv')].map((element) => element.getAttribute("key"))
 ))
 
 test("assigns a generated id when connected", async ({ page }) => {
@@ -24,24 +24,24 @@ test("assigns a generated id when connected", async ({ page }) => {
 
 test("keeps an id that is already set", async ({ page }) => {
   await loadBlok(page, `
-    <blok-cv-messages id="messages"></blok-cv-messages>
+    <blok-cv-messages id="my-errors"></blok-cv-messages>
   `)
 
-  await expect(page.locator("blok-cv-messages")).toHaveAttribute("id", "messages")
+  await expect(page.locator("blok-cv-messages")).toHaveAttribute("id", "my-errors")
 })
 
 test("creates a message for each failing ValidityState attribute", async ({ page }) => {
   await loadBlok(page, `
-    <blok-cv-messages id="messages"></blok-cv-messages>
+    <blok-cv-messages data-testid="messages"></blok-cv-messages>
   `)
   await page.evaluate(() => {
-    document.querySelector("#messages").createMessages({
+    document.querySelector('[data-testid="messages"]').createMessages({
       validityState: { valueMissing: true, tooShort: true, typeMismatch: false },
       inputName: "title",
     })
   })
 
-  const messages = page.locator("#messages blok-cv")
+  const messages = page.locator('[data-testid="messages"] blok-cv')
 
   await expect(messages).toHaveCount(2)
   expect(await keys(page)).toEqual(new Set(["cv.cs.tooShort", "cv.cs.valueMissing"]))
@@ -51,24 +51,24 @@ test("creates a message for each failing ValidityState attribute", async ({ page
 
 test("ignores customError", async ({ page }) => {
   await loadBlok(page, `
-    <blok-cv-messages id="messages"></blok-cv-messages>
+    <blok-cv-messages data-testid="messages"></blok-cv-messages>
   `)
   await page.evaluate(() => {
-    document.querySelector("#messages").createMessages({
+    document.querySelector('[data-testid="messages"]').createMessages({
       validityState: { customError: true },
       inputName: "title",
     })
   })
 
-  await expect(page.locator("#messages blok-cv")).toHaveCount(0)
+  await expect(page.locator('[data-testid="messages"] blok-cv')).toHaveCount(0)
 })
 
 test("replaces client-side messages on subsequent calls", async ({ page }) => {
   await loadBlok(page, `
-    <blok-cv-messages id="messages"></blok-cv-messages>
+    <blok-cv-messages data-testid="messages"></blok-cv-messages>
   `)
   await page.evaluate(() => {
-    const messages = document.querySelector("#messages")
+    const messages = document.querySelector('[data-testid="messages"]')
     messages.createMessages({ validityState: { valueMissing: true }, inputName: "title" })
     messages.createMessages({ validityState: { tooShort: true }, inputName: "title" })
   })
@@ -78,12 +78,12 @@ test("replaces client-side messages on subsequent calls", async ({ page }) => {
 
 test("keeps server-side messages when creating client-side messages", async ({ page }) => {
   await loadBlok(page, `
-    <blok-cv-messages id="messages">
+    <blok-cv-messages data-testid="messages">
       <blok-cv key="cv.cs.required" input-name="title" server-side></blok-cv>
     </blok-cv-messages>
   `)
   await page.evaluate(() => {
-    document.querySelector("#messages").createMessages({
+    document.querySelector('[data-testid="messages"]').createMessages({
       validityState: { valueMissing: true },
       inputName: "title",
     })
@@ -94,27 +94,27 @@ test("keeps server-side messages when creating client-side messages", async ({ p
 
 test("forwards show-warnings to created messages", async ({ page }) => {
   await loadBlok(page, `
-    <blok-cv-messages id="messages" show-warnings="cv-test"></blok-cv-messages>
+    <blok-cv-messages data-testid="messages" show-warnings="cv-test"></blok-cv-messages>
   `)
   await page.evaluate(() => {
-    document.querySelector("#messages").createMessages({
+    document.querySelector('[data-testid="messages"]').createMessages({
       validityState: { valueMissing: true },
       inputName: "title",
     })
   })
 
-  await expect(page.locator("#messages blok-cv")).toHaveAttribute("show-warnings", "cv-test")
+  await expect(page.locator('[data-testid="messages"] blok-cv')).toHaveAttribute("show-warnings", "cv-test")
 })
 
 test("clearClientSideMessages removes only client-side messages", async ({ page }) => {
   await loadBlok(page, `
-    <blok-cv-messages id="messages">
+    <blok-cv-messages data-testid="messages">
       <blok-cv key="cv.cs.client" input-name="title" client-side></blok-cv>
       <blok-cv key="cv.cs.server" input-name="title" server-side></blok-cv>
     </blok-cv-messages>
   `)
   await page.evaluate(() => {
-    document.querySelector("#messages").clearClientSideMessages()
+    document.querySelector('[data-testid="messages"]').clearClientSideMessages()
   })
 
   expect(await keys(page)).toEqual(new Set(["cv.cs.server"]))
@@ -122,13 +122,13 @@ test("clearClientSideMessages removes only client-side messages", async ({ page 
 
 test("clearServerSideMessages removes only server-side messages", async ({ page }) => {
   await loadBlok(page, `
-    <blok-cv-messages id="messages">
+    <blok-cv-messages data-testid="messages">
       <blok-cv key="cv.cs.client" input-name="title" client-side></blok-cv>
       <blok-cv key="cv.cs.server" input-name="title" server-side></blok-cv>
     </blok-cv-messages>
   `)
   await page.evaluate(() => {
-    document.querySelector("#messages").clearServerSideMessages()
+    document.querySelector('[data-testid="messages"]').clearServerSideMessages()
   })
 
   expect(await keys(page)).toEqual(new Set(["cv.cs.client"]))

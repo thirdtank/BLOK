@@ -28,6 +28,19 @@ export async function loadBlok(page, html = "") {
   }
   const bundle = fs.readFileSync(BUNDLE_PATH, "utf8")
 
+  // Playwright does not fail a test when the page throws: exceptions in event
+  // listeners and custom element callbacks become `pageerror` events that
+  // nobody is listening to. Log them instead, so a failure that only shows up
+  // as a later assertion failure still prints the underlying error.
+  page.on("pageerror", (error) => {
+    console.log(`PAGE ERROR: ${error.message}\n${error.stack}`)
+  })
+  page.on("console", (message) => {
+    if (message.type() === "error") {
+      console.log(`CONSOLE ERROR: ${message.text()}`)
+    }
+  })
+
   await page.route(BUNDLE_URL, (route) => {
     route.fulfill({ contentType: "text/javascript", body: bundle })
   })

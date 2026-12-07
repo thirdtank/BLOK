@@ -36,13 +36,12 @@ export default class RangeValue extends BaseCustomElement {
       if (element.tagName === "INPUT") {
         element.addEventListener("input",this.#updateValue)
       }
-      else {
-        const observer = new MutationObserver(this.#updateValueFromMutation)
-        observer.observe(element, {
-          attributes: true,
-          attributeFilter: ["value"]
-        });
-      }
+
+      const observer = new MutationObserver(this.#updateValueFromMutation)
+      observer.observe(element, {
+        attributes: true,
+        attributeFilter: ["value"]
+      });
     }
   }
 

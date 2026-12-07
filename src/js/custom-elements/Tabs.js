@@ -79,6 +79,13 @@ class Tabs extends BaseCustomElement {
     "show-warnings",
   ]
 
+  #initiallySelectedTab = null
+
+  onConnected() {
+    this.#initiallySelectedTab = this.querySelector("[role=tab][aria-selected=true]") ||
+                                 this.querySelector("[role=tab]")
+  }
+
   tabSelectionPushesAndRestoresStateChangedCallback({newValue,oldValue}) {
     this.#pushAndRestoreTabState = newValue != null
   }
@@ -98,9 +105,12 @@ class Tabs extends BaseCustomElement {
   }
 
   #reloadTab = (event) => {
-    const tab = document.getElementById(event.state.tabId)
+    const tab = document.getElementById(event.state?.tabId)
     if (tab) {
       this.#setTabAsSelected(tab, { skipPushState: true })
+    }
+    else {
+      this.#setTabAsSelected(this.#initiallySelectedTab, { skipPushState: true })
     }
   }
 
@@ -141,7 +151,7 @@ class Tabs extends BaseCustomElement {
           window.history.pushState({ tabId: tab.id },"",href)
           window.addEventListener("popstate", this.#reloadTab)
         }
-        this.dispatchEvent(new CustomEvent("blok:tabselected", { tabId: tab.id }))
+        this.dispatchEvent(new CustomEvent("blok:tabselected", { detail: { tabId: tab.id }}))
       }
       else {
         tab.setAttribute("aria-selected",false)

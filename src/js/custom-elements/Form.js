@@ -132,13 +132,13 @@ class Form extends BaseCustomElement {
       return
     }
     let anyErrors = false
-    constraintViolationMessages.forEach( (errorLabel) => {
+    constraintViolationMessages.forEach( (constraintViolationMessagesElement) => {
       if (element.validity.valid) {
-        errorLabel.clearClientSideMessages()
+        constraintViolationMessagesElement.clearClientSideMessages()
       }
       else {
         anyErrors = true
-        errorLabel.createMessages({
+        constraintViolationMessagesElement.createMessages({
           validityState: element.validity,
           inputName: element.name
         })
@@ -151,7 +151,7 @@ class Form extends BaseCustomElement {
     if (this.hasAttribute("submitted-invalid")) {
       if (anyErrors) {
         element.setAttribute("aria-invalid","true")
-        element.setAttribute("aria-errormessage",errorLabel.id)
+        element.setAttribute("aria-errormessage",constraintViolationMessages[0].id)
       }
       else {
         element.removeAttribute("aria-invalid")
