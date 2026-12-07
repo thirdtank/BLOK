@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://blok.brutrb.com/schemas/instrumentation/v1.json",
+  "title": "BLOK/Brut browser instrumentation payload",
+  "description": "Payload sent by browser to record browser-based telemetry, connected to a server span that generated the code in question.  This is customized due to OLTP's format being overly complex for the purpose of Brut/BLOK",
+  "type": "object",
+  "required": ["schemaVersion", "spans"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": {
+      "description": "Which version of the blok schema is being sent.  In general, this must match exactly - this is not a semver string, but more of a string specifying only the major version",
+      "const": "blok-instrumentation/v1"
+    },
+    "resource": {
+      "description": "The OTel resource name provided by the browser. If omitted, server will create a name that is likely not what you want.",
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/attributeValue"
+      }
+    },
+    "spans": {
+      "description": "Array of spans to record telemetry.",
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/span"
+      }
+    }
+  },
+  "$defs": {
+    "attributeValue": {
+      "description": "The value of an attribute that's part of a span. Generally a string, number, or boolean, but can be an array of those.",
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": ["string", "number", "boolean"]
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/attributeValue"
+      }
+    },
+    "span": {
+      "type": "object",
+      "required": ["name", "start_ms", "end_ms"],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "description": "Name for the span, what OTel expects.",
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "description": "OTel kind of the span.",
+          "enum": ["internal", "server", "client", "producer", "consumer"]
+        },
+        "start_ms": {
+          "description": "when this span started, as milliseconds from the Epoch (NOT relative to Performance.timeOrigin",
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_ms": {
+          "description": "when this span completed, as milliseconds from the Epoch (NOT relative to Performance.timeOrigin",
+          "type": "integer",
+          "minimum": 0
+        },
+        "attributes": {
+          "$ref": "#/$defs/attributes"
+        },
+        "events": {
+          "description": "Array of events that occured in the span, per OTel.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "spans": {
+          "description": "Nested spans",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/span"
+          }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["name", "at_ms"],
+      "additionalProperties": true,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at_ms": {
+          "description": "when this event occured, as milliseconds from the Epoch (NOT relative to Performance.timeOrigin",
+          "type": "integer",
+          "minimum": 0
+        },
+        "attributes": {
+          "$ref": "#/$defs/attributes"
+        }
+      }
+    }
+  }
+}

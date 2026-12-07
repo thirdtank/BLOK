@@ -20,9 +20,12 @@ const BUNDLE_URL = "http://localhost/blok.js"
  *
  * @param {import("@playwright/test").Page} page - the page to load into
  * @param {string} html - markup to place in `<body>`
+ * @param {Object} [options]
+ * @param {string} [options.head] - markup to place in `<head>`, e.g. a
+ *   `<meta name="traceparent">` for elements that read one
  * @returns {Promise<void>} resolves once the custom elements are defined
  */
-export async function loadBlok(page, html = "") {
+export async function loadBlok(page, html = "", { head = "" } = {}) {
   if (!fs.existsSync(BUNDLE_PATH)) {
     throw new Error(`Missing ${BUNDLE_PATH}. Run bin/test, which builds the bundle first.`)
   }
@@ -49,7 +52,9 @@ export async function loadBlok(page, html = "") {
       contentType: "text/html",
       body: `<!doctype html>
 <html>
-  <head></head>
+  <head>
+    ${head}
+  </head>
   <body>
     ${html}
     <script type="module">
