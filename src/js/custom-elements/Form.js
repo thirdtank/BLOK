@@ -101,12 +101,6 @@ class Form extends BaseCustomElement {
         formElement.addEventListener("invalid", this.#squelchBrowserUXAndUpdateValidity)
         formElement.addEventListener("input", this.#updateValidity)
       })
-      /* XXX: Resinstan once AjaxSubmit is brought back in, if at all
-      form.querySelectorAll(AjaxSubmit.tagName).forEach( (ajaxSubmits) => {
-        ajaxSubmits.addEventListener("blok:submitok", this.#sendValid)
-        ajaxSubmits.addEventListener("blok:submitinvalid", this.#sendInvalid)
-      })
-      */
     })
   }
 
