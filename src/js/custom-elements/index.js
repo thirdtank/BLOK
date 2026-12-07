@@ -5,6 +5,7 @@ import ConstraintViolationMessages from "./ConstraintViolationMessages"
 import Form from "./Form"
 import I18nTranslation from "./I18nTranslation"
 import I18nMessage from "./I18nMessage"
+import Instrumentation from "./Instrumentation"
 import Notification from "./Notification"
 import RangeValue from "./RangeValue"
 import Tabs from "./Tabs"
@@ -23,6 +24,7 @@ class BLOKCustomElements {
     Form.define()
     I18nTranslation.define()
     I18nMessage.define()
+    Instrumentation.define()
     Notification.define()
     RangeValue.define()
     Tabs.define()
@@ -38,6 +40,7 @@ export {
   Form,
   I18nTranslation,
   I18nMessage,
+  Instrumentation,
   Notification,
   RangeValue,
   Tabs,

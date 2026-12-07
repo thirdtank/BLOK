@@ -679,6 +679,348 @@ var I18nMessage = class extends BaseCustomElement_default {
   }
 };
 var I18nMessage_default = I18nMessage;
+var Instrumentation = class extends BaseCustomElement_default {
+  static tagName = "blok-instrumentation";
+  static observedAttributes = [
+    "show-warnings",
+    "url"
+  ];
+  // Version of the payload contract Brut's InstrumentationHandler understands.
+  // Not semver: only the major version is part of the string, and the server
+  // ignores payloads whose version it doesn't recognize.
+  static schemaVersion = "blok-instrumentation/v1";
+  // Interactions shorter than this are ignored. 40ms is the smallest value the
+  // Event Timing API will report for all event types, and keeps the payload from
+  // being filled with trivial handlers.
+  static interactionDurationThresholdMs = 40;
+  // Caps how many interaction spans are sent, to keep the payload small and under
+  // the server's size limit.
+  static maxInteractions = 20;
+  #url = null;
+  #started = false;
+  #sent = false;
+  #observers = [];
+  // Epoch milliseconds when the performance timeline started. Every Performance
+  // API timestamp is relative to this, so it's needed to produce epoch ms.
+  #timeOriginMs = Math.round(performance.timeOrigin || Date.now() - performance.now());
+  #navigation = null;
+  #paints = [];
+  #largestContentfulPaint = null;
+  #layoutShifts = { count: 0, cumulative: 0, lastAt: null };
+  #interactions = [];
+  #traceparent = null;
+  urlChangedCallback({ newValue }) {
+    this.#url = newValue;
+  }
+  update() {
+    if (this.#started) {
+      return;
+    }
+    if (!this.#url) {
+      this.logger.warn("No 'url' attribute - not collecting instrumentation");
+      return;
+    }
+    this.#traceparent = document.querySelector('meta[name="traceparent"]')?.content;
+    if (!this.#traceparent) {
+      this.logger.warn(
+        "No <meta name='traceparent'> element and/or it contained not contents - instrumentation cannot be sent"
+      );
+      return;
+    }
+    this.#started = true;
+    if (typeof PerformanceObserver === "undefined") {
+      this.logger.warn("PerformanceObserver is not available in this browser - no instrumentation will be sent");
+      return;
+    }
+    this.#observeMetrics();
+    addEventListener("pagehide", this.#send);
+    document.addEventListener("visibilitychange", this.#sendIfHidden);
+  }
+  #observeMetrics() {
+    this.#navigation = this.#readNavigationTiming();
+    this.#observe("paint", (entries) => {
+      this.#paints = entries;
+    });
+    this.#observe("largest-contentful-paint", (entries) => {
+      this.#largestContentfulPaint = entries[entries.length - 1];
+    });
+    this.#observe("layout-shift", (entries) => {
+      entries.forEach((entry) => {
+        if (entry.hadRecentInput) {
+          return;
+        }
+        this.#layoutShifts.count += 1;
+        this.#layoutShifts.cumulative += entry.value;
+        this.#layoutShifts.lastAt = entry.startTime;
+      });
+    });
+    this.#observe(
+      "event",
+      (entries) => {
+        entries.forEach((entry) => {
+          if (this.#interactions.length >= this.constructor.maxInteractions) {
+            return;
+          }
+          this.#interactions.push(entry);
+        });
+      },
+      { durationThreshold: this.constructor.interactionDurationThresholdMs }
+    );
+  }
+  #observe(type, callback, options = {}) {
+    if (!(PerformanceObserver.supportedEntryTypes || []).includes(type)) {
+      this.logger.info("This browser does not report '%s' performance entries - that metric will be omitted", type);
+      return;
+    }
+    const observer = new PerformanceObserver((list) => {
+      callback(list.getEntries());
+    });
+    observer.observe({ type, buffered: true, ...options });
+    this.#observers.push(observer);
+  }
+  #readNavigationTiming() {
+    if (!performance.getEntriesByType) {
+      return null;
+    }
+    const entries = performance.getEntriesByType("navigation");
+    if (entries.length > 0) {
+      return entries[0];
+    }
+    this.logger.warn("This browser does not report a 'navigation' performance entry - document timings will be omitted");
+    return null;
+  }
+  #sendIfHidden = () => {
+    if (document.visibilityState === "hidden") {
+      this.#send();
+    }
+  };
+  #send = () => {
+    if (this.#sent) {
+      return;
+    }
+    this.#sent = true;
+    fetch(this.#url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "traceparent": this.#traceparent
+      },
+      body: JSON.stringify(this.#payload()),
+      // Lets the request finish after the page is gone.
+      keepalive: true
+    }).then((response) => {
+      if (!response.ok) {
+        console.warn("Instrumentation was not accepted: %d %s", response.status, response.statusText);
+      }
+    }).catch((error) => {
+      console.warn("Could not send instrumentation: %o", error);
+    });
+  };
+  #payload() {
+    const spans = [];
+    const documentLoad = this.#documentLoadSpan();
+    if (documentLoad) {
+      spans.push(documentLoad);
+    }
+    this.#interactions.forEach((entry) => {
+      const span = this.#interactionSpan(entry);
+      if (span) {
+        spans.push(span);
+      }
+    });
+    return {
+      schemaVersion: this.constructor.schemaVersion,
+      // Brut creates a new OpenTelemetry resource per payload, so this describes
+      // the browser, not the app.
+      resource: this.#resource(),
+      spans
+    };
+  }
+  #resource() {
+    const resource = {
+      // Each browser is its own resource with its own name. Brut only invents one
+      // ("«app id»-browser") for clients that send no resource at all.
+      "service.name": this.#serviceName(),
+      "telemetry.sdk.name": "blok-instrumentation",
+      "telemetry.sdk.language": "webjs",
+      "user_agent.original": navigator.userAgent,
+      "browser.language": navigator.language
+    };
+    return resource;
+  }
+  #serviceName() {
+    let id;
+    try {
+      const key = "blok-instrumentation-browser-id";
+      id = localStorage.getItem(key);
+      if (!id) {
+        id = this.#randomId();
+        localStorage.setItem(key, id);
+      }
+    } catch (_) {
+      id = this.#randomId();
+    }
+    return `browser-${id}`;
+  }
+  #randomId() {
+    return globalThis.crypto?.randomUUID?.() ?? Math.random().toString(16).slice(2);
+  }
+  #documentLoadSpan() {
+    if (!this.#navigation) {
+      return null;
+    }
+    const navigation = this.#navigation;
+    const events = [];
+    const spans = [];
+    const endMs = navigation.loadEventEnd > 0 ? this.#epochMs(navigation.loadEventEnd) : Date.now();
+    if (navigation.responseEnd > 0) {
+      spans.push({
+        name: "browser.documentFetch",
+        kind: "client",
+        start_ms: this.#epochMs(navigation.fetchStart),
+        end_ms: this.#epochMs(navigation.responseEnd),
+        attributes: this.#documentFetchAttributes(navigation)
+      });
+    }
+    if (navigation.domContentLoadedEventEnd > 0) {
+      events.push({
+        name: "domContentLoaded",
+        at_ms: this.#epochMs(navigation.domContentLoadedEventEnd)
+      });
+    }
+    this.#paints.forEach((paint) => {
+      events.push({
+        name: paint.name,
+        at_ms: this.#epochMs(paint.startTime)
+      });
+    });
+    if (this.#largestContentfulPaint) {
+      events.push({
+        name: "largest-contentful-paint",
+        at_ms: this.#epochMs(this.#largestContentfulPaint.startTime),
+        attributes: this.#largestContentfulPaintAttributes(this.#largestContentfulPaint)
+      });
+    }
+    if (this.#layoutShifts.count > 0) {
+      events.push({
+        name: "cumulative-layout-shift",
+        at_ms: this.#epochMs(this.#layoutShifts.lastAt),
+        attributes: {
+          "layout_shift.cumulative": Number(this.#layoutShifts.cumulative.toFixed(4)),
+          "layout_shift.count": this.#layoutShifts.count
+        }
+      });
+    }
+    return {
+      name: "browser.documentLoad",
+      // The page load isn't an outbound request, so "internal" is the accurate kind.
+      kind: "internal",
+      start_ms: this.#epochMs(navigation.fetchStart),
+      end_ms: endMs,
+      attributes: Object.assign(
+        {
+          "url.full": location.href,
+          "browser.navigation.type": navigation.type
+        },
+        this.#documentPhaseAttributes(navigation)
+      ),
+      events,
+      spans
+    };
+  }
+  // "It took 4 seconds to load" is only actionable if you know which part took the
+  // time. These are the durations between the Navigation Timing marks already
+  // recorded: getting the HTML parsed, running deferred scripts until the DOM is
+  // ready, then fetching whatever else the page needs.
+  #documentPhaseAttributes(navigation) {
+    const attributes = {};
+    const parseMs = this.#elapsedMs(navigation.responseEnd, navigation.domInteractive);
+    if (parseMs !== null) {
+      attributes["dom.parse_ms"] = parseMs;
+    }
+    const deferredMs = this.#elapsedMs(navigation.domInteractive, navigation.domContentLoadedEventEnd);
+    if (deferredMs !== null) {
+      attributes["dom.deferred_ms"] = deferredMs;
+    }
+    const loadMs = this.#elapsedMs(navigation.domContentLoadedEventEnd, navigation.loadEventEnd);
+    if (loadMs !== null) {
+      attributes["resources.load_ms"] = loadMs;
+    }
+    return attributes;
+  }
+  // Navigation timings are 0 until that moment has happened, so a duration can
+  // only be reported when both ends are real.
+  #elapsedMs(from, to) {
+    if (!from || !to || to < from) {
+      return null;
+    }
+    return Math.round(to - from);
+  }
+  #documentFetchAttributes(navigation) {
+    const attributes = {};
+    const ttfbMs = navigation.responseStart - navigation.requestStart;
+    if (ttfbMs > 0) {
+      attributes["http.response.ttfb_ms"] = Math.round(ttfbMs);
+    }
+    if (navigation.transferSize > 0) {
+      attributes["http.response.transfer_size"] = navigation.transferSize;
+    }
+    if (navigation.nextHopProtocol) {
+      attributes["network.protocol.name"] = navigation.nextHopProtocol;
+    }
+    return attributes;
+  }
+  #largestContentfulPaintAttributes(entry) {
+    const attributes = {};
+    if (entry.size) {
+      attributes["lcp.size"] = entry.size;
+    }
+    const element = entry.element;
+    if (element) {
+      attributes["element.tag"] = element.tagName;
+      if (element.id) {
+        attributes["element.id"] = element.id;
+      }
+      if (typeof element.className === "string" && element.className) {
+        attributes["element.class"] = element.className;
+      }
+    }
+    if (entry.url) {
+      attributes["url.full"] = entry.url;
+    }
+    return attributes;
+  }
+  #interactionSpan(entry) {
+    const startMs = this.#epochMs(entry.startTime);
+    const endMs = this.#epochMs(entry.startTime + entry.duration);
+    if (startMs === null || endMs === null) {
+      return null;
+    }
+    const attributes = {
+      // "pointerdown", "keydown", "click", etc.
+      "interaction.type": entry.name,
+      "interaction.duration_ms": Math.round(entry.duration)
+    };
+    if (entry.interactionId) {
+      attributes["interaction.id"] = entry.interactionId;
+    }
+    if (entry.target?.tagName) {
+      attributes["element.tag"] = entry.target.tagName;
+    }
+    return {
+      name: "browser.interaction",
+      start_ms: startMs,
+      end_ms: endMs,
+      attributes
+    };
+  }
+  #epochMs(performanceTimestamp) {
+    if (performanceTimestamp === void 0 || performanceTimestamp === null) {
+      return null;
+    }
+    return Math.round(this.#timeOriginMs + performanceTimestamp);
+  }
+};
 var Notification = class extends BaseCustomElement_default {
   static tagName = "blok-notification";
   static observedAttributes = [
@@ -835,6 +1177,7 @@ var BLOKCustomElements = class {
     Form_default.define();
     I18nTranslation_default.define();
     I18nMessage_default.define();
+    Instrumentation.define();
     Notification.define();
     RangeValue.define();
     Tabs_default.define();
