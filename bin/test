@@ -1,0 +1,14 @@
+#!/bin/bash
+set -e
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$DIR/.." && pwd)"
+cd "$ROOT"
+
+echo "Building BLOK..."
+bin/build
+
+echo "Running Playwright tests..."
+# Fucking playwright hardcodes FORCE_COLORS, so remove our NODE_DISABLE_COLORS
+# so we don't get warnings, but still get black-on-black text.
+env -u NODE_DISABLE_COLORS ./node_modules/.bin/playwright test "$@"

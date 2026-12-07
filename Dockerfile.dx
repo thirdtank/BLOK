@@ -17,6 +17,12 @@ RUN apt-get install -y vim
 RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent && npm install -g @agegr/pi-web@latest
 
 
+# PLAYWRIGHT_VERSION must match package.json
+# This installs the deps only - browser is installed later
+ARG PLAYWRIGHT_VERSION=1.65.2
+RUN npm install --global playwright@${PLAYWRIGHT_VERSION} && \
+    playwright install-deps chromium
+
 # Setup a non-root user
 
 # Their user id, which ideally matches their user id on the host
@@ -53,8 +59,8 @@ USER appuser
 # no matter what your setup. Cool.
 ENV NODE_DISABLE_COLORS=1
 
-# In theory, this works
-RUN curl -fsSL https://raw.githubusercontent.com/fw-ai/fireconnect/main/install.sh | bash
+# Install chromium for playwright as the appuser
+RUN playwright install chromium
 
 # This entrypoint produces a nice help message and waits around for you to do
 # something with the container.

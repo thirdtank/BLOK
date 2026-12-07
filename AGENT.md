@@ -5,18 +5,33 @@
 * Scripting is in JS - do not use Ruby, Python, etc.
 * All scripts are in `bin/`
 * No npm scripts in package.json
+* Do not edit code in `src/css` - I will always write this code
+* Do not edit code in `src/js` - I will always write this code
 
 ## JavaScript
 
 * No single quotes - double quotes or backticks when needed.
 * No semi-colons unless needed
 * Use import and export over require
-* no async/await, use promises
+* no async/await, use promises. The exception is test files (`tests/**/*.js`),
+  where `async`/`await` is allowed because the Playwright API is promise-based.
 * Prefer `if`/`else` statements for control flow. Avoid clever one-liners such as
   `expr ? a : b` used for side effects.
 * Never use a leading semicolon (`;(...)`, `;[...]`, `` ;`...` ``) to guard against
   automatic semicolon insertion. If the previous statement wasn't terminated,
   fix the previous statement instead (or restructure the code).
+
+## Testing
+
+* Tests live in `tests/` and are run with `bin/test` (never `npm test`).
+* Tests run in a real headless browser via Playwright. Do not add JSDOM,
+  happy-dom, or other DOM approximations.
+* Tests run against the built bundle at `dist/blok.js`, not `src/`. `bin/test`
+  builds the bundle before running, and `dist/` is gitignored.
+* Tests must not be CSS dependent. Assert on DOM state, attributes, ARIA, and
+  events instead. Use inline fixture HTML, never the documentation stylesheets.
+* Every test is independent: `page` is fresh for each test, so a test must not
+  rely on anything a previous test did.
 
 ## CSS for the docs site (`site/*.css`)
 

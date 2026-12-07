@@ -25,3 +25,7 @@
 
 # bin/build creates tarbarlls, don't want those in git
 /*.tgz
+
+# Playwright test output
+/test-results
+/playwright-report

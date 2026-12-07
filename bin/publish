@@ -59,6 +59,10 @@ check_npm_auth
 # Build first so publish always ships the current sources.
 "$DIR/build"
 
+echo "Building npm package..."
+rm -f "$ROOT"/*.tgz
+npm pack --pack-destination "$ROOT"
+
 if [ "$DRY_RUN" -eq 1 ]; then
   echo "Dry run: npm publish --dry-run"
   npm publish --dry-run

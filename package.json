@@ -35,6 +35,7 @@
     "esbuild": true
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "chokidar": "^5.0.0",
     "ejs": "^6.0.1",
     "esbuild": "^0.28.2",

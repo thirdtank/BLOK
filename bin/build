@@ -10,7 +10,3 @@ node tools/js/build.js
 
 echo "Building BLOK JavaScript..."
 node tools/js/build-custom-elements.js
-
-echo "Building npm package..."
-rm -f "$ROOT"/*.tgz
-npm pack --pack-destination "$ROOT"
