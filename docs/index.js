@@ -70,6 +70,49 @@ var PrefixedLogger = class extends Logger {
   }
 };
 var Logger_default = Logger;
+var hasNativeInvoker = "commandForElement" in HTMLButtonElement.prototype;
+var COMMANDS = {
+  "show-modal": (dialog) => {
+    if (!dialog.open) dialog.showModal?.();
+  },
+  "close": (dialog) => {
+    if (dialog.open) dialog.close?.();
+  },
+  "request-close": (dialog) => {
+    const cancelled = !dialog.dispatchEvent(
+      new Event("cancel", { bubbles: false, cancelable: true })
+    );
+    if (!cancelled) dialog.close?.();
+  }
+};
+function polyfillInvokerCommands() {
+  const logger = Logger_default.forPrefix("invoker-shim");
+  if (hasNativeInvoker) {
+    return;
+  }
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented) {
+      return;
+    }
+    const invoker = event.target.closest?.("[commandfor][command]");
+    if (!invoker) {
+      return;
+    }
+    const command = invoker.getAttribute("command");
+    const target = document.getElementById(invoker.getAttribute("commandfor"));
+    if (!target) {
+      logger.warn(`commandFor='${target}' - no element with id ${target}`);
+      return;
+    }
+    const run = COMMANDS[command];
+    if (!run) {
+      logger.warn(`command='${command}' is not supported`);
+      return;
+    }
+    event.preventDefault();
+    run(target);
+  });
+}
 var RichString = class _RichString {
   /** Prefer this over the constructor, as this will
    * wrap `possiblyDefinedStringOrRichString` only if necessary
@@ -402,6 +445,34 @@ var I18nTranslation = class extends BaseCustomElement_default {
   }
 };
 var I18nTranslation_default = I18nTranslation;
+var I18nMessage = class extends BaseCustomElement_default {
+  static tagName = "blok-i18n-message";
+  static observedAttributes = [
+    "show-warnings",
+    "key"
+  ];
+  #key = null;
+  keyChangedCallback({ newValue }) {
+    this.#key = newValue;
+  }
+  update() {
+    if (!this.#key) {
+      this.logger.info("No key attribute, so can't do anything");
+      return;
+    }
+    const selector = `${I18nTranslation_default.tagName}[key='${this.#key}']`;
+    const translation = document.querySelector(selector);
+    if (!translation) {
+      this.logger.info("Could not find translation based on selector '%s'", selector);
+      return;
+    }
+    this.textContent = this.#textContent({ translation });
+  }
+  #textContent({ translation }) {
+    RichString_default.fromString(translation.translation(), { allowBlank: true }).capitalize().toString();
+  }
+};
+var I18nMessage_default = I18nMessage;
 var ConstraintViolationMessage = class _ConstraintViolationMessage extends BaseCustomElement_default {
   static tagName = "blok-cv";
   static observedAttributes = [
@@ -415,7 +486,9 @@ var ConstraintViolationMessage = class _ConstraintViolationMessage extends BaseC
   static createElement(document2, attributes) {
     const element = document2.createElement(_ConstraintViolationMessage.tagName);
     element.setAttribute("key", this.i18nKey("cs", attributes.key));
-    element.setAttribute("input-name", attributes["input-name"]);
+    if (attributes["input-name"]) {
+      element.setAttribute("input-name", attributes["input-name"]);
+    }
     element.setAttribute("client-side", "");
     if (Object.hasOwn(attributes, "show-warnings")) {
       element.setAttribute("show-warnings", attributes["show-warnings"]);
@@ -626,12 +699,12 @@ var Form = class extends BaseCustomElement_default {
       return;
     }
     let anyErrors = false;
-    constraintViolationMessages.forEach((errorLabel2) => {
+    constraintViolationMessages.forEach((constraintViolationMessagesElement) => {
       if (element.validity.valid) {
-        errorLabel2.clearClientSideMessages();
+        constraintViolationMessagesElement.clearClientSideMessages();
       } else {
         anyErrors = true;
-        errorLabel2.createMessages({
+        constraintViolationMessagesElement.createMessages({
           validityState: element.validity,
           inputName: element.name
         });
@@ -640,7 +713,7 @@ var Form = class extends BaseCustomElement_default {
     if (this.hasAttribute("submitted-invalid")) {
       if (anyErrors) {
         element.setAttribute("aria-invalid", "true");
-        element.setAttribute("aria-errormessage", errorLabel.id);
+        element.setAttribute("aria-errormessage", constraintViolationMessages[0].id);
       } else {
         element.removeAttribute("aria-invalid");
         element.removeAttribute("aria-errormessage");
@@ -654,47 +727,14 @@ var Form = class extends BaseCustomElement_default {
   }
 };
 var Form_default = Form;
-var I18nMessage = class extends BaseCustomElement_default {
-  static tagName = "blok-i18n-message";
-  static observedAttributes = [
-    "show-warnings",
-    "key"
-  ];
-  #key = null;
-  keyChangedCallback({ newValue }) {
-    this.#key = newValue;
-  }
-  update() {
-    if (!this.#key) {
-      this.logger.info("No key attribute, so can't do anything");
-      return;
-    }
-    const selector = `${I18nTranslation_default.tagName}[key='${this.#key}']`;
-    const translation = document.querySelector(selector);
-    if (!translation) {
-      this.logger.info("Could not find translation based on selector '%s'", selector);
-      return;
-    }
-    this.textContent = RichString_default.fromString(translation.translation(), { allowBlank: true }).capitalize().toString();
-  }
-};
-var I18nMessage_default = I18nMessage;
 var Instrumentation = class extends BaseCustomElement_default {
   static tagName = "blok-instrumentation";
   static observedAttributes = [
     "show-warnings",
     "url"
   ];
-  // Version of the payload contract Brut's InstrumentationHandler understands.
-  // Not semver: only the major version is part of the string, and the server
-  // ignores payloads whose version it doesn't recognize.
   static schemaVersion = "blok-instrumentation/v1";
-  // Interactions shorter than this are ignored. 40ms is the smallest value the
-  // Event Timing API will report for all event types, and keeps the payload from
-  // being filled with trivial handlers.
   static interactionDurationThresholdMs = 40;
-  // Caps how many interaction spans are sent, to keep the payload small and under
-  // the server's size limit.
   static maxInteractions = 20;
   #url = null;
   #started = false;
@@ -806,7 +846,6 @@ var Instrumentation = class extends BaseCustomElement_default {
         "traceparent": this.#traceparent
       },
       body: JSON.stringify(this.#payload()),
-      // Lets the request finish after the page is gone.
       keepalive: true
     }).then((response) => {
       if (!response.ok) {
@@ -830,16 +869,12 @@ var Instrumentation = class extends BaseCustomElement_default {
     });
     return {
       schemaVersion: this.constructor.schemaVersion,
-      // Brut creates a new OpenTelemetry resource per payload, so this describes
-      // the browser, not the app.
       resource: this.#resource(),
       spans
     };
   }
   #resource() {
     const resource = {
-      // Each browser is its own resource with its own name. Brut only invents one
-      // ("«app id»-browser") for clients that send no resource at all.
       "service.name": this.#serviceName(),
       "telemetry.sdk.name": "blok-instrumentation",
       "telemetry.sdk.language": "webjs",
@@ -913,7 +948,6 @@ var Instrumentation = class extends BaseCustomElement_default {
     }
     return {
       name: "browser.documentLoad",
-      // The page load isn't an outbound request, so "internal" is the accurate kind.
       kind: "internal",
       start_ms: this.#epochMs(navigation.fetchStart),
       end_ms: endMs,
@@ -928,10 +962,6 @@ var Instrumentation = class extends BaseCustomElement_default {
       spans
     };
   }
-  // "It took 4 seconds to load" is only actionable if you know which part took the
-  // time. These are the durations between the Navigation Timing marks already
-  // recorded: getting the HTML parsed, running deferred scripts until the DOM is
-  // ready, then fetching whatever else the page needs.
   #documentPhaseAttributes(navigation) {
     const attributes = {};
     const parseMs = this.#elapsedMs(navigation.responseEnd, navigation.domInteractive);
@@ -948,8 +978,6 @@ var Instrumentation = class extends BaseCustomElement_default {
     }
     return attributes;
   }
-  // Navigation timings are 0 until that moment has happened, so a duration can
-  // only be reported when both ends are real.
   #elapsedMs(from, to) {
     if (!from || !to || to < from) {
       return null;
@@ -997,7 +1025,6 @@ var Instrumentation = class extends BaseCustomElement_default {
       return null;
     }
     const attributes = {
-      // "pointerdown", "keydown", "click", etc.
       "interaction.type": entry.name,
       "interaction.duration_ms": Math.round(entry.duration)
     };
@@ -1059,13 +1086,12 @@ var RangeValue = class extends BaseCustomElement_default {
       this.textContent = element.value;
       if (element.tagName === "INPUT") {
         element.addEventListener("input", this.#updateValue);
-      } else {
-        const observer = new MutationObserver(this.#updateValueFromMutation);
-        observer.observe(element, {
-          attributes: true,
-          attributeFilter: ["value"]
-        });
       }
+      const observer = new MutationObserver(this.#updateValueFromMutation);
+      observer.observe(element, {
+        attributes: true,
+        attributeFilter: ["value"]
+      });
     }
   }
   #element() {
@@ -1091,6 +1117,10 @@ var Tabs = class extends BaseCustomElement_default {
     "tab-selection-pushes-and-restores-state",
     "show-warnings"
   ];
+  #initiallySelectedTab = null;
+  onConnected() {
+    this.#initiallySelectedTab = this.querySelector("[role=tab][aria-selected=true]") || this.querySelector("[role=tab]");
+  }
   tabSelectionPushesAndRestoresStateChangedCallback({ newValue, oldValue }) {
     this.#pushAndRestoreTabState = newValue != null;
   }
@@ -1106,9 +1136,11 @@ var Tabs = class extends BaseCustomElement_default {
     event.preventDefault();
   };
   #reloadTab = (event) => {
-    const tab = document.getElementById(event.state.tabId);
+    const tab = document.getElementById(event.state?.tabId);
     if (tab) {
       this.#setTabAsSelected(tab, { skipPushState: true });
+    } else {
+      this.#setTabAsSelected(this.#initiallySelectedTab, { skipPushState: true });
     }
   };
   #setTabAsSelected(selectedTab, { skipPushState = false } = {}) {
@@ -1147,7 +1179,7 @@ var Tabs = class extends BaseCustomElement_default {
           window.history.pushState({ tabId: tab.id }, "", href);
           window.addEventListener("popstate", this.#reloadTab);
         }
-        this.dispatchEvent(new CustomEvent("blok:tabselected", { tabId: tab.id }));
+        this.dispatchEvent(new CustomEvent("blok:tabselected", { detail: { tabId: tab.id } }));
       } else {
         tab.setAttribute("aria-selected", false);
         tab.setAttribute("tabindex", "-1");
@@ -1171,11 +1203,11 @@ var Tabs_default = Tabs;
 var BLOKCustomElements = class {
   /** Defines all BLOK custom elements. */
   static defineAll() {
+    I18nTranslation_default.define();
     ButtonGroup.define();
     ConstraintViolationMessage_default.define();
     ConstraintViolationMessages_default.define();
     Form_default.define();
-    I18nTranslation_default.define();
     I18nMessage_default.define();
     Instrumentation.define();
     Notification.define();
@@ -1183,49 +1215,6 @@ var BLOKCustomElements = class {
     Tabs_default.define();
   }
 };
-var hasNativeInvoker = "commandForElement" in HTMLButtonElement.prototype;
-var COMMANDS = {
-  "show-modal": (dialog) => {
-    if (!dialog.open) dialog.showModal?.();
-  },
-  "close": (dialog) => {
-    if (dialog.open) dialog.close?.();
-  },
-  "request-close": (dialog) => {
-    const cancelled = !dialog.dispatchEvent(
-      new Event("cancel", { bubbles: false, cancelable: true })
-    );
-    if (!cancelled) dialog.close?.();
-  }
-};
-function polyfillInvokerCommands() {
-  const logger = Logger_default.forPrefix("invoker-shim");
-  if (hasNativeInvoker) {
-    return;
-  }
-  document.addEventListener("click", (event) => {
-    if (event.defaultPrevented) {
-      return;
-    }
-    const invoker = event.target.closest?.("[commandfor][command]");
-    if (!invoker) {
-      return;
-    }
-    const command = invoker.getAttribute("command");
-    const target = document.getElementById(invoker.getAttribute("commandfor"));
-    if (!target) {
-      logger.warn(`commandFor='${target}' - no element with id ${target}`);
-      return;
-    }
-    const run = COMMANDS[command];
-    if (!run) {
-      logger.warn(`command='${command}' is not supported`);
-      return;
-    }
-    event.preventDefault();
-    run(target);
-  });
-}
 polyfillInvokerCommands();
 
 // site/index.js

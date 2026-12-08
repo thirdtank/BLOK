@@ -247,57 +247,32 @@
   <p>Defines the <code>&lt;blok-instrumentation&gt;</code> custom element.</p>
 </aside>
 
-<p>Captures the browser metrics that Brut can record as OpenTelemetry spans and
-sends them to a Brut app, where they are joined up with the trace of the
-server request that generated this page.</p>
-<p>The element sends exactly one payload, the first time the page is hidden or
-unloaded. Sending this late is deliberate: Largest Contentful Paint and
-Cumulative Layout Shift keep changing until the visitor leaves, so anything
-sent earlier reports numbers that are too good.</p>
-<h3 id="what-is-captured">What is captured</h3>
-<p>Whatever the browser supports. Not all browsers report all of these, and the
-element will send what it has:</p>
+<p>Captures and sends browser metrics to an endpoint. This does not use the
+standard OLTP schema due to its complexity. This element is designed to work with
+a server component in Brut, which records this information into 
+a server span.</p>
+<p>This sends only one payload when the page itself is hidden or unloaded.  It attempts
+to capture relevant core web vitals:</p>
 <ul>
-<li>Navigation Timing, as the <code>browser.documentLoad</code> span, which includes a
-child <code>browser.documentFetch</code> span for the document request itself</li>
-<li>Time to First Byte, a <code>navigation.responseStart - navigation.requestStart</code>
-attribute of that child span</li>
-<li>The phases of the page load that Navigation Timing can break out (parsing,
-deferred scripts, subresources), as duration attributes of the
-<code>browser.documentLoad</code> span, plus a <code>domContentLoaded</code> event marking where
-the blocking scripts finished</li>
+<li><code>browser.documentLoad</code></li>
+<li><code>browser.documentFetch</code> span for the document request itself</li>
+<li>Time to First Byte via <code>navigation.responseStart - navigation.requestStart</code></li>
 <li>Paint Timing: <code>first-paint</code> and <code>first-contentful-paint</code>, as events</li>
 <li>Largest Contentful Paint, as an event with attributes describing the
 element that was painted</li>
 <li>Cumulative Layout Shift, as a single event with the running total</li>
-<li>Event Timing (interactions), as <code>browser.interaction</code> spans</li>
+<li>Event Timing, as <code>browser.interaction</code> spans</li>
 </ul>
-<h3 id="durations-vs-timestamps">Durations vs. timestamps</h3>
-<p>The Performance API reports everything relative to <code>performance.timeOrigin</code>,
-whereas OpenTelemetry wants epoch milliseconds, as integers. This element
-converts to epoch milliseconds when building the payload. Clock drift between
-the browser and the server means those absolute times won&#39;t line up perfectly
-with server spans, but the durations will be accurate.</p>
-<h3 id="where-the-payload-goes">Where the payload goes</h3>
-<p>The payload is a JSON document whose format is described by
-<code>schemas/browser-instrumentation.schema.json</code> in the Brut repo. It is sent
-with <code>POST</code> to the <code>url</code> attribute, with the W3C <code>traceparent</code> from the page&#39;s
-<code>&lt;meta name=&quot;traceparent&quot;&gt;</code> in the <code>traceparent</code> header. That header is what
-connects these spans to the server&#39;s trace, and it is why this element uses
-<code>fetch</code> instead of <code>navigator.sendBeacon</code> (which cannot set headers).</p>
-<p>Because nothing can be sent without both of those, the element collects no
-metrics at all when either one is missing.</p>
-<h3 id="resources">Resources</h3>
-<p>Each browser is its own OpenTelemetry resource, so the payload names it:
-<code>service.name</code> is <code>browser-«id»</code>, where the id is kept in <code>localStorage</code> so that
-every page load in the same browser reports the same resource. Brut&#39;s
-fallback name (&quot;«app id»-browser&quot;) is only used for clients that send no
-resource at all.</p>
-<p>The only other resource attributes are the user agent and the browser&#39;s
-language. <code>navigator.userAgentData</code> and <code>navigator.deviceMemory</code> would report
-platform, mobile-ness, brands, and device memory, but WebKit has blocked/opposed
-both and Mozilla has no plans for either, so this element doesn&#39;t use them. What
-is sent is the same for every browser.</p>
+<p>Notes:</p>
+<ul>
+<li>Times are milliseconds from the epoch, not relative to <code>performance.timeOrigin</code>.</li>
+<li>This requires a <code>&lt;meta name=&quot;traceparent&quot;&gt;</code> in the header so it can be connected
+to a larger OTel setup</li>
+<li>This will send a unique resource name, as browsers are unique resource&#39;s from 
+OTel&#39;s perspective.</li>
+<li>Due to complexity, setting <code>show-warnings</code> is recommended until you are ready to deploy
+as you will see significant logs about how this element behaves.</li>
+</ul>
 
 
 
@@ -306,10 +281,14 @@ is sent is the same for every browser.</p>
 <figure class="js-example">
   
   <pre><code class="language-html"><span class="tok-tag">&lt;head</span><span class="tok-punct">&gt;</span>
-  <span class="tok-comment">&lt;!-- Rendered by Brut::FrontEnd::Components::Traceparent --&gt;</span>
   <span class="tok-tag">&lt;meta</span> <span class="tok-attr">name</span><span class="tok-punct">=</span><span class="tok-string">"traceparent"</span> <span class="tok-attr">content</span><span class="tok-punct">=</span><span class="tok-string">"00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;blok-instrumentation</span> <span class="tok-attr">url</span><span class="tok-punct">=</span><span class="tok-string">"/__brut/instrumentation"</span><span class="tok-punct">&gt;</span><span class="tok-tag">&lt;/blok-instrumentation</span><span class="tok-punct">&gt;</span>
-<span class="tok-tag">&lt;/head</span><span class="tok-punct">&gt;</span></code></pre>
+<span class="tok-tag">&lt;/head</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;body</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;blok-instrumentation</span>
+    <span class="tok-punct">show-warnings</span>
+    <span class="tok-attr">url</span><span class="tok-punct">=</span><span class="tok-string">"/__brut/instrumentation"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/blok-instrumentation</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/body</span><span class="tok-punct">&gt;</span></code></pre>
 </figure>
 
 
@@ -325,8 +304,7 @@ is sent is the same for every browser.</p>
     <span class="js-type">string</span>
     
   </dt>
-  <dd><p>where to send the payload, e.g. <code>&quot;/__brut/instrumentation&quot;</code>.
-                     If missing, nothing is sent and a warning is logged.</p>
+  <dd><p>where to send the payload, required.</p>
 </dd>
   
 </dl>
