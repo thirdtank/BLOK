@@ -1,6 +1,6 @@
-import BaseCustomElement from "./BaseCustomElement"
-import RichString from "../junk-drawer/RichString"
-import I18nTranslation from "./I18nTranslation"
+import RichString        from "../junk-drawer/RichString"
+import I18nTranslation   from "./I18nTranslation"
+import I18nMessage       from "./I18nMessage"
 
 /** Like {@link I18nMessage} but specific to constraint violations of input fields.  This accepts the name
  * of an input field via `input-name`, which can be used to locate the field's localized name.
@@ -32,7 +32,7 @@ import I18nTranslation from "./I18nTranslation"
  *
  * @customElement blok-cv
  */
-class ConstraintViolationMessage extends BaseCustomElement {
+class ConstraintViolationMessage extends I18nMessage {
   static tagName = "blok-cv"
 
   static observedAttributes = [
@@ -82,13 +82,8 @@ class ConstraintViolationMessage extends BaseCustomElement {
     return path.concat(keyPath).join(".")
   }
 
-  #key          = null
   #inputNameKey = null
   #thisFieldKey = this.#i18nKey("this_field")
-
-  keyChangedCallback({newValue}) {
-    this.#key = newValue
-  }
 
   inputNameChangedCallback({newValue}) {
     this.#inputNameKey = this.#i18nKey("cs", "fieldNames", newValue)
@@ -104,18 +99,7 @@ class ConstraintViolationMessage extends BaseCustomElement {
     // attribute listed for documentation purposes only
   }
 
-  update() {
-    if (!this.#key) {
-      this.logger.info("No key attribute, so can't do anything")
-      return
-    }
-
-    const selector = `${I18nTranslation.tagName}[key='${this.#key}']`
-    const translation = document.querySelector(selector)
-    if (!translation) {
-      this.logger.info("Could not find translation based on selector '%s'",selector)
-      return
-    }
+  _textContent({translation}) {
 
     const fieldNameSelector = `${I18nTranslation.tagName}[key='${this.#inputNameKey}']`
     const thisFieldSelector = `${I18nTranslation.tagName}[key='${this.#thisFieldKey}']`
@@ -130,7 +114,7 @@ class ConstraintViolationMessage extends BaseCustomElement {
     }
 
     const fieldName = fieldNameTranslation ? fieldNameTranslation.translation() : "this field"
-    this.textContent = RichString.fromString(translation.translation({ field: fieldName })).capitalize().toString()
+    return RichString.fromString(translation.translation({ field: fieldName })).capitalize().toString()
   }
 
   /** Helper that calls the static version */

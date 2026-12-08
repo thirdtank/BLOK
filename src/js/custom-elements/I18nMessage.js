@@ -24,26 +24,30 @@ class I18nMessage extends BaseCustomElement {
     "key",
   ]
 
-  #key = null
+  _key = null
 
   keyChangedCallback({newValue}) {
-    this.#key = newValue
+    this._key = newValue
   }
 
   update() {
-    if (!this.#key) {
+    if (!this._key) {
       this.logger.info("No key attribute, so can't do anything")
       return
     }
 
-    const selector = `${I18nTranslation.tagName}[key='${this.#key}']`
+    const selector = `${I18nTranslation.tagName}[key='${this._key}']`
     const translation = document.querySelector(selector)
     if (!translation) {
       this.logger.info("Could not find translation based on selector '%s'",selector)
       return
     }
 
-    this.textContent = RichString.fromString(translation.translation(), {allowBlank: true }).capitalize().toString()
+    this.textContent = this._textContent({translation})
+  }
+
+  _textContent({translation}) {
+    return RichString.fromString(translation.translation(), {allowBlank: true }).capitalize().toString()
   }
 }
 
