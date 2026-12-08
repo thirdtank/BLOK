@@ -32,20 +32,32 @@ You can also install BLOK and copy the `blok.css` file into your app.
 
 BLOK has four main parts:
 
-* **Custom properties defining a design system and providing design tokens**.  Unlike Tailwind, BLOK provides a design system with a fixed number of values for spacing, fonts, etc. You can, of course, do anything you like with your CSS, but Blok is designed to give you the few values you need for most use cases.
-* **Resets and Opinionated Overrides**. BLOK provides a basic "reset" that is made up of styles that address bugs or browser inconsistencies (such as setting `box-sizing`) and styles that are more opinionated and create a predictable and pleasing base set of styles that apply to elements without `class` attributes, such as setting a `font-size`, `line-height`, `letter-spacing`, and `font-weight` for each `<h#>` tag.
-* **Components**. BLOK provides fully-formed components like buttons and form elements that use its design system and produce a pleasing-enough UI. The components should cover most needs.  Where possible, the components do not require JavaScript, but many components are custom elements that have JavaScript available for progressive enhancement.
-* **Utilities**. BLOK also provides a limited number of utility classes, such as `fs-4`, `ma-2`, and `ttu` (which, respectively, set `font-size` to the fourth value in the scale, set the `margin:` to the second value and set `text-transform` to `uppercase`).  These utilities allow you to rapidly prototype aspects of your UI.  You can then leave your markup with all these single-purpose classes, or extract them to re-usable classes/custom elements in your CSS and HTML.
+### Design System & Tokens
+
+Unlike Tailwind, BLOK provides a design system with a fixed number of values for spacing, fonts, etc. You can, of course, do anything you like with your CSS, but Blok is designed to give you the few values you need for most use cases.  These are available as custom properties.
+
+### Opinionated Reset
+
+BLOK provides a basic "reset" that is made up of styles that address bugs or browser inconsistencies (such as setting `box-sizing`) and styles that are more opinionated and create a predictable and pleasing base set of styles that apply to elements without `class` attributes, such as setting a `font-size`, `line-height`, `letter-spacing`, and `font-weight` for each `<h#>` tag.
+
+### Components
+
+BLOK provides fully-formed components like buttons and form elements that use its design system and produce a pleasing-enough UI.
+
+Most BLOK components are classless HTML (triggered as children of an element with the `.BLOK` class, often on `<body>`). The components should cover most needs.  The components do not require JavaScript, but many components are (or interact with) custom elements that have JavaScript available for progressive enhancement.
+
+### Utilities
+
+BLOK also provides a limited number of utility classes, such as `fs-4`, `ma-2`, and `ttu` (which, respectively, set `font-size` to the fourth value in the scale, set the `margin:` to the second value and set `text-transform` to `uppercase`).  These utilities allow you to rapidly prototype aspects of your UI.  You can then leave your markup with all these single-purpose classes, or extract them to re-usable classes/custom elements in your CSS and HTML.
 
 ## Using BLOK day-to-day
 
-Once you've set BLOK up, you should be able to use its components for most of your UI.  For needs where
-BLOK's components do not provide a solution, you can use BLOK's utilties to rapidly design new components
-specific to your app.
+After setting up BLOK, you can write basic HTML to create your app.  When you need a UI not provided by
+BLOK, you would use utility classes to interate on that design.  You would then extract this to `.css`
+(though you don't have to - eager abstraction is discouraged).
 
-When you're happy with your new component, you can encapsulate it for re-use using your web framework's
-templating system, or create CSS for it, based on a CSS class or custom element.  Custom elements are
-recommended, because they are more obvious than, say, a `<div>`, and allow for progressive enhancement
-with JavaScript later on.
+BLOK recommends using custom elements, even if they don't need Javascript.  This can cure `DIV`itis, and
+act as a forcing function to only name components that actually deserve to be named for re-use or
+clarity.  Sometimes a `<div>` is just a `<div>`.
 
 

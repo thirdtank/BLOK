@@ -584,8 +584,6 @@ body.docs nav.toc {
   }
 }
 
-/* Shared "section label" typography: uppercase mono eyebrows used by the
-   sections sidebar, the page eyebrow, and the on-this-page heading. */
 body.docs nav.sections li > p,
 body.docs article .eyebrow,
 body.docs nav.toc p:first-of-type {
@@ -595,6 +593,45 @@ body.docs nav.toc p:first-of-type {
   letter-spacing: var(--ls-6);
   line-height: var(--lh-1);
   text-transform: uppercase;
+}
+
+body.home {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--sp-4);
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--border) 45%, transparent) var(--bw-1), transparent var(--bw-1)),
+    linear-gradient(90deg, color-mix(in oklab, var(--border) 45%, transparent) var(--bw-1), transparent var(--bw-1));
+  background-size: var(--size-3) var(--size-3);
+}
+
+body.home {
+  main { 
+    width: 100%;
+    max-width: var(--tw);
+    padding: var(--sp-4) var(--sp-3);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--header-font);
+    font-size: var(--fs-9);
+    line-height: var(--lh-9);
+    letter-spacing: var(--ls-9);
+    font-weight: var(--header-fw-strong);
+    color: var(--ink);
+  }
+  h2 {
+    color: var(--accent-strong);
+  }
+
+
+  p {
+    max-width: var(--tw);
+    margin-block: var(--sp-3);
+    color: var(--muted);
+  }
 }
 
 /* --------------------------------------------------------------------------

@@ -434,10 +434,10 @@
 <p>BLOK is intended to be accessible, but it is not always easy to account for every possible situation.</p>
 <h2 id="high-level-values">High Level Values</h2>
 <ul>
-<li>Accessible UIs are desired and ideally built accessible.</li>
+<li>Accessible UIs are desired and ideally accessible from design and build, not bolted on later.</li>
 <li>Other locales than US English and other writing systems are part of accessibility.</li>
 <li>Browser defaults are assumed accessible.</li>
-<li>It&#39;s better to not create a treatment for a specific accessibilty or locale concern than to create the wrong one.  <em>This is a compromise</em>.</li>
+<li>The wrong approach to an accessibilty issue is worse than no approach.</li>
 </ul>
 <h2 id="tactical-approach">Tactical Approach</h2>
 <p>Given the values, here is how BLOK is approaching accessibility:</p>
@@ -446,10 +446,9 @@
 <li>BLOK&#39;s users are assumed to use <code>aria-</code>, <code>role</code>, and other accessibility attributes correctly and
 consistently.  Thus, you cannot apply the styling of an <code>&lt;h3&gt;</code> to a <code>&lt;div&gt;</code> unless both <code>role=&#39;heading&#39;</code>
 and <code>aria-level&#39;</code> are present.</li>
-<li>Redundant use of <code>aria-</code>, <code>role</code>, and other accessibility attributes is assumed to not happen. For
-example, it&#39;s assumed that if an element&#39;s accessible name is accurate, no <code>aria-label</code> would be used.</li>
-<li>All necessary accessibilty attributes are present when HTML is served - no JS library adds them as or
-after the page loads.</li>
+<li>BLOK assumes no redundant use of <code>aria-</code>, <code>role</code>, and other accessibility attributes.  If an  element&#39;s accessible name is accurate, no <code>aria-label</code> should be used.</li>
+<li>All necessary accessibilty attributes are present when HTML is served - no JS library adds them after
+the fact.</li>
 </ul>
 <p>Given these assumptions, BLOK will:</p>
 <ul>
@@ -461,11 +460,10 @@ only an icon, thus BLOK can style it accordintly.</li>
 <li>Locating elements inside another element for the purposes of styling will be done via semantic and
 accessible means first.  For example, helper text in a form field is located by <code>&lt;small&gt;</code>. A replacement
 legend inside a <code>&lt;fieldset&gt;</code> is located <em>only</em> if that <code>&lt;fieldset&gt;</code> contains <code>aria-labeled-by</code>.</li>
-<li>Animations are to be avoided wherever possible.  When they are used, a request by the user agent to
-reduce animations will <em>not</em> replace them with slow crossfades, but with instant transitions.</li>
-<li>All text should have accessible contrast.  Further contrast adjustments will be made only when BLOK is
-stable.</li>
+<li>Animations are to be avoided wherever possible.</li>
+<li>All text should have accessible contrast.</li>
 </ul>
+<p>BLOK is a moving target currently, so there may be areas where BLOK is falling short.</p>
 
       </article>
 

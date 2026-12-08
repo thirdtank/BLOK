@@ -451,29 +451,29 @@ var I18nMessage = class extends BaseCustomElement_default {
     "show-warnings",
     "key"
   ];
-  #key = null;
+  _key = null;
   keyChangedCallback({ newValue }) {
-    this.#key = newValue;
+    this._key = newValue;
   }
   update() {
-    if (!this.#key) {
+    if (!this._key) {
       this.logger.info("No key attribute, so can't do anything");
       return;
     }
-    const selector = `${I18nTranslation_default.tagName}[key='${this.#key}']`;
+    const selector = `${I18nTranslation_default.tagName}[key='${this._key}']`;
     const translation = document.querySelector(selector);
     if (!translation) {
       this.logger.info("Could not find translation based on selector '%s'", selector);
       return;
     }
-    this.textContent = this.#textContent({ translation });
+    this.textContent = this._textContent({ translation });
   }
-  #textContent({ translation }) {
-    RichString_default.fromString(translation.translation(), { allowBlank: true }).capitalize().toString();
+  _textContent({ translation }) {
+    return RichString_default.fromString(translation.translation(), { allowBlank: true }).capitalize().toString();
   }
 };
 var I18nMessage_default = I18nMessage;
-var ConstraintViolationMessage = class _ConstraintViolationMessage extends BaseCustomElement_default {
+var ConstraintViolationMessage = class _ConstraintViolationMessage extends I18nMessage_default {
   static tagName = "blok-cv";
   static observedAttributes = [
     "show-warnings",
@@ -516,12 +516,8 @@ var ConstraintViolationMessage = class _ConstraintViolationMessage extends BaseC
     const path = ["cv"];
     return path.concat(keyPath).join(".");
   }
-  #key = null;
   #inputNameKey = null;
   #thisFieldKey = this.#i18nKey("this_field");
-  keyChangedCallback({ newValue }) {
-    this.#key = newValue;
-  }
   inputNameChangedCallback({ newValue }) {
     this.#inputNameKey = this.#i18nKey("cs", "fieldNames", newValue);
   }
@@ -531,17 +527,7 @@ var ConstraintViolationMessage = class _ConstraintViolationMessage extends BaseC
   }
   serverGeneratedChangedCallback({ newValueAsBoolean }) {
   }
-  update() {
-    if (!this.#key) {
-      this.logger.info("No key attribute, so can't do anything");
-      return;
-    }
-    const selector = `${I18nTranslation_default.tagName}[key='${this.#key}']`;
-    const translation = document.querySelector(selector);
-    if (!translation) {
-      this.logger.info("Could not find translation based on selector '%s'", selector);
-      return;
-    }
+  _textContent({ translation }) {
     const fieldNameSelector = `${I18nTranslation_default.tagName}[key='${this.#inputNameKey}']`;
     const thisFieldSelector = `${I18nTranslation_default.tagName}[key='${this.#thisFieldKey}']`;
     let fieldNameTranslation = document.querySelector(fieldNameSelector);
@@ -553,7 +539,7 @@ var ConstraintViolationMessage = class _ConstraintViolationMessage extends BaseC
       }
     }
     const fieldName = fieldNameTranslation ? fieldNameTranslation.translation() : "this field";
-    this.textContent = RichString_default.fromString(translation.translation({ field: fieldName })).capitalize().toString();
+    return RichString_default.fromString(translation.translation({ field: fieldName })).capitalize().toString();
   }
   /** Helper that calls the static version */
   #i18nKey(...keyPath) {

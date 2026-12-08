@@ -446,20 +446,22 @@ in:</p>
 <p>You can also install BLOK and copy the <code>blok.css</code> file into your app.</p>
 <h2 id="overview-of-blok">Overview of BLOK</h2>
 <p>BLOK has four main parts:</p>
-<ul>
-<li><strong>Custom properties defining a design system and providing design tokens</strong>.  Unlike Tailwind, BLOK provides a design system with a fixed number of values for spacing, fonts, etc. You can, of course, do anything you like with your CSS, but Blok is designed to give you the few values you need for most use cases.</li>
-<li><strong>Resets and Opinionated Overrides</strong>. BLOK provides a basic &quot;reset&quot; that is made up of styles that address bugs or browser inconsistencies (such as setting <code>box-sizing</code>) and styles that are more opinionated and create a predictable and pleasing base set of styles that apply to elements without <code>class</code> attributes, such as setting a <code>font-size</code>, <code>line-height</code>, <code>letter-spacing</code>, and <code>font-weight</code> for each <code>&lt;h#&gt;</code> tag.</li>
-<li><strong>Components</strong>. BLOK provides fully-formed components like buttons and form elements that use its design system and produce a pleasing-enough UI. The components should cover most needs.  Where possible, the components do not require JavaScript, but many components are custom elements that have JavaScript available for progressive enhancement.</li>
-<li><strong>Utilities</strong>. BLOK also provides a limited number of utility classes, such as <code>fs-4</code>, <code>ma-2</code>, and <code>ttu</code> (which, respectively, set <code>font-size</code> to the fourth value in the scale, set the <code>margin:</code> to the second value and set <code>text-transform</code> to <code>uppercase</code>).  These utilities allow you to rapidly prototype aspects of your UI.  You can then leave your markup with all these single-purpose classes, or extract them to re-usable classes/custom elements in your CSS and HTML.</li>
-</ul>
+<h3 id="design-system-tokens">Design System &amp; Tokens</h3>
+<p>Unlike Tailwind, BLOK provides a design system with a fixed number of values for spacing, fonts, etc. You can, of course, do anything you like with your CSS, but Blok is designed to give you the few values you need for most use cases.  These are available as custom properties.</p>
+<h3 id="opinionated-reset">Opinionated Reset</h3>
+<p>BLOK provides a basic &quot;reset&quot; that is made up of styles that address bugs or browser inconsistencies (such as setting <code>box-sizing</code>) and styles that are more opinionated and create a predictable and pleasing base set of styles that apply to elements without <code>class</code> attributes, such as setting a <code>font-size</code>, <code>line-height</code>, <code>letter-spacing</code>, and <code>font-weight</code> for each <code>&lt;h#&gt;</code> tag.</p>
+<h3 id="components">Components</h3>
+<p>BLOK provides fully-formed components like buttons and form elements that use its design system and produce a pleasing-enough UI.</p>
+<p>Most BLOK components are classless HTML (triggered as children of an element with the <code>.BLOK</code> class, often on <code>&lt;body&gt;</code>). The components should cover most needs.  The components do not require JavaScript, but many components are (or interact with) custom elements that have JavaScript available for progressive enhancement.</p>
+<h3 id="utilities">Utilities</h3>
+<p>BLOK also provides a limited number of utility classes, such as <code>fs-4</code>, <code>ma-2</code>, and <code>ttu</code> (which, respectively, set <code>font-size</code> to the fourth value in the scale, set the <code>margin:</code> to the second value and set <code>text-transform</code> to <code>uppercase</code>).  These utilities allow you to rapidly prototype aspects of your UI.  You can then leave your markup with all these single-purpose classes, or extract them to re-usable classes/custom elements in your CSS and HTML.</p>
 <h2 id="using-blok-day-to-day">Using BLOK day-to-day</h2>
-<p>Once you&#39;ve set BLOK up, you should be able to use its components for most of your UI.  For needs where
-BLOK&#39;s components do not provide a solution, you can use BLOK&#39;s utilties to rapidly design new components
-specific to your app.</p>
-<p>When you&#39;re happy with your new component, you can encapsulate it for re-use using your web framework&#39;s
-templating system, or create CSS for it, based on a CSS class or custom element.  Custom elements are
-recommended, because they are more obvious than, say, a <code>&lt;div&gt;</code>, and allow for progressive enhancement
-with JavaScript later on.</p>
+<p>After setting up BLOK, you can write basic HTML to create your app.  When you need a UI not provided by
+BLOK, you would use utility classes to interate on that design.  You would then extract this to <code>.css</code>
+(though you don&#39;t have to - eager abstraction is discouraged).</p>
+<p>BLOK recommends using custom elements, even if they don&#39;t need Javascript.  This can cure <code>DIV</code>itis, and
+act as a forcing function to only name components that actually deserve to be named for re-use or
+clarity.  Sometimes a <code>&lt;div&gt;</code> is just a <code>&lt;div&gt;</code>.</p>
 
       </article>
 
