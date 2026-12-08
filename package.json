@@ -7,10 +7,12 @@
   "exports": {
     ".": "./dist/blok.js",
     "./blok.css": "./dist/blok.css",
-    "./blok.js": "./dist/blok.js"
+    "./blok.js": "./dist/blok.js",
+    "./schemas/browser-instrumentation.schema.json": "./schemas/browser-instrumentation.schema.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "schemas"
   ],
   "keywords": [
     "css",
