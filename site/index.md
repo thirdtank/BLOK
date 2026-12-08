@@ -11,6 +11,6 @@ BLOK is almost entirely CSS, however some components are built as custom element
 behaviors if JavaScript is available.
 
 <nav class="w-100 flex justify-end">
-  <a class="f-4 b ff-sans ttu" href="/docs/index.html">Get started <span aria-hidden="true">&rarr;</span>
+  <a class="f-4 b ff-sans ttu" href="/overview/index.html">Get started <span aria-hidden="true">&rarr;</span>
 </nav>
 

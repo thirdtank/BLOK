@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Getting Started &middot; BLOK docs</title>
+    <title>Docs &middot; BLOK docs</title>
     <link rel="stylesheet" href="/blok.css">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/examples.css">
@@ -12,9 +12,15 @@
     <header>
       <a href="/index.html" rel="home">BLOK</a>
       <nav aria-label="Sections">
+        
+        <a href="/overview/index.html">Overview</a>
+        
         <a href="/docs/index.html" aria-current="page">Docs</a>
+        
         <a href="/recipes/index.html">Recipes</a>
+        
         <a href="/js/index.html">JS</a>
+        
       </nav>
     </header>
 
@@ -24,29 +30,6 @@
         <nav aria-label="Documentation">
           <ul>
             
-<li>
-  <p>Getting Started</p>
-  <ul>
-    
-    <li>
-      <a href="/docs/index.html" aria-current="page">Introduction</a>
-    </li>
-    
-    <li>
-      <a href="/docs/values.html">Values</a>
-    </li>
-    
-    <li>
-      <a href="/docs/accessibility.html">Accessibility</a>
-    </li>
-    
-    <li>
-      <a href="/docs/customizing.html">Customizing</a>
-    </li>
-    
-  </ul>
-</li>
-
 <li>
   <p>Custom Properties</p>
   <ul>
@@ -228,29 +211,6 @@
         <ul>
           
 <li>
-  <p>Getting Started</p>
-  <ul>
-    
-    <li>
-      <a href="/docs/index.html" aria-current="page" autofocus>Introduction</a>
-    </li>
-    
-    <li>
-      <a href="/docs/values.html">Values</a>
-    </li>
-    
-    <li>
-      <a href="/docs/accessibility.html">Accessibility</a>
-    </li>
-    
-    <li>
-      <a href="/docs/customizing.html">Customizing</a>
-    </li>
-    
-  </ul>
-</li>
-
-<li>
   <p>Custom Properties</p>
   <ul>
     
@@ -428,56 +388,20 @@
 
       <article class="docs">
         
-        <p class="eyebrow">Getting Started</p>
+        <p class="eyebrow">Docs</p>
         
-        <h1 id="getting-started">Getting Started</h1>
-<p>If you are using <a href="https://brutrb.com">BrutRB</a>, BLOK is already set up in your app.  If you aren&#39;t using
-Brut and woulkd like to try it, you&#39;ll need to include it in your app&#39;s CSS and,  optionally, override
-some custom properties.</p>
-<h2 id="installation">Installation</h2>
-<p>Using BLOK depends on how your website is built.</p>
-<p>To try it right now, you can reference it via <code>unpkg</code>:</p>
-<pre><code class="language-html"><span class="tok-punct">&lt; ... &gt;</span></code></pre>
-<p>A better what to use it is to install the blok NPM module and arrange for your asset pipeline to bring it
-in:</p>
-<pre><code>&gt; npm install blok # or place into package.json</code></pre>
-<pre><code class="language-css"><span class="tok-comment">/* Assumes your build script will find blok in node_modules */</span>
-<span class="tok-atrule">@import</span> <span class="tok-string">"blok/dist/blok.css"</span><span class="tok-punct">;</span></code></pre>
-<p>You can also install BLOK and copy the <code>blok.css</code> file into your app.</p>
-<h2 id="overview-of-blok">Overview of BLOK</h2>
-<p>BLOK has four main parts:</p>
-<h3 id="design-system-tokens">Design System &amp; Tokens</h3>
-<p>Unlike Tailwind, BLOK provides a design system with a fixed number of values for spacing, fonts, etc. You can, of course, do anything you like with your CSS, but Blok is designed to give you the few values you need for most use cases.  These are available as custom properties.</p>
-<h3 id="opinionated-reset">Opinionated Reset</h3>
-<p>BLOK provides a basic &quot;reset&quot; that is made up of styles that address bugs or browser inconsistencies (such as setting <code>box-sizing</code>) and styles that are more opinionated and create a predictable and pleasing base set of styles that apply to elements without <code>class</code> attributes, such as setting a <code>font-size</code>, <code>line-height</code>, <code>letter-spacing</code>, and <code>font-weight</code> for each <code>&lt;h#&gt;</code> tag.</p>
-<h3 id="components">Components</h3>
-<p>BLOK provides fully-formed components like buttons and form elements that use its design system and produce a pleasing-enough UI.</p>
-<p>Most BLOK components are classless HTML (triggered as children of an element with the <code>.BLOK</code> class, often on <code>&lt;body&gt;</code>). The components should cover most needs.  The components do not require JavaScript, but many components are (or interact with) custom elements that have JavaScript available for progressive enhancement.</p>
-<h3 id="utilities">Utilities</h3>
-<p>BLOK also provides a limited number of utility classes, such as <code>fs-4</code>, <code>ma-2</code>, and <code>ttu</code> (which, respectively, set <code>font-size</code> to the fourth value in the scale, set the <code>margin:</code> to the second value and set <code>text-transform</code> to <code>uppercase</code>).  These utilities allow you to rapidly prototype aspects of your UI.  You can then leave your markup with all these single-purpose classes, or extract them to re-usable classes/custom elements in your CSS and HTML.</p>
-<h2 id="using-blok-day-to-day">Using BLOK day-to-day</h2>
-<p>After setting up BLOK, you can write basic HTML to create your app.  When you need a UI not provided by
-BLOK, you would use utility classes to interate on that design.  You would then extract this to <code>.css</code>
-(though you don&#39;t have to - eager abstraction is discouraged).</p>
-<p>BLOK recommends using custom elements, even if they don&#39;t need Javascript.  This can cure <code>DIV</code>itis, and
-act as a forcing function to only name components that actually deserve to be named for re-use or
-clarity.  Sometimes a <code>&lt;div&gt;</code> is just a <code>&lt;div&gt;</code>.</p>
+        <h1 id="docs">Docs</h1>
+<p>Reference documentation for BLOK&#39;s design tokens, base styles, components, and
+utilities.</p>
+<ul>
+<li><a href="/docs/properties/index.html">Custom Properties</a></li>
+<li><a href="/docs/reference/base/index.html">Base</a></li>
+<li><a href="/docs/reference/components/index.html">Components</a></li>
+<li><a href="/docs/reference/utilities/index.html">Utilities</a></li>
+</ul>
 
       </article>
 
-      
-      <nav class="toc">
-        <p>On this Page</p>
-        <ul>
-          
-          <li><a href="#installation">Installation</a></li>
-          
-          <li><a href="#overview-of-blok">Overview of BLOK</a></li>
-          
-          <li><a href="#using-blok-day-to-day">Using BLOK day-to-day</a></li>
-          
-        </ul>
-      </nav>
       
     </main>
     <script type="module" src="/index.js"></script>

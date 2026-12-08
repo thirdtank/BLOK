@@ -34,6 +34,11 @@ const componentTplPath = path.join(ejsDir, "component.ejs")
 const componentExampleTplPath = path.join(ejsDir, "component-example.ejs")
 const referenceOverviewTplPath = path.join(ejsDir, "reference-overview.ejs")
 
+// Top-level site navigation, loaded from site/nav.json. Each entry points at a
+// section's landing page; pages within that path use the docs template and
+// share the section's sidebar nav.
+let topNav = { sections: [] }
+
 // Absolute hrefs for the stylesheets and script every page references.
 const blokCssHref   = "/blok.css"
 const siteJsHref    = "/index.js"
@@ -1341,18 +1346,48 @@ function findEyebrow(nav, currentPath) {
   return ""
 }
 
-// Files under docs/, recipes/, and js/ use the three-column documentation
-// template. They are sibling sections of the published site: /docs/, /recipes/,
-// and /js/.
-function isDocsPage(relative) {
-  const normalized = relative.split(path.sep).join("/")
-  return normalized === "docs" || normalized.startsWith("docs/")
-    || normalized === "recipes" || normalized.startsWith("recipes/")
-    || normalized === "js" || normalized.startsWith("js/")
+// Files under a top-level section (docs/, overview/, recipes/, js/, and any
+// future section added to site/nav.json) use the three-column documentation
+// template. They are sibling sections of the published site.
+function pathSection(value) {
+  return value.split(path.sep).join("/").replace(/^\/+/, "").split("/")[0]
 }
 
-function loadNav() {
-  const navPath = path.join(siteDir, "docs/nav.json")
+function isDocsPage(relative) {
+  return topNav.sections.some((section) => pathSection(section.href) === pathSection(relative))
+}
+
+// The top-level section that contains `currentPath`, if any.
+function findTopNavSection(currentPath) {
+  const base = currentPath.split("#")[0]
+
+  return topNav.sections.find((section) => {
+    const href = section.href.split("#")[0]
+
+    if (base === href) {
+      return true
+    }
+
+    const directory = href.slice(0, href.lastIndexOf("/") + 1)
+    if (directory === "/" || directory === "") {
+      return false
+    }
+    return base.startsWith(directory)
+  })
+}
+
+// Load a section's sidebar nav (eg site/overview/nav.json). Sections without
+// one get an empty sidebar.
+function loadNav(section) {
+  const navPath = path.join(siteDir, section, "nav.json")
+  if (!fs.existsSync(navPath)) {
+    return { sections: [] }
+  }
+  return JSON.parse(fs.readFileSync(navPath, "utf8"))
+}
+
+function loadTopNav() {
+  const navPath = path.join(siteDir, "nav.json")
   if (!fs.existsSync(navPath)) {
     return { sections: [] }
   }
@@ -1397,6 +1432,17 @@ function writeDocPage({ relative, outputPath, title, body, toc, nav, template })
   ensureDir(path.dirname(outputPath))
 
   const currentPath = urlForOutput(outputPath)
+  const currentSection = findTopNavSection(currentPath)
+  const topNavItems = topNav.sections.map((section) => ({
+    text: section.heading,
+    href: section.href,
+    current: section === currentSection,
+  }))
+  let eyebrow = findEyebrow(nav, currentPath)
+  if (!eyebrow && currentSection) {
+    eyebrow = currentSection.heading
+  }
+
   const html = ejs.render(template, {
     title: title,
     blokCss: blokCssHref,
@@ -1405,8 +1451,9 @@ function writeDocPage({ relative, outputPath, title, body, toc, nav, template })
     body: body,
     toc: toc,
     nav: nav,
+    topNav: topNavItems,
     currentPath: currentPath,
-    eyebrow: findEyebrow(nav, currentPath),
+    eyebrow: eyebrow,
   }, {
     filename: isDocsPage(relative) ? docsTplPath : layoutPath,
   })
@@ -1415,24 +1462,23 @@ function writeDocPage({ relative, outputPath, title, body, toc, nav, template })
   console.log(`Rendered ${relative} -> ${path.relative(outputDir, outputPath)}`)
 }
 
-// Assemble the nav section list for Docs pages: authored sections (minus any
-// stale generated "Reference" placeholder), plus the generated Custom
-// Properties and CSS reference sections inserted after the first authored
-// section.
+// Assemble the Docs sidebar: any authored sections from site/docs/nav.json,
+// followed by the generated Custom Properties and CSS reference sections.
 function buildNavSections(nav, propLinks, referenceSections) {
   const authored = nav.sections.filter((section) => section.heading !== "Reference")
-  return [
-    ...authored.slice(0, 1),
-    {
-      heading: "Custom Properties",
-      links: [
-        { text: "Overview", href: "/docs/properties/index.html" },
-        ...propLinks,
-      ],
-    },
-    ...referenceSections,
-    ...authored.slice(1),
-  ]
+  return {
+    sections: [
+      ...authored,
+      {
+        heading: "Custom Properties",
+        links: [
+          { text: "Overview", href: "/docs/properties/index.html" },
+          ...propLinks,
+        ],
+      },
+      ...referenceSections,
+    ],
+  }
 }
 
 // Recipes get their own sidebar. Recipe pages show only the recipe list, not
@@ -1449,11 +1495,6 @@ function buildRecipesNav(recipePages) {
       },
     ],
   }
-}
-
-// Is this source file one of the authored recipe pages?
-function isRecipePage(sourcePath) {
-  return path.dirname(sourcePath) === recipesDir
 }
 
 // Render the "Custom Properties" overview page, sourced from the leading
@@ -1545,7 +1586,8 @@ function generate() {
 
   const layout = fs.readFileSync(layoutPath, "utf8")
   const docsTpl = fs.readFileSync(docsTplPath, "utf8")
-  const nav = loadNav()
+  topNav = loadTopNav()
+  const docsAuthoredNav = loadNav("docs")
 
   // Recipes are authored Markdown; collect them before the reference pages so
   // CSS comments can cross-reference them with @see:recipe:<slug>.
@@ -1573,13 +1615,24 @@ function generate() {
     ],
   }))
 
-  nav.sections = buildNavSections(nav, propLinks, referenceSections)
+  const docsNav = buildNavSections(docsAuthoredNav, propLinks, referenceSections)
   const recipesNav = buildRecipesNav(recipePages)
 
   // JavaScript pages are generated from the JSDoc in src/js.
   const jsPages = getJsPages(jsSrcDir)
   const jsReferences = buildJsReferences(jsPages)
   const jsNav = buildJsNav(jsPages)
+
+  // Every top-level section gets the sidebar declared in its own nav.json,
+  // unless it is one of the generated sections below.
+  const sectionNavs = {}
+  topNav.sections.forEach((section) => {
+    const name = pathSection(section.href)
+    sectionNavs[name] = loadNav(name)
+  })
+  sectionNavs.docs = docsNav
+  sectionNavs.recipes = recipesNav
+  sectionNavs.js = jsNav
   const jsContext = {
     jsReferences: jsReferences,
     cssReferences: references,
@@ -1589,7 +1642,7 @@ function generate() {
   }
 
   // The Custom Properties section gets a top-level overview page.
-  renderPropertiesOverview(propOverviewDoc, propLinks, nav, docsTpl)
+  renderPropertiesOverview(propOverviewDoc, propLinks, docsNav, docsTpl)
 
   // Recipes are authored Markdown; their overview page lists every recipe.
   renderRecipesOverview(recipePages, references, recipesNav, docsTpl)
@@ -1641,7 +1694,7 @@ function generate() {
       title: page.title,
       body: rendered.html,
       toc: rendered.toc,
-      nav: nav,
+      nav: docsNav,
       template: template,
     })
   })
@@ -1660,7 +1713,7 @@ function generate() {
       title: directory.title,
       body: overviewRendered.html,
       toc: overviewRendered.toc,
-      nav: nav,
+      nav: docsNav,
       template: docsTpl,
     })
 
@@ -1674,7 +1727,7 @@ function generate() {
         title: page.category.title,
         body: rendered.html,
         toc: rendered.toc,
-        nav: nav,
+        nav: docsNav,
         template: docsTpl,
       })
     })
@@ -1702,7 +1755,7 @@ function generate() {
     const markdown = resolveInlineSee(fs.readFileSync(sourcePath, "utf8"), references, null, sourcePath)
     const rendered = renderMarkdown(markdown)
     const template = isDocsPage(relative) ? docsTpl : layout
-    const pageNav = isRecipePage(sourcePath) ? recipesNav : nav
+    const pageNav = sectionNavs[pathSection(relative)] ?? { sections: [] }
 
     writeDocPage({
       relative: relative,
