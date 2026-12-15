@@ -28,6 +28,9 @@ import BaseCustomElement from "./BaseCustomElement"
  * * Due to complexity, setting `show-warnings` is recommended until you are ready to deploy
  *   as you will see significant logs about how this element behaves.
  *
+ * **NOTE:** This component was primarily written by an AI, but reviewed and cleaned up by a person. This
+ * documentation was written by a person.
+ *
  * @attr {string} url - where to send the payload, required.
  *
  * @customElement blok-instrumentation

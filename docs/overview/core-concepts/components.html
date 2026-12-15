@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Components &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        
+        <a href="/overview/index.html" aria-current="page">Overview</a>
+        
+        <a href="/docs/index.html">Docs</a>
+        
+        <a href="/recipes/index.html">Recipes</a>
+        
+        <a href="/js/index.html">JS</a>
+        
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/overview/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/overview/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/overview/ai.html">AI</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Core Concepts</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/core-concepts/layers.html">Layers</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/components.html" aria-current="page">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/progressive-enhancement.html">Progressive Enhancement</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/overview/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/overview/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/overview/ai.html">AI</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Core Concepts</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/core-concepts/layers.html">Layers</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/components.html" aria-current="page" autofocus>Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/progressive-enhancement.html">Progressive Enhancement</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Core Concepts</p>
+        
+        <h1 id="components">Components</h1>
+<p>BLOK provides many basic components that are pre-styled in a minimalist accessible way.  These are almost
+all available on naked elements inside a container with the <code>BLOK</code> CSS class:</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Click<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>   <span class="tok-comment">&lt;!-- browser default style --&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"BLOK"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span><span class="tok-punct">&gt;</span>Click<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span> <span class="tok-comment">&lt;!-- BLOK style --&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+<p>BLOK provides most of the components you would need to build most UIs for a web app.  Forms, layout,
+text, etc are all included.  These components are based on the design system by using the included
+design tokens.</p>
+<p>These components themselves use custom properties that you can override to create your own tweaked
+components.  For example, you can make a green &quot;success&quot; button:</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;html</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;head</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;style</span><span class="tok-punct">&gt;</span>
+    .success-button {
+        --button-color: var(--green-100);
+        --button-bg-color: var(--green-700);
+        --button-br: 999px;
+    }
+    <span class="tok-tag">&lt;/style</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/head</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;body</span> <span class="tok-attr">clas</span><span class="tok-punct">=</span><span class="tok-string">"BLOK"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"success-button"</span><span class="tok-punct">&gt;</span>Success!<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;/body</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/html</span><span class="tok-punct">&gt;</span></code></pre>
+<p>BLOK&#39;s utility classes also work to modify default components.</p>
+<p>BLOK also keys its styles off of attributes related to accessibility where possible.  For example, there
+is no <code>&lt;div class=&quot;notification&quot;&gt;...&lt;/div&gt;</code> in BLOK.  Notifications are keyed off of the standard ARIA
+roles &quot;status&quot; or &quot;alert&quot;:</p>
+<pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"alert"</span><span class="tok-punct">&gt;</span>OH NOES!<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+<p>If look and feel (or behavior) cannot be determined from element or standard attributes alone, BLOK will
+use custom elements (if dynamic behavior is needed), or CSS classes.</p>
+
+      </article>
+
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

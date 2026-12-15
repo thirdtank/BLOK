@@ -5,7 +5,17 @@
       "links": [
         { "text": "Introduction", "href": "/overview/index.html" },
         { "text": "Values", "href": "/overview/values.html" },
-        { "text": "Accessibility", "href": "/overview/accessibility.html" }
+        { "text": "Accessibility", "href": "/overview/accessibility.html" },
+        { "text": "AI", "href": "/overview/ai.html" }
+      ]
+    },
+    {
+      "heading": "Core Concepts",
+      "links": [
+        { "text": "Layers", "href": "/overview/core-concepts/layers.html" },
+        { "text": "Design System", "href": "/overview/core-concepts/design-system.html" },
+        { "text": "Components", "href": "/overview/core-concepts/components.html" },
+        { "text": "Progressive Enhancement", "href": "/overview/core-concepts/progressive-enhancement.html" }
       ]
     }
   ]
