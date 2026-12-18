@@ -523,6 +523,14 @@ body.docs article.docs {
       color: light-dark(var(--purple-700), var(--purple-200));
     }
 
+    .tok-keyword {
+      color: light-dark(var(--red-700), var(--red-300));
+    }
+
+    .tok-literal {
+      color: light-dark(var(--amber-700), var(--amber-300));
+    }
+
     .tok-property {
       color: light-dark(var(--cyan-700), var(--cyan-300));
     }

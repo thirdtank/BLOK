@@ -326,11 +326,11 @@ placeholder will be present verbatim in the translated string.</p>
   
   <figure class="js-example">
     
-    <pre><code class="language-js">const element = document.querySeletor("blok-i18n-translation[key='greeting']")
-if (element) {
-  const translation = element.translation({ username: "Pat" })
-  alert(translation) // Shows 'Hello Pat'
-}</code></pre>
+    <pre><code class="language-js"><span class="tok-keyword">const</span> <span class="tok-value">element</span> <span class="tok-punct">=</span> <span class="tok-value">document</span><span class="tok-punct">.</span><span class="tok-property">querySeletor</span><span class="tok-punct">(</span><span class="tok-string">"blok-i18n-translation[key='greeting']"</span><span class="tok-punct">)</span>
+<span class="tok-keyword">if</span> <span class="tok-punct">(</span><span class="tok-value">element</span><span class="tok-punct">)</span> <span class="tok-punct">{</span>
+  <span class="tok-keyword">const</span> <span class="tok-value">translation</span> <span class="tok-punct">=</span> <span class="tok-value">element</span><span class="tok-punct">.</span><span class="tok-property">translation</span><span class="tok-punct">({</span> <span class="tok-value">username</span><span class="tok-punct">:</span> <span class="tok-string">"Pat"</span> <span class="tok-punct">})</span>
+  <span class="tok-function">alert</span><span class="tok-punct">(</span><span class="tok-value">translation</span><span class="tok-punct">)</span> <span class="tok-comment">// Shows 'Hello Pat'</span>
+<span class="tok-punct">}</span></code></pre>
   </figure>
   
 </section>

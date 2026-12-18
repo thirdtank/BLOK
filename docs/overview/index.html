@@ -191,13 +191,20 @@ some custom properties.</p>
 <h2 id="installation">Installation</h2>
 <p>Using BLOK depends on how your website is built.</p>
 <p>To try it right now, you can reference it via <code>unpkg</code>:</p>
-<pre><code class="language-html"><span class="tok-punct">&lt; ... &gt;</span></code></pre>
+<pre><code class="language-html"><span class="tok-tag">&lt;link</span> <span class="tok-attr">rel</span><span class="tok-punct">=</span><span class="tok-string">"stylesheet"</span>
+      <span class="tok-attr">href</span><span class="tok-punct">=</span><span class="tok-string">"https://unpkg.com/@brutrb/blok/blok.css"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;script</span> <span class="tok-attr">src</span><span class="tok-punct">=</span><span class="tok-string">"https://unpkg.com/@brutrb/blok/blok.js"</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/script</span><span class="tok-punct">&gt;</span></code></pre>
 <p>A better way to use it is to install the blok NPM module and arrange for your asset pipeline to bring it
 in:</p>
 <pre><code>&gt; npm install @brutrb/blok # or place into package.json</code></pre>
-<pre><code class="language-css"><span class="tok-comment">/* Assumes your build script will find blok in node_modules */</span>
-<span class="tok-atrule">@import</span> <span class="tok-string">"blok/dist/blok.css"</span><span class="tok-punct">;</span></code></pre>
-<p>You can also install BLOK and copy the <code>blok.css</code> file into your app.</p>
+<p>In a CSS file that is fed into your build system:</p>
+<pre><code class="language-css"><span class="tok-atrule">@import</span> <span class="tok-string">"blok/dist/blok.css"</span><span class="tok-punct">;</span></code></pre>
+<p>And in a <code>.js</code> file input to your build system:</p>
+<pre><code class="language-javascript"><span class="tok-keyword">import</span> <span class="tok-punct">{</span> <span class="tok-value">BLOKCustomElements</span> <span class="tok-punct">}</span> <span class="tok-keyword">from</span> <span class="tok-string">"@brutrb/blok"</span>
+
+<span class="tok-value">BLOKCustomElements</span><span class="tok-punct">.</span><span class="tok-property">defineAll</span><span class="tok-punct">()</span></code></pre>
+<p>You can also install BLOK and copy the <code>blok.css</code> and <code>blok.js</code> into your app.</p>
 <h2 id="use-components">Use Components</h2>
 <p>BLOK applies styles to raw elements that are inside a <code>.BLOK</code>:</p>
 <blok-docs-component-example>

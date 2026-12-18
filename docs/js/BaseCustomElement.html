@@ -399,24 +399,24 @@ is managed. For complex elements that take a lot of attributes, this can simplif
   
   <figure class="js-example">
     
-    <pre><code class="language-js">// If your element accepts the attribute `warning-message` that will be trimmed of whitespace
-// then placed into all `H1` tags inside the element, you can manage that like so:
-class MyElement extends BaseCustomElement {
-  static tagName = "my-element"
-  static observedAttributes = [
-    "warning-message",
-  ]
+    <pre><code class="language-js"><span class="tok-comment">// If your element accepts the attribute `warning-message` that will be trimmed of whitespace</span>
+<span class="tok-comment">// then placed into all `H1` tags inside the element, you can manage that like so:</span>
+<span class="tok-keyword">class</span> <span class="tok-value">MyElement</span> <span class="tok-keyword">extends</span> <span class="tok-value">BaseCustomElement</span> <span class="tok-punct">{</span>
+  <span class="tok-keyword">static</span> <span class="tok-value">tagName</span> <span class="tok-punct">=</span> <span class="tok-string">"my-element"</span>
+  <span class="tok-keyword">static</span> <span class="tok-value">observedAttributes</span> <span class="tok-punct">=</span> <span class="tok-punct">[</span>
+    <span class="tok-string">"warning-message"</span><span class="tok-punct">,</span>
+  <span class="tok-punct">]</span>
 
-  // called by attributeChangedCallback when warning-message's value changes
-  warningMessageChangedCallback({newValue}) {
-    this.warningMessage = (newValue || "").trim()
-  }
+  <span class="tok-comment">// called by attributeChangedCallback when warning-message's value changes</span>
+  <span class="tok-function">warningMessageChangedCallback</span><span class="tok-punct">({</span><span class="tok-value">newValue</span><span class="tok-punct">})</span> <span class="tok-punct">{</span>
+    <span class="tok-literal">this</span><span class="tok-punct">.</span><span class="tok-property">warningMessage</span> <span class="tok-punct">=</span> <span class="tok-punct">(</span><span class="tok-value">newValue</span> <span class="tok-punct">||</span> <span class="tok-string">""</span><span class="tok-punct">).</span><span class="tok-property">trim</span><span class="tok-punct">()</span>
+  <span class="tok-punct">}</span>
 
-  // called after attributeChangedCallback calls warningMessageChangedCallback
-  update() {
-    this.querySelectorAll("h1").forEach( (e) =&gt; e.textContent = this.warningMessage )
-  }
-}</code></pre>
+  <span class="tok-comment">// called after attributeChangedCallback calls warningMessageChangedCallback</span>
+  <span class="tok-function">update</span><span class="tok-punct">()</span> <span class="tok-punct">{</span>
+    <span class="tok-literal">this</span><span class="tok-punct">.</span><span class="tok-property">querySelectorAll</span><span class="tok-punct">(</span><span class="tok-string">"h1"</span><span class="tok-punct">).</span><span class="tok-property">forEach</span><span class="tok-punct">(</span> <span class="tok-punct">(</span><span class="tok-value">e</span><span class="tok-punct">)</span> <span class="tok-punct">=&gt;</span> <span class="tok-value">e</span><span class="tok-punct">.</span><span class="tok-property">textContent</span> <span class="tok-punct">=</span> <span class="tok-literal">this</span><span class="tok-punct">.</span><span class="tok-property">warningMessage</span> <span class="tok-punct">)</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span></code></pre>
   </figure>
   
 </section>

@@ -11,7 +11,10 @@ Using BLOK depends on how your website is built.
 To try it right now, you can reference it via `unpkg`:
 
 ```html
-< ... >
+<link rel="stylesheet"
+      href="https://unpkg.com/@brutrb/blok/blok.css">
+<script src="https://unpkg.com/@brutrb/blok/blok.js">
+</script>
 ```
 
 A better way to use it is to install the blok NPM module and arrange for your asset pipeline to bring it
@@ -21,12 +24,20 @@ in:
 > npm install @brutrb/blok # or place into package.json
 ```
 
+In a CSS file that is fed into your build system:
 ```css
-/* Assumes your build script will find blok in node_modules */
 @import "blok/dist/blok.css";
 ```
 
-You can also install BLOK and copy the `blok.css` file into your app.
+And in a `.js` file input to your build system:
+
+```javascript
+import { BLOKCustomElements } from "@brutrb/blok"
+
+BLOKCustomElements.defineAll()
+```
+
+You can also install BLOK and copy the `blok.css` and `blok.js` into your app.
 
 ## Use Components
 
