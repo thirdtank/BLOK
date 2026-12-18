@@ -3,39 +3,6 @@
  * should reference these properties to conform to the design system.  Some aspects of BLOK can be
  * configured by changing these properties.
  *
- * Properties can be thought of as being in one of three categories with respect to custoomization:
- *
- * * **Recommended** - properties that you are encouraged to change to fit your app or site's design.
- *   They are marked like so:
- *
- *   ### `--brand-base` <div class="customization-recommendation customization-recommended">Recommend Override</div>
- *
- *   `--brand-base` is the base color for the primary color of your branding or app. BLOK's default
- *   value is almost certainly not the correct color.
- *
- * * **Discouraged** - properties derived from other properties should not be changed.  They
- *   are marked like so:
- *
- *   ### `--fs-3` <div class="customization-recommendation customization-discouraged">Do Not Override</div>
- *
- *   You should avoid changing `--fs-3` directly, since it is derived from `--fs-base`
- *   and `--fs-ratio`.
- * * **OK** - properties that you can safely override if you need to.  For example, `--bw-3`
- *   is the third step of the border width scale.  It's not derived, nor used for deriviation,
- *   so you can change it if you need to.  In general, you should not need to change
- *   properties that are considered OK to customize, but doing so will not cause a problem.
- *
- * Here is a minimal example of what you may want to include in your app:
- *
- * ```css
- * :root {
- *   --ff-sans: "GeneralSans", sans-serif;
- *   --font-code: "MartianMono", var(--ff-mono);
- *   --brand-base: #15a5c0;
- *   --body-font: var(--ff-sans);
- *   --header-font: var(--ff-sans);
- * }
- * ```
  *
  */
 @import "typography/index.css";

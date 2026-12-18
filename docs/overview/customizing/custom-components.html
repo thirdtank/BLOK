@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Creating Your Own Components &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        
+        <a href="/overview/index.html" aria-current="page">Overview</a>
+        
+        <a href="/docs/index.html">Docs</a>
+        
+        <a href="/recipes/index.html">Recipes</a>
+        
+        <a href="/js/index.html">JS</a>
+        
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/overview/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/overview/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/overview/ai.html">AI</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Core Concepts</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/core-concepts/layers.html">Layers</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/progressive-enhancement.html">Progressive Enhancement</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Customizing</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/customizing/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-components.html" aria-current="page">Custom Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-elements.html">Custom Elements</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/overview/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/overview/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/overview/ai.html">AI</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Core Concepts</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/core-concepts/layers.html">Layers</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/progressive-enhancement.html">Progressive Enhancement</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Customizing</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/customizing/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-components.html" aria-current="page" autofocus>Custom Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-elements.html">Custom Elements</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Customizing</p>
+        
+        <h1 id="creating-your-own-components">Creating Your Own Components</h1>
+<p>Creating your own components is largely a matter of leveraging the existing custom properties.  The best
+way to do this is to use the <a href="/docs/reference/utilities/index.html">utility classes</a> in your HTML to
+design your component. Utility classes are extremely fast at letting you &quot;audition&quot; the various steps of
+each scale to find the right design.</p>
+<p>Once you are happy with your design, you have a few options:</p>
+<ul>
+<li>You can leave it as-is, with the utility classes in the HTML.  For components that aren&#39;t going to
+be re-used, this is likely the simplest way to go.  You can also achieve re-use using your server-side
+templating system.</li>
+<li>Create a custom element or CSS class for your component, and re-build it in CSS using the design tokens.  This approach is more time consuming, but can be more useful if you will re-use your component, need to provided variants, or what the component to be customized with custom properties (similar to how BLOK&#39;s work).</li>
+</ul>
+<p>In either case, if your component may need behavior, you are encouraged to make it as a <a href="/overview/customizing/custom-elements.html">custom element</a>, and not a div with a CSS class. Just remember that custom elements have a default <code>display:</code> of <code>inline</code>.</p>
+
+      </article>
+
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

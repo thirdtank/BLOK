@@ -9,3 +9,10 @@ that element is a `blok-notification`, and that element contains a button, the b
 **unless JavaScript is enabled**.  In that case, the button will dismiss the notification.
 
 No JavaScript, no behavior, but also no implication of behavior that doesn't exist.
+
+```html preview
+<blok-notification role="status">
+  Everything is OK.
+  <button type="button">Dismiss</button>
+</blok-notification>
+```

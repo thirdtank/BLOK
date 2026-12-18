@@ -12,39 +12,6 @@
  * should reference these properties to conform to the design system.  Some aspects of BLOK can be
  * configured by changing these properties.
  *
- * Properties can be thought of as being in one of three categories with respect to custoomization:
- *
- * * **Recommended** - properties that you are encouraged to change to fit your app or site's design.
- *   They are marked like so:
- *
- *   ### `--brand-base` <div class="customization-recommendation customization-recommended">Recommend Override</div>
- *
- *   `--brand-base` is the base color for the primary color of your branding or app. BLOK's default
- *   value is almost certainly not the correct color.
- *
- * * **Discouraged** - properties derived from other properties should not be changed.  They
- *   are marked like so:
- *
- *   ### `--fs-3` <div class="customization-recommendation customization-discouraged">Do Not Override</div>
- *
- *   You should avoid changing `--fs-3` directly, since it is derived from `--fs-base`
- *   and `--fs-ratio`.
- * * **OK** - properties that you can safely override if you need to.  For example, `--bw-3`
- *   is the third step of the border width scale.  It's not derived, nor used for deriviation,
- *   so you can change it if you need to.  In general, you should not need to change
- *   properties that are considered OK to customize, but doing so will not cause a problem.
- *
- * Here is a minimal example of what you may want to include in your app:
- *
- * ```css
- * :root {
- *   --ff-sans: "GeneralSans", sans-serif;
- *   --font-code: "MartianMono", var(--ff-mono);
- *   --brand-base: #15a5c0;
- *   --body-font: var(--ff-sans);
- *   --header-font: var(--ff-sans);
- * }
- * ```
  *
  */
 }
@@ -271,7 +238,7 @@
  */
 }
 @layer blok-base{
-/* Border radiuses. This scale is currently based on the border-widths */
+/* Border radiuses. This scale is currently based on {@see:property-scale:border-width} */
 :root {
   /* Smallest border width.
    * @customization:ok
@@ -324,7 +291,8 @@
 }
 }
 @layer blok-base{
-/* Sizing scale used for widths and heights */
+/* Sizing scale used for widths and heights.  These are derived from
+ * {@see:property-scale:spacing}, so you should not override these values. */
 :root {
 
   /* Smallest size.
@@ -362,16 +330,31 @@
 }
 }
 @layer blok-base{
-/* Spacing scale used in padding and margins. */
+/* Spacing scale used in padding and margins.
+ *
+ * To customize, override `--sp-3`, `--sp-ratio`, and `--sp-7-ratio`.
+ */
 :root {
+
+  /* Ratio between each step of the spacing scale.
+   * @customization:ok
+   */
+  --sp-ratio: 2;
+
+  /* Ratio for the second largest spacing, to keep the spacings from 
+   * getting too large.
+   * @customization:ok
+   */
+  --sp-7-ratio: 1.5; 
+
   /* Smallest spacing.
    * @customization:discouraged
    */
-  --sp-1: calc(var(--sp-2) / 2);
+  --sp-1: calc(var(--sp-2) / var(--sp-ratio));
   /* Second smallest spacing.
    * @customization:discouraged
    */
-  --sp-2: calc(var(--sp-3) / 2);
+  --sp-2: calc(var(--sp-3) / var(--sp-ratio));
   /* Third smallest spacing. All other spacings are based off of this one, so 
    * changing this will affect all other spacings and sizings.
    * @customization:ok
@@ -380,23 +363,23 @@
   /* Fourth smallest spacing.
    * @customization:discouraged
    */
-  --sp-4: calc(var(--sp-3) * 2);
+  --sp-4: calc(var(--sp-3) * var(--sp-ratio));
   /* Fourth largest spacing.
    * @customization:discouraged
    */
-  --sp-5: calc(var(--sp-4) * 2);
+  --sp-5: calc(var(--sp-4) * var(--sp-ratio));
   /* Third largest spacing.
    * @customization:discouraged
    */
-  --sp-6: calc(var(--sp-5) * 2);
+  --sp-6: calc(var(--sp-5) * var(--sp-ratio));
   /* Second largest spacing.
    * @customization:discouraged
    */
-  --sp-7: calc(var(--sp-6) * 1.5);
+  --sp-7: calc(var(--sp-6) * var(--sp-7-ratio));
   /* Largest spacing.
    * @customization:discouraged
    */
-  --sp-8: calc(var(--sp-6) * 2);
+  --sp-8: calc(var(--sp-6) * var(--sp-ratio));
 }
 }
 @layer blok-base{
@@ -4919,15 +4902,13 @@ fieldset, dialog {
  * </p>
  * ```
  */
-/* Custom properties for tags.  The per-color `color="..."` attribute variant
- * re-points these at palette shades, so changing these also changes the
- * mechanism for every color.
+/* Custom properties for tags. 
  *
  * @property-group:tags
  */
 :root {
 
-  /** Text color of a tag.
+  /** Text color of a tag. Overridden by the `color=` variants.
    * @customization:ok
    */
   --tag-color: light-dark(
@@ -4935,7 +4916,7 @@ fieldset, dialog {
     rgb(255 255 255 / 70%)
   );
 
-  /** Background color of a tag.
+  /** Background color of a tag. Overridden by the `color=` variants.
    * @customization:ok
    */
   --tag-bg-color: light-dark(

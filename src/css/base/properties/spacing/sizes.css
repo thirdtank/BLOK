@@ -1,4 +1,5 @@
-/* Sizing scale used for widths and heights */
+/* Sizing scale used for widths and heights.  These are derived from
+ * {@see:property-scale:spacing}, so you should not override these values. */
 :root {
 
   /* Smallest size.

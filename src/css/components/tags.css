@@ -201,15 +201,13 @@
  * </p>
  * ```
  */
-/* Custom properties for tags.  The per-color `color="..."` attribute variant
- * re-points these at palette shades, so changing these also changes the
- * mechanism for every color.
+/* Custom properties for tags. 
  *
  * @property-group:tags
  */
 :root {
 
-  /** Text color of a tag.
+  /** Text color of a tag. Overridden by the `color=` variants.
    * @customization:ok
    */
   --tag-color: light-dark(
@@ -217,7 +215,7 @@
     rgb(255 255 255 / 70%)
   );
 
-  /** Background color of a tag.
+  /** Background color of a tag. Overridden by the `color=` variants.
    * @customization:ok
    */
   --tag-bg-color: light-dark(

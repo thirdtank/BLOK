@@ -17,6 +17,15 @@
         { "text": "Components", "href": "/overview/core-concepts/components.html" },
         { "text": "Progressive Enhancement", "href": "/overview/core-concepts/progressive-enhancement.html" }
       ]
+    },
+    {
+      "heading": "Customizing",
+      "links": [
+        { "text": "Design System", "href": "/overview/customizing/design-system.html" },
+        { "text": "Components", "href": "/overview/customizing/components.html" },
+        { "text": "Custom Components", "href": "/overview/customizing/custom-components.html" },
+        { "text": "Custom Elements", "href": "/overview/customizing/custom-elements.html" }
+      ]
     }
   ]
 }

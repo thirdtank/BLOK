@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Creating Your Own Custom Elements &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        
+        <a href="/overview/index.html" aria-current="page">Overview</a>
+        
+        <a href="/docs/index.html">Docs</a>
+        
+        <a href="/recipes/index.html">Recipes</a>
+        
+        <a href="/js/index.html">JS</a>
+        
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/overview/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/overview/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/overview/ai.html">AI</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Core Concepts</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/core-concepts/layers.html">Layers</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/progressive-enhancement.html">Progressive Enhancement</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Customizing</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/customizing/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-components.html">Custom Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-elements.html" aria-current="page">Custom Elements</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/overview/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/overview/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/overview/ai.html">AI</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Core Concepts</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/core-concepts/layers.html">Layers</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/progressive-enhancement.html">Progressive Enhancement</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Customizing</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/customizing/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-components.html">Custom Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-elements.html" aria-current="page" autofocus>Custom Elements</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Customizing</p>
+        
+        <h1 id="creating-your-own-custom-elements">Creating Your Own Custom Elements</h1>
+<p>If you aren&#39;t using a front-end framework like React (kudos to you!), you can achieve progressive
+enhancement or basic client-side dynamic behavior by using web standards: custom elements.</p>
+<p>You can create your custom elements directly against the browser&#39;s API, but you may find it convienient
+to subclass <a href="/js/BaseCustomElement.html"><code>BaseCustomElement</code></a>, as it provides some ergonomic features.</p>
+<p>Here is how BLOK&#39;s <code>blok-i18n-message</code> would look using the browser&#39;s API directly:</p>
+<pre><code class="language-javascript">class I18nMessage extends HTMLElement {
+  static observedAttributes = [ "key" ]
+
+  _key = null
+
+  attributeChangedCallback(name,oldValue,newValue) {
+    if (name == "key") {
+      this._key = newValue
+      this.update()
+    }
+  }
+
+  connectedCallback() { this.update() }
+
+  update() {
+    if (!this._key) { return }
+
+    const selector = `blok-i18-translation[key='${this._key}']`
+    const translation = document.querySelector(selector)
+    if (!translation) { return }
+
+    this.textContent = this._textContent({translation})
+  }
+
+  _textContent({translation}) {
+    return RichString.fromString(
+      translation.translation(),
+      {allowBlank: true }
+    ).capitalize().toString()
+  }
+}
+// Elsewhere...
+customElementRegistry.define("blok-i18-message", I18nMessage);</code></pre>
+<p>This ensures the contents are updated whenever <code>key</code> changes.  A bit of code can be saved by using
+<code>BaseCustomElement</code>:</p>
+<pre><code class="language-javascript">class I18nMessage extends BaseCustomElement {
+  static tagName = "blok-i18n-message" // usable for others' selectors
+  static observedAttributes = [ "key" ]
+
+  _key = null
+
+  // Called by attributeChangedCallback
+  keyChangedCallback({newValue}) {
+    this._key = newValue
+  }
+
+  // called by attributeChangedCallback and connectedCallback
+  update() {
+    // Generally the same
+  }
+}
+// elsewhere
+I18nMessage.define()</code></pre>
+<p><code>BaseCustomElement</code> also has a developer logging facility to help debug mistakes made when using a custom
+element.</p>
+<p>The benefit to putting your dynamic behavior inside custom elements is that their dependencies generally won&#39;t change, since they are part of the browser&#39;s API.  If you need to eject from BLOK, it&#39;s trivial to convert your <code>BaseCustomElement</code>-powered classes to standard (or you can inline BLOK&#39;s <code>BaseCustomElement</code> to your project).</p>
+
+      </article>
+
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

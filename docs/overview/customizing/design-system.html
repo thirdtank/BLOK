@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customizing the Design System &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        
+        <a href="/overview/index.html" aria-current="page">Overview</a>
+        
+        <a href="/docs/index.html">Docs</a>
+        
+        <a href="/recipes/index.html">Recipes</a>
+        
+        <a href="/js/index.html">JS</a>
+        
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/overview/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/overview/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/overview/ai.html">AI</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Core Concepts</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/core-concepts/layers.html">Layers</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/progressive-enhancement.html">Progressive Enhancement</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Customizing</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/customizing/design-system.html" aria-current="page">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-components.html">Custom Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-elements.html">Custom Elements</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/overview/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/overview/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/overview/ai.html">AI</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Core Concepts</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/core-concepts/layers.html">Layers</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/progressive-enhancement.html">Progressive Enhancement</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Customizing</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/customizing/design-system.html" aria-current="page" autofocus>Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-components.html">Custom Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-elements.html">Custom Elements</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Customizing</p>
+        
+        <h1 id="customizing-the-design-system">Customizing the Design System</h1>
+<p>BLOK&#39;s design system is heavily algorithmic.  There are few hand-crafted values. Most of the actual
+design tokens are derived from key base properties. For example, the modular scale for font sizing is
+based on a base size and a ratio.</p>
+<p>The most straightforward way to customize BLOK&#39;s design system to meet your needs is to modify the base
+properties.</p>
+<p>The <a href="/docs/properties/index.html">custom properties documentation</a> shows all custom properties that make up the design system.  </p>
+<p>Properties can be thought of as being in one of three categories with respect to custoomization:</p>
+<ul>
+<li><p><strong>Recommended</strong> - properties that you are encouraged to change to fit your app or site&#39;s design.
+They are marked like so:</p>
+<h3 id="brand-base-div-class-customization-recommendation-customization-recommended-recommend-override-div"><code>--brand-base</code> <div class="customization-recommendation customization-recommended">Recommend Override</div></h3>
+</li>
+<li><p><strong>Discouraged</strong> - properties derived from other properties should not be changed.  They
+are marked like so:</p>
+<h3 id="fs-3-div-class-customization-recommendation-customization-discouraged-do-not-override-div"><code>--fs-3</code> <div class="customization-recommendation customization-discouraged">Do Not Override</div></h3>
+</li>
+<li><p><strong>OK</strong> - properties that you can safely override if you need to.  They don&#39;t have any sort of badge.
+For example, <code>--bw-3</code>
+is the third step of the border width scale.  It&#39;s not derived, nor used for derivation,
+so you can change it if you need to.  In general, you should not need to change
+properties that are considered OK to customize, but doing so will not cause a problem.</p>
+</li>
+</ul>
+<p>For example, the sizings are exponential based on the third spacing, <code>--sp-3</code>.  <code>--sp-2</code> is half that
+size, while <code>--sp-4</code> is double.  To adjust the spacing, you have three levers:</p>
+<ul>
+<li><code>--sp-3</code>, the base size off of which the others are based.</li>
+<li><code>--sp-ratio</code>, the factor used to determine the larger and smaller values.</li>
+<li><code>--sp-7-ratio</code>, the factor used for <code>--sp-7</code> to prevent both it and <code>--sp-8</code> from being too large.</li>
+</ul>
+<p>You can, of course, hand-craft each value if you need something more specific that cannot be derived
+algorithmically. In that case, you are encouraged to modify <strong>all</strong> derived values to be consistent with
+whatever your design goals are.</p>
+<p>There are several properties you are encouraged to override, where the value BLOK provides is much more
+arbitrary:</p>
+<ul>
+<li>The values <code>--brand-base</code> and <code>--brand-secondary-base</code> in <a href="/docs/properties/palette.html">the palette</a></li>
+<li>The <a href="/docs/properties/typography.html#font-families">font families</a>, you wish to use.</li>
+<li>The values <code>--body-font</code>, <code>--header-font</code>, and <code>--fs-monospace-tweak</code> from <a href="/docs/properties/semantic.html">the semantic properties</a></li>
+</ul>
+<p>Here is a minimal example of what you may want to include in your app:</p>
+<pre><code class="language-css"><span class="tok-punct">:</span><span class="tok-selector">root</span> <span class="tok-punct">{</span>
+  <span class="tok-custom-prop">--ff-sans</span><span class="tok-punct">:</span> <span class="tok-string">"GeneralSans"</span><span class="tok-punct">,</span> <span class="tok-value">sans-serif</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--font-code</span><span class="tok-punct">:</span> <span class="tok-string">"MartianMono"</span><span class="tok-punct">,</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--ff-mono</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--brand-base</span><span class="tok-punct">:</span> <span class="tok-number">#15a5c0</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--body-font</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--ff-sans</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-custom-prop">--header-font</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--ff-sans</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+
+      </article>
+
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

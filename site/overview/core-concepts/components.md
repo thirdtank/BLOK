@@ -17,21 +17,17 @@ design tokens.
 These components themselves use custom properties that you can override to create your own tweaked
 components.  For example, you can make a green "success" button:
 
-```html
-<html>
-  <head>
-    <style>
-    .success-button {
-        --button-color: var(--green-100);
-        --button-bg-color: var(--green-700);
-        --button-br: 999px;
-    }
-    </style>
-  </head>
-  <body clas="BLOK">
-    <button class="success-button">Success!</button>
-  </body>
-</html>
+```html preview
+<style>
+.success-button {
+    --button-color: var(--green-100);
+    --button-bg-color: var(--green-700);
+    --button-br: 999px;
+}
+</style>
+<div clas="BLOK">
+  <button class="success-button">Success!</button>
+</div>
 ```
 
 BLOK's utility classes also work to modify default components.
@@ -40,7 +36,7 @@ BLOK also keys its styles off of attributes related to accessibility where possi
 is no `<div class="notification">...</div>` in BLOK.  Notifications are keyed off of the standard ARIA
 roles "status" or "alert":
 
-```html
+```html preview
 <div role="alert">OH NOES!</div>
 ```
 

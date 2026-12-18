@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customizing Components &middot; BLOK docs</title>
+    <link rel="stylesheet" href="/blok.css">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/examples.css">
+  </head>
+  <body class="docs">
+    <header>
+      <a href="/index.html" rel="home">BLOK</a>
+      <nav aria-label="Sections">
+        
+        <a href="/overview/index.html" aria-current="page">Overview</a>
+        
+        <a href="/docs/index.html">Docs</a>
+        
+        <a href="/recipes/index.html">Recipes</a>
+        
+        <a href="/js/index.html">JS</a>
+        
+      </nav>
+    </header>
+
+    <main>
+      <details class="sections-mobile">
+        <summary>Sections</summary>
+        <nav aria-label="Documentation">
+          <ul>
+            
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/overview/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/overview/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/overview/ai.html">AI</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Core Concepts</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/core-concepts/layers.html">Layers</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/progressive-enhancement.html">Progressive Enhancement</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Customizing</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/customizing/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/components.html" aria-current="page">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-components.html">Custom Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-elements.html">Custom Elements</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+          </ul>
+        </nav>
+      </details>
+
+      <nav class="sections" aria-label="Documentation">
+        <ul>
+          
+<li>
+  <p>Getting Started</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/index.html">Introduction</a>
+    </li>
+    
+    <li>
+      <a href="/overview/values.html">Values</a>
+    </li>
+    
+    <li>
+      <a href="/overview/accessibility.html">Accessibility</a>
+    </li>
+    
+    <li>
+      <a href="/overview/ai.html">AI</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Core Concepts</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/core-concepts/layers.html">Layers</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/core-concepts/progressive-enhancement.html">Progressive Enhancement</a>
+    </li>
+    
+  </ul>
+</li>
+
+<li>
+  <p>Customizing</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/customizing/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/components.html" aria-current="page" autofocus>Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-components.html">Custom Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-elements.html">Custom Elements</a>
+    </li>
+    
+  </ul>
+</li>
+
+
+        </ul>
+      </nav>
+
+      <article class="docs">
+        
+        <p class="eyebrow">Customizing</p>
+        
+        <h1 id="customizing-components">Customizing Components</h1>
+<p>BLOK&#39;s components are typically built from the design system custom properties as well as custom
+properties specific to those components.  The component&#39;s CSS often derives other values from these base
+properties, which allows you to tweak the components while maintaining BLOK&#39;s general style.</p>
+<p>For example, BLOK provides a tag like so:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <p>
+  Brutalism
+  <blok-tag>Architecture</blok-tag>
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Brutalism
+  <span class="tok-tag">&lt;blok-tag</span><span class="tok-punct">&gt;</span>Architecture<span class="tok-tag">&lt;/blok-tag</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>You can make a &quot;danger&quot; tag in bold red with less rounded corners like so:</p>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <style>
+blok-tag[status=danger] {
+  --tag-br: 0;
+  --tag-color: light-dark(
+    var(--red-50),
+    var(--red-800)
+  );
+  --tag-bg-color: light-dark(
+    var(--red-600),
+    var(--red-100)
+  );
+}
+</style>
+<p>
+  Brutalism
+  <blok-tag status="danger">Architecture</blok-tag>
+</p>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;style</span><span class="tok-punct">&gt;</span>
+blok-tag[status=danger] {
+  --tag-br: 0;
+  --tag-color: light-dark(
+    var(--red-50),
+    var(--red-800)
+  );
+  --tag-bg-color: light-dark(
+    var(--red-600),
+    var(--red-100)
+  );
+}
+<span class="tok-tag">&lt;/style</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
+  Brutalism
+  <span class="tok-tag">&lt;blok-tag</span> <span class="tok-attr">status</span><span class="tok-punct">=</span><span class="tok-string">"danger"</span><span class="tok-punct">&gt;</span>Architecture<span class="tok-tag">&lt;/blok-tag</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/p</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
+<p>The border is derived from the <code>--tag-color</code>, so your customized tag retains this behavior.</p>
+<p>Component custom properties are documented on each component&#39;s documentation page. You can globally
+redefine them to change all components if you like, for example to make BLOK&#39;s tags not have &quot;notched&quot;
+corners, you could do this in your app&#39;s CSS:</p>
+<pre><code class="language-css"><span class="tok-selector">blok-tag</span> <span class="tok-punct">{</span>
+  <span class="tok-custom-prop">--tag-br</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--br-2</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+  <span class="tok-property">border-radius</span><span class="tok-punct">:</span> <span class="tok-function">var</span><span class="tok-punct">(</span><span class="tok-custom-prop">--tag-br</span><span class="tok-punct">)</span><span class="tok-punct">;</span>
+<span class="tok-punct">}</span></code></pre>
+<p>You can certainly use the <a href="/docs/reference/utilities/index.html">utility classes</a> in your HTML to achieve
+similar behavior but note that utility classes do not account for dark mode: <code>orange-300</code> is always the
+300-level orange no matter what mode the user has set.</p>
+
+      </article>
+
+      
+    </main>
+    <script type="module" src="/index.js"></script>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-/* Border radiuses. This scale is currently based on the border-widths */
+/* Border radiuses. This scale is currently based on {@see:property-scale:border-width} */
 :root {
   /* Smallest border width.
    * @customization:ok

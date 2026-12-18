@@ -1,7 +1,7 @@
 # Getting Started
 
 If you are using [BrutRB](https://brutrb.com), BLOK is already set up in your app.  If you aren't using
-Brut and woulkd like to try it, you'll need to include it in your app's CSS and,  optionally, override
+Brut and would like to try it, you'll need to include it in your app's CSS and,  optionally, override
 some custom properties.
 
 ## Installation
@@ -14,11 +14,11 @@ To try it right now, you can reference it via `unpkg`:
 < ... >
 ```
 
-A better what to use it is to install the blok NPM module and arrange for your asset pipeline to bring it
+A better way to use it is to install the blok NPM module and arrange for your asset pipeline to bring it
 in:
 
 ```
-> npm install blok # or place into package.json
+> npm install @brutrb/blok # or place into package.json
 ```
 
 ```css
@@ -28,36 +28,65 @@ in:
 
 You can also install BLOK and copy the `blok.css` file into your app.
 
-## Overview of BLOK
+## Use Components
 
-BLOK has four main parts:
+BLOK applies styles to raw elements that are inside a `.BLOK`:
 
-### Design System & Tokens
+```html preview
+<div class="BLOK">
+  <button>BLOK-styled button</button>
+</div>
+```
 
-Unlike Tailwind, BLOK provides a design system with a fixed number of values for spacing, fonts, etc. You can, of course, do anything you like with your CSS, but Blok is designed to give you the few values you need for most use cases.  These are available as custom properties.
+BLOK provides progressive enhancement via custom elements.  This notififation is dismissable if
+JavaScript is enabled. If it isn't, not only is it not dismissable, but the button to dismiss it won't be
+shown.
 
-### Opinionated Reset
+```html preview
+<blok-notification role="alert">
+  <span role="img" aria-label="stop sign">🛑</span>
+  <strong>Couldn't save your data.</strong>
+  <p>
+    There are one or more errors in the data you provided,
+    please see the fields below for more information on each issue.
+  </p>
+  <button type="button" aria-label="Dismiss">✖️</button>
+</blok-notification>
+```
 
-BLOK provides a basic "reset" that is made up of styles that address bugs or browser inconsistencies (such as setting `box-sizing`) and styles that are more opinionated and create a predictable and pleasing base set of styles that apply to elements without `class` attributes, such as setting a `font-size`, `line-height`, `letter-spacing`, and `font-weight` for each `<h#>` tag.
+BLOK uses the accessible and standard attributes you should use to locate elements.  Without
+`role="alert"`, this isn't a notification and won't be styled that way:
 
-### Components
+```html preview
+<blok-notification>
+  Couldn't save your data
+</blok-notification>
+```
 
-BLOK provides fully-formed components like buttons and form elements that use its design system and produce a pleasing-enough UI.
+BLOK also supports utility classes mapped to a design system if you want to design your own components:
 
-Most BLOK components are classless HTML (triggered as children of an element with the `.BLOK` class, often on `<body>`). The components should cover most needs.  The components do not require JavaScript, but many components are (or interact with) custom elements that have JavaScript available for progressive enhancement.
+```html preview
+<div role="alert"
+     class="bg-orange-300 br-5">
+  Couldn't save your data
+</div>
+```
 
-### Utilities
+You can also achieve this in CSS, leveraging the same design tokens as the utility class:
 
-BLOK also provides a limited number of utility classes, such as `fs-4`, `ma-2`, and `ttu` (which, respectively, set `font-size` to the fourth value in the scale, set the `margin:` to the second value and set `text-transform` to `uppercase`).  These utilities allow you to rapidly prototype aspects of your UI.  You can then leave your markup with all these single-purpose classes, or extract them to re-usable classes/custom elements in your CSS and HTML.
-
-## Using BLOK day-to-day
-
-After setting up BLOK, you can write basic HTML to create your app.  When you need a UI not provided by
-BLOK, you would use utility classes to interate on that design.  You would then extract this to `.css`
-(though you don't have to - eager abstraction is discouraged).
-
-BLOK recommends using custom elements, even if they don't need Javascript.  This can cure `DIV`itis, and
-act as a forcing function to only name components that actually deserve to be named for re-use or
-clarity.  Sometimes a `<div>` is just a `<div>`.
+```html preview
+<style>
+.orange[role="alert"] {
+  --notification-br: var(--br-5);
+  --notification-bg-color: light-dark(
+                             var(--orange-300),
+                             var(--orange-800)
+                            );
+}
+</style>
+<div role="alert" class="orange">
+  Couldn't save your data
+</div>
+```
 
 

@@ -402,7 +402,7 @@ derived, others are hand-crafted.  You can override as needed.</p>
     <h2 id="border-radius">Border Radius</h2>
   
   
-    <p>Border radiuses. This scale is currently based on the border-widths</p>
+    <p>Border radiuses. This scale is currently based on <a href="/docs/properties/spacing.html#border-width">Border Width</a></p>
 
   
   
@@ -531,7 +531,8 @@ any one of these, consider overriding them all.</p>
     <h2 id="sizes">Sizes</h2>
   
   
-    <p>Sizing scale used for widths and heights</p>
+    <p>Sizing scale used for widths and heights.  These are derived from
+<a href="/docs/properties/spacing.html#spacing-1">Spacing</a>, so you should not override these values.</p>
 
   
   
@@ -645,8 +646,32 @@ any one of these, consider overriding them all.</p>
   
   
     <p>Spacing scale used in padding and margins.</p>
+<p>To customize, override <code>--sp-3</code>, <code>--sp-ratio</code>, and <code>--sp-7-ratio</code>.</p>
 
   
+  
+    <h3 id="sp-ratio">
+      <code>--sp-ratio</code>
+      
+    </h3>
+    
+    
+      <p>Ratio between each step of the spacing scale.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--sp-ratio</span><span class="tok-punct">:</span> <span class="tok-selector">2</span><span class="tok-punct">;</span></code></pre>
+  
+    <h3 id="sp-7-ratio">
+      <code>--sp-7-ratio</code>
+      
+    </h3>
+    
+    
+      <p>Ratio for the second largest spacing, to keep the spacings from 
+getting too large.</p>
+
+    
+    <pre><code class="language-css"><span class="tok-selector">--sp-7-ratio</span><span class="tok-punct">:</span> <span class="tok-selector">1.5</span><span class="tok-punct">;</span></code></pre>
   
     <h3 id="sp-1">
       <code>--sp-1</code>
@@ -659,7 +684,7 @@ any one of these, consider overriding them all.</p>
       <p>Smallest spacing.</p>
 
     
-    <pre><code class="language-css"><span class="tok-selector">--sp-1</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-2</span><span class="tok-punct">)</span> <span class="tok-selector">/</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+    <pre><code class="language-css"><span class="tok-selector">--sp-1</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-2</span><span class="tok-punct">)</span> <span class="tok-selector">/</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-ratio</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
   
     <h3 id="sp-2">
       <code>--sp-2</code>
@@ -672,7 +697,7 @@ any one of these, consider overriding them all.</p>
       <p>Second smallest spacing.</p>
 
     
-    <pre><code class="language-css"><span class="tok-selector">--sp-2</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-3</span><span class="tok-punct">)</span> <span class="tok-selector">/</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+    <pre><code class="language-css"><span class="tok-selector">--sp-2</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-3</span><span class="tok-punct">)</span> <span class="tok-selector">/</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-ratio</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
   
     <h3 id="sp-3">
       <code>--sp-3</code>
@@ -697,7 +722,7 @@ changing this will affect all other spacings and sizings.</p>
       <p>Fourth smallest spacing.</p>
 
     
-    <pre><code class="language-css"><span class="tok-selector">--sp-4</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-3</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+    <pre><code class="language-css"><span class="tok-selector">--sp-4</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-3</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-ratio</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
   
     <h3 id="sp-5">
       <code>--sp-5</code>
@@ -710,7 +735,7 @@ changing this will affect all other spacings and sizings.</p>
       <p>Fourth largest spacing.</p>
 
     
-    <pre><code class="language-css"><span class="tok-selector">--sp-5</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-4</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+    <pre><code class="language-css"><span class="tok-selector">--sp-5</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-4</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-ratio</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
   
     <h3 id="sp-6">
       <code>--sp-6</code>
@@ -723,7 +748,7 @@ changing this will affect all other spacings and sizings.</p>
       <p>Third largest spacing.</p>
 
     
-    <pre><code class="language-css"><span class="tok-selector">--sp-6</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-5</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+    <pre><code class="language-css"><span class="tok-selector">--sp-6</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-5</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-ratio</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
   
     <h3 id="sp-7">
       <code>--sp-7</code>
@@ -736,7 +761,7 @@ changing this will affect all other spacings and sizings.</p>
       <p>Second largest spacing.</p>
 
     
-    <pre><code class="language-css"><span class="tok-selector">--sp-7</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-6</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">1.5</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+    <pre><code class="language-css"><span class="tok-selector">--sp-7</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-6</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-7-ratio</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
   
     <h3 id="sp-8">
       <code>--sp-8</code>
@@ -749,7 +774,7 @@ changing this will affect all other spacings and sizings.</p>
       <p>Largest spacing.</p>
 
     
-    <pre><code class="language-css"><span class="tok-selector">--sp-8</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-6</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">2</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
+    <pre><code class="language-css"><span class="tok-selector">--sp-8</span><span class="tok-punct">:</span> <span class="tok-selector">calc</span><span class="tok-punct">(</span><span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-6</span><span class="tok-punct">)</span> <span class="tok-selector">*</span> <span class="tok-selector">var</span><span class="tok-punct">(</span><span class="tok-selector">--sp-ratio</span><span class="tok-punct">)</span><span class="tok-punct">)</span><span class="tok-punct">;</span></code></pre>
   
 
 

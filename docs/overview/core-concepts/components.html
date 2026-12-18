@@ -76,6 +76,29 @@
   </ul>
 </li>
 
+<li>
+  <p>Customizing</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/customizing/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-components.html">Custom Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-elements.html">Custom Elements</a>
+    </li>
+    
+  </ul>
+</li>
+
 
           </ul>
         </nav>
@@ -130,6 +153,29 @@
   </ul>
 </li>
 
+<li>
+  <p>Customizing</p>
+  <ul>
+    
+    <li>
+      <a href="/overview/customizing/design-system.html">Design System</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/components.html">Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-components.html">Custom Components</a>
+    </li>
+    
+    <li>
+      <a href="/overview/customizing/custom-elements.html">Custom Elements</a>
+    </li>
+    
+  </ul>
+</li>
+
 
         </ul>
       </nav>
@@ -150,25 +196,44 @@ text, etc are all included.  These components are based on the design system by 
 design tokens.</p>
 <p>These components themselves use custom properties that you can override to create your own tweaked
 components.  For example, you can make a green &quot;success&quot; button:</p>
-<pre><code class="language-html"><span class="tok-tag">&lt;html</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;head</span><span class="tok-punct">&gt;</span>
-    <span class="tok-tag">&lt;style</span><span class="tok-punct">&gt;</span>
-    .success-button {
-        --button-color: var(--green-100);
-        --button-bg-color: var(--green-700);
-        --button-br: 999px;
-    }
-    <span class="tok-tag">&lt;/style</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;/head</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;body</span> <span class="tok-attr">clas</span><span class="tok-punct">=</span><span class="tok-string">"BLOK"</span><span class="tok-punct">&gt;</span>
-    <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"success-button"</span><span class="tok-punct">&gt;</span>Success!<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
-  <span class="tok-tag">&lt;/body</span><span class="tok-punct">&gt;</span>
-<span class="tok-tag">&lt;/html</span><span class="tok-punct">&gt;</span></code></pre>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <style>
+.success-button {
+    --button-color: var(--green-100);
+    --button-bg-color: var(--green-700);
+    --button-br: 999px;
+}
+</style>
+<div clas="BLOK">
+  <button class="success-button">Success!</button>
+</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;style</span><span class="tok-punct">&gt;</span>
+.success-button {
+    --button-color: var(--green-100);
+    --button-bg-color: var(--green-700);
+    --button-br: 999px;
+}
+<span class="tok-tag">&lt;/style</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;div</span> <span class="tok-attr">clas</span><span class="tok-punct">=</span><span class="tok-string">"BLOK"</span><span class="tok-punct">&gt;</span>
+  <span class="tok-tag">&lt;button</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"success-button"</span><span class="tok-punct">&gt;</span>Success!<span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
+<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
 <p>BLOK&#39;s utility classes also work to modify default components.</p>
 <p>BLOK also keys its styles off of attributes related to accessibility where possible.  For example, there
 is no <code>&lt;div class=&quot;notification&quot;&gt;...&lt;/div&gt;</code> in BLOK.  Notifications are keyed off of the standard ARIA
 roles &quot;status&quot; or &quot;alert&quot;:</p>
-<pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"alert"</span><span class="tok-punct">&gt;</span>OH NOES!<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+<blok-docs-component-example>
+  <label class="theme-toggle"><input type="checkbox"> Dark Mode</label>
+  <div class="component-canvas BLOK">
+    <div role="alert">OH NOES!</div>
+  </div>
+  <pre><code class="language-html"><span class="tok-tag">&lt;div</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"alert"</span><span class="tok-punct">&gt;</span>OH NOES!<span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span></code></pre>
+</blok-docs-component-example>
+
 <p>If look and feel (or behavior) cannot be determined from element or standard attributes alone, BLOK will
 use custom elements (if dynamic behavior is needed), or CSS classes.</p>
 

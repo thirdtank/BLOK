@@ -1,13 +1,28 @@
-/* Spacing scale used in padding and margins. */
+/* Spacing scale used in padding and margins.
+ *
+ * To customize, override `--sp-3`, `--sp-ratio`, and `--sp-7-ratio`.
+ */
 :root {
+
+  /* Ratio between each step of the spacing scale.
+   * @customization:ok
+   */
+  --sp-ratio: 2;
+
+  /* Ratio for the second largest spacing, to keep the spacings from 
+   * getting too large.
+   * @customization:ok
+   */
+  --sp-7-ratio: 1.5; 
+
   /* Smallest spacing.
    * @customization:discouraged
    */
-  --sp-1: calc(var(--sp-2) / 2);
+  --sp-1: calc(var(--sp-2) / var(--sp-ratio));
   /* Second smallest spacing.
    * @customization:discouraged
    */
-  --sp-2: calc(var(--sp-3) / 2);
+  --sp-2: calc(var(--sp-3) / var(--sp-ratio));
   /* Third smallest spacing. All other spacings are based off of this one, so 
    * changing this will affect all other spacings and sizings.
    * @customization:ok
@@ -16,21 +31,21 @@
   /* Fourth smallest spacing.
    * @customization:discouraged
    */
-  --sp-4: calc(var(--sp-3) * 2);
+  --sp-4: calc(var(--sp-3) * var(--sp-ratio));
   /* Fourth largest spacing.
    * @customization:discouraged
    */
-  --sp-5: calc(var(--sp-4) * 2);
+  --sp-5: calc(var(--sp-4) * var(--sp-ratio));
   /* Third largest spacing.
    * @customization:discouraged
    */
-  --sp-6: calc(var(--sp-5) * 2);
+  --sp-6: calc(var(--sp-5) * var(--sp-ratio));
   /* Second largest spacing.
    * @customization:discouraged
    */
-  --sp-7: calc(var(--sp-6) * 1.5);
+  --sp-7: calc(var(--sp-6) * var(--sp-7-ratio));
   /* Largest spacing.
    * @customization:discouraged
    */
-  --sp-8: calc(var(--sp-6) * 2);
+  --sp-8: calc(var(--sp-6) * var(--sp-ratio));
 }
