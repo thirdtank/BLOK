@@ -1,10 +1,12 @@
 # Changelog
 
+## 0.5.0 - 2026-12-31
+
+* Fixed bug where clicks on elements inside a tab did not trigger the tab to change.
+
 ## 0.4.0 - 2026-12-18
 
 ## 0.3.2 - 2026-10-21
-
-Unclear
 
 ## 0.3.1 - 2026-09-13
 
