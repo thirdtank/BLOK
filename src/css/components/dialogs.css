@@ -9,7 +9,7 @@
  * A basic dialog to alert the user of information they must dismiss or acknowledge can be created using
  * `<dialog>`.  The dialog's markup is assumed to:
  *
- * * Have `aria-labeledby` set on `<dialog>`. This *must* be present since your dialog
+ * * Have `aria-labelledby` set on `<dialog>`. This *must* be present since your dialog
  * should have a name, and it's *recommended* that this refer to the id of your dialog's `<h2>`.
  * * `<h2>` with a title/summary (required)
  * * `<p>` with more details (optional, conflicts with `<section>`)
@@ -27,7 +27,7 @@
  * </div>
  * <dialog id="dialog-basic-alert"
  *         closedby="any"
- *         aria-labeledby="dialog-basic-alert-title">
+ *         aria-labelledby="dialog-basic-alert-title">
  *   <h2 id="dialog-basic-alert-title">This is a Dialog</h2>
  *   <p>
  *     There are many like it, but this one is yours.
@@ -61,7 +61,7 @@
  *     <button type="button" commandfor="dialog-form-data" command="show-modal" class="small self-start">
  *       Add Details…
  *     </button>
- *     <dialog id="dialog-form-data" aria-labeledby="dialog-form-data-title">
+ *     <dialog id="dialog-form-data" aria-labelledby="dialog-form-data-title">
  *       <h2 id="dialog-form-data-title">Sample Details</h2>
  *       <section class="blok-form">
  *         <label>
@@ -148,7 +148,7 @@
 
 :where(.BLOK) {
 
-  dialog[aria-labeledby] {
+  dialog[aria-labelledby] {
     inline-size: max-content;
     min-inline-size: min(var(--tw), 50vi);
     max-inline-size: min(var(--tw-wide), 90vi);

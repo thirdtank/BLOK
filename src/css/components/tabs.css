@@ -24,7 +24,7 @@
  * * Have `role="tabpanel"`
  * * Have `tabindex="0"
  * * Have an `id` (corresponds to the value from the tabs `aria-controls`
- * * Have an `aria-labeledby` (corresponds to the `id` of the tab that opens this panel)
+ * * Have an `aria-labelledby` (corresponds to the `id` of the tab that opens this panel)
  * * Have `hidden` unless it is the selected tab
  *
  * The styling is driven off of these attributes, as is the custom element.
@@ -90,7 +90,7 @@
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="dc-panel"
- *            aria-labeledby="dc-tab">
+ *            aria-labelledby="dc-tab">
  *     <h3 class="h4">Washington, DC</h3>
  *     <ul>
  *       <li>J. Edgar Hoover Building</li>
@@ -101,7 +101,7 @@
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="london-panel"
- *            aria-labeledby="london-tab" hidden>
+ *            aria-labelledby="london-tab" hidden>
  *     <h3 class="h4">London</h3>
  *     <ul>
  *       <li>Trellick Tower</li>
@@ -112,7 +112,7 @@
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="other-panel"
- *            aria-labeledby="other-tab" hidden>
+ *            aria-labelledby="other-tab" hidden>
  *     <h3 class="h4">Other</h3>
  *     <ul>
  *       <li>City Hall, Hampton, VA</li>
@@ -161,7 +161,7 @@
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="unstyled-dc-panel"
- *            aria-labeledby="dc-tab">
+ *            aria-labelledby="dc-tab">
  *     <h3 class="h4">Washington, DC</h3>
  *     <ul>
  *       <li>J. Edgar Hoover Building</li>
@@ -172,7 +172,7 @@
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="unstyled-london-panel"
- *            aria-labeledby="london-tab" hidden>
+ *            aria-labelledby="london-tab" hidden>
  *     <h3 class="h4">London</h3>
  *     <ul>
  *       <li>Trellick Tower</li>
@@ -183,7 +183,7 @@
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="unstyled-other-panel"
- *            aria-labeledby="other-tab" hidden>
+ *            aria-labelledby="other-tab" hidden>
  *     <h3 class="h4">Other</h3>
  *     <ul>
  *       <li>City Hall, Hampton, VA</li>

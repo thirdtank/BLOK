@@ -415,7 +415,7 @@ of this are the tabpanels.  Each must:</p>
 <li>Have <code>role=&quot;tabpanel&quot;</code></li>
 <li>Have `tabindex=&quot;0&quot;</li>
 <li>Have an <code>id</code> (corresponds to the value from the tabs <code>aria-controls</code></li>
-<li>Have an <code>aria-labeledby</code> (corresponds to the <code>id</code> of the tab that opens this panel)</li>
+<li>Have an <code>aria-labelledby</code> (corresponds to the <code>id</code> of the tab that opens this panel)</li>
 <li>Have <code>hidden</code> unless it is the selected tab</li>
 </ul>
 <p>The styling is driven off of these attributes, as is the custom element.</p>
@@ -479,7 +479,7 @@ consider using another method of organization.</p>
   <section role="tabpanel"
            tabindex="0"
            id="dc-panel"
-           aria-labeledby="dc-tab">
+           aria-labelledby="dc-tab">
     <h3 class="h4">Washington, DC</h3>
     <ul>
       <li>J. Edgar Hoover Building</li>
@@ -490,7 +490,7 @@ consider using another method of organization.</p>
   <section role="tabpanel"
            tabindex="0"
            id="london-panel"
-           aria-labeledby="london-tab" hidden>
+           aria-labelledby="london-tab" hidden>
     <h3 class="h4">London</h3>
     <ul>
       <li>Trellick Tower</li>
@@ -501,7 +501,7 @@ consider using another method of organization.</p>
   <section role="tabpanel"
            tabindex="0"
            id="other-panel"
-           aria-labeledby="other-tab" hidden>
+           aria-labelledby="other-tab" hidden>
     <h3 class="h4">Other</h3>
     <ul>
       <li>City Hall, Hampton, VA</li>
@@ -560,7 +560,7 @@ consider using another method of organization.</p>
   <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
            <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
            <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dc-panel"</span>
-           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"dc-tab"</span><span class="tok-punct">&gt;</span>
+           <span class="tok-attr">aria-labelledby</span><span class="tok-punct">=</span><span class="tok-string">"dc-tab"</span><span class="tok-punct">&gt;</span>
     <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>Washington, DC<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
     <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
       <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
@@ -571,7 +571,7 @@ consider using another method of organization.</p>
   <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
            <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
            <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"london-panel"</span>
-           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"london-tab"</span> <span class="tok-punct">hidden&gt;</span>
+           <span class="tok-attr">aria-labelledby</span><span class="tok-punct">=</span><span class="tok-string">"london-tab"</span> <span class="tok-punct">hidden&gt;</span>
     <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>London<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
     <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
       <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
@@ -582,7 +582,7 @@ consider using another method of organization.</p>
   <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
            <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
            <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"other-panel"</span>
-           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"other-tab"</span> <span class="tok-punct">hidden&gt;</span>
+           <span class="tok-attr">aria-labelledby</span><span class="tok-punct">=</span><span class="tok-string">"other-tab"</span> <span class="tok-punct">hidden&gt;</span>
     <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>Other<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
     <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
       <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>City Hall, Hampton, VA<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
@@ -629,7 +629,7 @@ well.  For styling selected tabs, you will have to use CSS.</p>
   <section role="tabpanel"
            tabindex="0"
            id="unstyled-dc-panel"
-           aria-labeledby="dc-tab">
+           aria-labelledby="dc-tab">
     <h3 class="h4">Washington, DC</h3>
     <ul>
       <li>J. Edgar Hoover Building</li>
@@ -640,7 +640,7 @@ well.  For styling selected tabs, you will have to use CSS.</p>
   <section role="tabpanel"
            tabindex="0"
            id="unstyled-london-panel"
-           aria-labeledby="london-tab" hidden>
+           aria-labelledby="london-tab" hidden>
     <h3 class="h4">London</h3>
     <ul>
       <li>Trellick Tower</li>
@@ -651,7 +651,7 @@ well.  For styling selected tabs, you will have to use CSS.</p>
   <section role="tabpanel"
            tabindex="0"
            id="unstyled-other-panel"
-           aria-labeledby="other-tab" hidden>
+           aria-labelledby="other-tab" hidden>
     <h3 class="h4">Other</h3>
     <ul>
       <li>City Hall, Hampton, VA</li>
@@ -688,7 +688,7 @@ well.  For styling selected tabs, you will have to use CSS.</p>
   <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
            <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
            <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-dc-panel"</span>
-           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"dc-tab"</span><span class="tok-punct">&gt;</span>
+           <span class="tok-attr">aria-labelledby</span><span class="tok-punct">=</span><span class="tok-string">"dc-tab"</span><span class="tok-punct">&gt;</span>
     <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>Washington, DC<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
     <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
       <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>J. Edgar Hoover Building<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
@@ -699,7 +699,7 @@ well.  For styling selected tabs, you will have to use CSS.</p>
   <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
            <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
            <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-london-panel"</span>
-           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"london-tab"</span> <span class="tok-punct">hidden&gt;</span>
+           <span class="tok-attr">aria-labelledby</span><span class="tok-punct">=</span><span class="tok-string">"london-tab"</span> <span class="tok-punct">hidden&gt;</span>
     <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>London<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
     <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
       <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>Trellick Tower<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>
@@ -710,7 +710,7 @@ well.  For styling selected tabs, you will have to use CSS.</p>
   <span class="tok-tag">&lt;section</span> <span class="tok-attr">role</span><span class="tok-punct">=</span><span class="tok-string">"tabpanel"</span>
            <span class="tok-attr">tabindex</span><span class="tok-punct">=</span><span class="tok-string">"0"</span>
            <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"unstyled-other-panel"</span>
-           <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"other-tab"</span> <span class="tok-punct">hidden&gt;</span>
+           <span class="tok-attr">aria-labelledby</span><span class="tok-punct">=</span><span class="tok-string">"other-tab"</span> <span class="tok-punct">hidden&gt;</span>
     <span class="tok-tag">&lt;h3</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"h4"</span><span class="tok-punct">&gt;</span>Other<span class="tok-tag">&lt;/h3</span><span class="tok-punct">&gt;</span>
     <span class="tok-tag">&lt;ul</span><span class="tok-punct">&gt;</span>
       <span class="tok-tag">&lt;li</span><span class="tok-punct">&gt;</span>City Hall, Hampton, VA<span class="tok-tag">&lt;/li</span><span class="tok-punct">&gt;</span>

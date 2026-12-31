@@ -4499,7 +4499,7 @@ fieldset, dialog {
  * A basic dialog to alert the user of information they must dismiss or acknowledge can be created using
  * `<dialog>`.  The dialog's markup is assumed to:
  *
- * * Have `aria-labeledby` set on `<dialog>`. This *must* be present since your dialog
+ * * Have `aria-labelledby` set on `<dialog>`. This *must* be present since your dialog
  * should have a name, and it's *recommended* that this refer to the id of your dialog's `<h2>`.
  * * `<h2>` with a title/summary (required)
  * * `<p>` with more details (optional, conflicts with `<section>`)
@@ -4517,7 +4517,7 @@ fieldset, dialog {
  * </div>
  * <dialog id="dialog-basic-alert"
  *         closedby="any"
- *         aria-labeledby="dialog-basic-alert-title">
+ *         aria-labelledby="dialog-basic-alert-title">
  *   <h2 id="dialog-basic-alert-title">This is a Dialog</h2>
  *   <p>
  *     There are many like it, but this one is yours.
@@ -4551,7 +4551,7 @@ fieldset, dialog {
  *     <button type="button" commandfor="dialog-form-data" command="show-modal" class="small self-start">
  *       Add Details…
  *     </button>
- *     <dialog id="dialog-form-data" aria-labeledby="dialog-form-data-title">
+ *     <dialog id="dialog-form-data" aria-labelledby="dialog-form-data-title">
  *       <h2 id="dialog-form-data-title">Sample Details</h2>
  *       <section class="blok-form">
  *         <label>
@@ -4638,7 +4638,7 @@ fieldset, dialog {
 
 :where(.BLOK) {
 
-  dialog[aria-labeledby] {
+  dialog[aria-labelledby] {
     inline-size: max-content;
     min-inline-size: min(var(--tw), 50vi);
     max-inline-size: min(var(--tw-wide), 90vi);
@@ -5734,7 +5734,7 @@ fieldset, dialog {
  * * Have `role="tabpanel"`
  * * Have `tabindex="0"
  * * Have an `id` (corresponds to the value from the tabs `aria-controls`
- * * Have an `aria-labeledby` (corresponds to the `id` of the tab that opens this panel)
+ * * Have an `aria-labelledby` (corresponds to the `id` of the tab that opens this panel)
  * * Have `hidden` unless it is the selected tab
  *
  * The styling is driven off of these attributes, as is the custom element.
@@ -5800,7 +5800,7 @@ fieldset, dialog {
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="dc-panel"
- *            aria-labeledby="dc-tab">
+ *            aria-labelledby="dc-tab">
  *     <h3 class="h4">Washington, DC</h3>
  *     <ul>
  *       <li>J. Edgar Hoover Building</li>
@@ -5811,7 +5811,7 @@ fieldset, dialog {
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="london-panel"
- *            aria-labeledby="london-tab" hidden>
+ *            aria-labelledby="london-tab" hidden>
  *     <h3 class="h4">London</h3>
  *     <ul>
  *       <li>Trellick Tower</li>
@@ -5822,7 +5822,7 @@ fieldset, dialog {
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="other-panel"
- *            aria-labeledby="other-tab" hidden>
+ *            aria-labelledby="other-tab" hidden>
  *     <h3 class="h4">Other</h3>
  *     <ul>
  *       <li>City Hall, Hampton, VA</li>
@@ -5871,7 +5871,7 @@ fieldset, dialog {
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="unstyled-dc-panel"
- *            aria-labeledby="dc-tab">
+ *            aria-labelledby="dc-tab">
  *     <h3 class="h4">Washington, DC</h3>
  *     <ul>
  *       <li>J. Edgar Hoover Building</li>
@@ -5882,7 +5882,7 @@ fieldset, dialog {
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="unstyled-london-panel"
- *            aria-labeledby="london-tab" hidden>
+ *            aria-labelledby="london-tab" hidden>
  *     <h3 class="h4">London</h3>
  *     <ul>
  *       <li>Trellick Tower</li>
@@ -5893,7 +5893,7 @@ fieldset, dialog {
  *   <section role="tabpanel"
  *            tabindex="0"
  *            id="unstyled-other-panel"
- *            aria-labeledby="other-tab" hidden>
+ *            aria-labelledby="other-tab" hidden>
  *     <h3 class="h4">Other</h3>
  *     <ul>
  *       <li>City Hall, Hampton, VA</li>

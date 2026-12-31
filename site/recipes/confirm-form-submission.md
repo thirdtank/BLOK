@@ -44,7 +44,7 @@ See {@see:category:dialogs} for details.
   </form>
 </blok-form>
 <dialog id="recipe-confirm-dialog"
-        aria-labeledby="recipe-confirm-dialog-title">
+        aria-labelledby="recipe-confirm-dialog-title">
   <h2 id="recipe-confirm-dialog-title">Submit this?</h2>
   <p>
     Once you submit your sample, it can't be undone.

@@ -397,7 +397,7 @@ to the visitor.</p>
 <p>A basic dialog to alert the user of information they must dismiss or acknowledge can be created using
 <code>&lt;dialog&gt;</code>.  The dialog&#39;s markup is assumed to:</p>
 <ul>
-<li>Have <code>aria-labeledby</code> set on <code>&lt;dialog&gt;</code>. This <em>must</em> be present since your dialog
+<li>Have <code>aria-labelledby</code> set on <code>&lt;dialog&gt;</code>. This <em>must</em> be present since your dialog
 should have a name, and it&#39;s <em>recommended</em> that this refer to the id of your dialog&#39;s <code>&lt;h2&gt;</code>.</li>
 <li><code>&lt;h2&gt;</code> with a title/summary (required)</li>
 <li><code>&lt;p&gt;</code> with more details (optional, conflicts with <code>&lt;section&gt;</code>)</li>
@@ -415,7 +415,7 @@ should have a name, and it&#39;s <em>recommended</em> that this refer to the id 
 </div>
 <dialog id="dialog-basic-alert"
         closedby="any"
-        aria-labeledby="dialog-basic-alert-title">
+        aria-labelledby="dialog-basic-alert-title">
   <h2 id="dialog-basic-alert-title">This is a Dialog</h2>
   <p>
     There are many like it, but this one is yours.
@@ -436,7 +436,7 @@ should have a name, and it&#39;s <em>recommended</em> that this refer to the id 
 <span class="tok-tag">&lt;/div</span><span class="tok-punct">&gt;</span>
 <span class="tok-tag">&lt;dialog</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-basic-alert"</span>
         <span class="tok-attr">closedby</span><span class="tok-punct">=</span><span class="tok-string">"any"</span>
-        <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"dialog-basic-alert-title"</span><span class="tok-punct">&gt;</span>
+        <span class="tok-attr">aria-labelledby</span><span class="tok-punct">=</span><span class="tok-string">"dialog-basic-alert-title"</span><span class="tok-punct">&gt;</span>
   <span class="tok-tag">&lt;h2</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-basic-alert-title"</span><span class="tok-punct">&gt;</span>This is a Dialog<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
   <span class="tok-tag">&lt;p</span><span class="tok-punct">&gt;</span>
     There are many like it, but this one is yours.
@@ -469,7 +469,7 @@ markup is part of another form, you can simulate the <code>&lt;blok-form&gt;&lt;
     <button type="button" commandfor="dialog-form-data" command="show-modal" class="small self-start">
       Add Details…
     </button>
-    <dialog id="dialog-form-data" aria-labeledby="dialog-form-data-title">
+    <dialog id="dialog-form-data" aria-labelledby="dialog-form-data-title">
       <h2 id="dialog-form-data-title">Sample Details</h2>
       <section class="blok-form">
         <label>
@@ -510,7 +510,7 @@ markup is part of another form, you can simulate the <code>&lt;blok-form&gt;&lt;
     <span class="tok-tag">&lt;button</span> <span class="tok-attr">type</span><span class="tok-punct">=</span><span class="tok-string">"button"</span> <span class="tok-attr">commandfor</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data"</span> <span class="tok-attr">command</span><span class="tok-punct">=</span><span class="tok-string">"show-modal"</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"small self-start"</span><span class="tok-punct">&gt;</span>
       Add Details…
     <span class="tok-tag">&lt;/button</span><span class="tok-punct">&gt;</span>
-    <span class="tok-tag">&lt;dialog</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data"</span> <span class="tok-attr">aria-labeledby</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data-title"</span><span class="tok-punct">&gt;</span>
+    <span class="tok-tag">&lt;dialog</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data"</span> <span class="tok-attr">aria-labelledby</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data-title"</span><span class="tok-punct">&gt;</span>
       <span class="tok-tag">&lt;h2</span> <span class="tok-attr">id</span><span class="tok-punct">=</span><span class="tok-string">"dialog-form-data-title"</span><span class="tok-punct">&gt;</span>Sample Details<span class="tok-tag">&lt;/h2</span><span class="tok-punct">&gt;</span>
       <span class="tok-tag">&lt;section</span> <span class="tok-attr">class</span><span class="tok-punct">=</span><span class="tok-string">"blok-form"</span><span class="tok-punct">&gt;</span>
         <span class="tok-tag">&lt;label</span><span class="tok-punct">&gt;</span>
