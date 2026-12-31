@@ -66,6 +66,8 @@ npm pack --pack-destination "$ROOT"
 if [ "$DRY_RUN" -eq 1 ]; then
   echo "Dry run: npm publish --dry-run"
   npm publish --dry-run
+  echo 
+  echo "Module Not Published!  Use --publish to actually publish it!"
 else
   npm publish
 fi
