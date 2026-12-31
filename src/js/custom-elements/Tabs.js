@@ -100,7 +100,7 @@ class Tabs extends BaseCustomElement {
 
   #tabClicked = (event) => {
     event.preventDefault()
-    this.#setTabAsSelected(event.target)
+    this.#setTabAsSelected(event.currentTarget)
     event.preventDefault()
   }
 

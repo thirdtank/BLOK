@@ -3,7 +3,7 @@ import { loadBlok } from "../helpers/blok-page.js"
 
 const tabs = ({ restoreState = false } = {}) => `
   <blok-tabs${restoreState ? " tab-selection-pushes-and-restores-state" : ""}>
-    <a role="tab" aria-selected="false" tabindex="-1" aria-controls="drafts-panel drafts-note" id="drafts-tab" href="?tab=drafts">Drafts</a>
+    <a role="tab" aria-selected="false" tabindex="-1" aria-controls="drafts-panel drafts-note" id="drafts-tab" href="?tab=drafts"><span>Drafts</span></a>
     <a role="tab" aria-selected="true"  tabindex="0"  aria-controls="inbox-panel"  id="inbox-tab"  href="?tab=inbox">Inbox</a>
     <button role="tab" aria-selected="false" tabindex="-1" aria-controls="spam-panel" id="spam-tab">Spam</button>
   </blok-tabs>
@@ -15,7 +15,7 @@ const tabs = ({ restoreState = false } = {}) => `
 
 test("selects the clicked tab and shows its panels", async ({ page }) => {
   await loadBlok(page, tabs())
-  await page.locator("#drafts-tab").click()
+  await page.locator("#drafts-tab span").click()
 
   await expect(page.locator("#inbox-tab")).toHaveAttribute("aria-selected", "false")
   await expect(page.locator("#inbox-tab")).toHaveAttribute("tabindex", "-1")
